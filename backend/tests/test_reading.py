@@ -1,0 +1,60 @@
+import uuid
+from unittest.mock import patch
+from fastapi.testclient import TestClient
+from app.main import app
+from app.core.database import SessionLocal
+from app.models.database import ReadingPassage
+from app.schemas.reading import ReadingQuestionSetSchema, ReadingQuestionSchema
+
+client = TestClient(app)
+
+SAMPLE_TEXT = "先週、駅前に新しいコンビニがオープンしました。24時間営業で、パンやおにぎりが買えます。"
+
+FAKE_AI_RESULT = ReadingQuestionSetSchema(questions=[
+    ReadingQuestionSchema(
+        question_text="このコンビニはいつ開店しましたか。",
+        option_a="今日", option_b="先週", option_c="来週", option_d="去年",
+        correct_option="B",
+        evidence="先週、駅前に新しいコンビニがオープンしました。",  # khớp thật với SAMPLE_TEXT
+        explanation="文章に「先週」と書いてあります。",
+    ),
+    ReadingQuestionSchema(
+        question_text="このコンビニは何時間営業していますか。",
+        option_a="8時間", option_b="12時間", option_c="24時間", option_d="わからない",
+        correct_option="C",
+        evidence="このコンビニは一年中休みません。",  # CỐ Ý sai — không có trong SAMPLE_TEXT, để test lọc groundedness
+        explanation="ダミー",
+    ),
+])
+
+
+@patch("app.services.reading_service.generate_structured_ai", return_value=FAKE_AI_RESULT)
+def test_generate_reading_questions_filters_ungrounded(mock_ai):
+    db = SessionLocal()
+    passage = ReadingPassage(
+        id=uuid.uuid4(), title="Test Passage", clean_content=SAMPLE_TEXT,
+        raw_html="<p></p>", jlpt_level="N5",
+    )
+    db.add(passage)
+    db.commit()
+    db.refresh(passage)
+    db.close()
+
+    response = client.post("/api/reading/generate-questions", json={
+        "passage_id": str(passage.id),
+        "num_questions": 2,
+    })
+
+    assert response.status_code == 200
+    data = response.json()
+    # Chỉ 1/2 câu được giữ lại — câu có evidence bịa phải bị loại
+    assert len(data) == 1
+    assert data[0]["question_text"] == "このコンビニはいつ開店しましたか。"
+
+
+def test_generate_reading_questions_invalid_passage_id():
+    response = client.post("/api/reading/generate-questions", json={
+        "passage_id": str(uuid.uuid4()),  # ID không tồn tại
+        "num_questions": 2,
+    })
+    assert response.status_code == 404
