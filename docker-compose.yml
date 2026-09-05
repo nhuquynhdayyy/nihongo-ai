@@ -1,15 +1,15 @@
 version: "3.9"
 services:
   db:
-    image: postgres:16
+    image: bitnami/postgresql:latest
     container_name: nihongo_ai_db
     restart: always
     environment:
-      POSTGRES_USER: nihongo_user
-      POSTGRES_PASSWORD: nihongo_pass
-      POSTGRES_DB: nihongo_ai
+      POSTGRESQL_USERNAME: nihongo_user
+      POSTGRESQL_PASSWORD: nihongo_pass
+      POSTGRESQL_DATABASE: nihongo_ai
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 volumes:
