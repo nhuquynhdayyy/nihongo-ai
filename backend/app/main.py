@@ -10,3 +10,7 @@ app.include_router(reading.router)
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+@app.get("/api/health")
+def health_check():
+    return {"status": "ok"}
