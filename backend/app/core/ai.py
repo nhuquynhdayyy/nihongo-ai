@@ -1,45 +1,47 @@
+import json
 import os
-from google import genai
-from pydantic import BaseModel
+from typing import Type, TypeVar
 from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from pydantic import BaseModel
 
 load_dotenv()
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+T = TypeVar("T", bound=BaseModel)
 
-def get_ai_client() -> genai.Client:
-    """Khởi tạo AI client dùng chung"""
-    if not GEMINI_API_KEY:
-        raise ValueError("Chưa cấu hình GEMINI_API_KEY trong file .env!")
-    return genai.Client(api_key=GEMINI_API_KEY)
+
+def get_gemini_client() -> genai.Client:
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise ValueError(
+            "GEMINI_API_KEY chưa được thiết lập. Hãy kiểm tra lại file .env."
+        )
+    return genai.Client(api_key=api_key)
+
 
 def generate_structured_ai(
     prompt: str,
-    response_schema: type[BaseModel],
-    system_instruction: str = "Bạn là chuyên gia khảo thí tiếng Nhật JLPT chuẩn xác.",
-    temperature: float = 0.1
-):
-    """
-    Hàm tiện ích dùng chung:
-    - Sử dụng model gemini-3.6-flash qua Interactions API
-    - Ép kiểu JSON Schema bằng Pydantic model_json_schema()
-    """
-    client = get_ai_client()
+    response_schema: Type[T],
+    temperature: float = 0.2,
+    **kwargs,
+) -> T:
+    """Gọi Gemini API sử dụng Structured Output chuẩn (response_schema)."""
+    client = get_gemini_client()
+    model_name = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 
-    interaction = client.interactions.create(
-        model="gemini-3.6-flash",
-        system_instruction=system_instruction,
-        input=prompt,
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": response_schema.model_json_schema()
-        },
-        generation_config={
-            "temperature": temperature
-        }
+    response = client.models.generate_content(
+        model=model_name,
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=response_schema,
+            temperature=temperature,
+        ),
     )
 
-    # Lấy JSON và parse vào Pydantic object
-    output_text = interaction.output_text
-    return response_schema.model_validate_json(output_text)
+    if hasattr(response, "parsed") and isinstance(response.parsed, response_schema):
+        return response.parsed
+
+    data = json.loads(response.text)
+    return response_schema.model_validate(data)
