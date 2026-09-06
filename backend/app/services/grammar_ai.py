@@ -1,0 +1,169 @@
+import random
+import uuid
+
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from app.core.ai import generate_structured_ai
+from app.core.database import SessionLocal
+from app.core.validators import ValidationError, validate_single_correct_answer
+from app.models.database import Grammar
+from app.schemas.question import QuestionOptionOut, QuestionOut
+
+
+MAX_RETRIES = 3
+QUESTION_MODES = ("particle", "verb_form")
+
+
+class GrammarQuestionRaw(BaseModel):
+    question_text: str
+    option_a: str
+    option_b: str
+    option_c: str
+    option_d: str
+    correct_option: str
+    explanation: str
+
+
+def _grammar_context(grammar: Grammar) -> str:
+    example = grammar.usage_notes or ""
+    return (
+        f"Pattern: {grammar.pattern}\n"
+        f"Meaning Vietnamese: {grammar.meaning_vi}\n"
+        f"Example sentence: {example}"
+    )
+
+
+def _build_prompt(level: str, grammar: Grammar, question_mode: str) -> str:
+    mode_label = (
+        "fill in the correct Japanese particle such as は, が, を, に, で, へ, と"
+        if question_mode == "particle"
+        else "choose the correct Japanese verb form or conjugation"
+    )
+    return f"""You are creating one JLPT {level} grammar multiple-choice question.
+Use this grammar point as the main context:
+{_grammar_context(grammar)}
+
+Task type: {mode_label}.
+
+Return exactly one GRAMMAR_CHOICE question with four options A, B, C, D.
+Only one option may be correct.
+Do not leave any option empty.
+Do not duplicate option text.
+Keep the question suitable for JLPT {level} learners.
+The explanation should be in Vietnamese and briefly explain why the answer is correct."""
+
+
+def _get_grammar(
+    db: Session,
+    level: str,
+    grammar_pattern: str | None = None,
+    excluded_patterns: set[str] | None = None,
+) -> Grammar:
+    query = db.query(Grammar).filter(Grammar.jlpt_level == level)
+    if grammar_pattern:
+        query = query.filter(Grammar.pattern == grammar_pattern)
+
+    grammars = query.all()
+    if excluded_patterns and not grammar_pattern:
+        filtered = [grammar for grammar in grammars if grammar.pattern not in excluded_patterns]
+        if filtered:
+            grammars = filtered
+
+    if not grammars:
+        detail = f"No grammar sample found for level {level}"
+        if grammar_pattern:
+            detail += f" and pattern {grammar_pattern}"
+        raise ValueError(detail)
+
+    return random.choice(grammars)
+
+
+def _raw_to_question(raw: GrammarQuestionRaw) -> QuestionOut:
+    options_map = {
+        "A": raw.option_a,
+        "B": raw.option_b,
+        "C": raw.option_c,
+        "D": raw.option_d,
+    }
+    validate_single_correct_answer(options_map, raw.correct_option)
+
+    return QuestionOut(
+        id=uuid.uuid4(),
+        question_text=raw.question_text,
+        question_type="GRAMMAR_CHOICE",
+        options=[
+            QuestionOptionOut(
+                id=uuid.uuid4(),
+                option_key=key,
+                option_text=value,
+            )
+            for key, value in options_map.items()
+        ],
+    )
+
+
+def generate_grammar_question(
+    level: str,
+    grammar_pattern: str | None = None,
+    excluded_patterns: set[str] | None = None,
+) -> QuestionOut:
+    db = SessionLocal()
+    try:
+        grammar = _get_grammar(db, level, grammar_pattern, excluded_patterns)
+        last_error: Exception | None = None
+
+        for _attempt in range(MAX_RETRIES):
+            raw = generate_structured_ai(
+                prompt=_build_prompt(level, grammar, random.choice(QUESTION_MODES)),
+                response_schema=GrammarQuestionRaw,
+                temperature=0.2,
+            )
+            try:
+                return _raw_to_question(raw)
+            except ValidationError as exc:
+                last_error = exc
+
+        raise ValidationError(
+            f"AI generated invalid grammar question after {MAX_RETRIES} retries: {last_error}"
+        )
+    finally:
+        db.close()
+
+
+def generate_grammar_questions_batch(level: str, count: int) -> list[QuestionOut]:
+    db = SessionLocal()
+    try:
+        available_patterns = [
+            row[0]
+            for row in db.query(Grammar.pattern)
+            .filter(Grammar.jlpt_level == level)
+            .distinct()
+            .all()
+        ]
+    finally:
+        db.close()
+
+    if not available_patterns:
+        raise ValueError(f"No grammar samples found for level {level}")
+
+    random.shuffle(available_patterns)
+    questions: list[QuestionOut] = []
+    used_patterns: set[str] = set()
+
+    for index in range(count):
+        grammar_pattern = (
+            available_patterns[index]
+            if index < len(available_patterns)
+            else None
+        )
+        question = generate_grammar_question(
+            level=level,
+            grammar_pattern=grammar_pattern,
+            excluded_patterns=used_patterns,
+        )
+        questions.append(question)
+        if grammar_pattern:
+            used_patterns.add(grammar_pattern)
+
+    return questions

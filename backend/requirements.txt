@@ -12,3 +12,4 @@ lxml==5.3.0
 fugashi==1.4.0
 unidic-lite==1.0.8
 google-genai==1.72.0
+pytest==8.3.3
