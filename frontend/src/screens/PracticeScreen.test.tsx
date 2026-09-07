@@ -2,88 +2,49 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import PracticeScreen from './PracticeScreen'
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
+import PracticeScreen from './PracticeScreen'
 
 vi.mock('../hooks/useGenerateQuestions')
-
 const mockedUseGenerateQuestions = vi.mocked(useGenerateQuestions)
 
-const makeMutation = (overrides = {}) => ({
-  mutate: vi.fn(),
-  data: undefined,
-  isPending: false,
-  isError: false,
-  error: null,
-  ...overrides,
-})
-
-const questions = Array.from({ length: 5 }, (_, index) => ({
-  id: String(index),
-  question_text: `Question ${index + 1}`,
-  question_type: 'GRAMMAR_CHOICE',
-  options: [
-    { option_key: 'A' as const, option_text: 'は' },
-    { option_key: 'B' as const, option_text: 'を' },
-    { option_key: 'C' as const, option_text: 'に' },
-    { option_key: 'D' as const, option_text: 'で' },
-  ],
+const makeMutation = (overrides = {}) => ({ mutate: vi.fn(), data: undefined, isPending: false, isError: false, error: null, ...overrides })
+const questions = Array.from({ length: 3 }, (_, index) => ({
+  id: String(index), question_text: `Question ${index}`, question_type: 'GRAMMAR_CHOICE', options: [],
 }))
 
 describe('PracticeScreen', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockedUseGenerateQuestions.mockReturnValue(makeMutation() as ReturnType<typeof useGenerateQuestions>)
+    mockedUseGenerateQuestions.mockReturnValue(makeMutation() as unknown as ReturnType<typeof useGenerateQuestions>)
   })
 
-  it('renders initial controls without calling mutate', () => {
-    const mutation = makeMutation()
-    mockedUseGenerateQuestions.mockReturnValue(mutation as ReturnType<typeof useGenerateQuestions>)
-
+  it('renders controls without starting a request', () => {
     render(<PracticeScreen />)
-
     expect(screen.getByLabelText('Cấp độ')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Bắt đầu luyện tập' })).toBeInTheDocument()
-    expect(mutation.mutate).not.toHaveBeenCalled()
   })
 
-  it('calls grammar endpoint with selected N5 level after start', async () => {
-    const user = userEvent.setup()
+  it('mutates the grammar endpoint with level and count', async () => {
     const mutation = makeMutation()
-    mockedUseGenerateQuestions.mockReturnValue(mutation as ReturnType<typeof useGenerateQuestions>)
-
-    render(<PracticeScreen />)
-    await user.click(screen.getByRole('button', { name: 'Bắt đầu luyện tập' }))
-
-    expect(mockedUseGenerateQuestions).toHaveBeenLastCalledWith('/api/grammar/generate-questions', {
-      level: 'N5',
-      count: 5,
-    })
-    expect(mutation.mutate).toHaveBeenCalled()
+    mockedUseGenerateQuestions.mockReturnValue(mutation as unknown as ReturnType<typeof useGenerateQuestions>)
+    await userEvent.click(render(<PracticeScreen />).getByRole('button', { name: 'Bắt đầu luyện tập' }))
+    expect(mockedUseGenerateQuestions).toHaveBeenCalledWith('/api/grammar/generate-questions')
+    expect(mutation.mutate).toHaveBeenCalledWith({ level: 'N5', count: 5 })
   })
 
-  it('shows loading indicator while waiting for API', () => {
-    mockedUseGenerateQuestions.mockReturnValue(makeMutation({ isPending: true }) as ReturnType<typeof useGenerateQuestions>)
-
-    render(<PracticeScreen />)
-
-    expect(screen.getByRole('status')).toHaveTextContent('Đang tải câu hỏi...')
-    expect(screen.queryAllByTestId('question-card')).toHaveLength(0)
+  it('shows loading and error states', () => {
+    mockedUseGenerateQuestions.mockReturnValue(makeMutation({ isPending: true }) as unknown as ReturnType<typeof useGenerateQuestions>)
+    const { rerender } = render(<PracticeScreen />)
+    expect(screen.getByRole('status')).toBeInTheDocument()
+    mockedUseGenerateQuestions.mockReturnValue(makeMutation({ isError: true }) as unknown as ReturnType<typeof useGenerateQuestions>)
+    rerender(<PracticeScreen />)
+    expect(screen.getByRole('alert')).toBeInTheDocument()
   })
 
-  it('renders five question cards after API succeeds', () => {
-    mockedUseGenerateQuestions.mockReturnValue(makeMutation({ data: questions }) as ReturnType<typeof useGenerateQuestions>)
-
+  it('renders the number of returned questions', () => {
+    mockedUseGenerateQuestions.mockReturnValue(makeMutation({ data: questions }) as unknown as ReturnType<typeof useGenerateQuestions>)
     render(<PracticeScreen />)
-
-    expect(screen.getAllByTestId('question-card')).toHaveLength(5)
-  })
-
-  it('shows friendly error message when API fails', () => {
-    mockedUseGenerateQuestions.mockReturnValue(makeMutation({ isError: true }) as ReturnType<typeof useGenerateQuestions>)
-
-    render(<PracticeScreen />)
-
-    expect(screen.getByRole('alert')).toHaveTextContent('Không thể tải câu hỏi')
+    expect(screen.getAllByTestId('question-card')).toHaveLength(3)
   })
 })

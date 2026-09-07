@@ -3,15 +3,12 @@ import { useMutation } from '@tanstack/react-query'
 import { apiClient } from '../lib/apiClient'
 import type { Question } from '../types/question'
 
-interface GenerateQuestionsParams {
-  level: string
-  count?: number
-}
+export type GenerateQuestionsParams = Record<string, unknown>
 
-export function useGenerateQuestions(endpoint: string, params: GenerateQuestionsParams) {
+export function useGenerateQuestions<T = Question[]>(endpoint: string, defaultParams?: GenerateQuestionsParams) {
   return useMutation({
-    mutationFn: async () => {
-      const { data } = await apiClient.post<Question[]>(endpoint, params)
+    mutationFn: async (params?: GenerateQuestionsParams) => {
+      const { data } = await apiClient.post<T>(endpoint, params ?? defaultParams)
       return data
     },
   })

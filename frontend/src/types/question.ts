@@ -1,11 +1,11 @@
 export interface QuestionOption {
-  id?: string
+  id: string
   option_key: 'A' | 'B' | 'C' | 'D'
   option_text: string
 }
 
 export interface Question {
-  id?: string
+  id: string
   question_text: string
   question_type: string
   options: QuestionOption[]

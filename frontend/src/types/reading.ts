@@ -10,6 +10,15 @@ export interface ReadingPassage {
 }
 
 export interface ReadingExamData {
-  passage: ReadingPassage
+  passage?: ReadingPassage
+  questions: AnswerableQuestion[]
+}
+
+export interface ExamGenerateResponse {
+  id: string
+  title: string
+  jlpt_level: string
+  skill_type: string
+  created_at: string
   questions: AnswerableQuestion[]
 }

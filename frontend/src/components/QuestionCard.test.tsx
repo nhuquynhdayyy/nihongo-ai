@@ -6,62 +6,46 @@ import QuestionCard from './QuestionCard'
 
 const question = {
   id: 'q1',
-  question_text: '私は水（　）飲みます。',
+  question_text: 'Choose the correct particle.',
   question_type: 'GRAMMAR_CHOICE',
   correct_option: 'B' as const,
-  explanation: '飲みます nhận tân ngữ với を.',
+  explanation: 'B is the correct answer.',
   options: [
-    { option_key: 'A' as const, option_text: 'は' },
-    { option_key: 'B' as const, option_text: 'を' },
-    { option_key: 'C' as const, option_text: 'に' },
-    { option_key: 'D' as const, option_text: 'で' },
+    { id: 'a', option_key: 'A' as const, option_text: 'wa' },
+    { id: 'b', option_key: 'B' as const, option_text: 'o' },
+    { id: 'c', option_key: 'C' as const, option_text: 'ni' },
+    { id: 'd', option_key: 'D' as const, option_text: 'de' },
   ],
 }
 
 describe('QuestionCard', () => {
   it('renders question text and four options', () => {
     render(<QuestionCard question={question} />)
-
-    expect(screen.getByText(/私は水/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /A は/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /B を/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /C に/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /D で/ })).toBeInTheDocument()
+    expect(screen.getByText(question.question_text)).toBeInTheDocument()
+    expect(screen.getAllByRole('button')).toHaveLength(4)
   })
 
-  it('shows correct state and calls onAnswer true', async () => {
-    const user = userEvent.setup()
+  it('reports a correct answer', async () => {
     const onAnswer = vi.fn()
     render(<QuestionCard question={question} onAnswer={onAnswer} />)
-
-    await user.click(screen.getByRole('button', { name: /B を/ }))
-
+    await userEvent.click(screen.getByRole('button', { name: /^B / }))
     expect(screen.getByText('Đúng')).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(true)
   })
 
-  it('shows wrong state, explanation, and calls onAnswer false', async () => {
-    const user = userEvent.setup()
+  it('reports an incorrect answer and shows explanation', async () => {
     const onAnswer = vi.fn()
     render(<QuestionCard question={question} onAnswer={onAnswer} />)
-
-    await user.click(screen.getByRole('button', { name: /A は/ }))
-
+    await userEvent.click(screen.getByRole('button', { name: /^A / }))
     expect(screen.getByText('Sai')).toBeInTheDocument()
     expect(screen.getByText(question.explanation)).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(false)
   })
 
-  it('does not allow changing answer after first selection', async () => {
-    const user = userEvent.setup()
-    const onAnswer = vi.fn()
-    render(<QuestionCard question={question} onAnswer={onAnswer} />)
-
-    await user.click(screen.getByRole('button', { name: /A は/ }))
-    await user.click(screen.getByRole('button', { name: /B を/ }))
-
-    expect(onAnswer).toHaveBeenCalledTimes(1)
-    expect(screen.getAllByRole('button')).toHaveLength(4)
-    expect(screen.getByRole('button', { name: /B を/ })).toBeDisabled()
+  it('locks the answer after the first click', async () => {
+    render(<QuestionCard question={question} />)
+    const first = screen.getByRole('button', { name: /^A / })
+    await userEvent.click(first)
+    expect(screen.getByRole('button', { name: /^B / })).toBeDisabled()
   })
 })

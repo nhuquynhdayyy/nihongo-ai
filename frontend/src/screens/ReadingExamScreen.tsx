@@ -1,72 +1,48 @@
-import { useMemo, useState } from 'react'
-import DOMPurify from 'dompurify'
+import { useState } from 'react'
 
+import FuriganaToggle from '../components/FuriganaToggle'
 import QuestionCard from '../components/QuestionCard'
-import type { ReadingExamData } from '../types/reading'
-
-const sampleReadingData: ReadingExamData = {
-  passage: {
-    title: '駅前の新しい店',
-    clean_text:
-      '先週、駅前に新しい店がオープンしました。店員さんはとても親切で、多くの人が便利になったと言っています。',
-    raw_html:
-      '<p><ruby>先週<rt>せんしゅう</rt></ruby>、<ruby>駅前<rt>えきまえ</rt></ruby>に新しい店がオープンしました。</p>',
-  },
-  questions: [
-    {
-      id: 'reading-1',
-      question_text: '新しい店はどこにできましたか。',
-      question_type: 'READING_COMPREHENSION',
-      correct_option: 'B',
-      explanation: '文章に「駅前に」とあります。',
-      options: [
-        { option_key: 'A', option_text: '学校の近く' },
-        { option_key: 'B', option_text: '駅前' },
-        { option_key: 'C', option_text: '公園の中' },
-        { option_key: 'D', option_text: '図書館の前' },
-      ],
-    },
-  ],
-}
+import QuestionNavigator from '../components/QuestionNavigator'
+import ReadingPanel from '../components/ReadingPanel'
+import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
+import type { ExamGenerateResponse, ReadingExamData } from '../types/reading'
 
 interface ReadingExamScreenProps {
   data?: ReadingExamData
 }
 
-export default function ReadingExamScreen({ data = sampleReadingData }: ReadingExamScreenProps) {
+export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
   const [showFurigana, setShowFurigana] = useState(false)
-  const cleanText = data.passage.clean_text ?? data.passage.clean_content ?? ''
-  const sanitizedHtml = useMemo(() => DOMPurify.sanitize(data.passage.raw_html), [data.passage.raw_html])
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [answeredIndexes, setAnsweredIndexes] = useState<number[]>([])
+  const mutation = useGenerateQuestions<ExamGenerateResponse>('/api/exams/generate')
+  const activeData = data ?? (mutation.data ? { questions: mutation.data.questions } : undefined)
+
+  if (!activeData) {
+    return (
+      <section className="rounded-md border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-xl font-semibold">Đọc hiểu</h2>
+        <p className="mt-2 text-slate-600">Tải một đề đọc hiểu từ backend để bắt đầu.</p>
+        <button type="button" className="mt-4 rounded-md bg-emerald-600 px-4 py-2 font-semibold text-white disabled:bg-slate-300" disabled={mutation.isPending} onClick={() => mutation.mutate({ jlpt_level: 'N4', skill_type: 'READING', num_questions: 5 })}>
+          {mutation.isPending ? 'Đang tải...' : 'Tải bài đọc'}
+        </button>
+        {mutation.isError && <p role="alert" className="mt-3 text-rose-700">Không thể tải bài đọc.</p>}
+      </section>
+    )
+  }
+
+  const question = activeData.questions[currentIndex]
+  const passage = activeData.passage
 
   return (
     <section className="grid gap-5 md:grid-cols-2">
-      <article className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold text-slate-900">{data.passage.title}</h2>
-          <button
-            type="button"
-            className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-            onClick={() => setShowFurigana((value) => !value)}
-          >
-            {showFurigana ? 'Ẩn Furigana' : 'Hiện Furigana'}
-          </button>
-        </div>
-
-        {showFurigana ? (
-          <div
-            data-testid="reading-raw-html"
-            className="prose mt-4 max-w-none leading-8 text-slate-800"
-            dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-          />
-        ) : (
-          <p className="mt-4 whitespace-pre-line leading-8 text-slate-800">{cleanText}</p>
-        )}
-      </article>
-
+      <div className="space-y-3 md:sticky md:top-4 md:self-start">
+        <div className="flex justify-end"><FuriganaToggle enabled={showFurigana} onToggle={() => setShowFurigana((value) => !value)} /></div>
+        <ReadingPanel title={passage?.title} cleanText={passage?.clean_text ?? passage?.clean_content ?? 'Nội dung bài đọc chưa được backend trả về.'} rawHtml={passage?.raw_html ?? ''} furiganaOn={showFurigana} />
+      </div>
       <aside className="grid gap-4">
-        {data.questions.map((question, index) => (
-          <QuestionCard key={question.id ?? index} question={question} />
-        ))}
+        <QuestionNavigator total={activeData.questions.length} currentIndex={currentIndex} answeredIndexes={answeredIndexes} onNavigate={setCurrentIndex} />
+        <QuestionCard question={question} onAnswer={() => setAnsweredIndexes((current) => [...new Set([...current, currentIndex])])} />
       </aside>
     </section>
   )
