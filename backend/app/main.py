@@ -1,8 +1,26 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.api import exams, translation, reading, grammar
 
 app = FastAPI(title="NihonGo AI API")
 
+# Cấu hình CORS cho Frontend Vite (5173) và Nginx (80)
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost",
+    "http://127.0.0.1",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Khai báo các router (kiểm tra lại nếu trong file router con chưa có tiền tố /api)
 app.include_router(exams.router)
 app.include_router(translation.router)
 app.include_router(reading.router)
@@ -13,5 +31,5 @@ def health_check():
     return {"status": "ok"}
 
 @app.get("/api/health")
-def health_check():
+def health_check_api():
     return {"status": "ok"}
