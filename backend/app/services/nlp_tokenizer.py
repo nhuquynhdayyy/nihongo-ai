@@ -269,14 +269,38 @@ def classify_jlpt_level(word: str) -> Optional[str]:
 # 4. process_passage
 # ---------------------------------------------------------------------------
 
+# Dấu kết câu tiếng Nhật thường gặp: 。(chấm câu), ！(chấm than), ？(chấm hỏi).
+SENTENCE_END_PATTERN = re.compile(r"(?<=[。！？])")
+
+
+def _split_into_sentences(text: str) -> list[str]:
+    """
+    Tách 1 đoạn văn tiếng Nhật thành từng câu riêng lẻ, dựa theo dấu kết câu
+    thường gặp (。！？). Dấu kết câu được giữ lại ở cuối mỗi câu (không bị cắt
+    rời), để "context_sentence" trả về nguyên văn giống bài đọc gốc.
+
+    Trả về [] nếu text rỗng/None.
+    """
+    if not text or not text.strip():
+        return []
+
+    raw_sentences = SENTENCE_END_PATTERN.split(text)
+    return [s.strip() for s in raw_sentences if s.strip()]
+
+
 def process_passage(passage_id: uuid.UUID, db: Session) -> list[dict]:
     """
-    Đọc clean_content của 1 ReadingPassage, tokenize, trích xuất từ vựng và
-    lọc ra các từ thuộc N5-N1 (dựa trên jlpt_wordlist.json) để làm nguyên
-    liệu sinh câu hỏi từ vựng (Task 1.3).
+    Đọc clean_content của 1 ReadingPassage, tách thành từng câu, tokenize
+    riêng biệt từng câu (để biết chính xác từ nào thuộc câu nào), trích xuất
+    từ vựng và lọc ra các từ thuộc N5-N1 (dựa trên jlpt_wordlist.json) để làm
+    nguyên liệu sinh câu hỏi từ vựng (Task 1.3).
 
     Trả về list[dict]:
-        {"word": str, "pos": str, "kanji": list[str], "jlpt_level": str}
+        {
+            "word": str, "dictionary_form": str, "reading": str, "pos": str,
+            "kanji": list[str], "jlpt_level": str,
+            "context_sentence": str,  # câu nguyên văn chứa từ đó (kèm dấu kết câu)
+        }
 
     Raises:
         ValueError: nếu không tìm thấy ReadingPassage với passage_id cho trước
@@ -286,28 +310,31 @@ def process_passage(passage_id: uuid.UUID, db: Session) -> list[dict]:
     if not passage:
         raise ValueError("Không tìm thấy bài đọc với ID cung cấp")
 
-    vocabulary = extract_vocabulary(passage.clean_content)
+    sentences = _split_into_sentences(passage.clean_content)
 
     candidates: list[dict] = []
     seen_words: set[str] = set()
-    for item in vocabulary:
-        df = item["dictionary_form"]
-        level = classify_jlpt_level(df)
-        if level is None:
-            continue
-        if df in seen_words:
-            continue
-        seen_words.add(df)
+    for sentence in sentences:
+        vocabulary = extract_vocabulary(sentence)
+        for item in vocabulary:
+            df = item["dictionary_form"]
+            level = classify_jlpt_level(df)
+            if level is None:
+                continue
+            if df in seen_words:
+                continue
+            seen_words.add(df)
 
-        candidates.append(
-            {
-                "word": item["word"],
-                "dictionary_form": df,
-                "reading": item["reading"],
-                "pos": item["pos"],
-                "kanji": item["kanji"],
-                "jlpt_level": level,
-            }
-        )
+            candidates.append(
+                {
+                    "word": item["word"],
+                    "dictionary_form": df,
+                    "reading": item["reading"],
+                    "pos": item["pos"],
+                    "kanji": item["kanji"],
+                    "jlpt_level": level,
+                    "context_sentence": sentence,
+                }
+            )
 
     return candidates

@@ -191,7 +191,10 @@ class TestProcessPassage:
 
         assert isinstance(candidates, list)
         for item in candidates:
-            assert set(item.keys()) == {"word", "dictionary_form", "reading", "pos", "kanji", "jlpt_level"}
+            assert set(item.keys()) == {
+                "word", "dictionary_form", "reading", "pos", "kanji",
+                "jlpt_level", "context_sentence",
+            }
             assert item["jlpt_level"] in {"N5", "N4", "N3", "N2", "N1"}
 
     def test_process_passage_no_duplicate_words(self):
@@ -209,3 +212,30 @@ class TestProcessPassage:
 
         with pytest.raises(ValueError):
             process_passage(uuid.uuid4(), fake_db)
+
+    def test_process_passage_context_sentence_matches_correct_sentence(self):
+        """
+        context_sentence phải là ĐÚNG câu chứa từ đó — không phải cả đoạn
+        văn, cũng không phải câu khác trong cùng bài đọc.
+        """
+        fake_passage = MagicMock()
+        fake_passage.clean_content = (
+            "今も2400人以上が避難所で生活しています。"
+            "私は今日、新しい本を読みました。"
+        )
+        fake_db = self._make_fake_db(fake_passage)
+
+        candidates = process_passage(uuid.uuid4(), fake_db)
+        by_df = {c["dictionary_form"]: c for c in candidates}
+
+        # "避難" (N1) thuộc câu 1 -> context_sentence phải là nguyên văn câu 1
+        assert by_df["避難"]["context_sentence"] == "今も2400人以上が避難所で生活しています。"
+        # "本" (N5) thuộc câu 2 -> context_sentence phải là nguyên văn câu 2
+        assert by_df["本"]["context_sentence"] == "私は今日、新しい本を読みました。"
+
+        # Không được là cả đoạn văn
+        assert by_df["避難"]["context_sentence"] != fake_passage.clean_content
+        assert by_df["本"]["context_sentence"] != fake_passage.clean_content
+        # Không được lấy nhầm sang câu khác
+        assert "本" not in by_df["避難"]["context_sentence"]
+        assert "避難" not in by_df["本"]["context_sentence"]
