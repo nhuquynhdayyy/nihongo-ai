@@ -1,6 +1,7 @@
 import uuid
 from sqlalchemy.orm import Session
 from app.core.ai import generate_structured_ai
+from app.core.validators import validate_single_correct_answer, validate_groundedness, ValidationError
 from app.models.database import ReadingPassage, Question, QuestionOption, Exam
 from app.schemas.reading import ReadingQuestionSetSchema, ReadingGenerateRequest
 from app.schemas.question import QuestionOut
@@ -15,10 +16,6 @@ YÊU CẦU BẮT BUỘC:
 - Chỉ có đúng 1 đáp án đúng trong 4 lựa chọn (A, B, C, D).
 - Câu hỏi kiểm tra khả năng đọc hiểu chi tiết hoặc suy luận dựa trên đoạn văn."""
 
-def _check_groundedness(evidence: str, passage_text: str) -> bool:
-    """Lớp 3 kiểm soát hallucination: evidence phải thực sự nằm trong bài đọc."""
-    return evidence.strip() in passage_text
-
 def generate_reading_questions(db: Session, request: ReadingGenerateRequest) -> list[QuestionOut]:
     passage = db.query(ReadingPassage).filter_by(id=request.passage_id).first()
     if not passage:
@@ -31,7 +28,7 @@ def generate_reading_questions(db: Session, request: ReadingGenerateRequest) -> 
         temperature=0.2,
     )
 
-    # 2. Tạo trước 1 Exam để thoả mãn ràng buộc khóa ngoại NOT NULL exam_id
+    # 2. Tạo bản ghi Exam để làm container
     new_exam = Exam(
         id=uuid.uuid4(),
         title=f"Luyện đọc hiểu: {passage.title}",
@@ -40,24 +37,31 @@ def generate_reading_questions(db: Session, request: ReadingGenerateRequest) -> 
         passage_id=passage.id
     )
     db.add(new_exam)
-    db.flush()  # Đồng bộ để new_exam có ID trong transaction hiện tại
+    db.flush()
 
     saved_questions = []
     for q in result.questions:
-        # Lớp 3: Kiểm tra tính xác thực (Groundedness)
-        if not _check_groundedness(q.evidence, passage.clean_content):
+        options_map = {"A": q.option_a, "B": q.option_b, "C": q.option_c, "D": q.option_d}
+
+        # Lớp 3: Kiểm tra tính duy nhất và không rỗng của options
+        try:
+            validate_single_correct_answer(options_map, q.correct_option)
+        except ValidationError:
+            continue  # Bỏ qua câu hỏi nếu options bị lỗi/trùng
+
+        # Lớp 3: Kiểm tra groundedness của trích dẫn
+        if not validate_groundedness(q.evidence, passage.clean_content):
             continue
 
         db_question = Question(
             id=uuid.uuid4(),
-            exam_id=new_exam.id,  # Gắn đúng ID của Exam vừa tạo
+            exam_id=new_exam.id,
             question_text=q.question_text,
             question_type="READING_COMPREHENSION",
             explanation=q.explanation,
             evidence=q.evidence,
         )
 
-        options_map = {"A": q.option_a, "B": q.option_b, "C": q.option_c, "D": q.option_d}
         for key, text in options_map.items():
             db_question.options.append(
                 QuestionOption(

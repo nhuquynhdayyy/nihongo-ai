@@ -1,0 +1,51 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+
+import QuestionCard from './QuestionCard'
+
+const question = {
+  id: 'q1',
+  question_text: 'Choose the correct particle.',
+  question_type: 'GRAMMAR_CHOICE',
+  correct_option: 'B' as const,
+  explanation: 'B is the correct answer.',
+  options: [
+    { id: 'a', option_key: 'A' as const, option_text: 'wa' },
+    { id: 'b', option_key: 'B' as const, option_text: 'o' },
+    { id: 'c', option_key: 'C' as const, option_text: 'ni' },
+    { id: 'd', option_key: 'D' as const, option_text: 'de' },
+  ],
+}
+
+describe('QuestionCard', () => {
+  it('renders question text and four options', () => {
+    render(<QuestionCard question={question} />)
+    expect(screen.getByText(question.question_text)).toBeInTheDocument()
+    expect(screen.getAllByRole('button')).toHaveLength(4)
+  })
+
+  it('reports a correct answer', async () => {
+    const onAnswer = vi.fn()
+    render(<QuestionCard question={question} onAnswer={onAnswer} />)
+    await userEvent.click(screen.getByRole('button', { name: /^B / }))
+    expect(screen.getByText('Đúng')).toBeInTheDocument()
+    expect(onAnswer).toHaveBeenCalledWith(true)
+  })
+
+  it('reports an incorrect answer and shows explanation', async () => {
+    const onAnswer = vi.fn()
+    render(<QuestionCard question={question} onAnswer={onAnswer} />)
+    await userEvent.click(screen.getByRole('button', { name: /^A / }))
+    expect(screen.getByText('Sai')).toBeInTheDocument()
+    expect(screen.getByText(question.explanation)).toBeInTheDocument()
+    expect(onAnswer).toHaveBeenCalledWith(false)
+  })
+
+  it('locks the answer after the first click', async () => {
+    render(<QuestionCard question={question} />)
+    const first = screen.getByRole('button', { name: /^A / })
+    await userEvent.click(first)
+    expect(screen.getByRole('button', { name: /^B / })).toBeDisabled()
+  })
+})
