@@ -21,4 +21,5 @@ export interface ExamGenerateResponse {
   skill_type: string
   created_at: string
   questions: AnswerableQuestion[]
+  passage?: ReadingPassage
 }

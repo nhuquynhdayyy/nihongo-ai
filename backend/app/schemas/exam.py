@@ -1,7 +1,18 @@
 from pydantic import BaseModel, Field, ConfigDict
 from uuid import UUID
 from datetime import datetime
+from typing import Optional
 from app.schemas.question import QuestionOut
+
+
+class ReadingPassageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: Optional[UUID] = None
+    title: str
+    clean_text: Optional[str] = None
+    clean_content: Optional[str] = None
+    raw_html: Optional[str] = None
+    jlpt_level: Optional[str] = None
 
 
 class ExamGenerateRequest(BaseModel):
@@ -19,3 +30,4 @@ class ExamGenerateResponse(BaseModel):
     skill_type: str
     created_at: datetime
     questions: list[QuestionOut]
+    passage: Optional[ReadingPassageOut] = None
