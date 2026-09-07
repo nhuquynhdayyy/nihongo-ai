@@ -1,5 +1,5 @@
-from pydantic import BaseModel, Field
-from typing import Literal
+from pydantic import BaseModel, Field, ConfigDict
+from typing import Literal, Optional
 
 
 class VocabDistractorSchema(BaseModel):
@@ -28,6 +28,13 @@ class VocabDistractorSchema(BaseModel):
 
 
 class VocabGenerateRequest(BaseModel):
-    jlpt_level: str = Field(..., pattern="^N[1-5]$", examples=["N4"])
-    question_type: Literal["VOCAB_READING", "KANJI_IDENTIFY"]
-    num_questions: int = Field(default=5, ge=1, le=10)
+    # Cho phép nhận 'level' từ Frontend hoặc 'jlpt_level'
+    jlpt_level: str = Field(default="N5", alias="level", pattern="^N[1-5]$", examples=["N4"])
+    
+    # Cho phép nhận 'count' từ Frontend hoặc 'num_questions', mặc định 5
+    num_questions: int = Field(default=5, alias="count", ge=1, le=10)
+    
+    # Đặt giá trị mặc định để Frontend không cần gửi trường này
+    question_type: Optional[Literal["VOCAB_READING", "KANJI_IDENTIFY"]] = "VOCAB_READING"
+
+    model_config = ConfigDict(populate_by_name=True)
