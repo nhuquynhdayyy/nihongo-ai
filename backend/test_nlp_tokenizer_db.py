@@ -9,7 +9,7 @@ from app.models.database import ReadingPassage
 db = SessionLocal()
 
 # Lấy 3 bài đầu tiên trong DB để test (thay vì chỉ 1 bài)
-passages = db.query(ReadingPassage).limit(3).all()
+passages = db.query(ReadingPassage).filter(ReadingPassage.clean_content != "dummy").limit(3).all()
 
 if not passages:
     print("❌ Không tìm thấy bài viết nào trong DB. Chạy crawler trước.")

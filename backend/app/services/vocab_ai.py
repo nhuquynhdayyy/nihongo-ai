@@ -37,13 +37,27 @@ def _collect_candidates(db: Session, jlpt_level: str) -> list[dict]:
 
 
 def _resolve_correct_answer(word: dict, question_type: str) -> tuple[str, str]:
-    """Trả về (correct_answer, question_text) — KHÔNG do AI sinh."""
+    """
+    Trả về (correct_answer, question_text) — KHÔNG do AI sinh.
+
+    question_text là NGUYÊN câu context_sentence (định dạng JLPT thật), với
+    vị trí xuất hiện của "word" (mặt chữ gốc trong bài) được thay bằng đáp
+    án còn lại và gạch chân bằng <u>...</u>:
+      - VOCAB_READING: thay bằng dictionary_form (Hán tự đầy đủ).
+      - KANJI_IDENTIFY: thay bằng reading (Hiragana).
+    Không kèm thêm câu hỏi tiếng Việt lặp lại — Frontend hiển thị hướng dẫn
+    chung theo question_type ở đầu mục, không lặp lại từng câu.
+    """
     if question_type == "VOCAB_READING":
         correct_answer = word["reading"]
-        question_text = f"Từ「{word['dictionary_form']}」được đọc như thế nào?"
+        blank_replacement = word["dictionary_form"]
     else:  # KANJI_IDENTIFY
         correct_answer = word["dictionary_form"]
-        question_text = f"Chữ Hán nào tương ứng với cách đọc「{word['reading']}」?"
+        blank_replacement = word["reading"]
+
+    question_text = word["context_sentence"].replace(
+        word["word"], f"<u>{blank_replacement}</u>", 1
+    )
     return correct_answer, question_text
 
 
@@ -99,8 +113,8 @@ def generate_vocab_questions(db: Session, request: VocabGenerateRequest) -> list
                 response_schema=VocabDistractorSchema,
                 temperature=0.2,
             )
-        except Exception as e:
-            print(f"❌ [DEBUG] Lỗi gọi AI với từ '{word['dictionary_form']}': {type(e).__name__}: {e}")
+        except Exception:
+            # Lỗi gọi AI (rate limit / network / JSON không hợp lệ...) -> bỏ qua từ này
             continue
 
         all_options = [correct_answer, *ai_result.wrong_options]
