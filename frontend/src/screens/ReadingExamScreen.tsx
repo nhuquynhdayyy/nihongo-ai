@@ -16,7 +16,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answeredIndexes, setAnsweredIndexes] = useState<number[]>([])
   const mutation = useGenerateQuestions<ExamGenerateResponse>('/api/exams/generate')
-  const activeData = data ?? (mutation.data ? { questions: mutation.data.questions } : undefined)
+  const activeData = data ?? (mutation.data ? { questions: mutation.data.questions, passage: mutation.data.passage } : undefined)
 
   if (!activeData) {
     return (

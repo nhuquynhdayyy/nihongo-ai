@@ -12,6 +12,8 @@ def build_prompt(passage_text: str, num_questions: int) -> str:
 \"\"\"{passage_text}\"\"\"
 
 YÊU CẦU BẮT BUỘC:
+- CÂU HỎI VÀ TẤT CẢ 4 LỰA CHỌN (A, B, C, D) BẮT BUỘC PHẢI VIẾT HOÀN TOÀN BẰNG TIẾNG NHẬT TỰ NHIÊN, phù hợp trình độ JLPT của bài đọc. TUYỆT ĐỐI KHÔNG DÙNG TIẾNG VIỆT CHO CÂU HỎI VÀ ĐÁP ÁN.
+- Chỉ trường "explanation" mới viết bằng tiếng Việt ngắn gọn để giải thích.
 - Trường "evidence" phải là câu TRÍCH NGUYÊN VĂN xuất hiện trong đoạn văn trên, không được tự ý sửa hay diễn giải lại.
 - Chỉ có đúng 1 đáp án đúng trong 4 lựa chọn (A, B, C, D).
 - Câu hỏi kiểm tra khả năng đọc hiểu chi tiết hoặc suy luận dựa trên đoạn văn."""
