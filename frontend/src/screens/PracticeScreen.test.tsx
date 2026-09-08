@@ -3,10 +3,13 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
+import { useCheckGrammarAnswer } from '../hooks/useCheckGrammarAnswer'
 import PracticeScreen from './PracticeScreen'
 
 vi.mock('../hooks/useGenerateQuestions')
+vi.mock('../hooks/useCheckGrammarAnswer')
 const mockedUseGenerateQuestions = vi.mocked(useGenerateQuestions)
+const mockedUseCheckGrammarAnswer = vi.mocked(useCheckGrammarAnswer)
 
 const makeMutation = (overrides = {}) => ({ mutate: vi.fn(), data: undefined, isPending: false, isError: false, error: null, ...overrides })
 const questions = Array.from({ length: 3 }, (_, index) => ({
@@ -17,6 +20,7 @@ describe('PracticeScreen', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockedUseGenerateQuestions.mockReturnValue(makeMutation() as unknown as ReturnType<typeof useGenerateQuestions>)
+    mockedUseCheckGrammarAnswer.mockReturnValue({ mutateAsync: vi.fn() } as unknown as ReturnType<typeof useCheckGrammarAnswer>)
   })
 
   it('renders controls without starting a request', () => {

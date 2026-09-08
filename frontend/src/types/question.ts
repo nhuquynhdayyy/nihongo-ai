@@ -15,3 +15,9 @@ export interface AnswerableQuestion extends Question {
   correct_option?: 'A' | 'B' | 'C' | 'D'
   explanation?: string
 }
+
+export interface GrammarAnswerResult {
+  is_correct: boolean
+  correct_option: 'A' | 'B' | 'C' | 'D'
+  explanation: string
+}
