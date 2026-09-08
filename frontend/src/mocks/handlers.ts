@@ -16,6 +16,13 @@ export const handlers = [
   http.post('http://localhost:8000/api/grammar/generate-questions', () =>
     HttpResponse.json([question(1), question(2), question(3)]),
   ),
+  http.post('http://localhost:8000/api/grammar/check-answer', () =>
+    HttpResponse.json({
+      is_correct: false,
+      correct_option: 'B',
+      explanation: 'Đáp án B phù hợp với ngữ cảnh câu.',
+    }),
+  ),
   http.post('http://localhost:8000/api/vocab/generate-questions', () =>
     HttpResponse.json([question(1)]),
   ),

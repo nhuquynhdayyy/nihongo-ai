@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 
 import QuestionCard from '../components/QuestionCard'
+import { useCheckGrammarAnswer } from '../hooks/useCheckGrammarAnswer'
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
 import type { AnswerableQuestion } from '../types/question'
 
@@ -19,6 +20,7 @@ export default function PracticeScreen() {
   const endpoint = endpoints[practiceType]
   const params = useMemo(() => ({ level, count: 5 }), [level])
   const mutation = useGenerateQuestions(endpoint)
+  const answerMutation = useCheckGrammarAnswer()
   const questions = (mutation.data ?? []) as AnswerableQuestion[]
   const answeredCount = answers.length
   const correctCount = answers.filter(Boolean).length
@@ -64,7 +66,12 @@ export default function PracticeScreen() {
             <span>Tỷ lệ đúng: {answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0}%</span>
           </div>
           <div className="grid gap-4">
-            {questions.map((question, index) => <QuestionCard key={question.id ?? index} question={question} onAnswer={(isCorrect) => setAnswers((current) => [...current, isCorrect])} />)}
+            {questions.map((question, index) => <QuestionCard
+              key={question.id ?? index}
+              question={question}
+              onAnswer={(isCorrect) => setAnswers((current) => [...current, isCorrect])}
+              onCheckAnswer={practiceType === 'grammar' ? (questionId, selectedOption) => answerMutation.mutateAsync({ question_id: questionId, selected_option: selectedOption }) : undefined}
+            />)}
           </div>
         </div>
       )}
