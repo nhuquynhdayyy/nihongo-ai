@@ -93,7 +93,6 @@ def _raw_to_question(raw: GrammarQuestionRaw) -> QuestionOut:
         "C": raw.option_c,
         "D": raw.option_d,
     }
-
     # Chuẩn hóa nếu Gemini trả về "option_a", "option a", "a", v.v.
     normalized_correct = raw.correct_option.strip().upper()
     if normalized_correct.startswith("OPTION_"):

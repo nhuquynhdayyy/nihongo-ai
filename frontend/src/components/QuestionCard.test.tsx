@@ -62,4 +62,22 @@ describe('QuestionCard', () => {
     await userEvent.click(first)
     expect(screen.getByRole('button', { name: /^B / })).toBeDisabled()
   })
+
+  it('checks a generated question through the backend and shows the result', async () => {
+    const onAnswer = vi.fn()
+    const onCheckAnswer = vi.fn().mockResolvedValue({
+      is_correct: false,
+      correct_option: 'B',
+      explanation: 'The B option fits the sentence.',
+    })
+    const generatedQuestion = { ...question, correct_option: undefined, explanation: undefined }
+    render(<QuestionCard question={generatedQuestion} onAnswer={onAnswer} onCheckAnswer={onCheckAnswer} />)
+
+    await userEvent.click(screen.getByRole('button', { name: /^A / }))
+
+    expect(onCheckAnswer).toHaveBeenCalledWith('q1', 'A')
+    expect(await screen.findByText('Đáp án đúng: B')).toBeInTheDocument()
+    expect(screen.getByText('The B option fits the sentence.')).toBeInTheDocument()
+    expect(onAnswer).toHaveBeenCalledWith(false)
+  })
 })
