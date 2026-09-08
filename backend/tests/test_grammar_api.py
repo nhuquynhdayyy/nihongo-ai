@@ -92,3 +92,41 @@ def test_generate_grammar_questions_response_options_are_unique_and_not_empty():
         assert len(option_texts) == 4
         assert all(option_texts)
         assert len(set(option_texts)) == 4
+
+
+def test_check_grammar_answer_returns_correct_result():
+    question_id = uuid.uuid4()
+    with patch(
+        "app.api.grammar.check_grammar_answer",
+        return_value=(True, "B", "Động từ ở thì quá khứ dùng しました."),
+    ):
+        response = client.post(
+            "/api/grammar/check-answer",
+            json={"question_id": str(question_id), "selected_option": "B"},
+        )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "is_correct": True,
+        "correct_option": "B",
+        "explanation": "Động từ ở thì quá khứ dùng しました.",
+    }
+
+
+def test_check_grammar_answer_returns_not_found_for_unknown_question():
+    with patch("app.api.grammar.check_grammar_answer", return_value=None):
+        response = client.post(
+            "/api/grammar/check-answer",
+            json={"question_id": str(uuid.uuid4()), "selected_option": "A"},
+        )
+
+    assert response.status_code == 404
+
+
+def test_check_grammar_answer_rejects_invalid_option():
+    response = client.post(
+        "/api/grammar/check-answer",
+        json={"question_id": str(uuid.uuid4()), "selected_option": "E"},
+    )
+
+    assert response.status_code == 422
