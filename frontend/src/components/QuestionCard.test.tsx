@@ -25,6 +25,20 @@ describe('QuestionCard', () => {
     expect(screen.getAllByRole('button')).toHaveLength(4)
   })
 
+  it('renders underline markup as an underline instead of literal tags', () => {
+    render(<QuestionCard question={{ ...question, question_text: '私は<u>本</u>を読みます。' }} />)
+
+    expect(screen.getByText('本').tagName).toBe('U')
+    expect(screen.queryByText('<u>')).not.toBeInTheDocument()
+  })
+
+  it('sanitizes unsupported markup in question text', () => {
+    render(<QuestionCard question={{ ...question, question_text: '<script>alert(1)</script><u>本</u>' }} />)
+
+    expect(screen.queryByText('alert(1)')).not.toBeInTheDocument()
+    expect(screen.getByText('本').tagName).toBe('U')
+  })
+
   it('reports a correct answer', async () => {
     const onAnswer = vi.fn()
     render(<QuestionCard question={question} onAnswer={onAnswer} />)

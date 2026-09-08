@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import DOMPurify from 'dompurify'
 
 import type { AnswerableQuestion, GrammarAnswerResult } from '../types/question'
 
@@ -10,6 +11,10 @@ interface QuestionCardProps {
 
 export default function QuestionCard({ question, onAnswer, onCheckAnswer }: QuestionCardProps) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const questionHtml = useMemo(
+    () => DOMPurify.sanitize(question.question_text, { ALLOWED_TAGS: ['u', 'br'] }),
+    [question.question_text],
+  )
   const [answerResult, setAnswerResult] = useState<GrammarAnswerResult | null>(null)
   const [answerError, setAnswerError] = useState(false)
 
@@ -43,7 +48,10 @@ export default function QuestionCard({ question, onAnswer, onCheckAnswer }: Ques
 
   return (
     <article className="rounded-md border border-slate-200 bg-white p-4 shadow-sm" data-testid="question-card">
-      <p className="text-base font-semibold text-slate-900">{question.question_text}</p>
+      <p
+        className="text-base font-semibold text-slate-900"
+        dangerouslySetInnerHTML={{ __html: questionHtml }}
+      />
       <div className="mt-4 grid gap-2">
         {question.options.map((option) => {
           const isSelected = selectedKey === option.option_key
