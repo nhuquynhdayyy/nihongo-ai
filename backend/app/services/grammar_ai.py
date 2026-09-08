@@ -53,6 +53,7 @@ Use this grammar point as the main context:
 Task type: {mode_label}.
 
 Return exactly one GRAMMAR_CHOICE question with four options A, B, C, D.
+"correct_option" MUST be strictly one single uppercase letter: "A", "B", "C", or "D" (DO NOT return "option_a").
 Only one option may be correct.
 Do not leave any option empty.
 Do not duplicate option text.
@@ -92,7 +93,15 @@ def _raw_to_question(raw: GrammarQuestionRaw) -> QuestionOut:
         "C": raw.option_c,
         "D": raw.option_d,
     }
+
+    # Chuẩn hóa nếu Gemini trả về "option_a", "option a", "a", v.v.
     normalized_correct = raw.correct_option.strip().upper()
+    if normalized_correct.startswith("OPTION_"):
+        normalized_correct = normalized_correct.replace("OPTION_", "")
+    elif normalized_correct.startswith("OPTION "):
+        normalized_correct = normalized_correct.replace("OPTION ", "")
+    normalized_correct = normalized_correct[:1]
+
     validate_single_correct_answer(options_map, normalized_correct)
 
     question = QuestionOut(
