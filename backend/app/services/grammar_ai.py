@@ -1,4 +1,5 @@
 import random
+from threading import Lock
 import uuid
 
 from pydantic import BaseModel
@@ -13,6 +14,11 @@ from app.schemas.question import QuestionOptionOut, QuestionOut
 
 MAX_RETRIES = 3
 QUESTION_MODES = ("particle", "verb_form")
+
+# Grammar questions are generated in memory for the current practice session.
+# Answers are exposed only through the check-answer endpoint after submission.
+_ANSWER_STORE: dict[uuid.UUID, tuple[str, str]] = {}
+_ANSWER_STORE_LOCK = Lock()
 
 
 class GrammarQuestionRaw(BaseModel):
@@ -98,7 +104,7 @@ def _raw_to_question(raw: GrammarQuestionRaw) -> QuestionOut:
 
     validate_single_correct_answer(options_map, normalized_correct)
 
-    return QuestionOut(
+    question = QuestionOut(
         id=uuid.uuid4(),
         question_text=raw.question_text,
         question_type="GRAMMAR_CHOICE",
@@ -111,6 +117,21 @@ def _raw_to_question(raw: GrammarQuestionRaw) -> QuestionOut:
             for key, value in options_map.items()
         ],
     )
+    with _ANSWER_STORE_LOCK:
+        _ANSWER_STORE[question.id] = (normalized_correct, raw.explanation)
+    return question
+
+
+def check_grammar_answer(question_id: uuid.UUID, selected_option: str) -> tuple[bool, str, str] | None:
+    """Check an answer without exposing the answer in the generate response."""
+    with _ANSWER_STORE_LOCK:
+        answer = _ANSWER_STORE.get(question_id)
+
+    if answer is None:
+        return None
+
+    correct_option, explanation = answer
+    return selected_option == correct_option, correct_option, explanation
 
 
 def generate_grammar_question(
