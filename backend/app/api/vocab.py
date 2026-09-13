@@ -26,9 +26,9 @@ class VocabAnswerResponse(BaseModel):
 
 
 @router.post("/generate-questions", response_model=list[QuestionOut])
-def generate(request: VocabGenerateRequest, db: Session = Depends(get_db)):
+async def generate(request: VocabGenerateRequest, db: Session = Depends(get_db)):
     try:
-        return generate_vocab_questions(db, request)
+        return await generate_vocab_questions(db, request)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 

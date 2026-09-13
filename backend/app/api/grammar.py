@@ -29,9 +29,9 @@ class GrammarAnswerResponse(BaseModel):
 
 
 @router.post("/generate-questions", response_model=list[QuestionOut])
-def generate_questions(request: GrammarQuestionRequest):
+async def generate_questions(request: GrammarQuestionRequest):
     try:
-        return generate_grammar_questions_batch(request.level, request.count, request.question_type.lower())
+        return await generate_grammar_questions_batch(request.level, request.count, request.question_type.lower())
     except Exception as exc:
         raise HTTPException(
             status_code=500,

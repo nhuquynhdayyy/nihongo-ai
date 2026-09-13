@@ -6,5 +6,5 @@ router = APIRouter(prefix="/api/translation", tags=["translation"])
 
 
 @router.post("/grade", response_model=TranslationGradeResponse)
-def grade(request: TranslationGradeRequest):
-    return grade_translation(request)
+async def grade(request: TranslationGradeRequest):
+    return await grade_translation(request)

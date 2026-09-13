@@ -35,15 +35,17 @@ class ReadingSubmitOut(BaseModel):
     percentage: int
     results: list[ReadingReviewOut]
 
+
 @router.get("/passages", response_model=list[ReadingPassageOut])
 def get_sample_passages(db: Session = Depends(get_db)):
     """Lấy danh sách bài đọc mẫu đã seed trong DB để lấy ID test."""
     return db.query(ReadingPassage).all()
 
+
 @router.post("/generate-questions", response_model=list[QuestionOut])
-def generate(request: ReadingGenerateRequest, db: Session = Depends(get_db)):
+async def generate(request: ReadingGenerateRequest, db: Session = Depends(get_db)):
     try:
-        return generate_reading_questions(db, request)
+        return await generate_reading_questions(db, request)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
