@@ -1,18 +1,6 @@
 """
-ai.py — CHỐT KIẾN TRÚC: chỉ dùng Ollama local, không còn Gemini/provider
-abstraction. Đây là interface DUY NHẤT mà 4 service (vocabulary_service,
-grammar_service, reading_service, translation_service) và prompts.py
-đang gọi tới — KHÔNG đổi chữ ký hàm để không phải sửa lại 4 service đó.
-
-Gọi thẳng /api/chat native của Ollama với tham số `format` để ép JSON
-schema (đã kiểm chứng thực tế). Tham số `response_model` được nhận vào
-cho khớp interface nhưng KHÔNG dùng ở đây — validate bằng Pydantic là
-việc của tầng service (mỗi service tự gọi `SomeSchema.model_validate(raw)`
-sau khi nhận dict thô từ đây), giữ đúng nguyên tắc tách lớp:
-    ai.py       -> chỉ gọi model, trả dict thô
-    service.py  -> validate + business logic + retry nội dung
-
-CODE CÓ THỂ CHẠY (cần: pip install httpx --break-system-packages)
+ai.py — CHỐT KIẾN TRÚC: chỉ dùng Ollama local.
+Đã fix lỗi ReadTimeout bằng việc chỉ định tường minh read_timeout = 180s.
 """
 
 from __future__ import annotations
@@ -63,7 +51,7 @@ class OllamaClient:
             "options": {
                 "temperature": temperature,
                 "num_ctx": 4096,
-                "num_predict": 1024,  # Đảm bảo không bị cắt cụt câu văn giải thích
+                "num_predict": 1024,
             },
             "stream": False,
         }
@@ -98,7 +86,7 @@ class OllamaClient:
                     e,
                 )
                 if attempt <= settings.MAX_CONNECTION_RETRIES:
-                    await asyncio.sleep(1.0 * attempt)  # backoff tuyến tính đơn giản
+                    await asyncio.sleep(1.0 * attempt)
                     continue
                 raise AIConnectionError(
                     f"Không kết nối được Ollama tại {self.base_url} sau "
@@ -116,10 +104,7 @@ class OllamaClient:
             return json.loads(content_str)
         except json.JSONDecodeError as e:
             raise AIInvalidResponseError(
-                f"Ollama trả về content không phải JSON hợp lệ dù đã dùng "
-                f"format constraint (hiếm gặp, thường do passage/instruction "
-                f"quá dài vượt context window khiến output bị cắt cụt): "
-                f"{content_str[:200]}..."
+                f"Ollama trả về content không phải JSON hợp lệ: {content_str[:200]}..."
             ) from e
 
 

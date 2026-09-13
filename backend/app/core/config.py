@@ -15,7 +15,7 @@ class Settings:
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     OLLAMA_MODEL: str = os.getenv("OLLAMA_MODEL", "nihongo-qwen")
 
-    # Timeout: nếu giá trị rỗng hoặc sai kiểu thì fallback về giá trị mặc định
+    # Timeout: nếu giá trị rỗng hoặc sai kiểu thì fallback về giá trị mặc định 180.0s (3 phút)
     OLLAMA_TIMEOUT_SECONDS: float = float(os.getenv("OLLAMA_TIMEOUT_SECONDS") or 180.0)
     MAX_CONNECTION_RETRIES: int = int(os.getenv("OLLAMA_MAX_RETRIES") or 2)
 

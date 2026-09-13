@@ -56,14 +56,16 @@ async def get_reading_questions(db: Session, level: str, n: int) -> tuple[list[Q
     if not passage:
         return [], None
 
-    request = ReadingGenerateRequest(passage_id=passage.id, num_questions=n)
+    # Khóa tối đa 2 câu để LLM (8 t/s) không sinh quá 60s
+    safe_n = min(max(n, 1), 2)
+    request = ReadingGenerateRequest(passage_id=passage.id, num_questions=safe_n)
     await generate_reading_questions(db, request)
 
     questions = (
         db.query(Question)
         .filter(Question.question_type == "READING_COMPREHENSION")
         .order_by(Question.id.desc())
-        .limit(n)
+        .limit(safe_n)
         .all()
     )
     return questions, passage
@@ -123,7 +125,7 @@ async def compose_exam(db: Session, request: ExamGenerateRequest) -> ExamGenerat
         )
 
     n_each = max(1, n // 3)
-    n_reading = max(0, n - 2 * n_each)
+    n_reading = min(max(1, n - 2 * n_each), 2)
 
     vocab_qs = await get_vocab_questions(db, request.jlpt_level, n_each)
     grammar_qs = await get_grammar_questions(db, request.jlpt_level, n_each)

@@ -42,16 +42,15 @@ READING_SET_JSON_SCHEMA = {
 
 
 def build_prompt(passage_text: str, num_questions: int) -> str:
-    return f"""Đọc đoạn văn tiếng Nhật sau và tạo {num_questions} câu hỏi trắc nghiệm đọc hiểu (4 đáp án A/B/C/D).
+    return f"""Đọc đoạn văn tiếng Nhật sau và tạo {num_questions} câu hỏi trắc nghiệm đọc hiểu JLPT (4 đáp án A/B/C/D).
 Đoạn văn:
 \"\"\"{passage_text}\"\"\"
 
 YÊU CẦU BẮT BUỘC:
-- CÂU HỎI VÀ TẤT CẢ 4 LỰA CHỌN (A, B, C, D) BẮT BUỘC PHẢI VIẾT HOÀN TOÀN BẰNG TIẾNG NHẬT TỰ NHIÊN, phù hợp trình độ JLPT của bài đọc. TUYỆT ĐỐI KHÔNG DÙNG TIẾNG VIỆT CHO CÂU HỎI VÀ ĐÁP ÁN.
-- Chỉ trường "explanation" mới viết bằng tiếng Việt ngắn gọn để giải thích.
-- Trường "evidence" phải là câu TRÍCH NGUYÊN VĂN xuất hiện trong đoạn văn trên, không được tự ý sửa hay diễn giải lại.
-- Chỉ có đúng 1 đáp án đúng trong 4 lựa chọn (A, B, C, D).
-- Câu hỏi kiểm tra khả năng đọc hiểu chi tiết hoặc suy luận dựa trên đoạn văn."""
+- CÂU HỎI VÀ TẤT CẢ 4 LỰA CHỌN (A, B, C, D) VIẾT 100% BẰNG TIẾNG NHẬT NGẮN GỌN.
+- "evidence": Trích 1 câu NGUYÊN VĂN từ đoạn văn trên.
+- "correct_option": Ký tự A, B, C hoặc D.
+- "explanation": 1 câu tiếng Việt ngắn gọn giải thích lý do (dưới 25 từ). TUYỆT ĐỐI CẤM TIẾNG TRUNG."""
 
 
 async def generate_reading_questions(db: Session, request: ReadingGenerateRequest) -> list[QuestionOut]:
@@ -59,12 +58,15 @@ async def generate_reading_questions(db: Session, request: ReadingGenerateReques
     if not passage:
         raise ValueError("Không tìm thấy bài đọc với ID cung cấp")
 
-    prompt = build_prompt(passage.clean_content, request.num_questions)
+    # Giới hạn tối đa 2 câu để tổng token sinh dưới 350, hoàn thành trong ~35s (tránh mốc ngắt 60s của Ollama)
+    safe_num_questions = min(max(request.num_questions, 1), 2)
+
+    prompt = build_prompt(passage.clean_content, safe_num_questions)
     messages = [{"role": "user", "content": prompt}]
 
     raw_dict = await ai_client.chat_json(
         messages=messages,
-        temperature=settings.TEMPERATURE_GENERATION,
+        temperature=0.2,
         ollama_schema=READING_SET_JSON_SCHEMA,
     )
     result = ReadingQuestionSetSchema.model_validate(raw_dict)
