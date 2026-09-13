@@ -14,6 +14,7 @@ router = APIRouter(prefix="/api/grammar", tags=["grammar"])
 class GrammarQuestionRequest(BaseModel):
     level: Literal["N5", "N4", "N3"]
     count: int = Field(default=5, gt=0, le=20)
+    question_type: Literal["PARTICLE", "VERB_FORM"] = "PARTICLE"
 
 
 class GrammarAnswerRequest(BaseModel):
@@ -30,7 +31,7 @@ class GrammarAnswerResponse(BaseModel):
 @router.post("/generate-questions", response_model=list[QuestionOut])
 def generate_questions(request: GrammarQuestionRequest):
     try:
-        return generate_grammar_questions_batch(request.level, request.count)
+        return generate_grammar_questions_batch(request.level, request.count, request.question_type.lower())
     except Exception as exc:
         raise HTTPException(
             status_code=500,

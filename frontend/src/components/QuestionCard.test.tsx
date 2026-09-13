@@ -22,7 +22,7 @@ describe('QuestionCard', () => {
   it('renders question text and four options', () => {
     render(<QuestionCard question={question} />)
     expect(screen.getByText(question.question_text)).toBeInTheDocument()
-    expect(screen.getAllByRole('button')).toHaveLength(4)
+    expect(screen.getAllByRole('button', { name: /^[ABCD] / })).toHaveLength(4)
   })
 
   it('renders underline markup as an underline instead of literal tags', () => {
@@ -43,6 +43,7 @@ describe('QuestionCard', () => {
     const onAnswer = vi.fn()
     render(<QuestionCard question={question} onAnswer={onAnswer} />)
     await userEvent.click(screen.getByRole('button', { name: /^B / }))
+    await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
     expect(screen.getByText('Đúng')).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(true)
   })
@@ -51,16 +52,18 @@ describe('QuestionCard', () => {
     const onAnswer = vi.fn()
     render(<QuestionCard question={question} onAnswer={onAnswer} />)
     await userEvent.click(screen.getByRole('button', { name: /^A / }))
+    await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
     expect(screen.getByText('Sai')).toBeInTheDocument()
     expect(screen.getByText(question.explanation)).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(false)
   })
 
-  it('locks the answer after the first click', async () => {
+  it('keeps options selectable until checking the answer', async () => {
     render(<QuestionCard question={question} />)
     const first = screen.getByRole('button', { name: /^A / })
     await userEvent.click(first)
-    expect(screen.getByRole('button', { name: /^B / })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /^B / })).not.toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Kiểm tra' })).toBeEnabled()
   })
 
   it('checks a generated question through the backend and shows the result', async () => {
@@ -74,10 +77,17 @@ describe('QuestionCard', () => {
     render(<QuestionCard question={generatedQuestion} onAnswer={onAnswer} onCheckAnswer={onCheckAnswer} />)
 
     await userEvent.click(screen.getByRole('button', { name: /^A / }))
+    await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
 
     expect(onCheckAnswer).toHaveBeenCalledWith('q1', 'A')
     expect(await screen.findByText('Đáp án đúng: B')).toBeInTheDocument()
     expect(screen.getByText('The B option fits the sentence.')).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(false)
+  })
+
+  it('disables checking until an option is selected', () => {
+    render(<QuestionCard question={question} />)
+    expect(screen.getByRole('button', { name: 'Kiểm tra' })).toBeDisabled()
+    expect(screen.getByText('Vui lòng chọn đáp án')).toBeInTheDocument()
   })
 })

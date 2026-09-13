@@ -105,6 +105,31 @@ GRAMMAR_SAMPLES = [
         "usage_notes": "日本へ行きたいです。",
     },
     {
+        "jlpt_level": "N5",
+        "pattern": "があります",
+        "meaning_vi": "Có, tồn tại (đồ vật, sự vật).",
+        "usage_notes": "机の上に本があります。",
+    },
+    {
+        "jlpt_level": "N5",
+        "pattern": "います",
+        "meaning_vi": "Có, tồn tại (người, động vật).",
+        "usage_notes": "教室に学生がいます。",
+    },
+    {
+        "jlpt_level": "N5",
+        "pattern": "ませんか",
+        "meaning_vi": "Đề nghị, rủ ai đó cùng làm gì.",
+        "usage_notes": "一緒に映画を見ませんか。",
+    },
+    {
+        "jlpt_level": "N5",
+        "pattern": "たり～たりします",
+        "meaning_vi": "Làm những việc như..., liệt kê hành động.",
+        "usage_notes": "週末は本を読んだり、映画を見たりします。",
+    },
+
+    {
         "jlpt_level": "N4",
         "pattern": "てもいいです",
         "meaning_vi": "Được phép làm gì.",
@@ -172,6 +197,31 @@ GRAMMAR_SAMPLES = [
     },
     {
         "jlpt_level": "N4",
+        "pattern": "ている",
+        "meaning_vi": "Đang làm, trạng thái đang diễn ra.",
+        "usage_notes": "今、日本語を勉強しています。",
+    },
+    {
+        "jlpt_level": "N4",
+        "pattern": "たほうがいいです",
+        "meaning_vi": "Nên làm gì.",
+        "usage_notes": "もっと野菜を食べたほうがいいです。",
+    },
+    {
+        "jlpt_level": "N4",
+        "pattern": "ないほうがいいです",
+        "meaning_vi": "Không nên làm gì.",
+        "usage_notes": "夜遅くまで起きないほうがいいです。",
+    },
+    {
+        "jlpt_level": "N4",
+        "pattern": "ので",
+        "meaning_vi": "Vì, bởi vì.",
+        "usage_notes": "雨が降っているので、出かけません。",
+    },
+
+    {
+        "jlpt_level": "N4",
         "pattern": "と思います",
         "meaning_vi": "Tôi nghĩ rằng.",
         "usage_notes": "明日は雨が降ると思います。",
@@ -187,6 +237,30 @@ GRAMMAR_SAMPLES = [
         "pattern": "ように",
         "meaning_vi": "Để, sao cho.",
         "usage_notes": "忘れないようにメモしてください。",
+    },
+      {
+        "jlpt_level": "N3",
+        "pattern": "ようになる",
+        "meaning_vi": "Trở nên, bắt đầu có khả năng làm gì.",
+        "usage_notes": "日本語が話せるようになりました。",
+    },
+    {
+        "jlpt_level": "N3",
+        "pattern": "ようにする",
+        "meaning_vi": "Cố gắng, cố tạo thói quen làm gì.",
+        "usage_notes": "毎日日本語を話すようにしています。",
+    },
+    {
+        "jlpt_level": "N3",
+        "pattern": "おかげで",
+        "meaning_vi": "Nhờ vào, nhờ có.",
+        "usage_notes": "先生のおかげで、試験に合格しました。",
+    },
+    {
+        "jlpt_level": "N3",
+        "pattern": "せいで",
+        "meaning_vi": "Tại, do, vì nguyên nhân tiêu cực.",
+        "usage_notes": "雨のせいで、試合が中止になりました。",
     },
     {
         "jlpt_level": "N3",

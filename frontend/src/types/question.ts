@@ -14,10 +14,12 @@ export interface Question {
 export interface AnswerableQuestion extends Question {
   correct_option?: 'A' | 'B' | 'C' | 'D'
   explanation?: string
+  evidence?: string
 }
 
 export interface GrammarAnswerResult {
   is_correct: boolean
   correct_option: 'A' | 'B' | 'C' | 'D'
-  explanation: string
+  explanation?: string
+  evidence?: string
 }

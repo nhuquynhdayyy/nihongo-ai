@@ -5,10 +5,44 @@ interface ReadingPanelProps {
   cleanText: string
   rawHtml: string
   furiganaOn: boolean
+  evidence?: string
 }
 
-export default function ReadingPanel({ title = 'Bài đọc', cleanText, rawHtml, furiganaOn }: ReadingPanelProps) {
-  const safeHtml = DOMPurify.sanitize(rawHtml)
+function highlightPlainText(text: string, evidence?: string) {
+  if (!evidence?.trim()) return text
+  const parts = text.split(evidence)
+  if (parts.length === 1) return text
+  return parts.flatMap((part, index) => index === parts.length - 1
+    ? [part]
+    : [part, <mark key={`${evidence}-${index}`} className="bg-amber-200 px-1 font-bold text-slate-950">{evidence}</mark>])
+}
+
+function highlightHtml(html: string, evidence?: string) {
+  const safeHtml = DOMPurify.sanitize(html)
+  if (!evidence?.trim() || typeof document === 'undefined') return safeHtml
+  const parsed = new DOMParser().parseFromString(safeHtml, 'text/html')
+  const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT)
+  let node: Node | null = walker.nextNode()
+  while (node) {
+    const textNode = node as Text
+    const index = textNode.data.indexOf(evidence)
+    if (index >= 0 && textNode.parentNode) {
+      const mark = parsed.createElement('mark')
+      mark.className = 'reading-evidence bg-amber-200 px-1 font-bold text-slate-950'
+      mark.textContent = evidence
+      textNode.parentNode.insertBefore(parsed.createTextNode(textNode.data.slice(0, index)), textNode)
+      textNode.parentNode.insertBefore(mark, textNode)
+      textNode.parentNode.insertBefore(parsed.createTextNode(textNode.data.slice(index + evidence.length)), textNode)
+      textNode.parentNode.removeChild(textNode)
+      break
+    }
+    node = walker.nextNode()
+  }
+  return DOMPurify.sanitize(parsed.body.innerHTML)
+}
+
+export default function ReadingPanel({ title = 'Bài đọc', cleanText, rawHtml, furiganaOn, evidence }: ReadingPanelProps) {
+  const safeHtml = highlightHtml(rawHtml, evidence)
 
   return (
     <article className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
@@ -20,7 +54,7 @@ export default function ReadingPanel({ title = 'Bài đọc', cleanText, rawHtml
           dangerouslySetInnerHTML={{ __html: safeHtml }}
         />
       ) : (
-        <p className="mt-4 whitespace-pre-line leading-8 text-slate-800">{cleanText}</p>
+        <p className="mt-4 whitespace-pre-line leading-8 text-slate-800">{highlightPlainText(cleanText, evidence)}</p>
       )}
     </article>
   )
