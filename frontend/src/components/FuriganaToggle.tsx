@@ -8,7 +8,7 @@ export default function FuriganaToggle({ enabled, onToggle }: FuriganaToggleProp
     <button
       type="button"
       aria-pressed={enabled}
-      className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+      className={`bauhaus-focus border-2 border-bauhaus-foreground px-3 py-2 text-sm font-bold shadow-hard transition duration-200 ${enabled ? 'bg-bauhaus-blue text-white' : 'bg-bauhaus-muted text-bauhaus-foreground'}`}
       onClick={onToggle}
     >
       {enabled ? 'Ẩn Furigana' : 'Hiện Furigana'}

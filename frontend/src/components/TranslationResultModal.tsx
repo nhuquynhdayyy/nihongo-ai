@@ -1,5 +1,7 @@
 import type { TranslationGradeResponse } from '../types/translation'
 import RubricScore from './RubricScore'
+import Card from './Card'
+import ScoreBadge from './ScoreBadge'
 
 interface TranslationResultModalProps {
   isOpen: boolean
@@ -30,24 +32,24 @@ export default function TranslationResultModal({ isOpen, onClose, result }: Tran
   const maxScore = isMockShape ? 100 : 10
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-20 grid place-items-center bg-slate-900/40 p-4">
-      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-md bg-white p-5 shadow-xl">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-20 grid place-items-center bg-bauhaus-foreground/70 p-4">
+      <Card className="max-h-[90vh] w-full max-w-xl overflow-y-auto p-5 shadow-hard-lg">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold text-slate-900">Kết quả chấm điểm</h2>
-          <button type="button" className="rounded-md border border-slate-300 px-3 py-2 text-sm" onClick={onClose}>Đóng</button>
+          <h2 className="text-xl font-semibold text-bauhaus-foreground">Kết quả chấm điểm</h2>
+          <button type="button" className="rounded-none border-2 border-bauhaus-foreground px-3 py-2 text-sm" onClick={onClose}>Đóng</button>
         </div>
-        <p className="mt-4 text-3xl font-bold text-emerald-700">{overall}/{maxScore}</p>
+        <div className="mt-4 flex justify-center"><ScoreBadge score={isMockShape ? overall : overall * 10} suffix="%" /><span className="sr-only">{overall}/{maxScore}</span></div>
         <div className="mt-4 grid gap-3">
           {criteria.map(([name, weight, score]) => <RubricScore key={name} name={name} weight={weight} score={score} maxScore={maxScore} comment={comments} />)}
         </div>
         {result.errors && result.errors.length > 0 ? (
           <div className="mt-4 space-y-2">
-            <h3 className="font-semibold text-slate-900">Lỗi cần sửa</h3>
-            {result.errors.map((error, index) => <div key={`${error.type}-${index}`} className="rounded-md bg-rose-50 p-3 text-sm text-rose-800"><p><mark className="rounded bg-rose-200 px-1">{error.found}</mark> → {error.correction}</p><p className="mt-1">{error.explanation}</p></div>)}
+            <h3 className="font-semibold text-bauhaus-foreground">Lỗi cần sửa</h3>
+            {result.errors.map((error, index) => <div key={`${error.type}-${index}`} className="rounded-none bg-red-50 p-3 text-sm text-bauhaus-red"><p><mark className="border-t-4 border-bauhaus-foreground bg-rose-200 px-1">{error.found}</mark> → {error.correction}</p><p className="mt-1">{error.explanation}</p></div>)}
           </div>
-        ) : <p className="mt-4 rounded-md bg-emerald-50 p-3 text-sm text-emerald-900">Không có lỗi.</p>}
-        <p className="mt-4 rounded-md bg-sky-50 p-3 text-sm text-sky-900"><span className="font-semibold">Gợi ý bản xứ:</span> {suggested}</p>
-      </div>
+        ) : <p className="mt-4 rounded-none bg-blue-50 p-3 text-sm text-emerald-900">Không có lỗi.</p>}
+        <p className="mt-4 rounded-none bg-sky-50 p-3 text-sm text-sky-900"><span className="font-semibold">Gợi ý bản xứ:</span> {suggested}</p>
+      </Card>
     </div>
   )
 }
