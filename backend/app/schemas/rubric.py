@@ -14,6 +14,13 @@ class RubricScoreSchema(BaseModel):
     vocab_score: float = Field(..., ge=0, le=5, description="Dùng đúng từ/Kanji")
     meaning_score: float = Field(..., ge=0, le=5, description="Truyền tải đúng ý")
     naturalness_score: float = Field(..., ge=0, le=5, description="Diễn đạt tự nhiên")
+
+    # Nhận xét riêng từng tiêu chí
+    grammar_feedback: str | None = Field(default=None, description="Nhận xét riêng về ngữ pháp")
+    vocab_feedback: str | None = Field(default=None, description="Nhận xét riêng về từ vựng")
+    meaning_feedback: str | None = Field(default=None, description="Nhận xét riêng về ngữ nghĩa")
+    naturalness_feedback: str | None = Field(default=None, description="Nhận xét riêng về độ tự nhiên")
+
     detailed_feedback: str = Field(..., description="Nhận xét tổng quát")
     detected_errors: list[TranslationErrorDetail] = Field(default=[], description="Danh sách lỗi bóc tách")
     native_suggestion: str = Field(..., description="Câu văn chuẩn bản xứ đề xuất")
