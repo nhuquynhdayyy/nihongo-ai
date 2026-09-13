@@ -26,6 +26,13 @@ export const handlers = [
   http.post('http://localhost:8000/api/vocab/generate-questions', () =>
     HttpResponse.json([question(1)]),
   ),
+  http.post('http://localhost:8000/api/vocab/check-answer', () =>
+    HttpResponse.json({
+      is_correct: true,
+      correct_option: 'A',
+      explanation: 'Đáp án A là cách đọc đúng.',
+    }),
+  ),
   http.post('http://localhost:8000/api/exams/generate', () =>
     HttpResponse.json({
       id: 'mock-exam',
@@ -34,6 +41,14 @@ export const handlers = [
       skill_type: 'READING',
       created_at: new Date().toISOString(),
       questions: [question(1)],
+    }),
+  ),
+  http.post('http://localhost:8000/api/reading/submit', () =>
+    HttpResponse.json({
+      total: 1,
+      correct: 1,
+      percentage: 100,
+      results: [{ question_id: 'mock-1', is_correct: true, correct_option: 'A', explanation: 'Đáp án A đúng theo bài đọc.', evidence: 'Câu dẫn chứng trong bài đọc.' }],
     }),
   ),
   http.post('http://localhost:8000/api/translation/grade', () =>

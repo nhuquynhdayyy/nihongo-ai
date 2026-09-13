@@ -14,6 +14,7 @@ from app.schemas.question import QuestionOptionOut, QuestionOut
 
 MAX_RETRIES = 3
 QUESTION_MODES = ("particle", "verb_form")
+PARTICLES = {"は", "が", "を", "に", "で", "へ", "と", "も", "の", "から", "まで", "より", "や"}
 
 # Grammar questions are generated in memory for the current practice session.
 # Answers are exposed only through the check-answer endpoint after submission.
@@ -86,7 +87,19 @@ def _get_grammar(
     return random.choice(grammars)
 
 
-def _raw_to_question(raw: GrammarQuestionRaw) -> QuestionOut:
+def _validate_question_mode(raw: GrammarQuestionRaw, question_mode: str | None) -> None:
+    if question_mode == "particle":
+        options = {raw.option_a.strip(), raw.option_b.strip(), raw.option_c.strip(), raw.option_d.strip()}
+        if not options.issubset(PARTICLES):
+            raise ValidationError("Particle mode requires four Japanese particle options")
+    elif question_mode == "verb_form":
+        options = {raw.option_a.strip(), raw.option_b.strip(), raw.option_c.strip(), raw.option_d.strip()}
+        if options.issubset(PARTICLES):
+            raise ValidationError("Verb-form mode requires verb-form options")
+
+
+def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str | None = None) -> QuestionOut:
+    _validate_question_mode(raw, question_mode)
     options_map = {
         "A": raw.option_a,
         "B": raw.option_b,
@@ -137,6 +150,7 @@ def generate_grammar_question(
     level: str,
     grammar_pattern: str | None = None,
     excluded_patterns: set[str] | None = None,
+    question_mode: str | None = None,
 ) -> QuestionOut:
     db = SessionLocal()
     try:
@@ -145,12 +159,12 @@ def generate_grammar_question(
 
         for _attempt in range(MAX_RETRIES):
             raw = generate_structured_ai(
-                prompt=_build_prompt(level, grammar, random.choice(QUESTION_MODES)),
+                prompt=_build_prompt(level, grammar, question_mode or random.choice(QUESTION_MODES)),
                 response_schema=GrammarQuestionRaw,
                 temperature=0.2,
             )
             try:
-                return _raw_to_question(raw)
+                return _raw_to_question(raw, question_mode)
             except ValidationError as exc:
                 last_error = exc
 
@@ -161,7 +175,7 @@ def generate_grammar_question(
         db.close()
 
 
-def generate_grammar_questions_batch(level: str, count: int) -> list[QuestionOut]:
+def generate_grammar_questions_batch(level: str, count: int, question_mode: str | None = None) -> list[QuestionOut]:
     db = SessionLocal()
     try:
         available_patterns = [
@@ -191,6 +205,7 @@ def generate_grammar_questions_batch(level: str, count: int) -> list[QuestionOut
             level=level,
             grammar_pattern=grammar_pattern,
             excluded_patterns=used_patterns,
+            question_mode=question_mode,
         )
         questions.append(question)
         if grammar_pattern:

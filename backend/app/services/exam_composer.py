@@ -16,7 +16,10 @@ from app.services.grammar_ai import generate_grammar_questions_batch
 def get_vocab_questions(db: Session, level: str, n: int) -> list[QuestionOut]:
     try:
         req = VocabGenerateRequest(jlpt_level=level, count=n, question_type="VOCAB_READING")
-        return generate_vocab_questions(db, req)
+        questions = generate_vocab_questions(db, req)
+        if len(questions) >= n:
+            return questions
+        return [_fake_question(f"[MOCK-VOCAB] Question {i + 1} {level}") for i in range(n)]
     except Exception:
         # Fallback dữ liệu nếu vocab service gặp lỗi hoặc hết quota
         return [_fake_question(f"[MOCK-VOCAB] Câu {i+1} cấp {level}") for i in range(n)]
@@ -92,12 +95,57 @@ def compose_exam(db: Session, request: ExamGenerateRequest) -> ExamGenerateRespo
     db.flush()
 
     n = request.num_questions
+    if request.skill_type == "VOCAB":
+        vocab_qs = get_vocab_questions(db, request.jlpt_level, n)
+        db.commit()
+        return ExamGenerateResponse(
+            id=composite_exam.id,
+            title=composite_exam.title,
+            jlpt_level=composite_exam.jlpt_level,
+            skill_type=composite_exam.skill_type,
+            created_at=composite_exam.created_at,
+            questions=vocab_qs,
+        )
+
+    if request.skill_type == "READING":
+        reading_qs_orm, passage_orm = get_reading_questions(db, request.jlpt_level, n)
+        for question in reading_qs_orm:
+            question.exam_id = composite_exam.id
+
+        db.commit()
+        db.refresh(composite_exam)
+
+        passage_data = None
+        if passage_orm:
+            passage_data = ReadingPassageOut(
+                id=passage_orm.id,
+                title=passage_orm.title,
+                clean_text=getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", "")),
+                clean_content=getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", "")),
+                raw_html=passage_orm.raw_html or "",
+                jlpt_level=passage_orm.jlpt_level,
+            )
+
+        return ExamGenerateResponse(
+            id=composite_exam.id,
+            title=composite_exam.title,
+            jlpt_level=composite_exam.jlpt_level,
+            skill_type=composite_exam.skill_type,
+            created_at=composite_exam.created_at,
+            questions=[QuestionOut.model_validate(question) for question in reading_qs_orm],
+            passage=passage_data,
+        )
+
     n_each = max(1, n // 3)
     n_reading = max(0, n - 2 * n_each)
 
     vocab_qs = get_vocab_questions(db, request.jlpt_level, n_each)
     grammar_qs = get_grammar_questions(db, request.jlpt_level, n_each)
-    reading_qs_orm, passage_orm = get_reading_questions(db, request.jlpt_level, n_reading)
+    reading_result = get_reading_questions(db, request.jlpt_level, n_reading)
+    if isinstance(reading_result, tuple):
+        reading_qs_orm, passage_orm = reading_result
+    else:
+        reading_qs_orm, passage_orm = reading_result, None
 
     for q in reading_qs_orm:
         q.exam_id = composite_exam.id

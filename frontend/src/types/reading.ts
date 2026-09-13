@@ -1,4 +1,5 @@
 import type { AnswerableQuestion } from './question'
+import type { GrammarAnswerResult } from './question'
 
 export interface ReadingPassage {
   id?: string
@@ -10,6 +11,7 @@ export interface ReadingPassage {
 }
 
 export interface ReadingExamData {
+  exam_id?: string
   passage?: ReadingPassage
   questions: AnswerableQuestion[]
 }
@@ -22,4 +24,20 @@ export interface ExamGenerateResponse {
   created_at: string
   questions: AnswerableQuestion[]
   passage?: ReadingPassage
+}
+
+export interface ReadingSubmitRequest {
+  exam_id?: string
+  answers: Array<{ question_id: string; selected_option: 'A' | 'B' | 'C' | 'D' }>
+}
+
+export interface ReadingReviewResult extends GrammarAnswerResult {
+  question_id: string
+}
+
+export interface ReadingSubmitResponse {
+  total: number
+  correct: number
+  percentage: number
+  results: ReadingReviewResult[]
 }

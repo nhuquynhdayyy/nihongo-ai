@@ -39,4 +39,26 @@ describe('ReadingExamScreen', () => {
     expect(screen.getAllByRole('button', { name: /Câu/ })).toHaveLength(1)
     expect(screen.getByTestId('question-card')).toBeInTheDocument()
   })
+
+  it('submits the reading exam and shows score and review details', async () => {
+    const user = userEvent.setup()
+    renderWithQueryClient(<ReadingExamScreen data={data} />)
+
+    await user.click(screen.getByRole('button', { name: /^A / }))
+    await user.click(screen.getByRole('button', { name: 'Nộp bài' }))
+
+    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByText('1/1')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Đóng' }))
+    expect(screen.getByText('Đáp án đúng: A')).toBeInTheDocument()
+  })
+
+  it('warns before submitting an incomplete exam', async () => {
+    const user = userEvent.setup()
+    renderWithQueryClient(<ReadingExamScreen data={data} />)
+
+    await user.click(screen.getByRole('button', { name: 'Nộp bài' }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent('1 câu chưa trả lời')
+  })
 })

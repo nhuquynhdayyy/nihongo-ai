@@ -22,4 +22,21 @@ describe('TranslationResultModal', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Đóng' }))
     expect(onClose).toHaveBeenCalledOnce()
   })
+
+  it('renders the mock score shape, errors, and native suggestion', () => {
+    render(<TranslationResultModal
+      isOpen
+      result={{
+        scores: { grammar: 60, vocabulary: 85, meaning: 80, naturalness: 70 },
+        overall_score: 74,
+        errors: [{ type: 'particle', found: 'を', correction: 'で', explanation: 'Phương tiện dùng trợ từ で.' }],
+        native_suggestion: '図書館へ行きました。',
+      }}
+      onClose={() => {}}
+    />)
+
+    expect(screen.getByText('74/100')).toBeInTheDocument()
+    expect(screen.getAllByText('Phương tiện dùng trợ từ で.').length).toBeGreaterThan(0)
+    expect(screen.getByText('図書館へ行きました。')).toBeInTheDocument()
+  })
 })
