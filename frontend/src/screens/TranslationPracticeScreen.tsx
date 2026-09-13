@@ -34,28 +34,28 @@ export default function TranslationPracticeScreen() {
 
   return (
     <section className="space-y-5">
-      <div className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-none border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Luyện dịch câu</h2>
-            <p className="mt-1 text-sm text-slate-600">Nhập câu gốc và bản dịch của bạn.</p>
+            <h2 className="text-lg font-semibold text-bauhaus-foreground">Luyện dịch câu</h2>
+            <p className="mt-1 text-sm text-bauhaus-foreground">Nhập câu gốc và bản dịch của bạn.</p>
           </div>
-          <div className="flex rounded-md border border-slate-300 bg-slate-100 p-1">
-            <button type="button" className={`rounded px-3 py-2 text-sm font-medium ${direction === 'vi_to_ja' ? 'bg-emerald-600 text-white' : 'text-slate-700'}`} onClick={() => handleDirectionChange('vi_to_ja')}>Việt to Nhật</button>
-            <button type="button" className={`rounded px-3 py-2 text-sm font-medium ${direction === 'ja_to_vi' ? 'bg-emerald-600 text-white' : 'text-slate-700'}`} onClick={() => handleDirectionChange('ja_to_vi')}>Nhật to Việt</button>
+          <div className="flex rounded-none border-2 border-bauhaus-foreground bg-bauhaus-muted p-1">
+            <button type="button" className={`rounded-none px-3 py-2 text-sm font-medium ${direction === 'vi_to_ja' ? 'bg-bauhaus-blue text-white' : 'text-bauhaus-foreground'}`} onClick={() => handleDirectionChange('vi_to_ja')}>Việt to Nhật</button>
+            <button type="button" className={`rounded-none px-3 py-2 text-sm font-medium ${direction === 'ja_to_vi' ? 'bg-bauhaus-blue text-white' : 'text-bauhaus-foreground'}`} onClick={() => handleDirectionChange('ja_to_vi')}>Nhật to Việt</button>
           </div>
         </div>
-        <label className="mt-4 grid gap-2 text-sm font-medium text-slate-700">
+        <label className="mt-4 grid gap-2 text-sm font-bold text-bauhaus-foreground">
           Câu gốc
-          <input aria-label="Câu gốc" className="h-10 rounded-md border border-slate-300 px-3 text-slate-900" value={sourceText} onChange={(event) => setSourceText(event.target.value)} />
+          <input aria-label="Câu gốc" className="h-10 rounded-none border-2 border-bauhaus-foreground px-3 text-bauhaus-foreground" value={sourceText} onChange={(event) => setSourceText(event.target.value)} />
         </label>
-        <label className="mt-4 grid gap-2 text-sm font-medium text-slate-700">
+        <label className="mt-4 grid gap-2 text-sm font-bold text-bauhaus-foreground">
           Bài dịch của bạn
-          <textarea aria-label="Bài dịch của bạn" className="min-h-36 rounded-md border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" value={text} onChange={(event) => setText(event.target.value)} />
-          <span className="text-right text-xs text-slate-500">{text.length} ký tự</span>
+          <textarea aria-label="Bài dịch của bạn" className="min-h-36 rounded-none border-2 border-bauhaus-foreground px-3 py-2 text-bauhaus-foreground outline-none focus:border-bauhaus-blue focus:ring-2 focus:ring-blue-100" value={text} onChange={(event) => setText(event.target.value)} />
+          <span className="text-right text-xs text-bauhaus-foreground">{text.length} ký tự</span>
         </label>
         {mutation.isError && <Toast message="Không thể chấm điểm. Vui lòng thử lại." />}
-        <button type="button" className="mt-4 h-10 rounded-md bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" disabled={!canSubmit} onClick={handleSubmit}>
+        <button type="button" className="mt-4 h-10 rounded-none bg-bauhaus-blue px-4 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50" disabled={!canSubmit} onClick={handleSubmit}>
           {mutation.isPending ? 'Đang chấm...' : 'Nộp bài'}
         </button>
       </div>

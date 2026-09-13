@@ -45,16 +45,16 @@ export default function ReadingPanel({ title = 'Bài đọc', cleanText, rawHtml
   const safeHtml = highlightHtml(rawHtml, evidence)
 
   return (
-    <article className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+    <article className="rounded-none border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
+      <h2 className="text-lg font-semibold text-bauhaus-foreground">{title}</h2>
       {furiganaOn ? (
         <div
           data-testid="reading-raw-html"
-          className="prose mt-4 max-w-none leading-8 text-slate-800"
+          className="prose mt-4 max-w-none leading-8 text-bauhaus-foreground"
           dangerouslySetInnerHTML={{ __html: safeHtml }}
         />
       ) : (
-        <p className="mt-4 whitespace-pre-line leading-8 text-slate-800">{highlightPlainText(cleanText, evidence)}</p>
+        <p className="mt-4 whitespace-pre-line leading-8 text-bauhaus-foreground">{highlightPlainText(cleanText, evidence)}</p>
       )}
     </article>
   )

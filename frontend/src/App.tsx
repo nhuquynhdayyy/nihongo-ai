@@ -16,22 +16,22 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>('practice')
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
+      <header className="border-b-4 border-bauhaus-foreground bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold">NihonGo AI</h1>
-            <p className="text-sm text-slate-600">Luyện JLPT với câu hỏi sinh bởi AI</p>
+            <p className="text-sm text-bauhaus-foreground">Luyện JLPT với câu hỏi sinh bởi AI</p>
           </div>
-          <nav className="flex rounded-md border border-slate-200 bg-slate-100 p-1" aria-label="Màn hình">
+          <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="Màn hình">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                className={`rounded px-3 py-2 text-sm font-medium transition ${
+                className={`bauhaus-focus px-3 py-2 text-sm font-bold transition duration-200 ease-out ${
                   activeTab === tab.id
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-white'
+                    ? 'bg-bauhaus-blue text-white shadow-hard'
+                    : 'text-bauhaus-foreground hover:bg-white'
                 }`}
                 onClick={() => setActiveTab(tab.id)}
               >

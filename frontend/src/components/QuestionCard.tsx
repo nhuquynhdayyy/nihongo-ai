@@ -20,6 +20,7 @@ export default function QuestionCard({ question, onAnswer, onSelect, onCheckAnsw
   const [isChecking, setIsChecking] = useState(false)
   const [answerError, setAnswerError] = useState(false)
   const result = externalResult ?? localResult
+  const isGrammarQuestion = question.question_type === 'GRAMMAR_CHOICE'
   const questionHtml = useMemo(
     () => DOMPurify.sanitize(question.question_text, { ALLOWED_TAGS: ['u', 'br'] }),
     [question.question_text],
@@ -46,33 +47,35 @@ export default function QuestionCard({ question, onAnswer, onSelect, onCheckAnsw
   }
 
   return (
-    <article className="rounded-md border border-slate-200 bg-white p-4 shadow-sm" data-testid="question-card">
-      <p className="text-base font-semibold text-slate-900" dangerouslySetInnerHTML={{ __html: questionHtml }} />
+    <article className="border-2 border-bauhaus-foreground bg-white p-4 shadow-hard md:border-4 md:p-6 md:shadow-hard-lg" data-testid="question-card">
+      <p className="font-jp text-base font-bold leading-relaxed text-bauhaus-foreground md:text-lg" dangerouslySetInnerHTML={{ __html: questionHtml }} />
       <div className="mt-4 grid gap-2">
         {question.options.map((option) => {
           const isSelected = selectedKey === option.option_key
           const isCorrect = Boolean(result) && result?.correct_option === option.option_key
           const isWrongSelection = Boolean(result) && isSelected && !isCorrect
           const stateClass = isCorrect
-            ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+            ? 'border-bauhaus-blue bg-bauhaus-blue text-white'
             : isWrongSelection
-              ? 'border-rose-500 bg-rose-50 text-rose-800'
+              ? 'border-bauhaus-red bg-bauhaus-red text-white'
               : isSelected
-                ? 'border-sky-500 bg-sky-50 text-sky-800'
-                : 'border-slate-200 bg-white hover:border-emerald-400'
+                ? isGrammarQuestion
+                  ? 'border-bauhaus-foreground bg-bauhaus-yellow text-bauhaus-foreground shadow-hard'
+                  : 'border-bauhaus-blue bg-blue-50 text-bauhaus-foreground'
+                : 'border-2 border-bauhaus-foreground bg-white hover:bg-bauhaus-muted'
           return (
             <button
               key={option.option_key}
               type="button"
               aria-label={`${option.option_key} ${option.option_text}`}
               disabled={Boolean(result) || isChecking}
-              className={`flex min-h-12 items-center gap-3 rounded-md border px-3 py-2 text-left transition ${stateClass}`}
+              className={`bauhaus-focus flex min-h-14 items-center gap-3 border-2 px-3 py-2 text-left font-jp transition duration-200 ease-out ${stateClass}`}
               onClick={() => {
                 setSelectedKey(option.option_key)
                 onSelect?.(option.option_key)
               }}
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-current text-sm font-semibold">{option.option_key}</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-current text-sm font-black">{option.option_key}</span>
               <span>{option.option_text}</span>
             </button>
           )
@@ -82,28 +85,28 @@ export default function QuestionCard({ question, onAnswer, onSelect, onCheckAnsw
       {!hideCheck && <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className={`bauhaus-focus border-2 border-bauhaus-foreground px-4 py-2 text-sm font-bold shadow-hard transition duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ${isGrammarQuestion ? 'bg-bauhaus-yellow text-bauhaus-foreground' : 'bg-bauhaus-blue text-white'}`}
           disabled={!selectedKey || isChecking || Boolean(result)}
           onClick={handleCheck}
         >
           {isChecking ? 'Đang kiểm tra...' : 'Kiểm tra'}
         </button>
-        {!selectedKey && <span className="text-sm text-slate-500">Vui lòng chọn đáp án</span>}
+        {!selectedKey && <span className="text-sm text-bauhaus-foreground">Vui lòng chọn đáp án</span>}
       </div>}
 
-      {result?.is_correct && <div className="mt-3 rounded bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+      {result?.is_correct && <div className="mt-4 border-t-4 border-bauhaus-blue bg-blue-50 px-3 py-3 text-sm text-bauhaus-foreground">
         <p className="font-medium">Đúng</p>
         <p className="mt-1">Đáp án đúng: {result.correct_option}</p>
         <p className="mt-1">{result.explanation || fallbackExplanation}</p>
         {result.evidence && <p className="mt-1">Dẫn chứng: {result.evidence}</p>}
       </div>}
-      {result && !result.is_correct && <div className="mt-3 rounded bg-rose-50 px-3 py-2 text-sm text-rose-700">
+      {result && !result.is_correct && <div className="mt-4 border-t-4 border-bauhaus-red bg-red-50 px-3 py-3 text-sm text-bauhaus-foreground">
         <p className="font-medium">Sai</p>
         <p className="mt-1">Đáp án đúng: {result.correct_option}</p>
         <p className="mt-1">{result.explanation || fallbackExplanation}</p>
         {result.evidence && <p className="mt-1">Dẫn chứng: {result.evidence}</p>}
       </div>}
-      {answerError && <p role="alert" className="mt-3 rounded bg-rose-50 px-3 py-2 text-sm text-rose-700">Không thể chấm đáp án. Vui lòng thử lại.</p>}
+      {answerError && <p role="alert" className="mt-3 border-t-4 border-bauhaus-foreground bg-red-50 px-3 py-2 text-sm text-bauhaus-red">Không thể chấm đáp án. Vui lòng thử lại.</p>}
     </article>
   )
 }

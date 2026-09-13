@@ -5,6 +5,7 @@ import QuestionCard from '../components/QuestionCard'
 import QuestionNavigator from '../components/QuestionNavigator'
 import ReadingPanel from '../components/ReadingPanel'
 import ReadingResultModal from '../components/ReadingResultModal'
+import ProgressSegmented from '../components/ProgressSegmented'
 import Toast from '../components/Toast'
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
 import { useSubmitReadingExam } from '../hooks/useSubmitReadingExam'
@@ -75,10 +76,10 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
 
   if (!activeData || !question) {
     return (
-      <section className="rounded-md border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="rounded-none border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
         <h2 className="text-xl font-semibold">Đọc hiểu</h2>
-        <p className="mt-2 text-slate-600">Tải một đề đọc hiểu để bắt đầu.</p>
-        <button type="button" className="mt-4 inline-flex items-center gap-2 rounded-md bg-emerald-600 px-4 py-2 font-semibold text-white disabled:bg-slate-300" disabled={mutation.isPending} onClick={handleGenerate}>
+        <p className="mt-2 text-bauhaus-foreground">Tải một đề đọc hiểu để bắt đầu.</p>
+        <button type="button" className="mt-4 inline-flex items-center gap-2 border-2 border-bauhaus-foreground bg-bauhaus-red px-4 py-2 font-bold text-white shadow-hard transition duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50" disabled={mutation.isPending} onClick={handleGenerate}>
           {mutation.isPending && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" aria-hidden="true" />}
           {mutation.isPending ? 'Đang tải...' : 'Tải bài đọc'}
         </button>
@@ -90,9 +91,9 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
   const passage = activeData.passage
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-white p-3">
-        <p className="font-medium text-slate-700">Đã làm {progress} câu</p>
-        <button type="button" className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:bg-slate-300" disabled={submitMutation.isPending} onClick={handleSubmit}>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-none border-2 border-bauhaus-foreground bg-white p-3">
+        <p className="font-bold text-bauhaus-foreground">Đã làm {progress} câu</p>
+        <button type="button" className="border-2 border-bauhaus-foreground bg-bauhaus-red px-4 py-2 text-sm font-bold text-white shadow-hard transition duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50" disabled={submitMutation.isPending} onClick={handleSubmit}>
           {submitMutation.isPending ? 'Đang nộp...' : 'Nộp bài'}
         </button>
       </div>
@@ -103,6 +104,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
           <ReadingPanel title={passage?.title} cleanText={passage?.clean_text ?? passage?.clean_content ?? 'Nội dung bài đọc chưa được backend trả về.'} rawHtml={passage?.raw_html ?? ''} furiganaOn={showFurigana} evidence={review[question.id]?.evidence} />
         </div>
         <aside className="grid gap-4">
+          <ProgressSegmented total={activeData.questions.length} completed={answeredCount} label="Tiến độ bài đọc" />
           <QuestionNavigator total={activeData.questions.length} currentIndex={currentIndex} answeredIndexes={Object.keys(answers).map((id) => activeData.questions.findIndex((item) => item.id === id))} onNavigate={setCurrentIndex} />
           <QuestionCard
             key={question.id}
