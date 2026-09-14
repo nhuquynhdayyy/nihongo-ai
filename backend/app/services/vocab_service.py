@@ -10,7 +10,11 @@ import romkan
 
 from app.core.ai import generate_structured_ai
 from app.schemas.vocab import VocabEnrichRequest, VocabEnrichSchema, VocabMiniQuizSchema  # noqa: F401
-from app.services.nlp_tokenizer import CONTENT_POS, KANJI_PATTERN, _lemma_of, _pos1_of, get_tagger
+from app.services.nlp_tokenizer import (
+    CONTENT_POS, KANJI_PATTERN,
+    _lemma_of, _pos1_of, get_tagger,
+)
+
 
 
 HANVIET_MAP_PATH = Path(__file__).resolve().parents[1] / "data" / "hanviet_map.json"
@@ -41,7 +45,76 @@ KYUJITAI_FALLBACK = {
     "円": "圓",
     "遅": "遲",
 }
-SENTENCE_PATTERN = re.compile(r"[\s。！？!?、,.，]")
+SENTENCE_PATTERN = re.compile(r"[\s。！？!?\u3001,.\uff0c]")
+HIRAGANA_PATTERN = re.compile(r"[\u3040-\u309F]")
+
+
+def _katakana_to_hiragana(text: str) -> str:
+    """Chuyển Katakana sang Hiragana (U+30A1–U+30F6 → U+3041–U+3096)."""
+    return "".join(
+        chr(ord(ch) - 0x60) if 0x30A1 <= ord(ch) <= 0x30F6 else ch
+        for ch in text
+    )
+
+
+
+def _split_okurigana(surface: str) -> tuple[str, str]:
+    """
+    Tách surface thành (phần không-hiragana, okurigana suffix hiếp).
+    Ví dụ: '食べます' → ('食', 'べます'), '毎朝' → ('毎朝', '').
+    """
+    i = len(surface)
+    while i > 0 and HIRAGANA_PATTERN.match(surface[i - 1]):
+        i -= 1
+    return surface[:i], surface[i:]
+
+
+def annotate_furigana(text: str) -> list[dict]:
+    """
+    Tokenize văn bản tiếng Nhật và trả về list segment dạng::
+
+        [{"text": str, "ruby": str | None}, ...]
+
+    Chỉ gắn ruby vào phần Kanji thực sự. Okurigana (Hiragana dính sau
+    Kanji, ví dụ べます trong 食べます) được tách ra và để ruby = None.
+    """
+    if not text or not text.strip():
+        return [{"text": text, "ruby": None}]
+
+    tagger = get_tagger()
+    segments: list[dict] = []
+
+    for token in tagger(text):
+        surface = token.surface
+        raw_kana = getattr(token.feature, "kana", None) or ""
+        reading = _katakana_to_hiragana(raw_kana)
+
+        # Không có reading, hoặc không có Kanji trong surface → text thẳng
+        if not reading or not KANJI_PATTERN.search(surface):
+            segments.append({"text": surface, "ruby": None})
+            continue
+
+        # Kanji thuần (reading == surface khi Hiragana) → trường hợp hiếm, bỏ qua
+        if reading == surface:
+            segments.append({"text": surface, "ruby": None})
+            continue
+
+        # Tách okurigana suffix
+        kanji_prefix, hira_suffix = _split_okurigana(surface)
+
+        if hira_suffix and reading.endswith(hira_suffix):
+            kanji_reading = reading[: -len(hira_suffix)]
+            if kanji_reading:
+                segments.append({"text": kanji_prefix, "ruby": kanji_reading})
+                segments.append({"text": hira_suffix, "ruby": None})
+            else:
+                # Fallback: không tách được → ruby cả token
+                segments.append({"text": surface, "ruby": reading})
+        else:
+            # Kanji thuần hoặc prefix Hiragana (gg: ご飯) → ruby cả token
+            segments.append({"text": surface, "ruby": reading})
+
+    return segments
 
 
 @lru_cache(maxsize=1)
@@ -139,6 +212,7 @@ def _format_result(entry: dict[str, Any]) -> dict[str, Any]:
         "word": dictionary_form,
         "furigana": _format_furigana(dictionary_form, reading),
         "kanji": KANJI_PATTERN.findall(dictionary_form),
+        "pos": entry.get("pos"),
         "meaning_vi": meaning,
         "jlpt_level": entry.get("jlpt_level"),
         "hanviet": entry.get("hanviet") or get_hanviet(dictionary_form) or None,
