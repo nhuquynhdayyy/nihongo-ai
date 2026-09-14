@@ -106,4 +106,50 @@ def test_generate_questions_route_still_works():
     assert response.status_code == 422
 
 
+# ── 6. GET /furigana — okurigana stripping ────────────────────────────────
+def test_furigana_strips_okurigana():
+    """食べます → ruby chỉ trên 食 (た), không có ruby trên べます."""
+    response = client.get("/api/vocab/furigana", params={"text": "食べます"})
+    assert response.status_code == 200
+
+    segments = response.json()
+    assert isinstance(segments, list)
+    assert len(segments) >= 1
+
+    ruby_segments = [s for s in segments if s["ruby"] is not None]
+    assert len(ruby_segments) >= 1, "Phải có ít nhất 1 segment có ruby"
+
+    # Kanji 食 phải có ruby là 'た'
+    assert any(s["text"] == "食" and s["ruby"] == "た" for s in ruby_segments), (
+        f"Không tìm thấy segment (食, た) trong {ruby_segments}"
+    )
+
+    # べます không được có ruby
+    suffix_segments = [s for s in segments if s["text"] == "べます"]
+    assert all(s["ruby"] is None for s in suffix_segments), "okurigana べます không được có ruby"
+
+
+# ── 7. GET /furigana — Hiragana thuần không có ruby ──────────────────────
+def test_furigana_plain_hiragana_has_no_ruby():
+    response = client.get("/api/vocab/furigana", params={"text": "を"})
+    assert response.status_code == 200
+
+    segments = response.json()
+    assert all(s["ruby"] is None for s in segments), "Hiragana thuần không được có ruby"
+
+
+# ── 8. GET /furigana — Kanji thuần có ruby cả token ─────────────────────
+def test_furigana_pure_kanji_gets_ruby():
+    response = client.get("/api/vocab/furigana", params={"text": "毎朝"})
+    assert response.status_code == 200
+
+    segments = response.json()
+    ruby_segments = [s for s in segments if s["ruby"]]
+    assert len(ruby_segments) >= 1
+    assert any(s["ruby"] == "まいあさ" for s in ruby_segments), (
+        f"毎朝 phải có ruby まいあさ, got {ruby_segments}"
+    )
+
+
+
 

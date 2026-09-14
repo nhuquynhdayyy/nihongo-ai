@@ -1,0 +1,469 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useMutation } from '@tanstack/react-query'
+
+import { apiClient } from '../../lib/apiClient'
+import FuriganaText from './FuriganaText'
+import KanjiStroke from './KanjiStroke'
+
+interface VocabLookupResult {
+  word: string
+  furigana?: string | null
+  kanji?: string[] | null
+  pos?: string | null
+  meaning_vi?: string | null
+  meaning_en?: string | null
+  jlpt_level?: string | null
+  hanviet?: string | null
+  example_sentence?: string | null
+  kanji_details?: Record<string, KanjiDetail> | null
+}
+
+interface KanjiDetail {
+  onyomi: string[]
+  kunyomi: string[]
+}
+
+interface RelatedWord {
+  word: string
+  reading: string
+  meaning: string
+}
+
+interface MiniQuiz {
+  question_text: string
+  option_a: string
+  option_b: string
+  option_c: string
+  option_d: string
+  correct_option: 'A' | 'B' | 'C' | 'D'
+  explanation: string
+}
+
+interface VocabAiEnrichResult {
+  synonyms: RelatedWord[]
+  antonyms: RelatedWord[]
+  nuance_note: string
+  confusable_words: string[]
+  mini_quiz?: MiniQuiz | null
+}
+
+interface ResultPanelProps {
+  vocab: VocabLookupResult | null
+}
+
+type TabId = 'meaning' | 'kanji' | 'ai'
+
+const tabs: Array<{ id: TabId; label: string }> = [
+  { id: 'meaning', label: 'Nghĩa & Cách dùng' },
+  { id: 'kanji', label: 'Chi tiết Hán tự' },
+  { id: 'ai', label: 'Phân tích' },
+]
+
+const posLabels: Record<string, string> = {
+  n: 'Danh từ',
+  v1: 'Động từ ichidan',
+  v5u: 'Động từ godan',
+  v5k: 'Động từ godan',
+  v5g: 'Động từ godan',
+  v5s: 'Động từ godan',
+  v5t: 'Động từ godan',
+  v5n: 'Động từ godan',
+  v5b: 'Động từ godan',
+  v5m: 'Động từ godan',
+  v5r: 'Động từ godan',
+  vs: 'Danh từ/する',
+  vi: 'Tự động từ',
+  vt: 'Tha động từ',
+  'adj-i': 'Tính từ i',
+  'adj-na': 'Tính từ na',
+  'adj-no': 'Bổ nghĩa の',
+  adv: 'Trạng từ',
+  'adv-to': 'Trạng từ と',
+  exp: 'Cụm từ',
+  pn: 'Đại từ',
+  int: 'Thán từ',
+  conj: 'Liên từ',
+  pref: 'Tiền tố',
+  suf: 'Hậu tố',
+  aux: 'Trợ từ phụ',
+  'aux-v': 'Trợ động từ',
+}
+
+function formatPartOfSpeech(pos?: string | null) {
+  if (!pos) return null
+
+  const parts = pos
+    .split(';')
+    .map((part) => part.trim())
+    .filter(Boolean)
+
+  const isVerb = parts.includes('v1') || parts.some((part) => part.startsWith('v5')) || parts.includes('vs')
+  const transitivity = parts.includes('vi') && parts.includes('vt')
+    ? ' (tha/tự động từ)'
+    : parts.includes('vt')
+      ? ' (tha động từ)'
+      : parts.includes('vi')
+        ? ' (tự động từ)'
+        : ''
+
+  if (parts.includes('n') && parts.includes('vs')) return `Danh từ / Động từ${transitivity}`
+  if (parts.includes('n')) return 'Danh từ'
+  if (isVerb) return `Động từ${transitivity}`
+  if (parts.includes('adj-i')) return 'Tính từ i'
+  if (parts.includes('adj-na')) return 'Tính từ na'
+  if (parts.includes('adv') || parts.includes('adv-to')) return 'Trạng từ'
+  if (parts.includes('exp')) return 'Cụm từ'
+
+  return parts
+    .slice(0, 2)
+    .map((part) => posLabels[part] ?? part)
+    .join(' / ')
+}
+
+function normalizeJlptLevel(level?: string | null) {
+  return /^N[1-5]$/.test(level ?? '') ? level : 'N5'
+}
+
+/**
+ * Định dạng kunyomi:
+ * KANJIDIC2 dùng dấu '.' phân cách okurigana, ví dụ: 'た.べる'
+ * → hiển thị thành 'た(べる)' để trực quan hơn.
+ */
+function formatKunyomi(kun: string): string {
+  const dotIndex = kun.indexOf('.')
+  if (dotIndex === -1) return kun
+  const base = kun.slice(0, dotIndex)
+  const okurigana = kun.slice(dotIndex + 1)
+  return `${base}(${okurigana})`
+}
+
+function WordList({ title, words }: { title: string; words: RelatedWord[] }) {
+  return (
+    <section>
+      <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">{title}</h4>
+      {words.length > 0 ? (
+        <div className="mt-2 grid gap-2">
+          {words.map((item) => (
+            <div key={`${title}-${item.word}-${item.reading}`} className="rounded-md border border-slate-200 bg-white px-3 py-2">
+              <p className="font-medium text-slate-900">
+                {item.word}
+                {item.reading && <span className="ml-2 text-sm font-normal text-slate-500">{item.reading}</span>}
+              </p>
+              <p className="mt-1 text-sm text-slate-600">{item.meaning}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-2 text-sm text-slate-500">Chưa có dữ liệu.</p>
+      )}
+    </section>
+  )
+}
+
+function MiniQuizPanel({ quiz }: { quiz: MiniQuiz }) {
+  const [selectedOption, setSelectedOption] = useState<MiniQuiz['correct_option'] | null>(null)
+  const options = [
+    { key: 'A', text: quiz.option_a },
+    { key: 'B', text: quiz.option_b },
+    { key: 'C', text: quiz.option_c },
+    { key: 'D', text: quiz.option_d },
+  ] as const
+
+  useEffect(() => {
+    setSelectedOption(null)
+  }, [quiz.question_text])
+
+  return (
+    <section>
+      <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Mini quiz</h4>
+      <div className="mt-2 rounded-md border border-slate-200 bg-white p-4">
+        <p className="text-base font-medium leading-[2.2rem] text-slate-900">
+          <FuriganaText text={quiz.question_text} />
+        </p>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {options.map((option) => {
+            const isSelected = selectedOption === option.key
+            const isCorrect = option.key === quiz.correct_option
+            const stateClass = !selectedOption
+              ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-400 hover:bg-emerald-50'
+              : isCorrect
+                ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                : isSelected
+                  ? 'border-rose-500 bg-rose-50 text-rose-800'
+                  : 'border-slate-200 bg-slate-50 text-slate-500'
+
+            return (
+              <button
+                key={option.key}
+                type="button"
+                disabled={Boolean(selectedOption)}
+                className={`rounded-md border px-3 py-2 text-left transition disabled:cursor-default ${stateClass}`}
+                onClick={() => setSelectedOption(option.key)}
+              >
+                <span className="font-semibold">{option.key}. </span>
+                <span>{option.text}</span>
+              </button>
+            )
+          })}
+        </div>
+        {selectedOption && (
+          <div className="mt-3 rounded-md bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-700">
+            <p className="font-medium">
+              {selectedOption === quiz.correct_option ? 'Chính xác' : `Đáp án đúng: ${quiz.correct_option}`}
+            </p>
+            <p className="mt-1">{quiz.explanation}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export default function ResultPanel({ vocab }: ResultPanelProps) {
+  const [activeTab, setActiveTab] = useState<TabId>('meaning')
+
+  const aiEnrichMutation = useMutation({
+    mutationFn: async (item: VocabLookupResult) => {
+      const { data } = await apiClient.post<VocabAiEnrichResult>('/api/vocab/ai-enrich', {
+        word: item.word,
+        jlpt_level: normalizeJlptLevel(item.jlpt_level),
+      })
+      return { word: item.word, result: data }
+    },
+  })
+
+  useEffect(() => {
+    aiEnrichMutation.reset()
+  }, [vocab?.word])
+
+  const currentAiResult = aiEnrichMutation.data && aiEnrichMutation.data.word === vocab?.word
+    ? aiEnrichMutation.data.result
+    : null
+  const meaning = useMemo(() => vocab?.meaning_vi || vocab?.meaning_en || 'Chưa có nghĩa.', [vocab])
+  const partOfSpeech = formatPartOfSpeech(vocab?.pos)
+
+  if (!vocab) {
+    return (
+      <section className="rounded-md border border-dashed border-slate-300 bg-white p-6 text-center text-slate-500">
+        Chọn một từ từ gợi ý để xem chi tiết.
+      </section>
+    )
+  }
+
+  const speak = () => {
+    if (!window.speechSynthesis) return
+
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(vocab.word)
+    utterance.lang = 'ja-JP'
+    window.speechSynthesis.speak(utterance)
+  }
+
+  const requestAiEnrich = () => {
+    if (!currentAiResult && !aiEnrichMutation.isPending) {
+      aiEnrichMutation.mutate(vocab)
+    }
+  }
+
+  return (
+    <section className="rounded-md border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-3xl font-bold text-slate-950">{vocab.word}</h2>
+          {vocab.furigana && <p className="mt-1 text-base text-slate-600">{vocab.furigana}</p>}
+          {partOfSpeech && (
+            <span className="mt-2 inline-flex rounded bg-emerald-50 px-2.5 py-1 text-sm font-medium text-emerald-700">
+              {partOfSpeech}
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Phát âm tiếng Nhật"
+            title="Phát âm"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-slate-300 bg-white text-lg text-slate-700 transition hover:border-emerald-500 hover:bg-emerald-50"
+            onClick={speak}
+          >
+            &#128266;
+          </button>
+          <button
+            type="button"
+            className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            onClick={() => console.log('Thêm vào Sổ tay', vocab)}
+          >
+            Thêm vào Sổ tay
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-6 border-b border-slate-200">
+        <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label="Chi tiet tu vung">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              className={`whitespace-nowrap rounded-t-md px-4 py-2 text-sm font-medium transition ${
+                activeTab === tab.id
+                  ? 'border border-b-white border-slate-200 bg-white text-emerald-700'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              }`}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="pt-5">
+        {activeTab === 'meaning' && (
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Nghĩa</h3>
+              <p className="mt-2 text-base leading-7 text-slate-900">{meaning}</p>
+            </div>
+            {partOfSpeech && (
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Loại từ</h3>
+                <p className="mt-2 text-base text-slate-900">{partOfSpeech}</p>
+              </div>
+            )}
+            {vocab.example_sentence && (
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Ví dụ</h3>
+                <p className="mt-2 rounded-md bg-slate-50 px-4 py-3 text-base leading-[2.2rem] text-slate-800">
+                  <FuriganaText text={vocab.example_sentence} />
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'kanji' && (
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-md bg-slate-50 p-4">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Hán Việt</h3>
+              <p className="mt-2 text-lg font-medium text-slate-900">{vocab.hanviet || 'Chưa có dữ liệu'}</p>
+            </div>
+            <div className="rounded-md bg-slate-50 p-4">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Kanji</h3>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {vocab.kanji && vocab.kanji.length > 0 ? (
+                  vocab.kanji.map((kanji) => (
+                    <span key={kanji} className="rounded border border-slate-200 bg-white px-3 py-1 text-xl font-semibold">
+                      {kanji}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-sm text-slate-500">Chưa có dữ liệu</span>
+                )}
+              </div>
+            </div>
+            <div className="rounded-md bg-slate-50 p-4">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">JLPT</h3>
+              <p className="mt-2 text-lg font-medium text-slate-900">{vocab.jlpt_level || 'Chưa xếp cấp'}</p>
+            </div>
+            {/* Onyomi / Kunyomi theo từng chữ Hán */}
+            {vocab.kanji_details && Object.keys(vocab.kanji_details).length > 0 && (
+              <section className="sm:col-span-3">
+                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
+                  Âm đọc Hán tự
+                </h3>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {vocab.kanji
+                    ?.filter((char) => vocab.kanji_details?.[char])
+                    .map((char) => {
+                      const detail = vocab.kanji_details![char]
+                      return (
+                        <div
+                          key={char}
+                          className="rounded-md border border-slate-200 bg-white p-4"
+                        >
+                          <p className="mb-3 text-3xl font-bold text-slate-900">{char}</p>
+                          <div className="space-y-2">
+                            {detail.onyomi.length > 0 && (
+                              <div>
+                                <span className="mr-2 inline-block rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
+                                  音読み
+                                </span>
+                                <span className="text-sm text-slate-800">
+                                  {detail.onyomi.join('・')}
+                                </span>
+                              </div>
+                            )}
+                            {detail.kunyomi.length > 0 && (
+                              <div>
+                                <span className="mr-2 inline-block rounded bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                                  訓読み
+                                </span>
+                                <span className="text-sm text-slate-800">
+                                  {detail.kunyomi.map(formatKunyomi).join('・')}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )
+                    })}
+                </div>
+              </section>
+            )}
+            <KanjiStroke kanji={vocab.kanji ?? []} />
+          </div>
+        )}
+
+        {activeTab === 'ai' && (
+          <div className="space-y-5">
+            {!currentAiResult && (
+              <button
+                type="button"
+                disabled={aiEnrichMutation.isPending}
+                className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+                onClick={requestAiEnrich}
+              >
+                {aiEnrichMutation.isPending ? 'Đang phân tích...' : 'Xem phân tích chuyên sâu'}
+              </button>
+            )}
+
+            {aiEnrichMutation.isError && (
+              <p role="alert" className="rounded-md bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                Không thể tải phân tích AI. Vui lòng thử lại.
+              </p>
+            )}
+
+            {currentAiResult && (
+              <div className="space-y-5">
+                <WordList title="Đồng nghĩa" words={currentAiResult.synonyms} />
+                <WordList title="Trái nghĩa" words={currentAiResult.antonyms} />
+                <section>
+                  <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Sắc thái nghĩa</h4>
+                  <p className="mt-2 rounded-md bg-slate-50 px-4 py-3 leading-7 text-slate-800">
+                    {currentAiResult.nuance_note}
+                  </p>
+                </section>
+                <section>
+                  <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Dễ nhầm lẫn</h4>
+                  {currentAiResult.confusable_words.length > 0 ? (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {currentAiResult.confusable_words.map((word) => (
+                        <span key={word} className="rounded bg-amber-50 px-3 py-1 text-sm font-medium text-amber-800">
+                          {word}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-sm text-slate-500">Chưa có dữ liệu.</p>
+                  )}
+                </section>
+                {currentAiResult.mini_quiz && <MiniQuizPanel quiz={currentAiResult.mini_quiz} />}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

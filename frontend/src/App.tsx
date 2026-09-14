@@ -3,8 +3,10 @@ import { useState } from 'react'
 import PracticeScreen from './screens/PracticeScreen'
 import ReadingExamScreen from './screens/ReadingExamScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
+import VocabLookupScreen from './screens/VocabLookupScreen'
 
 const tabs = [
+  { id: 'lookup', label: 'Tra cứu' },
   { id: 'practice', label: 'Luyện tập' },
   { id: 'reading', label: 'Đọc hiểu' },
   { id: 'translation', label: 'Dịch câu' },
@@ -43,6 +45,7 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6">
+        {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <ReadingExamScreen />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
