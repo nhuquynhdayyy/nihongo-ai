@@ -3,6 +3,11 @@ import { useQuery } from '@tanstack/react-query'
 
 import { apiClient } from '../../lib/apiClient'
 
+export interface KanjiDetail {
+  onyomi: string[]
+  kunyomi: string[]
+}
+
 export interface VocabLookupResult {
   word: string
   furigana?: string | null
@@ -13,6 +18,7 @@ export interface VocabLookupResult {
   jlpt_level?: string | null
   hanviet?: string | null
   example_sentence?: string | null
+  kanji_details?: Record<string, KanjiDetail> | null
 }
 
 const posLabels: Record<string, string> = {

@@ -20,6 +20,7 @@ from app.services.nlp_tokenizer import (
 HANVIET_MAP_PATH = Path(__file__).resolve().parents[1] / "data" / "hanviet_map.json"
 HANVIET_OVERRIDES_PATH = Path(__file__).resolve().parents[1] / "data" / "hanviet_overrides.json"
 DICTIONARY_PATH = Path(__file__).resolve().parents[1] / "data" / "dictionary_full.json"
+KANJIDIC_PATH = Path(__file__).resolve().parents[1] / "data" / "kanjidic.json"
 LATIN_PATTERN = re.compile(r"[A-Za-z]")
 KYUJITAI_FALLBACK = {
     "学": "學",
@@ -145,6 +146,37 @@ def get_hanviet(dictionary_form: str) -> str:
 
 
 @lru_cache(maxsize=1)
+def _load_kanjidic() -> dict[str, dict]:
+    """
+    Load app/data/kanjidic.json và cache lại (đọc file 1 lần / process).
+
+    Format: {"食": {"onyomi": ["ショク", "ジキ"], "kunyomi": ["た.べる", "く.う"]}, ...}
+    Trả về dict rỗng nếu file chưa tồn tại.
+    """
+    if not KANJIDIC_PATH.exists():
+        return {}
+    with KANJIDIC_PATH.open(encoding="utf-8") as file:
+        return json.load(file)
+
+
+def get_kanji_details(kanji_chars: list[str]) -> dict[str, dict]:
+    """
+    Tra onyomi + kunyomi cho từng ký tự Hán trong danh sách.
+
+    Trả về dict {char: {"onyomi": [...], "kunyomi": [...]}},
+    chỉ bao gồm các ký tự có dữ liệu trong KANJIDIC2.
+    Ký tự không tìm thấy bị bỏ qua (không thêm key rỗng).
+    """
+    kanjidic = _load_kanjidic()
+    result: dict[str, dict] = {}
+    for char in kanji_chars:
+        entry = kanjidic.get(char)
+        if entry:
+            result[char] = entry
+    return result
+
+
+@lru_cache(maxsize=1)
 def _load_dictionary() -> list[dict[str, Any]]:
     if not DICTIONARY_PATH.exists():
         return []
@@ -207,16 +239,20 @@ def _format_result(entry: dict[str, Any]) -> dict[str, Any]:
     dictionary_form = entry.get("dictionary_form") or ""
     reading = entry.get("reading") or ""
     meaning = entry.get("meaning_vi") or entry.get("meaning_en")
+    kanji_chars = KANJI_PATTERN.findall(dictionary_form)
 
     return {
         "word": dictionary_form,
         "furigana": _format_furigana(dictionary_form, reading),
-        "kanji": KANJI_PATTERN.findall(dictionary_form),
+        "kanji": kanji_chars,
         "pos": entry.get("pos"),
         "meaning_vi": meaning,
         "jlpt_level": entry.get("jlpt_level"),
-        "hanviet": entry.get("hanviet") or get_hanviet(dictionary_form) or None,
+        "hanviet": get_hanviet(dictionary_form) or entry.get("hanviet") or None,
         "example_sentence": entry.get("example_sentence"),
+        # kanji_details: {char: {onyomi: [...], kunyomi: [...]}} — từ KANJIDIC2
+        # Chỉ có dữ liệu với các chữ Hán đã biết trong kanjidic.json.
+        "kanji_details": get_kanji_details(kanji_chars) or None,
     }
 
 

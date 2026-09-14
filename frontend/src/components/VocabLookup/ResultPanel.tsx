@@ -15,6 +15,12 @@ interface VocabLookupResult {
   jlpt_level?: string | null
   hanviet?: string | null
   example_sentence?: string | null
+  kanji_details?: Record<string, KanjiDetail> | null
+}
+
+interface KanjiDetail {
+  onyomi: string[]
+  kunyomi: string[]
 }
 
 interface RelatedWord {
@@ -116,6 +122,19 @@ function formatPartOfSpeech(pos?: string | null) {
 
 function normalizeJlptLevel(level?: string | null) {
   return /^N[1-5]$/.test(level ?? '') ? level : 'N5'
+}
+
+/**
+ * Định dạng kunyomi:
+ * KANJIDIC2 dùng dấu '.' phân cách okurigana, ví dụ: 'た.べる'
+ * → hiển thị thành 'た(べる)' để trực quan hơn.
+ */
+function formatKunyomi(kun: string): string {
+  const dotIndex = kun.indexOf('.')
+  if (dotIndex === -1) return kun
+  const base = kun.slice(0, dotIndex)
+  const okurigana = kun.slice(dotIndex + 1)
+  return `${base}(${okurigana})`
 }
 
 function WordList({ title, words }: { title: string; words: RelatedWord[] }) {
@@ -347,6 +366,51 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
               <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">JLPT</h3>
               <p className="mt-2 text-lg font-medium text-slate-900">{vocab.jlpt_level || 'Chưa xếp cấp'}</p>
             </div>
+            {/* Onyomi / Kunyomi theo từng chữ Hán */}
+            {vocab.kanji_details && Object.keys(vocab.kanji_details).length > 0 && (
+              <section className="sm:col-span-3">
+                <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
+                  Âm đọc Hán tự
+                </h3>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {vocab.kanji
+                    ?.filter((char) => vocab.kanji_details?.[char])
+                    .map((char) => {
+                      const detail = vocab.kanji_details![char]
+                      return (
+                        <div
+                          key={char}
+                          className="rounded-md border border-slate-200 bg-white p-4"
+                        >
+                          <p className="mb-3 text-3xl font-bold text-slate-900">{char}</p>
+                          <div className="space-y-2">
+                            {detail.onyomi.length > 0 && (
+                              <div>
+                                <span className="mr-2 inline-block rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
+                                  音読み
+                                </span>
+                                <span className="text-sm text-slate-800">
+                                  {detail.onyomi.join('・')}
+                                </span>
+                              </div>
+                            )}
+                            {detail.kunyomi.length > 0 && (
+                              <div>
+                                <span className="mr-2 inline-block rounded bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                                  訓読み
+                                </span>
+                                <span className="text-sm text-slate-800">
+                                  {detail.kunyomi.map(formatKunyomi).join('・')}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )
+                    })}
+                </div>
+              </section>
+            )}
             <KanjiStroke kanji={vocab.kanji ?? []} />
           </div>
         )}
