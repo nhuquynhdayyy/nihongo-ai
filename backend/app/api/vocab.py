@@ -1,15 +1,16 @@
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.models.database import Question, QuestionOption
 from app.schemas.question import QuestionOut
-from app.schemas.vocab import VocabGenerateRequest
+from app.schemas.vocab import VocabEnrichRequest, VocabEnrichSchema, VocabGenerateRequest
 from app.services.vocab_ai import generate_vocab_questions
+from app.services.vocab_service import enrich_word, lookup_word
 
 router = APIRouter(prefix="/api/vocab", tags=["vocab"])
 
@@ -31,6 +32,19 @@ async def generate(request: VocabGenerateRequest, db: Session = Depends(get_db))
         return await generate_vocab_questions(db, request)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
+
+
+@router.get("/lookup")
+def lookup(q: str = Query(..., min_length=1)):
+    results = lookup_word(q)
+    if not results:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy '{q}'")
+    return results
+
+
+@router.post("/ai-enrich", response_model=VocabEnrichSchema)
+def ai_enrich(request: VocabEnrichRequest):
+    return enrich_word(request)
 
 
 @router.post("/check-answer", response_model=VocabAnswerResponse)
