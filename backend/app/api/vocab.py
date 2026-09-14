@@ -10,7 +10,7 @@ from app.models.database import Question, QuestionOption
 from app.schemas.question import QuestionOut
 from app.schemas.vocab import VocabEnrichRequest, VocabEnrichSchema, VocabGenerateRequest
 from app.services.vocab_ai import generate_vocab_questions
-from app.services.vocab_service import enrich_word, lookup_word
+from app.services.vocab_service import annotate_furigana, enrich_word, lookup_word
 
 router = APIRouter(prefix="/api/vocab", tags=["vocab"])
 
@@ -40,6 +40,15 @@ def lookup(q: str = Query(..., min_length=1)):
     if not results:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy '{q}'")
     return results
+
+
+@router.get("/furigana")
+def furigana(text: str = Query(..., min_length=1, max_length=500)):
+    """
+    Tokenize câu tiếng Nhật và trả về list segment với ruby annotation.
+    Mỗi segment: {"text": str, "ruby": str | null}
+    """
+    return annotate_furigana(text)
 
 
 @router.post("/ai-enrich", response_model=VocabEnrichSchema)
