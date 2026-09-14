@@ -43,8 +43,8 @@ def lookup(q: str = Query(..., min_length=1)):
 
 
 @router.post("/ai-enrich", response_model=VocabEnrichSchema)
-def ai_enrich(request: VocabEnrichRequest):
-    return enrich_word(request)
+async def ai_enrich(request: VocabEnrichRequest):
+    return await enrich_word(request)
 
 
 @router.post("/check-answer", response_model=VocabAnswerResponse)

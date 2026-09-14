@@ -8,7 +8,8 @@ from typing import Any
 
 import romkan
 
-from app.core.ai import generate_structured_ai
+from app.core.ai import ai_client
+from app.core.config import settings
 from app.schemas.vocab import VocabEnrichRequest, VocabEnrichSchema, VocabMiniQuizSchema  # noqa: F401
 from app.services.nlp_tokenizer import CONTENT_POS, KANJI_PATTERN, _lemma_of, _pos1_of, get_tagger
 
@@ -42,6 +43,35 @@ KYUJITAI_FALLBACK = {
     "遅": "遲",
 }
 SENTENCE_PATTERN = re.compile(r"[\s。！？!?、,.，]")
+
+# Bảng ánh xạ chuyển đổi chữ Hán giản thể Trung Quốc sang Kanji chuẩn Nhật (Shinjitai)
+SIMPLIFIED_TO_JAPANESE_KANJI = {
+    "远": "遠",
+    "近": "近",
+    "语": "語",
+    "话": "話",
+    "读": "読",
+    "写": "書",
+    "学": "学",
+    "气": "気",
+    "车": "車",
+    "电": "電",
+    "见": "見",
+    "买": "買",
+    "卖": "売",
+    "会": "会",
+    "国": "国",
+    "时": "時",
+    "间": "間",
+    "对": "対",
+    "发": "発",
+    "来": "来",
+    "东": "東",
+    "广": "広",
+    "开": "開",
+    "关": "関",
+    "头": "頭",
+}
 
 
 @lru_cache(maxsize=1)
@@ -162,39 +192,81 @@ def lookup_word(q: str) -> list[dict]:
     return [_format_result(entry) for entry in matches]
 
 
-def _build_enrich_prompt(request: VocabEnrichRequest) -> str:
-    return f"""Bạn là giáo viên tiếng Nhật cho người học JLPT.
+def _build_enrich_messages(request: VocabEnrichRequest) -> list[dict[str, str]]:
+    system_prompt = """Bạn là trợ lý tiếng Nhật chuyên sâu cho người Việt học JLPT.
+Quy tắc bất biến:
+1. Mọi phần dịch nghĩa, giải thích ngữ pháp, giải thích câu hỏi (meaning, nuance_note, explanation) BẮT BUỘC viết 100% bằng TIẾNG VIỆT HOÀN TOÀN. Tuyệt đối KHÔNG viết tiếng Trung Quốc (không dùng giản thể, không xuất hiện từ tiếng Trung như 亲近, 接近).
+2. Kanji luôn dùng chuẩn tiếng Nhật (Shinjitai), ví dụ: 遠さ, 気, 勉強 (cấm dùng 远, 气, 学习).
+3. Trong mini_quiz:
+   - Câu hỏi question_text PHẢI tự nhiên và TUÂN THỦ NGHIÊM NGẶT ngữ pháp tiếng Nhật:
+     + Nếu từ là danh từ (như 〜さ, 〜み): Thường đi kèm trợ từ (〜の [từ] が..., [từ] を感じる, [từ] がある). TUYỆT ĐỐI KHÔNG ghép dạng cụt ngủn sai ngữ pháp như "〜から [danh từ] です".
+     + Nếu từ là tính từ hoặc động từ: Chia đúng thể ngữ pháp trong câu.
+   - Đáp án đúng (correct_option) bắt buộc phải là từ vựng đang xét.
 
-Hãy phân tích từ vựng sau:
-- word: {request.word}
-- jlpt_level: {request.jlpt_level}
+Ví dụ mẫu chuẩn:
+Input: word="近さ", jlpt_level="N4"
+Output JSON:
+{
+  "synonyms": [{"word": "間近", "reading": "まぢか", "meaning": "sự gần kề, cận kề"}],
+  "antonyms": [{"word": "遠さ", "reading": "とおさ", "meaning": "độ xa, khoảng cách xa"}],
+  "nuance_note": "近さ (ちかさ) là danh từ biểu thị mức độ gần gũi về khoảng cách địa lý hoặc thời gian.",
+  "confusable_words": [{"word": "近い", "reading": "ちかい", "meaning": "gần (tính từ đuôi i)"}],
+  "mini_quiz": {
+    "question_text": "駅からの___がこのアパートの一番の魅力です。",
+    "option_a": "近さ",
+    "option_b": "近い",
+    "option_c": "近く",
+    "option_d": "近所",
+    "correct_option": "A",
+    "explanation": "Đứng sau trợ từ 'の' và làm chủ ngữ cho vị ngữ phía sau nên cần một danh từ '近さ' (sự gần)."
+  }
+}"""
 
-Trả về JSON đúng schema VocabEnrichSchema:
-- synonyms: tối đa 3 từ gần nghĩa, mỗi mục có word, reading, meaning bằng tiếng Việt.
-- antonyms: tối đa 3 từ trái nghĩa, mỗi mục có word, reading, meaning bằng tiếng Việt.
-Nếu không có synonym/antonym phù hợp, trả về list rỗng. Không bịa từ hiếm hoặc không tự nhiên.
-- nuance_note: giải thích sắc thái dùng trong ngữ cảnh thực tế, ngắn gọn bằng tiếng Việt.
-- confusable_words: tối đa 3 từ dễ nhầm lẫn. Không bịa từ hiếm hoặc không tự nhiên.
-- mini_quiz: 1 câu hỏi trắc nghiệm kiểm tra trí nhớ tức thì, theo cấu trúc:
-    - question_text: 1 câu ví dụ tiếng Nhật tự nhiên, thực tế, có dấu ___ ở vị trí xuất hiện của
-      từ "{request.word}" (để học viên chọn từ tiếng Nhật điền vào cho đúng).
-    - option_a, option_b, option_c, option_d: 4 từ/cụm từ TIẾNG NHẬT để điền vào chỗ trống.
-      Trong đó đúng 1 từ đúng (chính là "{request.word}" hoặc dạng chia phù hợp),
-      3 từ sai hợp lý và dễ gây nhầm lẫn (cùng từ loại, nghĩa liên quan, hoặc cách đọc gần giống).
-    - correct_option: chữ cái đáp án đúng ("A", "B", "C" hoặc "D").
-    - explanation: giải thích ngắn bằng tiếng Việt vì sao đáp án đúng.
+    user_prompt = f"""Hãy phân tích từ vựng sau và trả về JSON theo đúng định dạng trên:
+- word: "{request.word}"
+- jlpt_level: "{request.jlpt_level}"
 
-YEU CẦU BẮT BUỘC:
-- mini_quiz.question_text phải chứa đúng 1 dấu ___.
-- 4 đáp án (option_a đến option_d) không được trùng nhau.
-- Không bỏa từ hiếm hoặc không tự nhiên.
-- Nếu không có synonym/antonym phù hợp, trả về list rỗng.
-"""
+Nhắc lại: Giữ nguyên Kanji "{request.word}", không đổi thành chữ Hán giản thể. meaning, nuance_note và explanation phải là TIẾNG VIỆT 100%."""
+
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
 
 
-def enrich_word(request: VocabEnrichRequest) -> VocabEnrichSchema:
-    return generate_structured_ai(
-        prompt=_build_enrich_prompt(request),
-        response_schema=VocabEnrichSchema,
-        temperature=0.3,
+def _clean_chinese_characters(text: str) -> str:
+    """Tự động thay thế chữ Hán giản thể sang Kanji tiếng Nhật."""
+    if not isinstance(text, str):
+        return text
+
+    for simp, jpn in SIMPLIFIED_TO_JAPANESE_KANJI.items():
+        text = text.replace(simp, jpn)
+
+    return text
+
+
+def _sanitize_enrich_dict(data: Any) -> Any:
+    """Đệ quy làm sạch toàn bộ JSON trả về từ LLM."""
+    if isinstance(data, dict):
+        return {k: _sanitize_enrich_dict(v) for k, v in data.items()}
+    elif isinstance(data, list):
+        return [_sanitize_enrich_dict(item) for item in data]
+    elif isinstance(data, str):
+        return _clean_chinese_characters(data)
+    return data
+
+
+async def enrich_word(request: VocabEnrichRequest) -> VocabEnrichSchema:
+    messages = _build_enrich_messages(request)
+    json_schema = VocabEnrichSchema.model_json_schema()
+
+    raw_dict = await ai_client.chat_json(
+        messages=messages,
+        temperature=0.1,
+        ollama_schema=json_schema,
     )
+
+    # Lọc sạch chữ Hán giản thể trước khi validate schema
+    cleaned_dict = _sanitize_enrich_dict(raw_dict)
+
+    return VocabEnrichSchema.model_validate(cleaned_dict)
