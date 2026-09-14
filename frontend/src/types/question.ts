@@ -20,6 +20,7 @@ export interface AnswerableQuestion extends Question {
 export interface GrammarAnswerResult {
   is_correct: boolean
   correct_option: 'A' | 'B' | 'C' | 'D'
+  selected_option?: 'A' | 'B' | 'C' | 'D'
   explanation?: string
   evidence?: string
 }
