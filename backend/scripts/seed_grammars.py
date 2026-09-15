@@ -5,6 +5,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app.core.database import SessionLocal
 from app.models.database import Grammar
+from scripts.grammar_seed_additions import NEW_GRAMMAR_ENTRIES
 
 
 GRAMMAR_SAMPLES = [
@@ -311,6 +312,8 @@ GRAMMAR_SAMPLES = [
         "usage_notes": "日本語が嫌いなわけではありません。",
     },
 ]
+
+GRAMMAR_SAMPLES.extend(NEW_GRAMMAR_ENTRIES)
 
 
 def seed() -> int:
