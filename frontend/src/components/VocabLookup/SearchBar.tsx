@@ -126,7 +126,7 @@ export default function SearchBar({ onSelect, placeholder = 'Tra từ vựng ti�
 
   return (
     <div className="relative w-full">
-      <label htmlFor="vocab-search" className="mb-2 block text-sm font-medium text-slate-700">
+      <label htmlFor="vocab-search" className="mb-2 block text-sm font-bold uppercase tracking-wide text-bauhaus-foreground">
         Tìm từ vựng
       </label>
       <input
@@ -135,7 +135,7 @@ export default function SearchBar({ onSelect, placeholder = 'Tra từ vựng ti�
         value={inputValue}
         placeholder={placeholder}
         autoComplete="off"
-        className="w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+        className="bauhaus-focus w-full rounded-none border-2 border-bauhaus-foreground bg-white px-4 py-3 text-base text-bauhaus-foreground outline-none transition placeholder:text-slate-500 focus:border-bauhaus-blue focus:shadow-hard"
         onBlur={() => window.setTimeout(() => setIsFocused(false), 150)}
         onChange={(event) => setInputValue(event.target.value)}
         onFocus={() => setIsFocused(true)}
@@ -146,27 +146,27 @@ export default function SearchBar({ onSelect, placeholder = 'Tra từ vựng ti�
       )}
 
       {showSuggestions && (
-        <div className="absolute left-0 right-0 z-20 mt-2 max-h-80 overflow-y-auto rounded-md border border-slate-200 bg-white shadow-lg">
+        <div className="absolute left-0 right-0 z-20 mt-2 max-h-80 overflow-y-auto border-2 border-bauhaus-foreground bg-white shadow-hard">
           {suggestions.map((item) => (
             <button
               key={`${item.word}-${item.furigana ?? ''}-${item.jlpt_level ?? ''}`}
               type="button"
-              className="flex w-full flex-col gap-1 border-b border-slate-100 px-4 py-3 text-left transition last:border-b-0 hover:bg-emerald-50 focus:bg-emerald-50 focus:outline-none"
+              className="bauhaus-focus flex w-full flex-col gap-1 border-b-2 border-bauhaus-foreground px-4 py-3 text-left transition last:border-b-0 hover:bg-bauhaus-yellow focus:bg-bauhaus-yellow"
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => handleSelect(item)}
             >
               <span className="flex items-center gap-2">
-                <span className="text-lg font-semibold text-slate-900">{item.word}</span>
+                <span className="text-lg font-bold text-bauhaus-foreground">{item.word}</span>
                 {item.jlpt_level && (
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                  <span className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-2 py-0.5 text-xs font-bold text-white">
                     {item.jlpt_level}
                   </span>
                 )}
               </span>
-              {item.furigana && <span className="text-sm text-slate-600">{item.furigana}</span>}
-              {item.pos && <span className="text-xs font-medium text-emerald-700">{formatPartOfSpeech(item.pos)}</span>}
+              {item.furigana && <span className="text-sm text-bauhaus-foreground">{item.furigana}</span>}
+              {item.pos && <span className="text-xs font-bold text-bauhaus-red">{formatPartOfSpeech(item.pos)}</span>}
               {(item.meaning_vi || item.meaning_en) && (
-                <span className="line-clamp-1 text-sm text-slate-500">{item.meaning_vi ?? item.meaning_en}</span>
+                <span className="line-clamp-1 text-sm text-bauhaus-foreground">{item.meaning_vi ?? item.meaning_en}</span>
               )}
             </button>
           ))}
