@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal, Optional
 
 
+
 class VocabDistractorSchema(BaseModel):
     """
     Schema ép AI trả về — CHỈ sinh phần "khó" của câu hỏi (nhiễu + giải thích).
@@ -38,3 +39,52 @@ class VocabGenerateRequest(BaseModel):
     question_type: Optional[Literal["VOCAB_READING", "KANJI_IDENTIFY"]] = "VOCAB_READING"
 
     model_config = ConfigDict(populate_by_name=True)
+
+
+class VocabRelatedWordSchema(BaseModel):
+    word: str
+    reading: str
+    meaning: str
+
+
+class VocabMiniQuizSchema(BaseModel):
+    """
+    1 câu hỏi trắc nghiệm ngắn để học viên tự kiểm tra trí nhớ ngay sau khi
+    tra từ. AI sinh toàn bộ trong cùng request với ai-enrich (không gọi thêm).
+
+    question_text: câu ví dụ thực tế có chứa dấu ___ ở vị trí của từ cần tra,
+    giúp người học đoán nghĩa trong ngữ cảnh (fill-in-the-blank style).
+    correct_option: "A" | "B" | "C" | "D"
+    """
+    question_text: str = Field(
+        ...,
+        description="Câu ví dụ tiếng Nhật thực tế có ___ thay vị trí của từ.",
+    )
+    option_a: str = Field(..., description="Lựa chọn A: từ/cụm từ tiếng Nhật.")
+    option_b: str = Field(..., description="Lựa chọn B: từ/cụm từ tiếng Nhật.")
+    option_c: str = Field(..., description="Lựa chọn C: từ/cụm từ tiếng Nhật.")
+    option_d: str = Field(..., description="Lựa chọn D: từ/cụm từ tiếng Nhật.")
+    correct_option: Literal["A", "B", "C", "D"] = Field(
+        ...,
+        description="Chữ cái đáp án đúng.",
+    )
+    explanation: str = Field(
+        ...,
+        description="Giải thích ngắn bằng tiếng Việt vì sao đáp án đúng.",
+    )
+
+
+class VocabEnrichSchema(BaseModel):
+    synonyms: list[VocabRelatedWordSchema] = Field(default_factory=list, max_length=3)
+    antonyms: list[VocabRelatedWordSchema] = Field(default_factory=list, max_length=3)
+    nuance_note: str
+    confusable_words: list[str] = Field(default_factory=list, max_length=3)
+    mini_quiz: Optional[VocabMiniQuizSchema] = Field(
+        default=None,
+        description="Câu hỏi trắc nghiệm ngắn để kiểm tra trí nhớ tức thì.",
+    )
+
+
+class VocabEnrichRequest(BaseModel):
+    word: str
+    jlpt_level: str = Field(..., pattern="^N[1-5]$")

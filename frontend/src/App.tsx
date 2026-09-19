@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react'
 import PracticeScreen from './screens/PracticeScreen'
 import ReadingExamScreen from './screens/ReadingExamScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
+import VocabLookupScreen from './screens/VocabLookupScreen'
 
 const tabs = [
-  { id: 'practice', path: '/practice', label: 'Luy\u1ec7n t\u1eadp' },
-  { id: 'reading', path: '/reading', label: '\u0110\u1ecdc hi\u1ec3u' },
-  { id: 'translation', path: '/translation', label: 'D\u1ecbch c\u00e2u' },
+  { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
+  { id: 'practice', path: '/practice', label: 'Luyện tập' },
+  { id: 'reading', path: '/reading', label: 'Đọc hiểu' },
+  { id: 'translation', path: '/translation', label: 'Dịch câu' },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
@@ -64,6 +66,7 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6">
+        {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <ReadingExamScreen />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
