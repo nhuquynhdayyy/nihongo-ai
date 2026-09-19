@@ -50,7 +50,7 @@ describe('ReadingExamScreen', () => {
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
     expect(screen.getByText('1/1')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Đóng' }))
-    expect(screen.getByText('Đáp án đúng: A')).toBeInTheDocument()
+    expect(screen.getByText(/Bạn đã chọn: A - Here/)).toBeInTheDocument()
   })
 
   it('warns before submitting an incomplete exam', async () => {
