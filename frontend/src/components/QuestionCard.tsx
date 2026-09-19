@@ -9,17 +9,29 @@ interface QuestionCardProps {
   onSelect?: (selectedOption: 'A' | 'B' | 'C' | 'D') => void
   onCheckAnswer?: (questionId: string, selectedOption: 'A' | 'B' | 'C' | 'D') => Promise<GrammarAnswerResult>
   answerResult?: GrammarAnswerResult | null
+  selectedOption?: 'A' | 'B' | 'C' | 'D'
   hideCheck?: boolean
 }
 
 const fallbackExplanation = 'Chưa có giải thích cho câu này.'
 
-export default function QuestionCard({ question, onAnswer, onSelect, onCheckAnswer, answerResult: externalResult, hideCheck = false }: QuestionCardProps) {
+export default function QuestionCard({
+  question,
+  onAnswer,
+  onSelect,
+  onCheckAnswer,
+  answerResult: externalResult,
+  selectedOption,
+  hideCheck = false,
+}: QuestionCardProps) {
   const [selectedKey, setSelectedKey] = useState<'A' | 'B' | 'C' | 'D' | null>(null)
   const [localResult, setLocalResult] = useState<GrammarAnswerResult | null>(null)
   const [isChecking, setIsChecking] = useState(false)
   const [answerError, setAnswerError] = useState(false)
   const result = externalResult ?? localResult
+  const answeredKey = selectedKey ?? selectedOption ?? result?.selected_option
+  const selectedOptionText = question.options.find((option) => option.option_key === answeredKey)?.option_text
+  const correctOptionText = question.options.find((option) => option.option_key === result?.correct_option)?.option_text
   const isGrammarQuestion = question.question_type === 'GRAMMAR_CHOICE'
   const questionHtml = useMemo(
     () => DOMPurify.sanitize(question.question_text, { ALLOWED_TAGS: ['u', 'br'] }),
@@ -32,7 +44,12 @@ export default function QuestionCard({ question, onAnswer, onSelect, onCheckAnsw
     setIsChecking(true)
     try {
       const checked = question.correct_option
-        ? { is_correct: selectedKey === question.correct_option, correct_option: question.correct_option, explanation: question.explanation }
+        ? {
+            is_correct: selectedKey === question.correct_option,
+            selected_option: selectedKey,
+            correct_option: question.correct_option,
+            explanation: question.explanation,
+          }
         : onCheckAnswer
           ? await onCheckAnswer(question.id, selectedKey)
           : null
@@ -51,7 +68,7 @@ export default function QuestionCard({ question, onAnswer, onSelect, onCheckAnsw
       <p className="font-jp text-base font-bold leading-relaxed text-bauhaus-foreground md:text-lg" dangerouslySetInnerHTML={{ __html: questionHtml }} />
       <div className="mt-4 grid gap-2">
         {question.options.map((option) => {
-          const isSelected = selectedKey === option.option_key
+          const isSelected = answeredKey === option.option_key
           const isCorrect = Boolean(result) && result?.correct_option === option.option_key
           const isWrongSelection = Boolean(result) && isSelected && !isCorrect
           const stateClass = isCorrect
@@ -96,14 +113,16 @@ export default function QuestionCard({ question, onAnswer, onSelect, onCheckAnsw
 
       {result?.is_correct && <div className="mt-4 border-t-4 border-bauhaus-blue bg-blue-50 px-3 py-3 text-sm text-bauhaus-foreground">
         <p className="font-medium">Đúng</p>
-        <p className="mt-1">Đáp án đúng: {result.correct_option}</p>
-        <p className="mt-1">{result.explanation || fallbackExplanation}</p>
+        <p className="mt-1">Bạn đã chọn: {answeredKey}{selectedOptionText ? ` - ${selectedOptionText}` : ''}</p>
+        <p className="mt-1">Vì sao đúng: {result.explanation || fallbackExplanation}</p>
         {result.evidence && <p className="mt-1">Dẫn chứng: {result.evidence}</p>}
       </div>}
       {result && !result.is_correct && <div className="mt-4 border-t-4 border-bauhaus-red bg-red-50 px-3 py-3 text-sm text-bauhaus-foreground">
         <p className="font-medium">Sai</p>
-        <p className="mt-1">Đáp án đúng: {result.correct_option}</p>
-        <p className="mt-1">{result.explanation || fallbackExplanation}</p>
+        <p className="mt-1 font-medium">Bạn đã chọn: {answeredKey}{selectedOptionText ? ` - ${selectedOptionText}` : ''}</p>
+        <p className="mt-1">Vì sao sai: Lựa chọn này không phù hợp với ngữ cảnh của câu hỏi.</p>
+        <p className="mt-1 font-medium text-bauhaus-blue">Đáp án đúng: {result.correct_option}{correctOptionText ? ` - ${correctOptionText}` : ''}</p>
+        <p className="mt-1">Vì sao đúng: {result.explanation || fallbackExplanation}</p>
         {result.evidence && <p className="mt-1">Dẫn chứng: {result.evidence}</p>}
       </div>}
       {answerError && <p role="alert" className="mt-3 border-t-4 border-bauhaus-foreground bg-red-50 px-3 py-2 text-sm text-bauhaus-red">Không thể chấm đáp án. Vui lòng thử lại.</p>}

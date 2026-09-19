@@ -54,7 +54,7 @@ describe('QuestionCard', () => {
     await userEvent.click(screen.getByRole('button', { name: /^A / }))
     await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
     expect(screen.getByText('Sai')).toBeInTheDocument()
-    expect(screen.getByText(question.explanation)).toBeInTheDocument()
+    expect(screen.getByText(/Vì sao đúng:.*B is the correct answer\./)).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(false)
   })
 
@@ -80,8 +80,8 @@ describe('QuestionCard', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
 
     expect(onCheckAnswer).toHaveBeenCalledWith('q1', 'A')
-    expect(await screen.findByText('Đáp án đúng: B')).toBeInTheDocument()
-    expect(screen.getByText('The B option fits the sentence.')).toBeInTheDocument()
+    expect(await screen.findByText(/Đáp án đúng: B - o/)).toBeInTheDocument()
+    expect(screen.getByText(/Vì sao đúng:.*The B option fits the sentence\./)).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(false)
   })
 
@@ -89,5 +89,21 @@ describe('QuestionCard', () => {
     render(<QuestionCard question={question} />)
     expect(screen.getByRole('button', { name: 'Kiểm tra' })).toBeDisabled()
     expect(screen.getByText('Vui lòng chọn đáp án')).toBeInTheDocument()
+  })
+
+  it('keeps the selected wrong answer visible and explains both outcomes', () => {
+    render(<QuestionCard question={question} selectedOption="A" answerResult={{
+      is_correct: false,
+      selected_option: 'A',
+      correct_option: 'B',
+      explanation: 'Trợ từ を dùng để đánh dấu tân ngữ trực tiếp.',
+    }} hideCheck />)
+
+    expect(screen.getByRole('button', { name: /^A / })).toHaveClass('bg-bauhaus-red')
+    expect(screen.getByRole('button', { name: /^B / })).toHaveClass('bg-bauhaus-blue')
+    expect(screen.getByText(/Bạn đã chọn: A - wa/)).toBeInTheDocument()
+    expect(screen.getByText(/Đáp án đúng: B - o/)).toBeInTheDocument()
+    expect(screen.getByText(/Vì sao sai:/)).toBeInTheDocument()
+    expect(screen.getByText(/Vì sao đúng:/)).toBeInTheDocument()
   })
 })

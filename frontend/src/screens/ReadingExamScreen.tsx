@@ -54,7 +54,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
     const localResults: Array<ReadingReviewResult | null> = activeData.questions.map((item) => {
       const selected = answers[item.id]
       return item.correct_option
-        ? { question_id: item.id, is_correct: selected === item.correct_option, correct_option: item.correct_option, explanation: item.explanation, evidence: item.evidence }
+        ? { question_id: item.id, is_correct: selected === item.correct_option, selected_option: selected, correct_option: item.correct_option, explanation: item.explanation, evidence: item.evidence }
         : null
     })
 
@@ -67,7 +67,11 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
             results: localResults.filter((item): item is ReadingReviewResult => Boolean(item)),
           }
         : await submitMutation.mutateAsync({ exam_id: activeData.exam_id, answers: payload })
-      setReview(Object.fromEntries(submitted.results.map((item) => [item.question_id, item])))
+      const reviewWithSelections = submitted.results.map((item) => ({
+        ...item,
+        selected_option: item.selected_option ?? answers[item.question_id],
+      }))
+      setReview(Object.fromEntries(reviewWithSelections.map((item) => [item.question_id, item])))
       setResult(submitted)
     } catch {
       setSubmitError('Không thể nộp bài. Vui lòng thử lại.')
@@ -110,6 +114,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
             key={question.id}
             question={question}
             hideCheck
+            selectedOption={answers[question.id]}
             onSelect={(selected) => setAnswers((current) => ({ ...current, [question.id]: selected }))}
             answerResult={review[question.id] ?? null}
           />
