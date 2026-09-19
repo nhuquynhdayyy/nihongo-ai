@@ -176,7 +176,7 @@ function MiniQuizPanel({ quiz }: { quiz: MiniQuiz }) {
   return (
     <section>
       <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Mini quiz</h4>
-      <div className="mt-2 rounded-md border border-slate-200 bg-white p-4">
+      <div className="mt-2 border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
         <p className="text-base font-medium leading-[2.2rem] text-slate-900">
           <FuriganaText text={quiz.question_text} />
         </p>
@@ -185,12 +185,12 @@ function MiniQuizPanel({ quiz }: { quiz: MiniQuiz }) {
             const isSelected = selectedOption === option.key
             const isCorrect = option.key === quiz.correct_option
             const stateClass = !selectedOption
-              ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-400 hover:bg-emerald-50'
+              ? 'border-2 border-bauhaus-foreground bg-white text-bauhaus-foreground hover:bg-bauhaus-yellow'
               : isCorrect
-                ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                ? 'border-2 border-bauhaus-blue bg-bauhaus-yellow text-bauhaus-foreground'
                 : isSelected
-                  ? 'border-rose-500 bg-rose-50 text-rose-800'
-                  : 'border-slate-200 bg-slate-50 text-slate-500'
+                  ? 'border-2 border-bauhaus-red bg-red-100 text-bauhaus-red'
+                  : 'border-2 border-bauhaus-foreground bg-bauhaus-muted text-slate-500'
 
             return (
               <button
@@ -207,7 +207,7 @@ function MiniQuizPanel({ quiz }: { quiz: MiniQuiz }) {
           })}
         </div>
         {selectedOption && (
-          <div className="mt-3 rounded-md bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-700">
+                <div className="mt-3 border-l-8 border-bauhaus-blue bg-bauhaus-yellow px-3 py-2 text-sm leading-6 text-bauhaus-foreground">
             <p className="font-medium">
               {selectedOption === quiz.correct_option ? 'Chính xác' : `Đáp án đúng: ${quiz.correct_option}`}
             </p>
@@ -244,7 +244,7 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
 
   if (!vocab) {
     return (
-      <section className="rounded-md border border-dashed border-slate-300 bg-white p-6 text-center text-slate-500">
+      <section className="border-2 border-dashed border-bauhaus-foreground bg-white p-8 text-center text-bauhaus-foreground shadow-hard">
         Chọn một từ từ gợi ý để xem chi tiết.
       </section>
     )
@@ -266,13 +266,13 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
   }
 
   return (
-    <section className="rounded-md border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="border-2 border-bauhaus-foreground bg-white p-5 shadow-hard sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-3xl font-bold text-slate-950">{vocab.word}</h2>
-          {vocab.furigana && <p className="mt-1 text-base text-slate-600">{vocab.furigana}</p>}
+          <h2 className="text-4xl font-bold text-bauhaus-foreground">{vocab.word}</h2>
+          {vocab.furigana && <p className="mt-1 text-base text-bauhaus-foreground">{vocab.furigana}</p>}
           {partOfSpeech && (
-            <span className="mt-2 inline-flex rounded bg-emerald-50 px-2.5 py-1 text-sm font-medium text-emerald-700">
+            <span className="mt-2 inline-flex border-2 border-bauhaus-foreground bg-bauhaus-red px-2.5 py-1 text-sm font-bold text-white">
               {partOfSpeech}
             </span>
           )}
@@ -282,14 +282,14 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
             type="button"
             aria-label="Phát âm tiếng Nhật"
             title="Phát âm"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-slate-300 bg-white text-lg text-slate-700 transition hover:border-emerald-500 hover:bg-emerald-50"
+            className="bauhaus-focus flex h-10 w-10 items-center justify-center rounded-none border-2 border-bauhaus-foreground bg-bauhaus-yellow text-lg text-bauhaus-foreground shadow-hard transition hover:bg-yellow-300"
             onClick={speak}
           >
             &#128266;
           </button>
           <button
             type="button"
-            className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            className="bauhaus-focus rounded-none border-2 border-bauhaus-foreground bg-bauhaus-blue px-4 py-2 text-sm font-bold text-white shadow-hard transition hover:bg-blue-800"
             onClick={() => console.log('Thêm vào Sổ tay', vocab)}
           >
             Thêm vào Sổ tay
@@ -297,7 +297,7 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
         </div>
       </div>
 
-      <div className="mt-6 border-b border-slate-200">
+      <div className="mt-6 border-b-2 border-bauhaus-foreground">
         <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label="Chi tiet tu vung">
           {tabs.map((tab) => (
             <button
@@ -307,8 +307,8 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
               aria-selected={activeTab === tab.id}
               className={`whitespace-nowrap rounded-t-md px-4 py-2 text-sm font-medium transition ${
                 activeTab === tab.id
-                  ? 'border border-b-white border-slate-200 bg-white text-emerald-700'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'border-2 border-b-bauhaus-foreground bg-bauhaus-yellow text-bauhaus-foreground'
+                  : 'text-bauhaus-foreground hover:bg-bauhaus-muted hover:text-bauhaus-foreground'
               }`}
               onClick={() => setActiveTab(tab.id)}
             >
@@ -323,7 +323,7 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
           <div className="space-y-4">
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Nghĩa</h3>
-              <p className="mt-2 text-base leading-7 text-slate-900">{meaning}</p>
+                <p className="mt-2 text-base leading-7 text-bauhaus-foreground">{meaning}</p>
             </div>
             {partOfSpeech && (
               <div>

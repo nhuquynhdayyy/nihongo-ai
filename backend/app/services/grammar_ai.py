@@ -13,7 +13,14 @@ from app.models.database import Grammar
 from app.schemas.question import QuestionOptionOut, QuestionOut
 
 
-PARTICLES = ["は", "が", "を", "に", "で", "へ", "と", "も", "の", "から", "まで"]
+MAX_RETRIES = 3
+QUESTION_MODES = ("particle", "verb_form")
+
+VALID_PARTICLES = {
+    "は", "が", "を", "に", "で", "へ", "と",
+    "も", "の", "から", "まで", "より", "や",
+}
+PARTICLES = ["は", "が", "を", "に", "で", "へ", "と", "も", "の", "から", "まで", "より", "や"]
 
 _ANSWER_STORE: dict[uuid.UUID, tuple[str, str]] = {}
 _ANSWER_STORE_LOCK = Lock()
@@ -61,24 +68,12 @@ def _clean_text(text: str) -> str:
 
 
 def _ensure_vietnamese_explanation(explanation: str, pattern: str, meaning_vi: str, target: str) -> str:
-    """
-    Neo giải thích vào `meaning_vi` (đã được con người xác minh trong DB)
-    thay vì tin 100% vào explanation tự do của model — vì đã phát hiện
-    model có thể chọn ĐÚNG pattern nhưng diễn giải SAI Ý NGHĨA của chính
-    pattern đó (ví dụ: mô tả てもいいです như thể nó là ながら).
-
-    Chiến lược: LUÔN bắt đầu bằng câu neo nghĩa chuẩn từ meaning_vi (đảm
-    bảo đúng), sau đó nối thêm phần giải thích ngữ cảnh cụ thể của model
-    NẾU nó không có Chinese/quá ngắn/chứa mẫu câu đáng ngờ (giữ được phần
-    "tại sao đúng trong câu này" mà model có thể giải thích tốt, dù phần
-    "pattern nghĩa là gì" luôn lấy từ nguồn đã kiểm chứng).
-    """
     anchor = f"Cấu trúc '{pattern}' nghĩa là: {meaning_vi.rstrip('.')}."
 
     has_chinese = re.search(r"[\u4e00-\u9fff]", explanation) and not any(
         k in explanation for k in ["là", "của", "được", "dùng", "trong", "chính xác", "câu", "nghĩa", "kết hợp"]
     )
-    has_stray_english = re.search(r"\b[A-Z]{4,}\b", explanation)  # bắt lỗi kiểu "THINKING" chen vào câu tiếng Việt
+    has_stray_english = re.search(r"\b[A-Z]{4,}\b", explanation)
     is_invalid = (
         len(explanation.strip()) < 8
         or any(x in explanation.lower() for x in ["te wa", "phải dùng", "dùng '"])
@@ -89,10 +84,98 @@ def _ensure_vietnamese_explanation(explanation: str, pattern: str, meaning_vi: s
     if is_invalid:
         return f"{anchor} Trong câu này, '{target}' là dạng chia đúng theo cấu trúc trên."
 
-    # Explanation của model coi như hợp lệ về mặt hình thức -> giữ lại làm
-    # phần bổ sung NGỮ CẢNH CỤ THỂ, nhưng câu ĐẦU vẫn luôn là anchor chuẩn
-    # để đảm bảo học viên không học nhầm nghĩa gốc của pattern.
     return f"{anchor} {explanation.strip()}"
+
+
+def _pattern_core_suffix(pattern: str, min_len: int = 3) -> str:
+    cleaned = pattern.strip()
+    return cleaned[-min_len:] if len(cleaned) >= min_len else cleaned
+
+
+def _is_pattern_grounded(pattern: str, target_answer: str, complete_sentence: str) -> bool:
+    suffix = _pattern_core_suffix(pattern)
+    return suffix in target_answer or suffix in complete_sentence
+
+
+def _target_embedded_in_sentence(target_answer: str, complete_sentence: str) -> bool:
+    target = _clean_text(target_answer)
+    return bool(target) and target in complete_sentence
+
+
+def _validate_question_mode(raw: GrammarQuestionRaw, question_mode: str | None) -> None:
+    if not question_mode:
+        return
+    if "particle" in question_mode.lower():
+        options = {_clean_text(raw.option_a), _clean_text(raw.option_b), _clean_text(raw.option_c), _clean_text(raw.option_d)}
+        if not options.issubset(VALID_PARTICLES):
+            raise ValidationError("Particle mode requires Japanese particle options")
+    elif "verb_form" in question_mode.lower():
+        options = {_clean_text(raw.option_a), _clean_text(raw.option_b), _clean_text(raw.option_c), _clean_text(raw.option_d)}
+        if options.issubset(VALID_PARTICLES):
+            raise ValidationError("Verb-form mode requires verb-form options, not pure particles")
+
+
+def _build_prompt(level: str, grammar: Grammar, question_mode: str, retry_hint: str = "") -> str:
+    is_particle = "particle" in question_mode.lower()
+
+    if is_particle:
+        return f"""Bạn là giáo viên biên soạn đề thi JLPT {level} phần TRỢ TỪ (Particle).
+Mẫu ngữ pháp: {grammar.pattern} ({grammar.meaning_vi})
+
+Ví dụ mẫu JSON chuẩn:
+{{
+  "complete_sentence": "私は毎朝パンを食べて、牛乳を飲みます。",
+  "target_answer": "を",
+  "option_a": "を",
+  "option_b": "に",
+  "option_c": "で",
+  "option_d": "が",
+  "correct_option": "A",
+  "explanation": "Trợ từ 'を' chỉ đối tượng trực tiếp của hành động ăn (パンを食べる)."
+}}
+
+YÊU CẦU:
+1. Tạo 1 câu hỏi kiểm tra trợ từ hoàn toàn mới cho mẫu "{grammar.pattern}".
+2. Cả 4 options PHẢI là trợ từ trong tập: は, が, を, に, で, へ, と, も, の, から, まで, より, や.
+3. "correct_option" PHẢI là chữ cái đơn: "A", "B", "C", hoặc "D".
+4. Output chuẩn JSON theo schema.
+{retry_hint}"""
+    else:
+        reference_example = (grammar.usage_notes or "").strip()
+        reference_block = (
+            f'Đây là 1 câu ví dụ THẬT, đã được kiểm chứng, sử dụng ĐÚNG cấu trúc "{grammar.pattern}":\n'
+            f"{reference_example}\n\n"
+            f"PHẢI dựa theo CÁCH CHIA ĐỘNG TỪ trong câu ví dụ trên để tạo câu MỚI (khác ngữ "
+            f"cảnh, khác động từ nếu muốn, nhưng PHẢI giữ đúng cấu trúc ngữ pháp \"{grammar.pattern}\" "
+            f"y hệt cách nó xuất hiện trong câu ví dụ). KHÔNG được đổi sang cấu trúc ngữ pháp khác."
+            if reference_example
+            else f'CẢNH BÁO: không có câu ví dụ tham chiếu cho pattern "{grammar.pattern}" — '
+                 f"phải tự đảm bảo câu tạo ra dùng ĐÚNG cấu trúc này, không được lạc sang cấu trúc khác."
+        )
+        return f"""Bạn là chuyên gia biên soạn đề thi JLPT {level} phần CHIA THỂ ĐỘNG TỪ (Conjugation).
+Cấu trúc cần kiểm tra: "{grammar.pattern}" ({grammar.meaning_vi})
+
+{reference_block}
+
+Ví dụ mẫu JSON chuẩn (chỉ để tham khảo ĐỊNH DẠNG output, KHÔNG phải nội dung cần theo):
+{{
+  "complete_sentence": "音楽を聞きながら部屋を掃除しました。",
+  "target_answer": "聞きながら",
+  "option_a": "聞きながら",
+  "option_b": "聞いている",
+  "option_c": "聞いた",
+  "option_d": "聞けば",
+  "correct_option": "A",
+  "explanation": "Cấu trúc 'ながら' đi với động từ thể Masu bỏ masu (聞きながら) để diễn tả hai hành động diễn ra song song."
+}}
+
+QUY TẮC BẮT BUỘC:
+1. "target_answer": Chỉ lấy ĐÚNG cụm động từ chia (Ví dụ: "聞きながら", "読まなくても", "食べないで"),
+   và PHẢI thực sự chứa cấu trúc "{grammar.pattern}" (hoặc dạng chia tương ứng của nó), giống câu ví dụ tham chiếu ở trên.
+2. "option_a", "option_b", "option_c", "option_d": 4 dạng chia thể NGẮN GỌN của CÙNG động từ đó. TUYỆT ĐỐI KHÔNG chứa cả câu hay các từ của vế khác vào options!
+3. "correct_option": PHẢI TRỎ CHÍNH XÁC vào phương án khớp với "target_answer" (chỉ ghi 1 chữ cái: "A", "B", "C" hoặc "D").
+4. "explanation": Đúng 1 câu tiếng Việt ngắn gọn giải thích mẫu "{grammar.pattern}", PHẢI khớp với chính cấu trúc thật sự xuất hiện trong "complete_sentence" (không được nhắc tên pattern khác với câu đã tạo). CẤM TIẾNG TRUNG.
+{retry_hint}"""
 
 
 def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str, grammar_pattern: str, meaning_vi: str) -> QuestionOut:
@@ -101,6 +184,8 @@ def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str, grammar_patter
     raw.option_c = _clean_text(raw.option_c)
     raw.option_d = _clean_text(raw.option_d)
     target = _clean_text(raw.target_answer)
+
+    _validate_question_mode(raw, question_mode)
 
     options_map = {
         "A": raw.option_a,
@@ -123,7 +208,7 @@ def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str, grammar_patter
             if k == normalized_correct:
                 continue
             val = options_map[k]
-            if val in seen or not val or val not in PARTICLES:
+            if val in seen or not val or val not in VALID_PARTICLES:
                 val = pool.pop() if pool else "に"
             options_map[k] = val
             seen.add(val)
@@ -152,7 +237,7 @@ def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str, grammar_patter
     sentence = raw.complete_sentence
     if target in sentence:
         question_text = sentence.replace(target, "（ ）", 1)
-    elif "（）" in sentence or "（ ）" in sentence or "（ ）" in sentence:
+    elif "（）" in sentence or "（ ）" in sentence:
         question_text = re.sub(r"（\s*）", "（ ）", sentence)
     else:
         question_text = f"{sentence} （ ）"
@@ -189,113 +274,32 @@ def check_grammar_answer(question_id: uuid.UUID, selected_option: str) -> tuple[
     return selected_option == correct_option, correct_option, explanation
 
 
-def _pattern_core_suffix(pattern: str, min_len: int = 3) -> str:
-    """
-    Lấy phần "đuôi ổn định" của pattern để so khớp — vì phần ĐẦU 1 số
-    pattern (đặc biệt volitional おう/よう) biến đổi theo động từ, nhưng
-    phần ĐUÔI hầu hết pattern trong bảng grammars.py là cố định
-    (と思います, ことがあります, たほうがいいです, てもいいです...).
-    Không hoàn hảo 100% cho mọi pattern, nhưng đủ tốt làm lớp validate
-    thứ 2 để bắt các trường hợp model lạc hẳn sang cấu trúc khác.
-    """
-    cleaned = pattern.strip()
-    return cleaned[-min_len:] if len(cleaned) >= min_len else cleaned
-
-
-def _is_pattern_grounded(pattern: str, target_answer: str, complete_sentence: str) -> bool:
-    """Kiểm tra target_answer/complete_sentence có dấu vết thật của pattern
-    yêu cầu hay không — chặn trường hợp model tạo câu lạc sang cấu trúc
-    ngữ pháp khác trong khi vẫn ghi tên pattern cũ vào explanation."""
-    suffix = _pattern_core_suffix(pattern)
-    return suffix in target_answer or suffix in complete_sentence
-
-
-def _target_embedded_in_sentence(target_answer: str, complete_sentence: str) -> bool:
-    """
-    Kiểm tra self-consistency NỘI BỘ của chính output model: target_answer
-    (đáp án đúng) phải THỰC SỰ xuất hiện nguyên văn trong complete_sentence.
-
-    Bắt đúng lỗi đã gặp: model trả complete_sentence dùng động từ A (ví dụ
-    落ち着く) nhưng target_answer/options lại thuộc động từ B hoàn toàn
-    khác (聞こえる) — 2 field tự mâu thuẫn nhau. Nếu không có check này,
-    code sẽ rơi vào nhánh fallback "ghép （ ）thừa vào cuối câu" thay vì
-    thay thế đúng chỗ, tạo ra câu hỏi vô nghĩa cho học viên.
-    """
-    target = _clean_text(target_answer)
-    return bool(target) and target in complete_sentence
-
-
-def _build_prompt(level: str, grammar: Grammar, question_mode: str, retry_hint: str = "") -> str:
-    is_particle = "particle" in question_mode.lower()
-
-    if is_particle:
-        return f"""Bạn là giáo viên biên soạn đề thi JLPT {level} phần TRỢ TỪ (Particle).
-Mẫu ngữ pháp: {grammar.pattern} ({grammar.meaning_vi})
-
-Ví dụ mẫu JSON chuẩn:
-{{
-  "complete_sentence": "私は毎朝パンを食べて、牛乳を飲みます。",
-  "target_answer": "を",
-  "option_a": "を",
-  "option_b": "に",
-  "option_c": "で",
-  "option_d": "が",
-  "correct_option": "A",
-  "explanation": "Trợ từ 'を' chỉ đối tượng trực tiếp của hành động ăn (パンを食べる)."
-}}
-
-YÊU CẦU:
-1. Tạo 1 câu hỏi kiểm tra trợ từ hoàn toàn mới cho mẫu "{grammar.pattern}".
-2. Output chuẩn JSON theo schema."""
-    else:
-        reference_example = (grammar.usage_notes or "").strip()
-        reference_block = (
-            f'Đây là 1 câu ví dụ THẬT, đã được kiểm chứng, sử dụng ĐÚNG cấu trúc "{grammar.pattern}":\n'
-            f"{reference_example}\n\n"
-            f"PHẢI dựa theo CÁCH CHIA ĐỘNG TỪ trong câu ví dụ trên để tạo câu MỚI (khác ngữ "
-            f"cảnh, khác động từ nếu muốn, nhưng PHẢI giữ đúng cấu trúc ngữ pháp \"{grammar.pattern}\" "
-            f"y hệt cách nó xuất hiện trong câu ví dụ). KHÔNG được đổi sang cấu trúc ngữ pháp khác."
-            if reference_example
-            else f'CẢNH BÁO: không có câu ví dụ tham chiếu cho pattern "{grammar.pattern}" — '
-                 f"phải tự đảm bảo câu tạo ra dùng ĐÚNG cấu trúc này, không được lạc sang cấu trúc khác."
-        )
-        return f"""Bạn là chuyên gia biên soạn đề thi JLPT {level} phần CHIA THỂ ĐỘNG TỪ (Conjugation).
-Cấu trúc cần kiểm tra: "{grammar.pattern}" ({grammar.meaning_vi})
-
-{reference_block}
-
-Ví dụ mẫu JSON chuẩn (chỉ để tham khảo ĐỊNH DẠNG output, KHÔNG phải nội dung cần theo):
-{{
-  "complete_sentence": "音楽を聞きながら部屋を掃除しました。",
-  "target_answer": "聞きながら",
-  "option_a": "聞きながら",
-  "option_b": "聞いている",
-  "option_c": "聞いた",
-  "option_d": "聞けば",
-  "correct_option": "A",
-  "explanation": "Cấu trúc 'ながら' đi với động từ thể Masu bỏ masu (聞きながら) để diễn tả hai hành động diễn ra song song."
-}}
-
-QUY TẮC BẮT BUỘC:
-1. "target_answer": Chỉ lấy ĐÚNG cụm động từ chia (Ví dụ: "聞きながら", "読まなくても", "食べないで"),
-   và PHẢI thực sự chứa cấu trúc "{grammar.pattern}" (hoặc dạng chia tương ứng của nó), giống câu ví dụ tham chiếu ở trên.
-2. "option_a", "option_b", "option_c", "option_d": 4 dạng chia thể NGẮN GỌN của CÙNG động từ đó. TUYỆT ĐỐI KHÔNG chứa cả câu hay các từ của vế khác vào options!
-3. "correct_option": PHẢI TRỎ CHÍNH XÁC vào phương án khớp với "target_answer".
-4. "explanation": Đúng 1 câu tiếng Việt ngắn gọn giải thích mẫu "{grammar.pattern}", PHẢI khớp với chính cấu trúc thật sự xuất hiện trong "complete_sentence" (không được nhắc tên pattern khác với câu đã tạo). CẤM TIẾNG TRUNG.
-{retry_hint}"""
-
-
 async def generate_grammar_questions_batch(
-    level: str, count: int, question_mode: str | None = None
+    level: str,
+    count: int = 1,
+    question_mode: str | None = None,
+    grammar_pattern: str | None = None,
+    excluded_patterns: set[str] | None = None,
 ) -> list[QuestionOut]:
     db = SessionLocal()
     try:
-        grammars = db.query(Grammar).filter(Grammar.jlpt_level == level).all()
+        query = db.query(Grammar).filter(Grammar.jlpt_level == level)
+        if grammar_pattern:
+            query = query.filter(Grammar.pattern == grammar_pattern)
+        grammars = query.all()
     finally:
         db.close()
 
+    if excluded_patterns and not grammar_pattern:
+        filtered = [g for g in grammars if g.pattern not in excluded_patterns]
+        if filtered:
+            grammars = filtered
+
     if not grammars:
-        raise ValueError(f"No grammar samples found for level {level}")
+        detail = f"No grammar sample found for level {level}"
+        if grammar_pattern:
+            detail += f" and pattern {grammar_pattern}"
+        raise ValueError(detail)
 
     target_mode = question_mode or "particle"
     actual_count = min(count, 2)
@@ -306,7 +310,7 @@ async def generate_grammar_questions_batch(
     for g in selected_samples:
         prompt = _build_prompt(level, g, target_mode)
         raw_obj = None
-        for attempt in (1, 2):  # thử tối đa 2 lần: lần đầu + 1 retry có hint sửa lỗi
+        for attempt in (1, 2):
             try:
                 raw_dict = await ai_client.chat_json(
                     messages=[{"role": "user", "content": prompt}],
@@ -315,7 +319,7 @@ async def generate_grammar_questions_batch(
                 )
                 candidate = GrammarQuestionRaw.model_validate(raw_dict)
             except Exception:
-                continue  # lỗi JSON/schema -> bỏ, thử lại vòng for (nếu còn attempt) hoặc bỏ qua sample này
+                continue
 
             pattern_ok = "particle" in target_mode.lower() or _is_pattern_grounded(
                 g.pattern, candidate.target_answer, candidate.complete_sentence
@@ -326,7 +330,6 @@ async def generate_grammar_questions_batch(
                 raw_obj = candidate
                 break
 
-            # Có lỗi -> retry 1 lần với hint CỤ THỂ theo đúng loại lỗi phát hiện được
             if attempt == 1:
                 problems = []
                 if not pattern_ok:
@@ -340,7 +343,7 @@ async def generate_grammar_questions_batch(
                 prompt = _build_prompt(level, g, target_mode, retry_hint=retry_hint)
 
         if raw_obj is None:
-            continue  # cả 2 lần đều không đạt -> bỏ qua sample này, không nhét câu sai vào đề
+            continue
 
         try:
             questions.append(_raw_to_question(raw_obj, target_mode, g.pattern, g.meaning_vi))
@@ -378,5 +381,11 @@ async def generate_grammar_question(
     excluded_patterns: set[str] | None = None,
     question_mode: str | None = None,
 ) -> QuestionOut:
-    questions = await generate_grammar_questions_batch(level, count=1, question_mode=question_mode)
+    questions = await generate_grammar_questions_batch(
+        level=level,
+        count=1,
+        question_mode=question_mode,
+        grammar_pattern=grammar_pattern,
+        excluded_patterns=excluded_patterns,
+    )
     return questions[0]
