@@ -14,7 +14,7 @@ def test_seed_first_run_creates_at_least_30_grammar_rows():
 
     db = SessionLocal()
     try:
-        assert _grammar_count(db) >= 30
+        assert _grammar_count(db) >= 300
     finally:
         db.close()
 
@@ -45,6 +45,14 @@ def test_seed_has_records_for_n5_n4_n3():
     try:
         levels = {row[0] for row in db.query(Grammar.jlpt_level).distinct().all()}
         assert {"N5", "N4", "N3"}.issubset(levels)
+        counts = dict(
+            db.query(Grammar.jlpt_level, func.count(Grammar.id))
+            .group_by(Grammar.jlpt_level)
+            .all()
+        )
+        assert counts["N5"] >= 70
+        assert counts["N4"] >= 100
+        assert counts["N3"] >= 140
     finally:
         db.close()
 

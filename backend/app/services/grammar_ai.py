@@ -14,6 +14,10 @@ from app.schemas.question import QuestionOptionOut, QuestionOut
 
 MAX_RETRIES = 3
 QUESTION_MODES = ("particle", "verb_form")
+VALID_PARTICLES = {
+    "\u306f", "\u304c", "\u3092", "\u306b", "\u3067", "\u3078", "\u3068",
+    "\u3082", "\u306e", "\u304b\u3089", "\u307e\u3067", "\u3088\u308a", "\u3084",
+}
 PARTICLES = {"は", "が", "を", "に", "で", "へ", "と", "も", "の", "から", "まで", "より", "や"}
 
 # Grammar questions are generated in memory for the current practice session.
@@ -53,6 +57,9 @@ Use this grammar point as the main context:
 
 Task type: {mode_label}.
 
+For particle mode, every option must be exactly one of these particles:
+\u306f, \u304c, \u3092, \u306b, \u3067, \u3078, \u3068, \u3082, \u306e, \u304b\u3089, \u307e\u3067, \u3088\u308a, \u3084.
+
 Return exactly one GRAMMAR_CHOICE question with four options A, B, C, D.
 "correct_option" MUST be strictly one single uppercase letter: "A", "B", "C", or "D" (DO NOT return "option_a").
 Only one option may be correct.
@@ -90,7 +97,7 @@ def _get_grammar(
 def _validate_question_mode(raw: GrammarQuestionRaw, question_mode: str | None) -> None:
     if question_mode == "particle":
         options = {raw.option_a.strip(), raw.option_b.strip(), raw.option_c.strip(), raw.option_d.strip()}
-        if not options.issubset(PARTICLES):
+        if not options.issubset(VALID_PARTICLES):
             raise ValidationError("Particle mode requires four Japanese particle options")
     elif question_mode == "verb_form":
         options = {raw.option_a.strip(), raw.option_b.strip(), raw.option_c.strip(), raw.option_d.strip()}
