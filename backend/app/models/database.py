@@ -17,6 +17,9 @@ class User(Base):
     target_level = Column(String(10), default="N3")
     created_at = Column(DateTime, default=datetime.utcnow)
 
+    full_name = Column(String(255), nullable=True)
+    role = Column(String(50), default="user", nullable=False)  # "user" hoặc "admin"
+    
     attempts = relationship("UserAttempt", back_populates="user", cascade="all, delete-orphan")
     weaknesses = relationship("UserWeaknessTracking", back_populates="user", cascade="all, delete-orphan")
 

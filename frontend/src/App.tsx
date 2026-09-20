@@ -5,39 +5,64 @@ import ReadingExamScreen from './screens/ReadingExamScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
 import VocabLookupScreen from './screens/VocabLookupScreen'
 import AdminPage from './screens/AdminPage'
+import AuthModal, { UserProfile } from './components/AuthModal'
 
-const tabs = [
+const baseTabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
   { id: 'practice', path: '/practice', label: 'Luyện tập' },
   { id: 'reading', path: '/reading', label: 'Đọc hiểu' },
   { id: 'translation', path: '/translation', label: 'Dịch câu' },
-  { id: 'admin', path: '/admin', label: 'Quản trị (Admin)' },
 ] as const
 
-type TabId = (typeof tabs)[number]['id']
+type TabId = (typeof baseTabs)[number]['id'] | 'admin'
 
 const getTabFromPath = (): TabId => {
-  const tab = tabs.find((item) => item.path === window.location.pathname)
+  if (window.location.pathname === '/admin') return 'admin'
+  const tab = baseTabs.find((item) => item.path === window.location.pathname)
   return tab?.id ?? 'practice'
 }
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabId>(getTabFromPath)
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
+    const saved = localStorage.getItem('user_profile')
+    return saved ? JSON.parse(saved) : null
+  })
+  const [isAuthOpen, setIsAuthOpen] = useState(false)
+
+  // Danh sách tabs linh hoạt dựa trên quyền Admin
+  const availableTabs = [
+    ...baseTabs,
+    ...(currentUser?.role === 'admin'
+      ? [{ id: 'admin' as const, path: '/admin', label: 'Quản trị (Admin)' }]
+      : []),
+  ]
 
   useEffect(() => {
-    if (!tabs.some((tab) => tab.id === activeTab && tab.path === window.location.pathname)) {
-      window.history.replaceState({}, '', tabs.find((tab) => tab.id === activeTab)?.path ?? '/practice')
+    const currentTabObj = availableTabs.find((tab) => tab.id === activeTab)
+    if (!currentTabObj || currentTabObj.path !== window.location.pathname) {
+      window.history.replaceState({}, '', currentTabObj?.path ?? '/practice')
     }
 
     const handlePopState = () => setActiveTab(getTabFromPath())
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
-  }, [activeTab])
+  }, [activeTab, availableTabs])
 
-  const navigateTo = (tab: (typeof tabs)[number]) => {
+  const navigateTo = (tab: { id: TabId; path: string }) => {
     if (tab.id === activeTab) return
     window.history.pushState({}, '', tab.path)
     setActiveTab(tab.id)
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem('access_token')
+    localStorage.removeItem('user_profile')
+    setCurrentUser(null)
+    if (activeTab === 'admin') {
+      window.history.pushState({}, '', '/practice')
+      setActiveTab('practice')
+    }
   }
 
   return (
@@ -48,22 +73,54 @@ function App() {
             <h1 className="text-2xl font-semibold">NihonGo AI</h1>
             <p className="text-sm text-bauhaus-foreground">Luyện JLPT với câu hỏi sinh bởi AI</p>
           </div>
-          <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="Màn hình">
-            {tabs.map((tab) => (
+
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Thanh điều hướng Tab - Chuẩn cỡ to ban đầu */}
+            <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="Màn hình">
+              {availableTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`bauhaus-focus px-3 py-2 text-sm font-bold transition duration-200 ease-out ${
+                    activeTab === tab.id
+                      ? 'bg-bauhaus-blue text-white shadow-hard'
+                      : 'text-bauhaus-foreground hover:bg-white'
+                  }`}
+                  onClick={() => navigateTo(tab)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+            {/* Khu vực Đăng nhập / Tài khoản cá nhân */}
+            {currentUser ? (
+              <div className="flex items-center gap-3 border-2 border-bauhaus-foreground bg-white px-4 py-2 shadow-hard">
+                <div className="text-left leading-snug">
+                  <p className="text-sm font-bold text-bauhaus-foreground">
+                    {currentUser.full_name || currentUser.email}
+                  </p>
+                  <span className="inline-block border border-bauhaus-foreground bg-bauhaus-yellow px-1.5 py-0.5 text-[11px] font-extrabold uppercase leading-none">
+                    {currentUser.role}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="border-2 border-bauhaus-foreground bg-gray-100 px-3 py-1.5 text-xs font-bold shadow-hard transition duration-150 hover:bg-bauhaus-red hover:text-white active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+                >
+                  Đăng xuất
+                </button>
+              </div>
+            ) : (
               <button
-                key={tab.id}
                 type="button"
-                className={`bauhaus-focus px-3 py-2 text-sm font-bold transition duration-200 ease-out ${
-                  activeTab === tab.id
-                    ? 'bg-bauhaus-blue text-white shadow-hard'
-                    : 'text-bauhaus-foreground hover:bg-white'
-                }`}
-                onClick={() => navigateTo(tab)}
+                onClick={() => setIsAuthOpen(true)}
+                className="bauhaus-focus border-2 border-bauhaus-foreground bg-bauhaus-yellow px-5 py-2.5 text-sm font-bold text-black shadow-hard transition duration-200 hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
-                {tab.label}
+                Đăng Nhập
               </button>
-            ))}
-          </nav>
+            )}
+          </div>
         </div>
       </header>
 
@@ -72,8 +129,14 @@ function App() {
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <ReadingExamScreen />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
-        {activeTab === 'admin' && <AdminPage />}
+        {activeTab === 'admin' && currentUser?.role === 'admin' && <AdminPage />}
       </main>
+
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        onAuthSuccess={(user) => setCurrentUser(user)}
+      />
     </div>
   )
 }
