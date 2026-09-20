@@ -1,0 +1,4869 @@
+[
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "いま <u>店</u>の まえにいます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "いえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "えき",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "みせ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "へや",
+                "is_correct": false
+            }
+        ],
+        "explanation": "店 đọc là「みせ」(cửa hàng). いえ=家, えき=駅, へや=部屋."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "たなかさんは いま <u>外国</u>に います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "がいしゃ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かいしゃ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かいこく",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "がいこく",
+                "is_correct": true
+            }
+        ],
+        "explanation": "外国 đọc là「がいこく」(nước ngoài). 外 = がい, 国 = こく. かいしゃ = 会社."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "さとうさんは <u>話</u>が じょうずです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "うた",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "はなし",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "え",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "じ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "話 đọc là「はなし」(chuyện, cách nói chuyện). うた=歌, え=絵, じ=字."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "はやしさんも <u>読んで</u> ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "あそんで",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ならんで",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "よんで",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "えらんで",
+                "is_correct": false
+            }
+        ],
+        "explanation": "読む (đọc) chia thể て → 読んで = よんで."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あたらしい こうえんは まちの <u>北がわ</u>に あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ひがしがわ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "みなみがわ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "にしがわ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "きたがわ",
+                "is_correct": true
+            }
+        ],
+        "explanation": "北 = きた → 北がわ = きたがわ (phía bắc). 東=ひがし, 南=みなみ, 西=にし."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "わたしは <u>九月</u>に けっこんします。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "くがつ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "きゅうがつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "くげつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "きゅうげつ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "九月 = くがつ (tháng 9): tên tháng đọc 九 là く, 月 là がつ."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きのう <u>来なかった</u> ひとは だれですか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きなかった",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "こなかった",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "いなかった",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ねなかった",
+                "is_correct": false
+            }
+        ],
+        "explanation": "来る thể phủ định là 来ない = こない → 来なかった = こなかった (đã không đến)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>てんき</u>が わるいですから、うちに いましょう。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "天汽",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "矢気",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "天気",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "矢汽",
+                "is_correct": false
+            }
+        ],
+        "explanation": "てんき (thời tiết) viết là 天気. 天 (thiên) + 気 (khí)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あちらの <u>そら</u>を みてください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "犬",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "花",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "山",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "空",
+                "is_correct": true
+            }
+        ],
+        "explanation": "そら = 空 (bầu trời). 犬=いぬ, 花=はな, 山=やま."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "さとうさんも <u>たって</u>ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "立って",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "食って",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "位って",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "喰って",
+                "is_correct": false
+            }
+        ],
+        "explanation": "たつ (đứng) = 立つ → 立って. 食って/喰って đọc là くって."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>がくせい</u>は なんにん いますか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "先生",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "学生",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "学主",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "先主",
+                "is_correct": false
+            }
+        ],
+        "explanation": "がくせい = 学生 (học sinh, sinh viên). 先生 đọc là せんせい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "かいだんを <u>おりて</u> ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "上りて",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "止りて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "不りて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "下りて",
+                "is_correct": true
+            }
+        ],
+        "explanation": "おりる (đi xuống) = 下りる → 下りて. 上りる không tồn tại."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "えいがの（　）を 2まい かいました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ケーキ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "チケット",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "ギター",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "タクシー",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Mua 2 tấm (まい) cho phim → チケット (vé). ケーキ, ギター, タクシー không đi với 映画の."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "びょういんは うちから（　）ですから、バスで いきます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ながい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "おおい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "おそい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "とおい",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Phải đi xe buýt nghĩa là bệnh viện ở xa → とおい (xa). ながい=dài, おおい=nhiều, おそい=chậm/muộn."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうは いもうとの 12（　）の たんじょうびです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ねん",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "さい",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "だい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "えん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Tuổi dùng trợ số từ さい: 12さい (12 tuổi). ねん=năm, だい=cái (máy, xe), えん=yên."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "（　）を わすれましたから、おかねを もっていません。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "かぎ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "とけい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "さいふ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "かさ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Quên ví nên không có tiền trong người → さいふ (ví)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "りょこうの ときは くろい くつを（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "はきます",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "つけます",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かけます",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "かぶります",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Đi giày dép dùng はく (履く). つける=gắn/bật, かける=đeo kính/treo, かぶる=đội mũ."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうは じゅぎょうの あと、すぐ いえに（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "かえります",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "すみます",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "あるきます",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "でかけます",
+                "is_correct": false
+            }
+        ],
+        "explanation": "いえに かえる = về nhà. すむ=sống, あるく=đi bộ, でかける=ra ngoài."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>けさ、はやしさんに あいました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きのうの あさ、はやしさんに あいました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "きょうの ひる、はやしさんに あいました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "きょうの あさ、はやしさんに あいました。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "きのうの ひる、はやしさんに あいました。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "けさ = きょうの あさ (sáng nay)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>この かんじは かんたんです。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "この かんじは やさしいです。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "この かんじは むずかしいです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "この かんじは おもしろいです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "この かんじは つまらないです。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "かんたん (đơn giản) ≒ やさしい (dễ). むずかしい là trái nghĩa."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>たなかさんは リーさんに さくぶんを おしえました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "リーさんは たなかさんに さくぶんを わたしました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "たなかさんは リーさんに さくぶんを ならいました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "たなかさんは リーさんに さくぶんを わたしました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "リーさんは たなかさんに さくぶんを ならいました。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Tanaka dạy (おしえる) Lee = Lee học (ならう) từ Tanaka. Chủ ngữ của ならう phải là リー."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あの<u>女</u>のひとは だれですか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "おな",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "おんな",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "おんあ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "おなん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "女 đọc là「おんな」(phụ nữ)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "このかばんは<u>高い</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "たかい",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "だかい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "たがい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "だがい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "高い = たかい (cao, đắt). Không có âm đục."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ともだちに てがみを <u>書きます</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ききます",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かきます",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "いきます",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あきます",
+                "is_correct": false
+            }
+        ],
+        "explanation": "書く (viết) → 書きます = かきます."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "けさ <u>九時</u>に おきました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きゅうじ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "くうじ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "くじ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "くゆうじ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "九時 = くじ (9 giờ): giờ giấc đọc 九 là く."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "まどから へやに <u>入りました</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "いりました",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "はりました",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ありました",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "はいりました",
+                "is_correct": true
+            }
+        ],
+        "explanation": "入る = はいる → 入りました = はいりました (đã vào)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>毎日</u> としょかんで べんきょうして います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "まいにち",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "まいしゅう",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "まいじつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "めいにち",
+                "is_correct": false
+            }
+        ],
+        "explanation": "毎日 = まいにち (mỗi ngày). まいしゅう = 毎週."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "いえの <u>外</u>が うるさいです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "そと",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "がい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "うち",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ほか",
+                "is_correct": false
+            }
+        ],
+        "explanation": "外 = そと (bên ngoài). うち = 内/家; ほか = 他."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ごはんの<u>後</u>で さんぽします。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "つぎ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "うしろ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "まえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あと",
+                "is_correct": true
+            }
+        ],
+        "explanation": "後 (sau) = あと. うしろ (phía sau về vị trí) cũng viết 後ろ nhưng ở đây là thứ tự thời gian."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>十年</u> まえに にほんへ いきました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "じゅうねん",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "じゅねん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "じゅっねん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "じゅうとし",
+                "is_correct": false
+            }
+        ],
+        "explanation": "十年 = じゅうねん (10 năm)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "しつれいですが、お<u>名前</u>は。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "なまえ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "まなえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "らまえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "まらえ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "名前 = なまえ (tên)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "いすの <u>した</u>に かばんが あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "下",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "丁",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "才",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "千",
+                "is_correct": false
+            }
+        ],
+        "explanation": "した (dưới) = 下. 丁, 才, 千 chỉ là chữ nhìn tương tự."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ようこさんは かみが <u>ながい</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "辰い",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "長い",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "長",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "辰",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ながい (dài) = 長い. Phải có đuôi い."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "まちの <u>にし</u>に えきがあります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "四",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "束",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "酉",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "西",
+                "is_correct": true
+            }
+        ],
+        "explanation": "にし (hướng tây) = 西. 四 = よん/し, 束 = たば, 酉 nhìn giống."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "らいしゅう <u>はは</u>が にほんへ きます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "毎",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "毌",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "母",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "毋",
+                "is_correct": false
+            }
+        ],
+        "explanation": "はは (mẹ tôi) = 母. Các chữ khác là chữ nhìn giống 母 (毎 = まい)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "いえの <u>まえ</u>に こうえんが あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "前",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "剪",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "煎",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "箭",
+                "is_correct": false
+            }
+        ],
+        "explanation": "まえ (phía trước) = 前."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あにに <u>ねくたい</u>を あげました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ヌクタイ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ナクテイ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ネフタイ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ネクタイ",
+                "is_correct": true
+            }
+        ],
+        "explanation": "ねくたい = ネクタイ (cà vạt), viết bằng katakana."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ひるごはんを <u>たべました</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "食べました",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "田べました",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "飲べました",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "話べました",
+                "is_correct": false
+            }
+        ],
+        "explanation": "たべる (ăn) = 食べる. 飲 = のむ, 話 = はなす."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "わたしは <u>しろい</u>かばんが ほしいです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "自い",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "日い",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "目い",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "白い",
+                "is_correct": true
+            }
+        ],
+        "explanation": "しろい (trắng) = 白い. 自=じ, 日=ひ/にち, 目=め."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "わたしの へやは この（　）の 2かいです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "エレベーター",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "プール",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "エアコン",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "アパート",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Phòng ở tầng 2 của tòa nhà → アパート (căn hộ, chung cư)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "さとうさんは ギターを じょうずに（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "うたいます",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ききます",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ひきます",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "あそびます",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Chơi đàn ghi-ta dùng ひく (弾く) → ひきます."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "けさ そうじを しましたから へやは（　）です",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きれい",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "きたない",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "あかるい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "くらい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Sáng nay đã dọn dẹp nên phòng sạch → きれい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "はこに りんごが（　）あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "よっつ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "いつつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "むっつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ななつ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Đếm số táo trong hình bằng cách đếm ~つ (hình có 4 quả → よっつ). *Cần đối chiếu lại hình trong đề.*"
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "このほんは としょかんで（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "もらいました",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かしました",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かいました",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "かりました",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Ở thư viện thì mượn sách → かりました. かしました = cho mượn."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうが 15日ですから、（　）は 13日ですね。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "あさって",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ことし",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "おととい",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "せんしゅう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Hôm nay 15 thì ngày 13 là おととい (hôm kia)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "キムさんは（　）にほんに いますか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "どちら",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "どなた",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "どのくらい",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "どう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Hỏi thời gian ở Nhật bao lâu → どのくらい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "A「はじめまして。よろしく おねがいします。」　B「（　）、よろしく おねがいします。」",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しつれいしました",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "こちらこそ",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "いただきます",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "もしもし",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Đáp lời chào 'rất mong được giúp đỡ' → こちらこそ (tôi cũng vậy)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この（　）はあまくて、おいしいです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "おかし",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "せっけん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "フォーク",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ちゃわん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Thứ ngọt và ngon là おかし (bánh kẹo)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ははは Aびょういんに（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "はたらいています",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "たべています",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "つとめています",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "のっています",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Làm việc ở công ty/bệnh viện dùng 「〜に つとめる」. はたらく đi với trợ từ で."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>がっこうのそばに こうえんが あります。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "こうえんは がっこうの なかです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "こうえんは がっこうの そとです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "こうえんは がっこうの ちかくです。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "こうえんは がっこうの むこうです。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "そば = ちかく (gần)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>あのひとは わたしの おじです。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "あのひとは わたしの ははの ちちです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "あのひとは わたしの ちちの ちちです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "あのひとは わたしの ははの あねです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あのひとは わたしの ちちの おとうとです。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "おじ (chú/bác/cậu) = em trai của bố. ははの ちち = おじいさん, ははの あね = おば."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>わたしは はじめて にほんに きました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "わたしは にほんに きたことが ありませんでした。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "わたしは ことし にほんに きました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "わたしは にほんに きたかったです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "わたしは らいねん にほんに きます。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "はじめて (lần đầu) = trước đây chưa từng đến Nhật."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>にちようびは だいたい いえに います。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "にちようびは よく あそびに いきます。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "にちようびは あまり でかけません。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "げつようびから どようびまで うちに います。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "げつようびから どようびまで うちに いません。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "だいたい いえに いる = ít đi ra ngoài → あまり でかけません."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>このみちを まっすぐ いってください。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "まがらないで いってください。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "はやく いってください。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ひとりで いってください。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ちょっと いってください。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "まっすぐ (thẳng) = không rẽ → まがらないで."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>絵</u>を かきました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ぶん",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ほん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "え",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "じ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "絵 = え (tranh). ぶん=文, ほん=本, じ=字."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>家</u>に います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "いま",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "へや",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "にわ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "いえ",
+                "is_correct": true
+            }
+        ],
+        "explanation": "家 = いえ (nhà)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>秋</u>が すきです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "なつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "あき",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "ふゆ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "はる",
+                "is_correct": false
+            }
+        ],
+        "explanation": "秋 = あき (mùa thu). なつ=夏, ふゆ=冬, はる=春."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>大学</u>で べんきょうして います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "たいかく",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "だいかく",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "たいがく",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "だいがく",
+                "is_correct": true
+            }
+        ],
+        "explanation": "大学 = だいがく (đại học). 大 = だい, 学 = がく."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>三か月</u> にほんに います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "さんかげつ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "さんかがつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "みかげつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "みかがつ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "三か月 = さんかげつ (3 tháng). Thời lượng đọc かげつ; tên tháng mới đọc がつ."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この まちは きが <u>多い</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "すくない",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "おおい",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "ふとい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ほそい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "多い = おおい (nhiều). すくない=少ない."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>図書館</u>へ いきました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "とうしょかん",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "どうしょかん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "としょかん",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "どしょかん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "図書館 = としょかん (thư viện). Không kéo dài âm."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "12じに <u>出ます</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ねます",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "だます",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "きます",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "でます",
+                "is_correct": true
+            }
+        ],
+        "explanation": "出る = でる → 出ます = でます (ra ngoài, xuất phát)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "にほんに <u>四回</u> きました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "よかい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ようかい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "よっかい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "よんかい",
+                "is_correct": true
+            }
+        ],
+        "explanation": "四回 = よんかい (4 lần). 四 = よん."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ぎんこうは えきの <u>前</u>に あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "うえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "した",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "まえ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "よこ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "前 = まえ (phía trước)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>姉</u>が ひとり います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "あに",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "あね",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "おとうと",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "いもうと",
+                "is_correct": false
+            }
+        ],
+        "explanation": "姉 = あね (chị gái mình). あに=兄, いもうと=妹."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きれいな <u>声</u>ですね。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "こえ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "かみ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ふく",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ひと",
+                "is_correct": false
+            }
+        ],
+        "explanation": "声 = こえ (giọng nói)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あした ともだちに <u>あいます</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "分います",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "全います",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "会います",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "合います",
+                "is_correct": false
+            }
+        ],
+        "explanation": "あう (gặp) = 会う → 会います. 合う cũng đọc あう nhưng nghĩa là 'hợp'."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "くるまに <u>がそりん</u>を いれました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ガツリン",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ガシリン",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ガソリシ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ガソリン",
+                "is_correct": true
+            }
+        ],
+        "explanation": "がそりん = ガソリン (xăng), katakana."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうしつに <u>はいります</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "入ります",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "丈ります",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "人ります",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "込ります",
+                "is_correct": false
+            }
+        ],
+        "explanation": "はいる = 入る → 入ります. 人 nhìn giống 入 nhưng đọc ひと."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>じゅうしょ</u>を かいて ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "往所",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "住所",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "注所",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "柱所",
+                "is_correct": false
+            }
+        ],
+        "explanation": "じゅうしょ (địa chỉ) = 住所. 住 (trú) là chữ đúng."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この チームは <u>つよい</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "熱い",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "強い",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "長い",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "良い",
+                "is_correct": false
+            }
+        ],
+        "explanation": "つよい (mạnh) = 強い. 熱い=あつい, 長い=ながい, 良い=よい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>りょうしん</u>は げんきですか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "両親",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "両新",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "両視",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "両近",
+                "is_correct": false
+            }
+        ],
+        "explanation": "りょうしん (bố mẹ) = 両親. 親 = しん/おや."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "かおを <u>あらいます</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "洋います",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "池います",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "泣います",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "洗います",
+                "is_correct": true
+            }
+        ],
+        "explanation": "あらう (rửa) = 洗う → 洗います."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>きゅうに</u> でんきが きえました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "悪に",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "意に",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "急に",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "思に",
+                "is_correct": false
+            }
+        ],
+        "explanation": "きゅうに (đột ngột) = 急に. 急 = きゅう."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "（　）を つかって かいものします。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "カード",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "ドレス",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ゲーム",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "クイズ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Dùng thẻ để mua sắm → カード."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "せんせいが おもしろいですから がくせいは いつも（　）います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "おどろいて",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ないて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "わらって",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "おこって",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Thầy thú vị nên học sinh lúc nào cũng cười → わらって."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうの かんじは（　）でしたから、すぐ おぼえられました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しんせつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かんたん",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "ゆうめい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "にぎやか",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Nhớ được ngay vì chữ Hán dễ → かんたん (đơn giản)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "エレベーターは つかいません。（　）で いきます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "タクシー",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "バス",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "くるま",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "かいだん",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Không dùng thang máy thì đi bằng cầu thang → かいだん."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ちちは（　）が おおきいです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "かみのけ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "からだ",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "おと",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ともだち",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Nói về bố 'to lớn' → からだ (cơ thể, vóc người)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ひとつ（　）の かどを まがります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "め",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "ど",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "だい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Số thứ tự: ひとつめ (góc thứ nhất). め là hậu tố chỉ thứ tự."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "シャワーを（　）から、でかけました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "はいって",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "とって",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "あけて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あびて",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Tắm vòi sen dùng あびる → あびて."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "たなかさん、（　）ですね。もう 10じですが、まだ きて いません。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "おもい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かるい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "おそい",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "はやい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Đã 10 giờ mà chưa đến → おそい (muộn/chậm)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "かぜを ひきましたか。（　）ですか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "けっこう",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "だいじょうぶ",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "もういちど",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "たくさん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Hỏi thăm sau khi bị cảm → だいじょうぶですか (có sao không?)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "にほんで いろいろな ところへ（　）しました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しょくじ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "れんしゅう",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "べんきょう",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "りょこう",
+                "is_correct": true
+            }
+        ],
+        "explanation": "いろいろな ところへ + します → りょこう (du lịch)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>にほんじんの ともだちが できました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "いま にほんじんの ともだちが います。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "いま にほんじんの ともだちが いません。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "にほんじんの ともだちが ほしいです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "にほんじんの ともだちと あいました。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ともだちが できる = có (thêm) bạn → hiện giờ có bạn người Nhật."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>きょうの テストは ぜんぜん わかりませんでした。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きょうの テストは やさしかったです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "きょうの テストは むずかしかったです。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "きょうの テストは うけることが できませんでした。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "きょうの テストは クラスの ぜんいんが うけました。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ぜんぜん わからない = quá khó → むずかしかった."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>この クラスは にぎやかです。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "この クラスは がくせいが すくないです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "この クラスは がくせいが いません。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "この クラスは みんな よく はなします。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "この クラスは みんな あまり はなしません。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "にぎやか (náo nhiệt) = mọi người nói chuyện nhiều."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>わたしは とうきょうに すんで います。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "わたしの かぞくは とうきょうに います。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "わたしの かいしゃは とうきょうに あります。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "わたしの がっこうは とうきょうに あります。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "わたしの うちは とうきょうに あります。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "すむ (sống) ≒ nhà mình ở Tokyo → うちは とうきょうに あります."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>わたしは りょうりが すきです。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "わたしは ゲームを するのが すきです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "わたしは てがみを かくのが すきです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "わたしは たべるものを つくるのが すきです。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "わたしは ふくを かうのが すきです。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "りょうり (nấu ăn) = つくる たべもの."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>西</u>の そらに ほしが みえます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ひがし",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "にし",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "きた",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "みなみ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "西 = にし (tây). ひがし=東, きた=北, みなみ=南."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あの<u>白い</u> いえが わたしの いえ です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ひろい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "とおい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "しろい",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "ひくい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "白い = しろい (trắng). ひろい=広い, とおい=遠い, ひくい=低い."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "なつに <u>海</u>へ いきました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "やま",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かわ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "しま",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "うみ",
+                "is_correct": true
+            }
+        ],
+        "explanation": "海 = うみ (biển)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ちちは いま ソファで <u>休んで</u> います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "やすんで",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "のんで",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ならんで",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "よろこんで",
+                "is_correct": false
+            }
+        ],
+        "explanation": "休む = やすむ → 休んで = やすんで (nghỉ ngơi)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>来週</u> くにへ かえります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "らいしゅ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "らいしゅう",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "らしゅ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "らしゅう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "来週 = らいしゅう (tuần sau)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "りんごを <u>五つ</u> かいました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ごつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "いつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "いつつ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "ごうつ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "五つ = いつつ (5 cái) – cách đếm thuần Nhật."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "せまい <u>道</u>を とおります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "とち",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "にわ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "はし",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "みち",
+                "is_correct": true
+            }
+        ],
+        "explanation": "道 = みち (con đường)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうの <u>午後</u> ともだちに あいます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ごご",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "ごうご",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ごごう",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ごうごう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "午後 = ごご (buổi chiều)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "つくえの <u>上</u>に なにが ありますか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "なか",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "した",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "うえ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "よこ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "上 = うえ (trên)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "みせに ひとが <u>十人</u> います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "じゅにん",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "じゅうにん",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "じゅじん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "じゅうじん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "十人 = じゅうにん (10 người)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>外国</u>に いきたいです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "かいこく",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かいごく",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "がいごく",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "がいこく",
+                "is_correct": true
+            }
+        ],
+        "explanation": "外国 = がいこく (nước ngoài): 外 = がい (đục), 国 = こく (trong)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この えいがは <u>長い</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ながい",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "やすい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "たのしい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あたらしい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "長い = ながい (dài)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "こどもたちが こうえんを <u>あるいて</u> います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "走いて",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "足いて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "歩いて",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "促いて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "あるく (đi bộ) = 歩く → 歩いて. 走 = はしる, 足 = あし."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>ぱそこん</u>で しごとを します。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "パンコソ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "パソコン",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "バツコシ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "バシコツ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ぱそこん = パソコン (máy tính cá nhân), katakana."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ほんを <u>よんで</u> ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "読んで",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "語んで",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "話んで",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "伺んで",
+                "is_correct": false
+            }
+        ],
+        "explanation": "よむ (đọc) = 読む → 読んで."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうは <u>てんき</u>が いいですね。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "夫木",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "天木",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "夫気",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "天気",
+                "is_correct": true
+            }
+        ],
+        "explanation": "てんき = 天気 (thời tiết)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きのうは <u>しんぶん</u>が かきませんでした。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "新文",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "新聞",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "親文",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "親聞",
+                "is_correct": false
+            }
+        ],
+        "explanation": "しんぶん = 新聞 (báo). 聞 = ぶん (nghe/tin tức)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ちかくに <u>ふるい</u> アパートが あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "由い",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "百い",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "古い",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "苦い",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ふるい (cũ) = 古い. 苦い = にがい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>とも</u>だちと いっしょに がっこうへ いきます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "支",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "反",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "有",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "友",
+                "is_correct": true
+            }
+        ],
+        "explanation": "とも (bạn) = 友 → 友だち."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>じかん</u>が ありません。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "時間",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "時問",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "寺間",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "寺問",
+                "is_correct": false
+            }
+        ],
+        "explanation": "じかん = 時間 (thời gian)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "（　）で かいものを しましょう。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "スプーン",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "スーパー",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "スペース",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "スポーツ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Nơi để mua sắm → スーパー (siêu thị)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "いえから かいしゃまで １じかん（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "たちます",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "いきます",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かかります",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "します",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Thời gian mất bao lâu dùng かかる → かかります."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ほんを たくさん いれましたから、かばんが とても（　）です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "おもい",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "かるい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "よわい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "たかい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Bỏ nhiều sách vào nên cặp nặng → おもい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ゆうこさんは あまり はなしません。（　）な ひとです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ひま",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ふべん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "にぎやか",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "しずか",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Ít nói → người trầm lặng, yên tĩnh → しずか."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "よごれた シャツを（　）しました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "よしゅう",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "しつもん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "せんたく",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "あいさつ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Áo bẩn → giặt: せんたく."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ともだちの いえに くるまが ３（　）あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "まい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "だい",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "かい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "こ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Trợ số từ cho xe/máy móc là 台 (だい): 3だい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "かんじを（　）。おしえて ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "わすれました",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "おぼえました",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "のみました",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "しりました",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Nhờ chỉ lại chữ Hán vì đã quên → わすれました."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "（　）ですね。でんきを つけましょう。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "せまい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "くろい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "くらい",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "うすい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Bật đèn vì trời tối → くらい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "はじめました。（　）よろしく おねがいします。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "どうも",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "どうぞ",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "とても",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "どんな",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Mẫu câu chào hỏi cố định: どうぞ よろしく おねがいします."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "わからない ことばが ありましたから、（　）を みました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "とけい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "つくえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "えんぴつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "じしょ",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Có từ không hiểu thì tra từ điển → じしょ."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>リーさんは いもうとが ひとりと おとうとが ふたり います。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "リーさんは ３にん きょうだいです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "リーさんは ４にん きょうだいです。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "リーさんは ５にん きょうだいです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "リーさんは きょうだいの なかで いちばん わかいです。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "リー + em gái 1 + em trai 2 = 4 anh chị em → 4にん きょうだい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>きょうは しゅくだいが すくないです。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きょうは しゅくだいが たくさん あります。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "きょうは しゅくだいが あまり ありません。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "きょうは しゅくだいが ありません。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "きょうは しゅくだいが むずかしいです。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "すくない (ít) ≒ あまり ありません."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>へやを そうじしました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "へやを あかるく しました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "へやを きれいに しました。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "へやを あたらしく しました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "へやを かわいく しました。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "そうじ (dọn dẹp) = làm cho phòng sạch → きれいにする."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>がっこうに ちこくしました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "がっこうを やすみました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "がっこうから はやく かえりました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "がっこうに はやく いきました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "がっこうに おそく いきました。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "ちこく (đi trễ) = おそく いく."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>タンさんは シンさんに くにの しゃしんを みせました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "タンさんは シンさんの くにで しゃしんを とりました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "タンさんは シンさんの くにの しゃしんを みました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "シンさんは タンさんの くにの しゃしんを みました。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "シンさんは タンさんの くにで しゃしんを とりました。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Tan cho Shin xem (みせる) = Shin xem (みる) ảnh quê Tan."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>先週</u> デパートに かいものに いきました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "せんしゅ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "せんしゅう",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "ぜんしゅ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ぜんしゅう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "先週 = せんしゅう (tuần trước)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ごはんの<u>後</u>で さんぽします。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "つぎ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "うしろ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "まえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あと",
+                "is_correct": true
+            }
+        ],
+        "explanation": "後 (sau) = あと."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "もう いちど <u>言って</u> ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "いって",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "きって",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "まって",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "たって",
+                "is_correct": false
+            }
+        ],
+        "explanation": "言う (nói) → 言って = いって."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ちかくに <u>山</u>が あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "かわ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "やま",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "いけ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "うみ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "山 = やま (núi)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この ホテルは へやが <u>多い</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "すくない",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "おおい",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "せまい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ひろい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "多い = おおい (nhiều)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ともだちと いっしょに <u>学校</u>に いきます。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "がこう",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "がこお",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "がっこう",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "がっこお",
+                "is_correct": false
+            }
+        ],
+        "explanation": "学校 = がっこう (trường học), có âm ngắt っ và kéo dài こう."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "えんぴつが <u>六本</u> あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ろくぼん",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ろくぽん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ろっぼん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ろっぽん",
+                "is_correct": true
+            }
+        ],
+        "explanation": "六本 = ろっぽん (6 cây): 六 + ほん → ろっ + ぽん."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この <u>新聞</u>は いくらですか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しんむん",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "しんぶん",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "しむん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "しぶん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "新聞 = しんぶん (báo)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この カメラは <u>安い</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "たかい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "やすい",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "おもい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "かるい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "安い = やすい (rẻ)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "かさは <u>外</u>に あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "いえ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "なか",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "そと",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "にわ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "外 = そと (bên ngoài)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "けさ <u>しゃわー</u>を あびました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "シャワー",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "シャウー",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ツャワー",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ツャウー",
+                "is_correct": false
+            }
+        ],
+        "explanation": "しゃわー = シャワー (vòi hoa sen), katakana với ャ nhỏ và ー."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "コーヒーを <u>のみました</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "飯みました",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "飮みました",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "餃みました",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "飲みました",
+                "is_correct": true
+            }
+        ],
+        "explanation": "のむ (uống) = 飲む → 飲みました. 飯 = めし/はん (cơm). *Các chữ còn lại là chữ nhìn tương tự.*"
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あたらしい <u>くるま</u>を かいました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "卓",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "草",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "軍",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "車",
+                "is_correct": true
+            }
+        ],
+        "explanation": "くるま (xe hơi) = 車."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この ぼうしは <u>1000えん</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "1000内",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "1000用",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "1000冊",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "1000円",
+                "is_correct": true
+            }
+        ],
+        "explanation": "えん (yên) = 円."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "しゅくだいが <u>はんぶん</u> おわりました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "羊分",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "伴分",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "芊分",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "半分",
+                "is_correct": true
+            }
+        ],
+        "explanation": "はんぶん (một nửa) = 半分. 半 = はん."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "わたしの うちに <u>きませんか</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "来ませんか",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "采ませんか",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "木ませんか",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "未ませんか",
+                "is_correct": false
+            }
+        ],
+        "explanation": "くる (đến) = 来る → 来ませんか."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きのう たなかさんと <u>あいました</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "見いました",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "書いました",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "会いました",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "話いました",
+                "is_correct": false
+            }
+        ],
+        "explanation": "あう (gặp) = 会う → 会いました."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "いもうとと <u>おなじ</u> ふくを かいました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "同じ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "回じ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "岡じ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "冋じ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "おなじ (giống nhau) = 同じ."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "わたしの へやは この（　）の 2かいです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "エレベーター",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "プール",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "エアコン",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "アパート",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Phòng ở tầng 2 của tòa nhà → アパート."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "さとうさんは ギターを じょうずに（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "うたいます",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ききます",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ひきます",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "あそびます",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Chơi ghi-ta = ひく (弾く)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "テーブルに おさらと はしを（　）ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ならべて",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "とって",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "たべて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あらって",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Bày đĩa và đũa lên bàn → ならべる (xếp, bày)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "けさ そうじを したから へやは（　）です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きれい",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "きたない",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "あかるい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "くらい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Đã dọn dẹp nên phòng sạch → きれい."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうは 500（　）およぎました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ど",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ばん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "メートル",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "グラム",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Đơn vị khoảng cách bơi → メートル."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "えきから たいしかんまでの（　）を かいて ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しゃしん",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ちず",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "てがみ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "きっぷ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Vẽ đường từ ga đến đại sứ quán → ちず (bản đồ)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "うるさいから テレビを（　）ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "けして",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "つけて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "しめて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あけて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Ồn thì tắt tivi → けす (消す)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きょうは（　）が ふって います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "くもり",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "はれ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かぜ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ゆき",
+                "is_correct": true
+            }
+        ],
+        "explanation": "「〜が ふる」 dùng với mưa/tuyết → ゆき (tuyết)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "はこに りんごが（　）あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "よっつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "いつつ",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "むっつ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ななつ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "Trong hình có 5 quả táo → いつつ."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "めがねは つくえの（　）に あります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "そば",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "よこ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "した",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "うえ",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Trong hình kính đặt trên bàn → うえ (trên)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>まいばん くにの かぞくに でんわします。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "よるは ときどき くにの かぞくに でんわします。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "あさは ときどき くにの かぞくに でんわします。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "よるは いつも くにの かぞくに でんわします。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "あさは いつも くにの かぞくに でんわします。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "まいばん = mỗi tối = よるは いつも."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>この まちには ゆうめいな たてものが あります。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "この まちには ゆうめいな ビルが あります。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "この まちには ゆうめいな おちゃが あります。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "この まちには ゆうめいな ケーキが あります。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "この まちには ゆうめいな こうえんが あります。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "たてもの (công trình xây dựng) ≒ ビル (tòa nhà)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>その えいがは おもしろくなかったです。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "その えいがは たのしかったです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "その えいがは つまらなかったです。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "その えいがは みじかかったです。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "その えいがは ながかったです。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "おもしろくない ≒ つまらない (chán)."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>たんじょうびは 6がつ15にちです。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "6がつ15にちに けっこんしました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "6がつ15にちに テストが はじまりました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "6がつ15にちに うまれました。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "6がつ15にちに くにへ かえりました。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "たんじょうび (sinh nhật) = ngày sinh ra → うまれました."
+    },
+    {
+        "jlpt_level": "N5",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>にねんまえに きょうとへ いきました。</u>",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きのう きょうとへ いきました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "おととい きょうとへ いきました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "きょねん きょうとへ いきました。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "おととし きょうとへ いきました。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "にねんまえ (2 năm trước) = おととし."
+    }
+]

@@ -1,0 +1,3102 @@
+[
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "自分の将来について、他人には<u>干渉</u>されたくない。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "がんしょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "かんしょう",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "がんぽ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "かんぽ",
+        "is_correct": false
+      }
+    ],
+    "explanation": "干渉 (かんしょう): can thiệp, xen vào chuyện người khác."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "田中選手は、最後まで<u>粘って</u>、ついに勝利を収めた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ねばって",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "あらそって",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "きそって",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ふんばって",
+        "is_correct": false
+      }
+    ],
+    "explanation": "粘る (ねばる): kiên trì, bền bỉ đến cùng (cũng có nghĩa là dính)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "手品師の<u>巧妙</u>なテクニックに観客から拍手が起こった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "こうびょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "こびょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "こうみょう",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "こみょう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "巧妙 (こうみょう): khéo léo, tinh xảo."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "書類にミスがあったので、すぐに修正を<u>促した</u>。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "すました",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ほどこした",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "せかした",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "うながした",
+        "is_correct": true
+      }
+    ],
+    "explanation": "促す (うながす): thúc giục, yêu cầu làm. 修正を促す = yêu cầu sửa lại."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "適切な<u>措置</u>によって、問題が拡大するのを防ぐことができた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "そち",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "そうち",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "しょち",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "しょうち",
+        "is_correct": false
+      }
+    ],
+    "explanation": "措置 (そち): biện pháp, cách xử lý."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "スポーツを通じて、地域の<u>振興</u>を図りたい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しんきょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "じんきょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "じんこう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "しんこう",
+        "is_correct": true
+      }
+    ],
+    "explanation": "振興 (しんこう): chấn hưng, thúc đẩy phát triển."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "商品の値段を間違えて表示していたため、お客さんから（　　）が来た。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "エラー",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ノルマ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ダメージ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "クレーム",
+        "is_correct": true
+      }
+    ],
+    "explanation": "クレーム: khiếu nại. エラー = lỗi, ノルマ = chỉ tiêu, ダメージ = thiệt hại."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "御社は新技術を導入することになった（　　）についてお聞かせください。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "軌道",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "経緯",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "経路",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "軌跡",
+        "is_correct": false
+      }
+    ],
+    "explanation": "経緯 (いきさつ/けいい): quá trình, đầu đuôi sự việc. 軌道 = quỹ đạo, 経路 = lộ trình, 軌跡 = vết quỹ đạo."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この映画のストーリーは、地球の歴史を描いた（　　）ものだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "絶大な",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "壮大な",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "盛大な",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "甚大な",
+        "is_correct": false
+      }
+    ],
+    "explanation": "壮大な (そうだいな): hùng vĩ, quy mô lớn. 絶大 = to lớn (ảnh hưởng), 盛大 = long trọng (lễ, tiệc), 甚大 = nghiêm trọng (thiệt hại)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "試験前の一週間は、朝から晩まで（　　）勉強した。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "みっちり",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "ぐっすり",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "べったり",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "めっきり",
+        "is_correct": false
+      }
+    ],
+    "explanation": "みっちり: kỹ lưỡng, miệt mài, đầy đặn. ぐっすり = ngủ say, べったり = dính sát, めっきり = rõ rệt (thay đổi)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "住民からの要望で、空き地に放置されたごみの（　　）が行われた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "消去",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "駆除",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "削除",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "撤去",
+        "is_correct": true
+      }
+    ],
+    "explanation": "撤去 (てっきょ): dỡ bỏ, dọn đi. 駆除 = diệt trừ (côn trùng), 消去/削除 = xóa (dữ liệu)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "今年のマラソン大会は、天候不良により数日前から開催が（　　）いたが、当日は無事に行われた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "おそれられて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "あやぶまれて",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "にらまれて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "しぶられて",
+        "is_correct": false
+      }
+    ],
+    "explanation": "危ぶむ (あやぶむ): lo ngại. 開催が危ぶまれる = việc tổ chức bị lo ngại không thực hiện được."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "注文していたテレビゲームが明日届くので、早く遊びたくて（　　）している。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "びくびく",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "おどおど",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "うずうず",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "はらはら",
+        "is_correct": false
+      }
+    ],
+    "explanation": "うずうず: nóng lòng, sốt ruột muốn làm ngay. びくびく = sợ sệt, おどおど = rụt rè, はらはら = hồi hộp lo lắng."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "それについては<u>エキスパート</u>にも意見を聞いてみよう。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "発明家",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "協力者",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "責任者",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "専門家",
+        "is_correct": true
+      }
+    ],
+    "explanation": "エキスパート = 専門家: chuyên gia."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "兄は手にした新聞の記事を<u>凝視した</u>。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ざっと見た",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "じっと見た",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "ちらっと見た",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ぼうっと見た",
+        "is_correct": false
+      }
+    ],
+    "explanation": "凝視する = じっと見る: nhìn chằm chằm."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "<u>架空の</u>人物を主人公にして物語を作った。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "素敵な",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "思い出の",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "想像の",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "変な",
+        "is_correct": false
+      }
+    ],
+    "explanation": "架空 (かくう) = 想像の: hư cấu, tưởng tượng."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "鈴木さんには、<u>かねがね</u>お目にかかりたいと思っておりました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "できれば",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "以前から",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "ぜひ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "早いうちに",
+        "is_correct": false
+      }
+    ],
+    "explanation": "かねがね = 以前から: từ lâu, bấy lâu nay."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "商品の原価が上がったが、販売価格への影響は<u>当面</u>ないだろう。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しばらくは",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "直接は",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "まさか",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "大して",
+        "is_correct": false
+      }
+    ],
+    "explanation": "当面 (とうめん) = しばらくは: trước mắt, tạm thời."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼はいつも<u>ぼやいている</u>。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "冗談を言っている",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "わがままを言っている",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "愚痴を言っている",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "独り言を言っている",
+        "is_correct": false
+      }
+    ],
+    "explanation": "ぼやく = 愚痴を言う: cằn nhằn, than vãn."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "もはや",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "現代の広告業界において、これまでの手法は<u>もはや</u>通用しないだろう。",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "多くの研究者がこの仮説を証明するため、<u>もはや</u>検証を続けている。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "鈴木氏は<u>もはや</u>高校教師だったが、現在は作家として活躍している。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "生産体制が改善されれば、商品の不足状態は<u>もはや</u>解消される見込みだ。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "もはや: đến nay thì đã (không còn…), thường đi với phủ định. (2) なお/引き続き, (3) かつて, (4) いずれ/やがて."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "円滑",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "藤田さんはいつもの外国語を<u>円滑</u>に話すそうだ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "会を<u>円滑</u>に運営するためには、会員の協力が不可欠だ。",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "あの子はまだ4歳なのに、複雑な漢字を本など見ないで<u>円滑</u>に書く。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "車はカーブの多い坂道を<u>円滑</u>に登って行った。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "円滑 (えんかつ): suôn sẻ, trôi chảy (việc vận hành, tiến trình). (1)(3) 流暢に/上手に, (4) 軽快に/すいすい."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "怠る",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ここでは携帯電話の使用は<u>怠って</u>ください。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "今日は時間がないので、料理を<u>怠って</u>外食にした。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "夫は仕事ばかりして、趣味のサーフィンを<u>怠って</u>いる。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "この薬を扱うときは、常に注意を<u>怠って</u>はいけない。",
+        "is_correct": true
+      }
+    ],
+    "explanation": "怠る (おこたる): lơ là, bỏ bê (việc cần làm). 注意を怠る = lơ là cảnh giác. Các câu khác nên dùng 控える/省く/やめる."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "失脚",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "大臣が汚職事件で<u>失脚</u>すると、国民の政治に対する不信感がますます高まった。",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "審査員の一言で完全に自信が<u>失脚</u>し、その後も気力を取り戻せなかった。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "不祥事が明るみに出ると、一流企業の社会信用が一瞬のうちに<u>失脚</u>した。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "その陸上選手は、合図より早くスタートラインを越えたため<u>失脚</u>してしまった。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "失脚 (しっきゃく): mất chức, sụp đổ địa vị (chính trị, quyền lực). (2) 喪失, (3) 失墜, (4) 失格."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "収容",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ホテルの部屋には貴重品を<u>収容</u>するための金庫が置いてある。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "この辞書にはわかりやすい例文がたくさん<u>収容</u>することができます。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "この劇場は2千人の観客を<u>収容</u>することができます。",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "必要なデータはすべてこのパソコンに<u>収容</u>されています。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "収容 (しゅうよう): chứa, tiếp nhận (người/vật với số lượng nhất định). (1) 保管, (2) 収録, (4) 保存."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "実に",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "病気が<u>実に</u>治るまで、運動はしないでください。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "嘘をつかず、<u>実に</u>話してください。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "このレポートは<u>実に</u>よく書けている。",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "話を聞くだけでなく、<u>実に</u>見てみると、よく分かる。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "実に: thật là, quả thực (nhấn mạnh mức độ). (1) 完全に, (2) 正直に, (4) 実際に."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "<u>勇敢</u>に戦う主人公に子どもたちは夢中だ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ゆうかん",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "ゆうがん",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ゆうけん",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ゆうげん",
+        "is_correct": false
+      }
+    ],
+    "explanation": "勇敢 (ゆうかん): dũng cảm."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "その件について、<u>忠告</u>すべきかどうか考えている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しんこく",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "じゅうこく",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ちゅうこく",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "じんこく",
+        "is_correct": false
+      }
+    ],
+    "explanation": "忠告 (ちゅうこく): khuyên bảo, cảnh báo."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "チームの多くの選手が監督を<u>慕って</u>いるようだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "いたわって",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "うやまって",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "したって",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "かばって",
+        "is_correct": false
+      }
+    ],
+    "explanation": "慕う (したう): ngưỡng mộ, quý mến, kính yêu. いたわる = chăm sóc/thông cảm, うやまう = tôn kính, かばう = bênh vực."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "建物の入口は、夜間は<u>施錠</u>されている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "せいてい",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "せてい",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "せいじょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "せじょう",
+        "is_correct": true
+      }
+    ],
+    "explanation": "施錠 (せじょう): khóa cửa."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "対策の結果、地盤の<u>沈下</u>は食い止められている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ちんげ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ちんか",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "しんか",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "しんげ",
+        "is_correct": false
+      }
+    ],
+    "explanation": "沈下 (ちんか): lún xuống. 地盤沈下 = lún nền đất."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "激しい雪に<u>阻まれて</u>前に進めない。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "かこむ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "からむ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "こばむ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "はばむ",
+        "is_correct": true
+      }
+    ],
+    "explanation": "阻む (はばむ): ngăn cản, cản trở. 阻まれる = bị cản trở."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "子どもたちは（　　）なリズムに合わせ、手をたたいたり、踊ったりした。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "手軽",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "軽率",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "気軽",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "軽快",
+        "is_correct": true
+      }
+    ],
+    "explanation": "軽快な (けいかいな): nhẹ nhàng, nhịp nhàng. 手軽 = đơn giản, 軽率 = khinh suất, 気軽 = thoải mái."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "予習、授業、復習という（　　）を繰り返すことで、知識の定着を図る。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ピッチ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "サイクル",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "シフト",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ペース",
+        "is_correct": false
+      }
+    ],
+    "explanation": "サイクル: chu trình, vòng lặp. ピッチ = nhịp độ, シフト = ca làm/sự dịch chuyển, ペース = tốc độ."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "当事者間では紛争が解決できず、第三者が（　　）に入った。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "代行",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "仲裁",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "干渉",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "媒介",
+        "is_correct": false
+      }
+    ],
+    "explanation": "仲裁 (ちゅうさい): hòa giải, phân xử. 仲裁に入る = đứng ra hòa giải. 代行 = làm thay, 干渉 = can thiệp, 媒介 = môi giới."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "そのいたずらは息子の（　　）に違いない。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しわざ",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "そぶり",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "腕前",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "扱い",
+        "is_correct": false
+      }
+    ],
+    "explanation": "しわざ (仕業): việc làm của ai đó (thường là việc xấu). そぶり = dáng vẻ, 腕前 = tay nghề, 扱い = cách đối xử."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "完成間際のマンションに欠陥があることが（　　）して、工事が中止された。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "発覚",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "派生",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "波及",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "露出",
+        "is_correct": false
+      }
+    ],
+    "explanation": "発覚 (はっかく): bị phát giác, lộ ra (điều xấu giấu kín). 派生 = phát sinh, 波及 = lan tỏa, 露出 = phơi bày."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この温泉には肌にいい成分が含まれているので、入浴後は肌が（　　）になります。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ざらざら",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ねばねば",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "すべすべ",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "ごつごつ",
+        "is_correct": false
+      }
+    ],
+    "explanation": "すべすべ: mịn màng, trơn láng. ざらざら = nhám, ねばねば = dính nhớp, ごつごつ = gồ ghề."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "議論が（　　）、話し合いは平行線をたどった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "掛け合わなくて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "張り合わなくて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "かみ合わなくて",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "釣り合わなくて",
+        "is_correct": false
+      }
+    ],
+    "explanation": "かみ合う: ăn khớp, ăn nhập. 議論がかみ合わない = cuộc tranh luận không ăn khớp nên đi vào ngõ cụt (平行線)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "友人に<u>触発</u>されて、事業を始めた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "誘われて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "提案されて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "助けられて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "刺激されて",
+        "is_correct": true
+      }
+    ],
+    "explanation": "触発 (しょくはつ): bị kích thích, được truyền cảm hứng = 刺激される."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼の言動にはほとんどの人が<u>閉口</u>している。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "慣れて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "困って",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "がっかりして",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ほっとして",
+        "is_correct": false
+      }
+    ],
+    "explanation": "閉口 (へいこう): đành chịu, bó tay vì khó xử = 困る."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼は仕事を辞めてから、<u>気ままな</u>生活をしているようだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "質素な",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "退屈な",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ぜいたくな",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "自由な",
+        "is_correct": true
+      }
+    ],
+    "explanation": "気まま = 自由: tùy ý, thoải mái, không bị ràng buộc."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "6時発の飛行機には、<u>若干</u>空席があります。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "まだ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "かなり",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "いくつか",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "おそらく",
+        "is_correct": false
+      }
+    ],
+    "explanation": "若干 (じゃっかん): một vài, một chút = いくつか/少し."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "これは<u>手分け</u>したほうがいい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "分割",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "分別",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "分担",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "分類",
+        "is_correct": false
+      }
+    ],
+    "explanation": "手分け = 分担: chia nhau mỗi người một phần việc."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "林さんが、残った仕事を<u>てきぱきと</u>処理してくれた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "早く正確に",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "時間をかけて丁寧に",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "張り切る",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "嫌がる",
+        "is_correct": false
+      }
+    ],
+    "explanation": "てきぱき: nhanh gọn, gọn gàng = 早く正確に."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "結末",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "急な用事ができたため、パーティーの<u>結末</u>までいられなかった。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "物語の<u>結末</u>を知りたくて、分厚い本をひと晩で読んでしまった。",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "後から来た人は、この列の<u>結末</u>に並んでください。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "細い枝の<u>結末</u>にかわいらしい白い花が咲いている。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "結末 (けつまつ): kết cục (của câu chuyện, sự việc). (1) 最後/終わり, (3) 最後尾, (4) 先端."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "そそる",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "この先は急なカーブなので、注意を<u>そそる</u>標識が必要だ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "先日の荷由氏の発言は、国民の対立を<u>そそる</u>ものだと批判を浴びた。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "料理の味も香りも彩りも食欲を<u>そそる</u>要素だ。",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "救命センターの医師は常に緊張を<u>そそられている</u>。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "そそる: khơi gợi (hứng thú, ham muốn, thèm ăn). 食欲をそそる. (1) 促す/喚起する, (2) あおる, (4) 強いられる."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "遮断",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "この部屋なら、外部の音を<u>遮断</u>してピアノの演奏が録音できる。",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "機の点検のため、工場の稼働を一時的に<u>遮断</u>している。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ダイエットを始めて以来、大好きな甘い物を<u>遮断</u>している。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "彼女から突然交際を<u>遮断</u>すると言われて驚いた。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "遮断 (しゃだん): chặn, cách ly (âm thanh, ánh sáng, giao thông…). (2) 停止, (3) 断つ, (4) 絶つ/やめる."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "要請",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "この機械は、最新の物で性能はいいが、電力の<u>要請</u>が大きいのが難点だ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "被災地からの<u>要請</u>で、国から医療チームが派遣されることになった。",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "今回の仕事は特別な資格の<u>要請</u>はないので、どなたでも応募できます。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "高級ワインを何本も飲んで、レストランから高額な<u>要請</u>があった。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "要請 (ようせい): yêu cầu, thỉnh cầu chính thức. (1) 消費/必要, (3) 要件/条件, (4) 請求."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "ぎこちない",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "憧れの歌手に会った時、緊張して動作が<u>ぎこちなく</u>なってしまった。",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "この道は路面の状態が悪くて<u>ぎこちない</u>ので、運転しにくい。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "今年は天候が悪く、稲や野菜の生育が<u>ぎこちない</u>そうだ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "風邪でのどの調子がよくないのか、声が<u>ぎこちなく</u>て聞き取りにくい。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "ぎこちない: gượng gạo, vụng về (động tác, cách nói chuyện). (2) 悪い, (3) 悪い/よくない, (4) かすれて."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "断じて",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "彼は一生懸命思い出そうとしているが、そのときのことを<u>断じて</u>覚えていないようだ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "その扉はとても重くて、どんなに押しても<u>断じて</u>開かなかった。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "若いころは体が丈夫で、<u>断じて</u>風邪をひくこともなかったが、最近すっかり弱くなった。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "他人を差別したりいじめたりすることは、<u>断じて</u>許されない。",
+        "is_correct": true
+      }
+    ],
+    "explanation": "断じて: nhất quyết, tuyệt đối (đi với phủ định, thể hiện ý chí mạnh). 断じて許されない = tuyệt đối không được tha thứ. Các câu khác nên dùng まったく/どうしても/めったに."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "思わぬ出来事に、周りが<u>騒然</u>としていた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ぼぜん",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "そぜん",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ぼうぜん",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "そうぜん",
+        "is_correct": true
+      }
+    ],
+    "explanation": "騒然 (そうぜん): ồn ào, náo động, xôn xao."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "西村さんはいたずらした子供を優しく<u>諭した</u>。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "さとした",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "あやした",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ただした",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "いやした",
+        "is_correct": false
+      }
+    ],
+    "explanation": "諭す (さとす): khuyên bảo, dạy dỗ nhẹ nhàng. あやす = dỗ dành, ただす = chỉnh sửa, いやす = chữa lành."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "社会生活を送る上で、<u>秩序</u>を守ることは重要だ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ちつじょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "じつじょ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ちつじょ",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "しつじょう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "秩序 (ちつじょ): trật tự."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "このあたりに犯人が<u>潜伏</u>しているという情報が入った。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "せんふく",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ぜんぷく",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ぜんふく",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "せんぷく",
+        "is_correct": true
+      }
+    ],
+    "explanation": "潜伏 (せんぷく): ẩn náu, lẩn trốn."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "アナウンサーの<u>朗らか</u>な声が響いた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "きよらか",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ほがらか",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "やわらか",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "なめらか",
+        "is_correct": false
+      }
+    ],
+    "explanation": "朗らか (ほがらか): tươi tắn, vui vẻ, sảng khoái. 清らか = trong sạch, 柔らか = mềm, 滑らか = trơn tru."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "新しい市長は地域文化の<u>振興</u>に力を入れている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しんきょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "じんこう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "しんこう",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "じんきょう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "振興 (しんこう): chấn hưng, thúc đẩy phát triển."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "今は両親と暮らしているが卒業して就職したら、家を出て（　　）したいと思っている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "自制",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "自立",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "自重",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "自任",
+        "is_correct": false
+      }
+    ],
+    "explanation": "自立 (じりつ): tự lập. 自制 = tự kiềm chế, 自重 = tự trọng/thận trọng, 自任 = tự cho mình là."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この企業は、売り上げの一部を町に寄付することで町の人々に利益を（　　）している。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "返上",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "還元",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "配給",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "譲渡",
+        "is_correct": false
+      }
+    ],
+    "explanation": "利益を還元する: hoàn trả lợi nhuận cho xã hội/khách hàng. 返上 = trả lại, 配給 = phân phối, 譲渡 = chuyển nhượng."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "今日は朝から空が（　　）と曇っていて、今にも雨が降り出しそうだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "びっしょり",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "どっさり",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "どんより",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "ぐったり",
+        "is_correct": false
+      }
+    ],
+    "explanation": "どんより: (trời) âm u, xám xịt. びっしょり = ướt sũng, どっさり = rất nhiều, ぐったり = mệt lả."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この生産管理のシステムは、維持費の高さが（　　）になってなかなか普及しない。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ノイズ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ロック",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "タブー",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ネック",
+        "is_correct": true
+      }
+    ],
+    "explanation": "ネック: điểm nghẽn, trở ngại. ノイズ = nhiễu, ロック = khóa, タブー = điều cấm kỵ."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "大きな声で歌うと、ストレスの（　　）になって気分がすっきりする。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "発散",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "発射",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "流出",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "排出",
+        "is_correct": false
+      }
+    ],
+    "explanation": "ストレスの発散: giải tỏa căng thẳng. 発射 = bắn/phóng, 流出 = chảy ra, 排出 = thải ra."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この二つの漢字はよく似ていて（　　）ので、読み間違えることがある。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "まぎらわしい",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "もっともらしい",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ずうずうしい",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "なれなれしい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "紛らわしい (まぎらわしい): dễ nhầm lẫn. もっともらしい = nghe có vẻ hợp lý, ずうずうしい = trơ tráo, なれなれしい = thân mật quá mức."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この店は細かいところまで掃除が（　　）いて、清潔だ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "行き詰って",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "行き交って",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "行き着いて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "行き届いて",
+        "is_correct": true
+      }
+    ],
+    "explanation": "行き届く: chu đáo, tới nơi tới chốn. 行き詰まる = bế tắc, 行き交う = qua lại, 行き着く = đi đến nơi."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この条約は締結されると、農業に影響が出ることが<u>懸念</u>される。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "期待",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "心配",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "予想",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "重視",
+        "is_correct": false
+      }
+    ],
+    "explanation": "懸念 (けねん) = 心配: lo ngại."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "久しぶりに会った友人は何だか<u>やつれて</u>いるようだった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "遠慮して",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "張り切って",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "やせ衰えて",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "感動して",
+        "is_correct": false
+      }
+    ],
+    "explanation": "やつれる = やせ衰える: tiều tụy, hốc hác."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼が<u>奮闘</u>している姿を見て、力を貸そうと思った。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "じっと我慢して",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "必死に頑張って",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "激しく怒って",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "焦って取り組んで",
+        "is_correct": false
+      }
+    ],
+    "explanation": "奮闘 (ふんとう) = 必死に頑張る: nỗ lực hết mình, chiến đấu."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "あれは<u>不慮</u>の事故だったとしか言いようがない。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しかたない",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ありえない",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "思いがけない",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "情けない",
+        "is_correct": false
+      }
+    ],
+    "explanation": "不慮 (ふりょ) = 思いがけない: bất ngờ, ngoài dự liệu."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "倉庫の品物を<u>根こそぎ</u>持っていかれた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "すべて",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "だいぶ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "一度に",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "次々に",
+        "is_correct": false
+      }
+    ],
+    "explanation": "根こそぎ = すべて: sạch trơn, toàn bộ."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "若いころ私は、商品開発の仕事に<u>没頭</u>していた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "飽きて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "憧れて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "不満を持って",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "熱中して",
+        "is_correct": true
+      }
+    ],
+    "explanation": "没頭 (ぼっとう) = 熱中: mải mê, say mê."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "兆し",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "来月は100万台バイクを生産する<u>兆し</u>です。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "消費税が上がり、売り上げの<u>兆し</u>が不透明だ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "多くの人の<u>兆し</u>と違って、Aチームが優勝した。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "今年になっても景気がよくなる<u>兆し</u>が見られない。",
+        "is_correct": true
+      }
+    ],
+    "explanation": "兆し (きざし): dấu hiệu, điềm báo (sắp có thay đổi). (1) 予定, (2) 見通し/先行き, (3) 予想."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "収容",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "大きなカバンに旅行の荷物を全部<u>収容</u>した。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "このコンサートホールは500人の観客を<u>収容</u>することができる。",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "この辞書には8万語が<u>収容</u>されている。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ビタミンを多く<u>収容</u>する食品をたくさん食べるようにしている。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "収容 (しゅうよう): chứa, tiếp nhận (người/vật). (1) 詰める/入れる, (3) 収録, (4) 含む."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "さえる",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "友人は時間に<u>さえて</u>いて、遅刻したことは一度もない。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "父は感情が<u>さえて</u>顔に出るので、分かりやすい。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "コーヒーを飲んだら、目が<u>さえて</u>しまって、眠れない。",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "彼の目標は<u>さえて</u>いて、一度も変わることはなかった。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "冴える (さえる): tỉnh táo, sáng rõ. 目がさえて眠れない = tỉnh như sáo không ngủ được. Các câu khác nên dùng 厳しい/出やすい/揺るがない."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "痛烈",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "その映画は評論家から<u>痛烈</u>な批判を受けた。",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "彼らは<u>痛烈</u>な戦いを勝ち抜いて優勝した。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "<u>痛烈</u>な環境でも育つ作物を研究している。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "台風のせいで、<u>痛烈</u>な勢いの風が吹いている。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "痛烈 (つうれつ): gay gắt, sắc bén (phê phán, chỉ trích). (2) 激しい/熾烈, (3) 過酷, (4) 猛烈."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "完結",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "申し込み期間が<u>完結</u>する前に、急いで書類を出しに行った。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "駅前に建設中だったマンションが<u>完結</u>し、入居が始まった。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "3年間続いた連載小説が、いよいよ次回で<u>完結</u>する。",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "充電が<u>完結</u>するまで、2時間程度かかります。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "完結 (かんけつ): hoàn kết, kết thúc trọn vẹn (truyện, chuỗi sự việc dài). (1) 終了, (2) 完成, (4) 完了."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "もろい",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ここは古い住宅で、壁が<u>もろく</u>なっているため、立ち入り禁止だ。",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "以前は力が<u>もろかった</u>ので、毎日トレーニングして、筋肉をつけた。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "彼はまだ若く、仕事の経験も<u>もろい</u>が、やる気にあふれている。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "この野菜はあまり火を通しすぎると、栄養が<u>もろく</u>なってしまう。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "もろい: dễ vỡ, giòn, yếu (vật chất). (2) 弱い, (3) 浅い, (4) 失われる."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "佐藤選手がゴールを決めたとき、観客は<u>絶叫</u>した。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "せっきょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ぜっきょう",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "ぜっきゅう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "せっきゅう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "絶叫 (ぜっきょう): hét lên, gào lên."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "<u>背後</u>から物音が聞こえた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "はいご",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "はいこう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "せいご",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "せいこう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "背後 (はいご): phía sau lưng."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "将来の<u>抱負</u>を述べる。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ほうふ",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "ほうぶ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ほふ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ほぶ",
+        "is_correct": false
+      }
+    ],
+    "explanation": "抱負 (ほうふ): hoài bão, dự định lớn."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "人を<u>侮って</u>はいけない。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "からかって",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ののしって",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "あなどって",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "うらぎって",
+        "is_correct": false
+      }
+    ],
+    "explanation": "侮る (あなどる): coi thường. からかう = trêu chọc, ののしる = chửi rủa, 裏切る = phản bội."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "相手がわかるように、<u>筋道</u>を立てて説明した。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "きんどう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "すじどう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "きんみち",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "すじみち",
+        "is_correct": true
+      }
+    ],
+    "explanation": "筋道 (すじみち): mạch lạc, trình tự logic. 筋道を立てる = trình bày có logic."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_READING",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "その小説の主人公は、<u>奔放</u>な性格をしている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "はんぽう",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ぼんぽう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ほんぽう",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "ばんぽう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "奔放 (ほんぽう): phóng khoáng, tự do không gò bó."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "その生物は、厳しい環境に（　　）できる能力を持っている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "適応",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "合致",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "転換",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "推移",
+        "is_correct": false
+      }
+    ],
+    "explanation": "適応 (てきおう): thích nghi. 合致 = trùng khớp, 転換 = chuyển đổi, 推移 = diễn biến."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "店の売り上げを五年で二倍にするという目標を（　　）、みんなで努力している。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "企てて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "興して",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "築いて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "掲げて",
+        "is_correct": true
+      }
+    ],
+    "explanation": "目標を掲げる: đề ra, nêu lên mục tiêu. 企てる = mưu tính, 興す = gây dựng (công ty), 築く = xây dựng."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "新しい市長は前市長の政策を（　　）し、駅前の開発を進めると述べた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "相続",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "獲得",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "踏襲",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "伝承",
+        "is_correct": false
+      }
+    ],
+    "explanation": "踏襲 (とうしゅう): kế thừa, làm theo cách đã có. 相続 = thừa kế tài sản, 獲得 = giành được, 伝承 = truyền lại."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "台風で電車の到着が大幅に遅れたため、駅でしばらく（　　）された。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "息抜き",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "棚上げ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "待ち伏せ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "足止め",
+        "is_correct": true
+      }
+    ],
+    "explanation": "足止め: bị giữ chân, mắc kẹt lại. 息抜き = nghỉ giải lao, 棚上げ = gác lại, 待ち伏せ = phục kích."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "今日は試合で一日中走り続けたので、疲れて（　　）になった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "めちゃめちゃ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "へとへと",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "どろどろ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ぐちゃぐちゃ",
+        "is_correct": false
+      }
+    ],
+    "explanation": "へとへと: mệt lả. めちゃめちゃ = tan nát/lộn xộn, どろどろ = sền sệt/lầy, ぐちゃぐちゃ = nhão nhoét/lộn xộn."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "工場の誘致について、市長が丁寧に説明し、住民の不安の（　　）に努めた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "払拭",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "喪失",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "破棄",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "排斥",
+        "is_correct": false
+      }
+    ],
+    "explanation": "払拭 (ふっしょく): xóa bỏ (lo lắng, nghi ngờ). 喪失 = mất đi, 破棄 = hủy bỏ, 排斥 = bài xích."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_CONTEXT",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "階段でつまずいて転びそうになったので、（　　）隣にいた友人の腕をつかんだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "じきに",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "いまに",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "とっさに",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "とっくに",
+        "is_correct": false
+      }
+    ],
+    "explanation": "とっさに: ngay tức khắc, theo phản xạ. じきに = chẳng bao lâu nữa, いまに = rồi sẽ, とっくに = từ lâu rồi."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "社長は小林部長の<u>手腕</u>を高く評価しているようだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "経験",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "能力",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "考え",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "人柄",
+        "is_correct": false
+      }
+    ],
+    "explanation": "手腕 (しゅわん) = 能力: tài năng, năng lực (làm việc)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "時間を<u>ロス</u>してしまった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "間違えて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "無駄にして",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "かいて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "延長して",
+        "is_correct": false
+      }
+    ],
+    "explanation": "ロスする = 無駄にする: lãng phí, mất (thời gian)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "確認が<u>おろそか</u>になっていた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "めんどうくさ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "困難に",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "遅く",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "いいかげん",
+        "is_correct": true
+      }
+    ],
+    "explanation": "おろそか = いいかげん: sơ sài, qua loa."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "私たちのチームの<u>目下</u>の目標は、市の大会で優勝することだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "最大",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "将来",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "今",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "最低限",
+        "is_correct": false
+      }
+    ],
+    "explanation": "目下 (もっか) = 今: hiện nay, trước mắt."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "経費を考慮したうえで、古いアパートの改修工事を<u>請け負う</u>ことにした。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "引き受ける",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "申し込む",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "断る",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "諦める",
+        "is_correct": false
+      }
+    ],
+    "explanation": "請け負う (うけおう) = 引き受ける: nhận thầu, đảm nhận."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "SYNONYM_REPLACE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "先生に本を<u>進呈しました</u>。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "差し上げました",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "いただきました",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "お貸ししました",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "お借りしました",
+        "is_correct": false
+      }
+    ],
+    "explanation": "進呈する = 差し上げる: tặng (khiêm nhường ngữ)."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "加工",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "食事や運動などを生活習慣に<u>加工</u>するような医師からアドバイスを受けた。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "このお店では、余った木材を<u>加工</u>した商品を販売している。",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "両親は古い民家を安く購入して<u>加工</u>して、民宿に<u>加工</u>した。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "就職規則の一部を<u>加工</u>することにした。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "加工 (かこう): gia công, chế biến nguyên liệu thành sản phẩm. (1) 取り入れる, (3) 改装/改築, (4) 変更/改定."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "養う",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "息子が近くの公園で虫を捕まえてきたので、家で<u>養う</u>ことにした。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "部屋のベランダで植物を<u>養う</u>ために、お店で鉢と土を買った。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "売り上げを伸ばし、自分の会社を<u>養って</u>きた。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "会社を経営しながら3人の子どもを<u>養って</u>いる。",
+        "is_correct": true
+      }
+    ],
+    "explanation": "養う (やしなう): nuôi dưỡng, chu cấp (gia đình, người phụ thuộc). (1) 飼う, (2) 育てる, (3) 育てる."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "資質",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "携帯電話のカメラの<u>資質</u>は日に日に向上している。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "この動物は、見た目は可愛いらしいが、<u>資質</u>は荒いので注意が必要だ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "会社で製品の<u>資質</u>を管理する仕事をしている。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "森さんは身体能力が高く、陸上選手としての<u>資質</u>に恵まれている。",
+        "is_correct": true
+      }
+    ],
+    "explanation": "資質 (ししつ): tư chất, tố chất bẩm sinh. (1) 画質/性能, (2) 性質, (3) 品質."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "正当",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "説明書を見て<u>正当</u>な組み立てたのに、部品が一つ余った。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "「まる」はニックネームで、私の<u>正当</u>な名前は「丸山」です。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "その画家は、若いころには<u>正当</u>な評価を受けていなかった。",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "トンネルの建設工事は大きな遅れもなく、<u>正当</u>に進んでいる。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "正当 (せいとう): chính đáng, thỏa đáng (đánh giá, lý do, quyền lợi). (1) 正しい, (2) 本当の, (4) 順調に."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "ありきたり",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "あの町にはコンビニが<u>ありきたり</u>で、とても便利だ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "その小説のストーリーは<u>ありきたり</u>で、つまらなかった。",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "困っている人がいたら助けるのは、<u>ありきたり</u>のことだ。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "<u>ありきたり</u>の方は入場料1000円となっています。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "ありきたり: tầm thường, cũ rích, thiếu độc đáo. (1) 多い, (3) 当たり前, (4) 一般の/大人の."
+  },
+  {
+    "jlpt_level": "N1",
+    "skill": "VOCAB",
+    "question_type": "VOCAB_USAGE",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "間柄",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "木村さんとは中学からずっと同じクラスだが、それほど親しい<u>間柄</u>ではない。",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "友好条約で両国の<u>間柄</u>は今後進展する。",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "生態の変化、近年の環境の破壊との<u>間柄</u>が指摘される。",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "父と漁民、小さい頃から、海と<u>間柄</u>の深い暮らしをしてきた。",
+        "is_correct": false
+      }
+    ],
+    "explanation": "間柄 (あいだがら): mối quan hệ giữa người với người (thân thiết, họ hàng…). (2) 関係, (3) 関連, (4) 関わり."
+  }
+]

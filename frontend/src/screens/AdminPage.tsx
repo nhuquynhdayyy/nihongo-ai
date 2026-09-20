@@ -59,6 +59,19 @@ interface PassageDetail {
   }[]
 }
 
+interface QuestionAdminItem {
+  id: string
+  jlpt_level: string
+  question_type: string
+  question_text: string
+  explanation: string | null
+  options: {
+    option_key: string
+    option_text: string
+    is_correct: boolean
+  }[]
+}
+
 interface UserAdminItem {
   id: string
   email: string
@@ -78,11 +91,12 @@ const QUESTION_TYPES: Record<SkillType, { value: string; label: string }[]> = {
     { value: 'READING_INFO', label: 'Tìm kiếm thông tin (Bảng biểu)' },
   ],
   VOCAB: [
-    { value: 'VOCAB_READING', label: 'Chọn cách đọc Hiragana' },
-    { value: 'KANJI_IDENTIFY', label: 'Chọn chữ Hán' },
-    { value: 'VOCAB_CONTEXT', label: 'Điền từ theo ngữ cảnh' },
-    { value: 'SYNONYM_REPLACE', label: 'Tìm từ đồng nghĩa' },
-    { value: 'VOCAB_USAGE', label: 'Cách dùng từ trong câu' },
+    { value: 'VOCAB_READING', label: 'Cách đọc Hiragana (漢字読み)' },
+    { value: 'KANJI_IDENTIFY', label: 'Chọn chữ Hán (表記)' },
+    { value: 'WORD_FORMATION', label: 'Từ ghép / Phái sinh (語形成)' },
+    { value: 'VOCAB_CONTEXT', label: 'Điền theo ngữ cảnh (文脈規定)' },
+    { value: 'SYNONYM_REPLACE', label: 'Tìm từ gần nghĩa (言い換え類義)' },
+    { value: 'VOCAB_USAGE', label: 'Cách dùng từ (用法)' },
   ],
   GRAMMAR: [
     { value: 'GRAMMAR_SELECTION', label: 'Chọn ngữ pháp phù hợp' },
@@ -93,11 +107,11 @@ const QUESTION_TYPES: Record<SkillType, { value: string; label: string }[]> = {
 
 export default function AdminPage() {
   const [stats, setStats] = useState<AdminStats | null>(null)
-  const [activeTab, setActiveTab] = useState<'list' | 'form' | 'json' | 'users'>('list')
+  const [activeTab, setActiveTab] = useState<'list' | 'vocab' | 'users' | 'form' | 'json'>('list')
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
   const [loading, setLoading] = useState(false)
 
-  // Passages State
+  // 1. Passages State
   const [passages, setPassages] = useState<PassageListItem[]>([])
   const [totalPassages, setTotalPassages] = useState(0)
   const [filterLevel, setFilterLevel] = useState<string>('ALL')
@@ -105,14 +119,22 @@ export default function AdminPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const pageSize = 10
 
-  // Users State
-  const [users, setUsers] = useState<UserAdminItem[]>([])
-  const [loadingUsers, setLoadingUsers] = useState(false)
-
   // Modal View Detail State
   const [detailModal, setDetailModal] = useState<PassageDetail | null>(null)
 
-  // Form State
+  // 2. Vocab State
+  const [vocabQuestions, setVocabQuestions] = useState<QuestionAdminItem[]>([])
+  const [totalVocab, setTotalVocab] = useState(0)
+  const [vocabFilterLevel, setVocabFilterLevel] = useState<string>('ALL')
+  const [vocabFilterType, setVocabFilterType] = useState<string>('ALL')
+  const [vocabSearch, setVocabSearch] = useState<string>('')
+  const [vocabPage, setVocabPage] = useState(1)
+
+  // 3. Users State
+  const [users, setUsers] = useState<UserAdminItem[]>([])
+  const [loadingUsers, setLoadingUsers] = useState(false)
+
+  // 4. Form State
   const [level, setLevel] = useState<JLPTLevel>('N3')
   const [skill, setSkill] = useState<SkillType>('READING')
   const [qType, setQType] = useState<string>('READING_SHORT')
@@ -126,8 +148,13 @@ export default function AdminPage() {
     { option_key: 'D', option_text: '', is_correct: false },
   ])
   const [explanation, setExplanation] = useState('')
+
+  // 5. JSON File upload state
   const [jsonContent, setJsonContent] = useState('')
 
+  // ==========================================
+  // FETCH APIS
+  // ==========================================
   const fetchStats = async () => {
     try {
       const res = await apiClient.get<AdminStats>('/api/admin/stats')
@@ -154,6 +181,24 @@ export default function AdminPage() {
     }
   }
 
+  const fetchVocabQuestions = async () => {
+    setLoading(true)
+    try {
+      const params: Record<string, any> = { skill: 'VOCAB', page: vocabPage, page_size: pageSize }
+      if (vocabFilterLevel !== 'ALL') params.level = vocabFilterLevel
+      if (vocabFilterType !== 'ALL') params.q_type = vocabFilterType
+      if (vocabSearch.trim()) params.keyword = vocabSearch.trim()
+
+      const res = await apiClient.get<{ total: number; items: QuestionAdminItem[] }>('/api/admin/questions', { params })
+      setVocabQuestions(res.data.items)
+      setTotalVocab(res.data.total)
+    } catch {
+      setToast({ message: 'Không thể tải danh sách từ vựng.', type: 'error' })
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const fetchUsers = async () => {
     setLoadingUsers(true)
     try {
@@ -169,17 +214,28 @@ export default function AdminPage() {
   useEffect(() => {
     fetchStats()
     fetchUsers()
+    fetchVocabQuestions()
   }, [])
 
   useEffect(() => {
     if (activeTab === 'list') fetchPassages()
+    if (activeTab === 'vocab') fetchVocabQuestions()
     if (activeTab === 'users') fetchUsers()
-  }, [activeTab, filterLevel, currentPage])
+  }, [activeTab, filterLevel, currentPage, vocabFilterLevel, vocabFilterType, vocabPage])
 
-  const handleSearch = (e: React.FormEvent) => {
+  // ==========================================
+  // HANDLERS
+  // ==========================================
+  const handleSearchPassage = (e: React.FormEvent) => {
     e.preventDefault()
     setCurrentPage(1)
     fetchPassages()
+  }
+
+  const handleSearchVocab = (e: React.FormEvent) => {
+    e.preventDefault()
+    setVocabPage(1)
+    fetchVocabQuestions()
   }
 
   const handleToggleRole = async (user: UserAdminItem) => {
@@ -224,6 +280,18 @@ export default function AdminPage() {
     }
   }
 
+  const handleDeleteQuestion = async (id: string) => {
+    if (!window.confirm('Bạn có chắc chắn muốn xóa câu hỏi từ vựng này?')) return
+    try {
+      await apiClient.delete(`/api/admin/questions/${id}`)
+      setToast({ message: 'Đã xóa câu hỏi thành công!', type: 'success' })
+      fetchVocabQuestions()
+      fetchStats()
+    } catch {
+      setToast({ message: 'Xóa câu hỏi thất bại.', type: 'error' })
+    }
+  }
+
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!questionText.trim()) {
@@ -259,7 +327,13 @@ export default function AdminPage() {
       setQuestionText('')
       setExplanation('')
       fetchStats()
-      setActiveTab('list')
+      if (skill === 'VOCAB') {
+        fetchVocabQuestions()
+        setActiveTab('vocab')
+      } else {
+        fetchPassages()
+        setActiveTab('list')
+      }
     } catch {
       setToast({ message: 'Lỗi khi lưu dữ liệu. Vui lòng kiểm tra lại.', type: 'error' })
     } finally {
@@ -283,7 +357,9 @@ export default function AdminPage() {
       setToast({ message: res.data.message || 'Import thành công!', type: 'success' })
       setJsonContent('')
       fetchStats()
-      setActiveTab('list')
+      fetchVocabQuestions()
+      fetchPassages()
+      setActiveTab('vocab')
     } catch {
       setToast({ message: 'File JSON không đúng chuẩn định dạng.', type: 'error' })
     } finally {
@@ -292,6 +368,7 @@ export default function AdminPage() {
   }
 
   const totalPages = Math.ceil(totalPassages / pageSize) || 1
+  const totalVocabPages = Math.ceil(totalVocab / pageSize) || 1
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-12">
@@ -300,7 +377,7 @@ export default function AdminPage() {
       <header className="border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
         <h1 className="text-2xl font-bold text-bauhaus-foreground">Khu Vực Quản Trị Hệ Thống (Admin CMS)</h1>
         <p className="mt-1 text-sm text-gray-600">
-          Quản lý bài đọc, ngân hàng câu hỏi và giám sát danh sách người dùng.
+          Quản lý bài đọc, ngân hàng câu hỏi từ vựng, tài khoản học viên và import dữ liệu đề thi JLPT.
         </p>
       </header>
 
@@ -313,14 +390,14 @@ export default function AdminPage() {
           </div>
           <div className="border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
             <span className="text-xs font-bold uppercase text-gray-500">Tổng câu hỏi</span>
-            <p className="text-3xl font-extrabold text-bauhaus-foreground">{stats.total_questions}</p>
+            <p className="text-3xl font-extrabold text-bauhaus-blue">{stats.total_questions}</p>
           </div>
           <div className="col-span-2 border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
-            <span className="text-xs font-bold uppercase text-gray-500">Bài đọc theo cấp độ</span>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {['N1', 'N2', 'N3', 'N4', 'N5'].map((lvl) => (
-                <span key={lvl} className="border border-bauhaus-foreground bg-gray-100 px-2 py-0.5 text-xs font-bold">
-                  {lvl}: {stats.passages_by_level?.[lvl] ?? 0}
+            <span className="text-xs font-bold uppercase text-gray-500">Phân bố câu hỏi theo dạng</span>
+            <div className="mt-2 flex max-h-16 flex-wrap gap-1.5 overflow-y-auto">
+              {Object.entries(stats.questions_by_type || {}).map(([type, count]) => (
+                <span key={type} className="border border-bauhaus-foreground bg-gray-50 px-2 py-0.5 text-[11px] font-bold">
+                  {type}: {count}
                 </span>
               ))}
             </div>
@@ -328,12 +405,12 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* Navigation 4 Tabs */}
+      {/* Navigation 5 Tabs */}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setActiveTab('list')}
-          className={`border-2 border-bauhaus-foreground px-5 py-2 font-bold shadow-hard transition ${
+          className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'list' ? 'bg-bauhaus-blue text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
         >
@@ -341,8 +418,17 @@ export default function AdminPage() {
         </button>
         <button
           type="button"
+          onClick={() => setActiveTab('vocab')}
+          className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
+            activeTab === 'vocab' ? 'bg-emerald-600 text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
+          }`}
+        >
+          Ngân Hàng Từ Vựng ({totalVocab})
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab('users')}
-          className={`border-2 border-bauhaus-foreground px-5 py-2 font-bold shadow-hard transition ${
+          className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'users' ? 'bg-purple-600 text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
         >
@@ -351,7 +437,7 @@ export default function AdminPage() {
         <button
           type="button"
           onClick={() => setActiveTab('form')}
-          className={`border-2 border-bauhaus-foreground px-5 py-2 font-bold shadow-hard transition ${
+          className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'form' ? 'bg-bauhaus-red text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
         >
@@ -360,7 +446,7 @@ export default function AdminPage() {
         <button
           type="button"
           onClick={() => setActiveTab('json')}
-          className={`border-2 border-bauhaus-foreground px-5 py-2 font-bold shadow-hard transition ${
+          className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'json' ? 'bg-bauhaus-yellow text-black' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
         >
@@ -368,7 +454,7 @@ export default function AdminPage() {
         </button>
       </div>
 
-      {/* TAB 1: DANH SÁCH BÀI ĐỌC */}
+      {/* TAB 1: DANH SÁCH BÀI ĐỌC (FULL CỘT HÀNH ĐỘNG, NÚT XÓA, NÚT CHI TIẾT & MODAL) */}
       {activeTab === 'list' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-bauhaus-foreground pb-4">
@@ -391,7 +477,7 @@ export default function AdminPage() {
               ))}
             </div>
 
-            <form onSubmit={handleSearch} className="flex gap-2">
+            <form onSubmit={handleSearchPassage} className="flex gap-2">
               <input
                 type="text"
                 placeholder="Tìm theo tiêu đề, nội dung..."
@@ -401,7 +487,7 @@ export default function AdminPage() {
               />
               <button
                 type="submit"
-                className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-3 py-1 text-sm font-bold text-white shadow-hard"
+                className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-3 py-1 text-sm font-bold text-white shadow-hard active:translate-x-[1px] active:translate-y-[1px]"
               >
                 Tìm
               </button>
@@ -486,7 +572,146 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* TAB 2: QUẢN LÝ NGƯỜI DÙNG */}
+      {/* TAB 2: NGÂN HÀNG TỪ VỰNG (MỚI THÊM ĐỦ BỘ LỌC + PHÂN TRANG + XÓA) */}
+      {activeTab === 'vocab' && (
+        <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-bauhaus-foreground pb-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold">Level:</span>
+              {['ALL', 'N1', 'N2', 'N3', 'N4', 'N5'].map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => {
+                    setVocabFilterLevel(lvl)
+                    setVocabPage(1)
+                  }}
+                  className={`border border-bauhaus-foreground px-2.5 py-1 text-xs font-bold transition ${
+                    vocabFilterLevel === lvl ? 'bg-bauhaus-foreground text-white' : 'bg-white hover:bg-gray-100'
+                  }`}
+                >
+                  {lvl}
+                </button>
+              ))}
+
+              <select
+                value={vocabFilterType}
+                onChange={(e) => {
+                  setVocabFilterType(e.target.value)
+                  setVocabPage(1)
+                }}
+                className="ml-2 border-2 border-bauhaus-foreground p-1 text-xs font-bold"
+              >
+                <option value="ALL">Tất cả dạng bài</option>
+                {QUESTION_TYPES.VOCAB.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <form onSubmit={handleSearchVocab} className="flex gap-2">
+              <input
+                type="text"
+                placeholder="Tìm câu hỏi, từ vựng..."
+                value={vocabSearch}
+                onChange={(e) => setVocabSearch(e.target.value)}
+                className="border-2 border-bauhaus-foreground px-3 py-1 text-xs focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="border-2 border-bauhaus-foreground bg-emerald-600 px-3 py-1 text-xs font-bold text-white shadow-hard"
+              >
+                Tìm
+              </button>
+            </form>
+          </div>
+
+          <div className="space-y-3">
+            {loading ? (
+              <div className="p-8 text-center text-sm text-gray-500">Đang tải danh sách câu hỏi từ vựng...</div>
+            ) : vocabQuestions.length === 0 ? (
+              <div className="p-8 text-center text-sm text-gray-500">Không tìm thấy câu hỏi từ vựng nào.</div>
+            ) : (
+              vocabQuestions.map((q, idx) => (
+                <div key={q.id} className="border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
+                  <div className="flex items-start justify-between gap-2 border-b pb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="border border-bauhaus-foreground bg-bauhaus-yellow px-2 py-0.5 text-xs font-extrabold">
+                        {q.jlpt_level}
+                      </span>
+                      <span className="border border-gray-400 bg-gray-100 px-2 py-0.5 text-xs font-mono font-bold text-gray-700">
+                        {q.question_type}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteQuestion(q.id)}
+                      className="border border-bauhaus-foreground bg-bauhaus-red px-2 py-0.5 text-xs font-bold text-white hover:opacity-90"
+                    >
+                      Xóa
+                    </button>
+                  </div>
+
+                  <div
+                    className="mt-3 text-sm font-bold text-bauhaus-foreground"
+                    dangerouslySetInnerHTML={{ __html: `Câu ${(vocabPage - 1) * pageSize + idx + 1}: ${q.question_text}` }}
+                  />
+
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs md:grid-cols-4">
+                    {q.options.map((opt) => (
+                      <div
+                        key={opt.option_key}
+                        className={`border p-2 ${
+                          opt.is_correct
+                            ? 'border-emerald-600 bg-emerald-50 font-bold text-emerald-800'
+                            : 'border-gray-200 bg-gray-50 text-gray-700'
+                        }`}
+                      >
+                        <span className="font-bold">{opt.option_key}.</span> {opt.option_text}{' '}
+                        {opt.is_correct && '✓'}
+                      </div>
+                    ))}
+                  </div>
+
+                  {q.explanation && (
+                    <div className="mt-2 text-xs text-gray-600 italic">
+                      💡 <strong>Giải thích:</strong> {q.explanation}
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="flex items-center justify-between border-t-2 border-bauhaus-foreground pt-4 text-xs font-bold">
+            <span>
+              Trang {vocabPage} / {totalVocabPages} ({totalVocab} câu)
+            </span>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={vocabPage <= 1}
+                onClick={() => setVocabPage((p) => Math.max(1, p - 1))}
+                className="border-2 border-bauhaus-foreground bg-white px-3 py-1 shadow-hard disabled:opacity-40"
+              >
+                Trang trước
+              </button>
+              <button
+                type="button"
+                disabled={vocabPage >= totalVocabPages}
+                onClick={() => setVocabPage((p) => Math.min(totalVocabPages, p + 1))}
+                className="border-2 border-bauhaus-foreground bg-white px-3 py-1 shadow-hard disabled:opacity-40"
+              >
+                Trang sau
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* TAB 3: QUẢN LÝ NGƯỜI DÙNG (FULL ĐỔI QUYỀN ROLE, NÚT LÀM MỚI, NGÀY THAM GIA) */}
       {activeTab === 'users' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div className="flex items-center justify-between border-b-2 border-bauhaus-foreground pb-3">
@@ -570,7 +795,7 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* TAB 3: FORM NHẬP THỦ CÔNG */}
+      {/* TAB 4: FORM NHẬP THỦ CÔNG */}
       {activeTab === 'form' && (
         <form onSubmit={handleFormSubmit} className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -707,7 +932,7 @@ export default function AdminPage() {
         </form>
       )}
 
-      {/* TAB 4: IMPORT FILE JSON */}
+      {/* TAB 5: IMPORT FILE JSON */}
       {activeTab === 'json' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div>
@@ -748,7 +973,7 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* DETAIL MODAL */}
+      {/* DETAIL MODAL (NGUYÊN BẢN 100% CỦA PHẦN READING BÀI ĐỌC) */}
       {detailModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto border-4 border-bauhaus-foreground bg-white p-6 shadow-hard">

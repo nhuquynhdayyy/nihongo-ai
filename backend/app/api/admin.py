@@ -345,3 +345,70 @@ def update_user_role(
     target_user.role = role
     db.commit()
     return {"message": f"Đã đổi quyền của {target_user.email} thành {role}"}
+
+@router.get("/questions")
+def list_questions(
+    skill: str = Query("VOCAB", description="Lọc theo skill: VOCAB, GRAMMAR, READING"),
+    level: Optional[str] = Query(None, description="Lọc level: N1, N2, N3, N4, N5"),
+    q_type: Optional[str] = Query(None, description="Lọc theo dạng bài"),
+    keyword: Optional[str] = Query(None, description="Từ khóa tìm kiếm"),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(10, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    """Lấy danh sách câu hỏi theo kỹ năng kèm options và phân trang"""
+    query = (
+        db.query(Question)
+        .join(Exam, Question.exam_id == Exam.id)
+        .options(joinedload(Question.options), joinedload(Question.exam))
+        .filter(Exam.skill_type == skill.upper())
+    )
+
+    if level and level != "ALL":
+        query = query.filter(Exam.jlpt_level == level.upper())
+
+    if q_type and q_type != "ALL":
+        query = query.filter(Question.question_type == q_type)
+
+    if keyword:
+        query = query.filter(Question.question_text.ilike(f"%{keyword}%"))
+
+    total = query.count()
+    offset = (page - 1) * page_size
+    questions = query.order_by(Question.id.desc()).offset(offset).limit(page_size).all()
+
+    items = []
+    for q in questions:
+        items.append({
+            "id": str(q.id),
+            "jlpt_level": q.exam.jlpt_level if q.exam else "",
+            "question_type": q.question_type,
+            "question_text": q.question_text,
+            "explanation": q.explanation,
+            "options": [
+                {
+                    "option_key": opt.option_key,
+                    "option_text": opt.option_text,
+                    "is_correct": opt.is_correct,
+                }
+                for opt in q.options
+            ],
+        })
+
+    return {
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "items": items,
+    }
+
+
+@router.delete("/questions/{question_id}")
+def delete_question(question_id: uuid.UUID, db: Session = Depends(get_db)):
+    """Xóa 1 câu hỏi cụ thể"""
+    q = db.query(Question).filter(Question.id == question_id).first()
+    if not q:
+        raise HTTPException(status_code=404, detail="Không tìm thấy câu hỏi")
+    db.delete(q)
+    db.commit()
+    return {"message": "Đã xóa câu hỏi thành công"}
