@@ -1,0 +1,308 @@
+import uuid
+import html
+from typing import List, Optional, Literal
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel, Field
+from sqlalchemy import func
+from sqlalchemy.orm import Session, joinedload
+
+from app.core.database import get_db
+from app.models.database import Exam, Question, QuestionOption, ReadingPassage
+
+router = APIRouter(prefix="/api/admin", tags=["admin"])
+
+
+# ==========================================
+# 1. SCHEMAS
+# ==========================================
+
+class QuestionOptionSchema(BaseModel):
+    option_key: Literal["A", "B", "C", "D"]
+    option_text: str
+    is_correct: bool = False
+
+
+class ExamQuestionItemSchema(BaseModel):
+    jlpt_level: Literal["N1", "N2", "N3", "N4", "N5"]
+    skill: Literal["VOCAB", "GRAMMAR", "READING"]
+    question_type: str
+    passage_id: Optional[str] = None
+    passage_text: Optional[str] = None
+    question_text: str
+    options: List[QuestionOptionSchema] = Field(..., min_length=4, max_length=4)
+    explanation: Optional[str] = None
+
+
+# ==========================================
+# 2. HELPER
+# ==========================================
+
+def _create_furigana_html(text: str) -> str:
+    try:
+        import pykakasi
+        kks = pykakasi.kakasi()
+        lines = text.split("\n")
+        html_lines = []
+        for line in lines:
+            if not line.strip():
+                html_lines.append("<br/>")
+                continue
+            result = kks.convert(line)
+            line_html = ""
+            for item in result:
+                orig, hira = item['orig'], item['hira']
+                if orig != hira:
+                    line_html += f"<ruby>{html.escape(orig)}<rt>{html.escape(hira)}</rt></ruby>"
+                else:
+                    line_html += html.escape(orig)
+            html_lines.append(f"<p>{line_html}</p>")
+        return "".join(html_lines)
+    except Exception:
+        return ""
+
+
+# ==========================================
+# 3. ENDPOINTS
+# ==========================================
+
+@router.get("/stats")
+def get_admin_dashboard_stats(db: Session = Depends(get_db)):
+    """Thống kê tổng quan ngân hàng đề thi"""
+    total_passages = db.query(ReadingPassage).count()
+    total_questions = db.query(Question).count()
+    
+    questions_by_type = (
+        db.query(Question.question_type, func.count(Question.id))
+        .group_by(Question.question_type)
+        .all()
+    )
+
+    passages_by_level = (
+        db.query(ReadingPassage.jlpt_level, func.count(ReadingPassage.id))
+        .group_by(ReadingPassage.jlpt_level)
+        .all()
+    )
+
+    return {
+        "total_passages": total_passages,
+        "total_questions": total_questions,
+        "questions_by_type": {q_type: cnt for q_type, cnt in questions_by_type},
+        "passages_by_level": {lvl: cnt for lvl, cnt in passages_by_level},
+    }
+
+
+@router.get("/passages")
+def list_passages(
+    level: Optional[str] = Query(None, description="Lọc theo cấp độ: N1, N2, N3, N4, N5"),
+    keyword: Optional[str] = Query(None, description="Tìm kiếm tiêu đề hoặc nội dung"),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(10, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    """Lấy danh sách bài đọc kèm số lượng câu hỏi và phân trang"""
+    query = db.query(ReadingPassage)
+    
+    if level and level != "ALL":
+        query = query.filter(ReadingPassage.jlpt_level == level.upper())
+        
+    if keyword:
+        query = query.filter(
+            ReadingPassage.title.ilike(f"%{keyword}%") | 
+            ReadingPassage.clean_content.ilike(f"%{keyword}%")
+        )
+
+    total = query.count()
+    offset = (page - 1) * page_size
+    passages = query.order_by(ReadingPassage.created_at.desc()).offset(offset).limit(page_size).all()
+
+    # Gom câu hỏi cho từng bài đọc
+    items = []
+    for p in passages:
+        # Đếm số câu hỏi thuộc các exam gắn với passage này
+        question_count = (
+            db.query(Question)
+            .join(Exam, Question.exam_id == Exam.id)
+            .filter(Exam.passage_id == p.id)
+            .count()
+        )
+        items.append({
+            "id": str(p.id),
+            "title": p.title,
+            "source_url": p.source_url,
+            "jlpt_level": p.jlpt_level,
+            "clean_content": p.clean_content,
+            "has_furigana": bool(p.raw_html),
+            "question_count": question_count,
+            "created_at": p.created_at.isoformat() if p.created_at else None,
+        })
+
+    return {
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "items": items,
+    }
+
+
+@router.get("/passages/{passage_id}")
+def get_passage_detail(passage_id: uuid.UUID, db: Session = Depends(get_db)):
+    """Xem chi tiết bài đọc kèm toàn bộ câu hỏi và đáp án"""
+    passage = db.query(ReadingPassage).filter(ReadingPassage.id == passage_id).first()
+    if not passage:
+        raise HTTPException(status_code=404, detail="Không tìm thấy bài đọc")
+
+    exams = (
+        db.query(Exam)
+        .options(joinedload(Exam.questions).joinedload(Question.options))
+        .filter(Exam.passage_id == passage_id)
+        .all()
+    )
+
+    questions_data = []
+    for exam in exams:
+        for q in exam.questions:
+            questions_data.append({
+                "id": str(q.id),
+                "question_text": q.question_text,
+                "question_type": q.question_type,
+                "explanation": q.explanation,
+                "evidence": q.evidence,
+                "options": [
+                    {
+                        "option_key": opt.option_key,
+                        "option_text": opt.option_text,
+                        "is_correct": opt.is_correct,
+                    }
+                    for opt in q.options
+                ],
+            })
+
+    return {
+        "id": str(passage.id),
+        "title": passage.title,
+        "source_url": passage.source_url,
+        "jlpt_level": passage.jlpt_level,
+        "clean_content": passage.clean_content,
+        "raw_html": passage.raw_html,
+        "questions": questions_data,
+    }
+
+
+@router.delete("/passages/{passage_id}")
+def delete_passage(passage_id: uuid.UUID, db: Session = Depends(get_db)):
+    """Xóa bài đọc và xóa cascade toàn bộ câu hỏi/đáp án liên quan"""
+    passage = db.query(ReadingPassage).filter(ReadingPassage.id == passage_id).first()
+    if not passage:
+        raise HTTPException(status_code=404, detail="Không tìm thấy bài đọc")
+
+    exams = db.query(Exam).filter(Exam.passage_id == passage_id).all()
+    deleted_questions_count = 0
+
+    for exam in exams:
+        questions = db.query(Question).filter(Question.exam_id == exam.id).all()
+        for q in questions:
+            db.query(QuestionOption).filter(QuestionOption.question_id == q.id).delete()
+            db.delete(q)
+            deleted_questions_count += 1
+        db.delete(exam)
+
+    db.delete(passage)
+    db.commit()
+
+    return {
+        "message": f"Đã xóa thành công bài đọc và {deleted_questions_count} câu hỏi liên quan."
+    }
+
+
+@router.post("/import-questions", status_code=status.HTTP_201_CREATED)
+def import_questions_from_schema(items: List[ExamQuestionItemSchema], db: Session = Depends(get_db)):
+    if not items:
+        raise HTTPException(status_code=400, detail="Danh sách câu hỏi không được rỗng.")
+
+    passages_cache = {}
+    exams_cache = {}
+    created_questions_count = 0
+
+    for item in items:
+        correct_count = sum(1 for opt in item.options if opt.is_correct)
+        if correct_count != 1:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Câu hỏi '{item.question_text[:30]}...' phải có chính xác 1 đáp án đúng."
+            )
+
+        passage_db_id = None
+        if item.passage_id and item.passage_text:
+            p_key = item.passage_id.strip()
+            if p_key in passages_cache:
+                passage_db_id = passages_cache[p_key]
+            else:
+                existing_p = db.query(ReadingPassage).filter(ReadingPassage.source_url == p_key).first()
+                if existing_p:
+                    passage_db_id = existing_p.id
+                else:
+                    new_p_id = uuid.uuid4()
+                    first_line = item.passage_text.strip().split("\n")[0][:80]
+                    raw_html = _create_furigana_html(item.passage_text)
+                    new_p = ReadingPassage(
+                        id=new_p_id,
+                        title=f"[{item.jlpt_level}] {first_line}",
+                        clean_content=item.passage_text.strip(),
+                        raw_html=raw_html if raw_html else None,
+                        source_url=p_key,
+                        jlpt_level=item.jlpt_level,
+                    )
+                    db.add(new_p)
+                    db.flush()
+                    passage_db_id = new_p_id
+
+                passages_cache[p_key] = passage_db_id
+
+        exam_key = (item.skill, item.jlpt_level, passage_db_id)
+        if exam_key in exams_cache:
+            exam_id = exams_cache[exam_key]
+        else:
+            exam_id = uuid.uuid4()
+            title = f"Đề {item.skill} {item.jlpt_level}"
+            if passage_db_id:
+                title += f" - Bài {item.passage_id}"
+            
+            exam = Exam(
+                id=exam_id,
+                title=title,
+                jlpt_level=item.jlpt_level,
+                skill_type=item.skill,
+                passage_id=passage_db_id,
+                is_generated_by_ai=False,
+            )
+            db.add(exam)
+            db.flush()
+            exams_cache[exam_key] = exam_id
+
+        question_id = uuid.uuid4()
+        question = Question(
+            id=question_id,
+            exam_id=exam_id,
+            question_text=item.question_text,
+            question_type=item.question_type,
+            explanation=item.explanation,
+        )
+        db.add(question)
+
+        for opt in item.options:
+            option = QuestionOption(
+                id=uuid.uuid4(),
+                question_id=question_id,
+                option_key=opt.option_key,
+                option_text=opt.option_text,
+                is_correct=opt.is_correct,
+            )
+            db.add(option)
+
+        created_questions_count += 1
+
+    db.commit()
+    return {
+        "message": f"Nạp thành công {created_questions_count} câu hỏi vào Database.",
+        "total_questions": created_questions_count,
+    }

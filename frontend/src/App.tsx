@@ -4,12 +4,14 @@ import PracticeScreen from './screens/PracticeScreen'
 import ReadingExamScreen from './screens/ReadingExamScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
 import VocabLookupScreen from './screens/VocabLookupScreen'
+import AdminPage from './screens/AdminPage'
 
 const tabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
   { id: 'practice', path: '/practice', label: 'Luyện tập' },
   { id: 'reading', path: '/reading', label: 'Đọc hiểu' },
   { id: 'translation', path: '/translation', label: 'Dịch câu' },
+  { id: 'admin', path: '/admin', label: 'Quản trị (Admin)' },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
@@ -44,9 +46,9 @@ function App() {
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold">NihonGo AI</h1>
-            <p className="text-sm text-bauhaus-foreground">Luy&#x1ec7;n JLPT v&#x1edb;i c&#x00e2;u h&#x1ecf;i sinh b&#x1edf;i AI</p>
+            <p className="text-sm text-bauhaus-foreground">Luyện JLPT với câu hỏi sinh bởi AI</p>
           </div>
-          <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="M&#x00e0;n h&#x00ec;nh">
+          <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="Màn hình">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -70,6 +72,7 @@ function App() {
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <ReadingExamScreen />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
+        {activeTab === 'admin' && <AdminPage />}
       </main>
     </div>
   )
