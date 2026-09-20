@@ -306,3 +306,42 @@ def import_questions_from_schema(items: List[ExamQuestionItemSchema], db: Sessio
         "message": f"Nạp thành công {created_questions_count} câu hỏi vào Database.",
         "total_questions": created_questions_count,
     }
+
+from app.api.auth import require_admin
+from app.models.database import User, UserAttempt
+
+@router.get("/users")
+def get_user_list(
+    db: Session = Depends(get_db),
+    admin: User = Depends(require_admin)
+):
+    """Lấy danh sách người dùng kèm số lần làm bài"""
+    users = db.query(User).order_by(User.created_at.desc()).all()
+    result = []
+    for u in users:
+        attempt_count = db.query(UserAttempt).filter(UserAttempt.user_id == u.id).count()
+        result.append({
+            "id": str(u.id),
+            "email": u.email,
+            "full_name": u.full_name or "Chưa cập nhật",
+            "role": u.role,
+            "target_level": u.target_level,
+            "attempt_count": attempt_count,
+            "created_at": u.created_at.strftime("%Y-%m-%d %H:%M") if u.created_at else ""
+        })
+    return result
+
+@router.patch("/users/{user_id}/role")
+def update_user_role(
+    user_id: uuid.UUID,
+    role: str = Query(..., regex="^(user|admin)$"),
+    db: Session = Depends(get_db),
+    admin: User = Depends(require_admin)
+):
+    """Cấp quyền hoặc hạ quyền người dùng"""
+    target_user = db.query(User).filter(User.id == user_id).first()
+    if not target_user:
+        raise HTTPException(status_code=404, detail="Không tìm thấy người dùng")
+    target_user.role = role
+    db.commit()
+    return {"message": f"Đã đổi quyền của {target_user.email} thành {role}"}

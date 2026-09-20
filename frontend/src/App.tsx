@@ -7,18 +7,18 @@ import VocabLookupScreen from './screens/VocabLookupScreen'
 import AdminPage from './screens/AdminPage'
 import AuthModal, { UserProfile } from './components/AuthModal'
 
-const baseTabs = [
+const studyTabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
   { id: 'practice', path: '/practice', label: 'Luyện tập' },
   { id: 'reading', path: '/reading', label: 'Đọc hiểu' },
   { id: 'translation', path: '/translation', label: 'Dịch câu' },
 ] as const
 
-type TabId = (typeof baseTabs)[number]['id'] | 'admin'
+type TabId = (typeof studyTabs)[number]['id'] | 'admin'
 
 const getTabFromPath = (): TabId => {
   if (window.location.pathname === '/admin') return 'admin'
-  const tab = baseTabs.find((item) => item.path === window.location.pathname)
+  const tab = studyTabs.find((item) => item.path === window.location.pathname)
   return tab?.id ?? 'practice'
 }
 
@@ -30,29 +30,30 @@ function App() {
   })
   const [isAuthOpen, setIsAuthOpen] = useState(false)
 
-  // Danh sách tabs linh hoạt dựa trên quyền Admin
-  const availableTabs = [
-    ...baseTabs,
-    ...(currentUser?.role === 'admin'
-      ? [{ id: 'admin' as const, path: '/admin', label: 'Quản trị (Admin)' }]
-      : []),
-  ]
-
   useEffect(() => {
-    const currentTabObj = availableTabs.find((tab) => tab.id === activeTab)
-    if (!currentTabObj || currentTabObj.path !== window.location.pathname) {
-      window.history.replaceState({}, '', currentTabObj?.path ?? '/practice')
+    const isAvailable =
+      studyTabs.some((t) => t.id === activeTab) || (activeTab === 'admin' && currentUser?.role === 'admin')
+
+    if (!isAvailable) {
+      window.history.replaceState({}, '', '/practice')
+      setActiveTab('practice')
+      return
+    }
+
+    const currentPath = activeTab === 'admin' ? '/admin' : studyTabs.find((t) => t.id === activeTab)?.path
+    if (currentPath && currentPath !== window.location.pathname) {
+      window.history.replaceState({}, '', currentPath)
     }
 
     const handlePopState = () => setActiveTab(getTabFromPath())
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
-  }, [activeTab, availableTabs])
+  }, [activeTab, currentUser])
 
-  const navigateTo = (tab: { id: TabId; path: string }) => {
-    if (tab.id === activeTab) return
-    window.history.pushState({}, '', tab.path)
-    setActiveTab(tab.id)
+  const navigateTo = (tabId: TabId, path: string) => {
+    if (tabId === activeTab) return
+    window.history.pushState({}, '', path)
+    setActiveTab(tabId)
   }
 
   const handleLogout = () => {
@@ -75,9 +76,9 @@ function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Thanh điều hướng Tab - Chuẩn cỡ to ban đầu */}
-            <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="Màn hình">
-              {availableTabs.map((tab) => (
+            {/* KHÔNG GIAN HỌC TẬP: Cụm Tab Học Viên */}
+            <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="Màn hình học tập">
+              {studyTabs.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
@@ -86,12 +87,29 @@ function App() {
                       ? 'bg-bauhaus-blue text-white shadow-hard'
                       : 'text-bauhaus-foreground hover:bg-white'
                   }`}
-                  onClick={() => navigateTo(tab)}
+                  onClick={() => navigateTo(tab.id, tab.path)}
                 >
                   {tab.label}
                 </button>
               ))}
             </nav>
+
+            {/* KHÔNG GIAN QUẢN LÝ: Tab Admin riêng biệt cho Quản trị viên */}
+            {currentUser?.role === 'admin' && (
+              <button
+                type="button"
+                onClick={() => navigateTo('admin', '/admin')}
+                className={`bauhaus-focus border-2 border-bauhaus-foreground px-3.5 py-2 text-sm font-extrabold shadow-hard transition duration-200 ${
+                  activeTab === 'admin'
+                    ? 'bg-bauhaus-red text-white'
+                    : 'bg-white text-bauhaus-red hover:bg-red-50'
+                }`}
+                title="Truy cập Bảng điều khiển Quản trị"
+              >
+                ⚙ Quản trị (Admin)
+              </button>
+            )}
+
             {/* Khu vực Đăng nhập / Tài khoản cá nhân */}
             {currentUser ? (
               <div className="flex items-center gap-3 border-2 border-bauhaus-foreground bg-white px-4 py-2 shadow-hard">

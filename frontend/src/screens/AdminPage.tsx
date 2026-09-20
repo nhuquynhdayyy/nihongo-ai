@@ -59,6 +59,16 @@ interface PassageDetail {
   }[]
 }
 
+interface UserAdminItem {
+  id: string
+  email: string
+  full_name: string
+  role: 'user' | 'admin'
+  target_level: string
+  attempt_count: number
+  created_at: string
+}
+
 const QUESTION_TYPES: Record<SkillType, { value: string; label: string }[]> = {
   READING: [
     { value: 'READING_SHORT', label: 'Đoản văn (Ngắn)' },
@@ -83,11 +93,11 @@ const QUESTION_TYPES: Record<SkillType, { value: string; label: string }[]> = {
 
 export default function AdminPage() {
   const [stats, setStats] = useState<AdminStats | null>(null)
-  const [activeTab, setActiveTab] = useState<'list' | 'form' | 'json'>('list')
+  const [activeTab, setActiveTab] = useState<'list' | 'form' | 'json' | 'users'>('list')
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
   const [loading, setLoading] = useState(false)
 
-  // List & Filter State
+  // Passages State
   const [passages, setPassages] = useState<PassageListItem[]>([])
   const [totalPassages, setTotalPassages] = useState(0)
   const [filterLevel, setFilterLevel] = useState<string>('ALL')
@@ -95,9 +105,12 @@ export default function AdminPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const pageSize = 10
 
+  // Users State
+  const [users, setUsers] = useState<UserAdminItem[]>([])
+  const [loadingUsers, setLoadingUsers] = useState(false)
+
   // Modal View Detail State
   const [detailModal, setDetailModal] = useState<PassageDetail | null>(null)
-  const [loadingDetail, setLoadingDetail] = useState(false)
 
   // Form State
   const [level, setLevel] = useState<JLPTLevel>('N3')
@@ -113,8 +126,6 @@ export default function AdminPage() {
     { option_key: 'D', option_text: '', is_correct: false },
   ])
   const [explanation, setExplanation] = useState('')
-
-  // JSON File upload state
   const [jsonContent, setJsonContent] = useState('')
 
   const fetchStats = async () => {
@@ -129,10 +140,7 @@ export default function AdminPage() {
   const fetchPassages = async () => {
     setLoading(true)
     try {
-      const params: Record<string, any> = {
-        page: currentPage,
-        page_size: pageSize,
-      }
+      const params: Record<string, any> = { page: currentPage, page_size: pageSize }
       if (filterLevel !== 'ALL') params.level = filterLevel
       if (searchKeyword.trim()) params.keyword = searchKeyword.trim()
 
@@ -146,14 +154,25 @@ export default function AdminPage() {
     }
   }
 
+  const fetchUsers = async () => {
+    setLoadingUsers(true)
+    try {
+      const res = await apiClient.get<UserAdminItem[]>('/api/admin/users')
+      setUsers(res.data)
+    } catch {
+      setToast({ message: 'Không thể tải danh sách người dùng.', type: 'error' })
+    } finally {
+      setLoadingUsers(false)
+    }
+  }
+
   useEffect(() => {
     fetchStats()
   }, [])
 
   useEffect(() => {
-    if (activeTab === 'list') {
-      fetchPassages()
-    }
+    if (activeTab === 'list') fetchPassages()
+    if (activeTab === 'users') fetchUsers()
   }, [activeTab, filterLevel, currentPage])
 
   const handleSearch = (e: React.FormEvent) => {
@@ -162,23 +181,38 @@ export default function AdminPage() {
     fetchPassages()
   }
 
+  const handleToggleRole = async (user: UserAdminItem) => {
+    const newRole = user.role === 'admin' ? 'user' : 'admin'
+    const confirmMsg =
+      newRole === 'admin'
+        ? `Nâng cấp người dùng ${user.email} lên quyền ADMIN?`
+        : `Hạ quyền người dùng ${user.email} xuống USER?`
+
+    if (!window.confirm(confirmMsg)) return
+
+    try {
+      await apiClient.patch(`/api/admin/users/${user.id}/role?role=${newRole}`)
+      setToast({ message: `Cập nhật quyền thành công cho ${user.email}`, type: 'success' })
+      fetchUsers()
+    } catch (err: any) {
+      const msg = err?.response?.data?.detail || 'Thao tác đổi quyền thất bại.'
+      setToast({ message: msg, type: 'error' })
+    }
+  }
+
   const handleViewDetail = async (id: string) => {
-    setLoadingDetail(true)
     try {
       const res = await apiClient.get<PassageDetail>(`/api/admin/passages/${id}`)
       setDetailModal(res.data)
     } catch {
       setToast({ message: 'Không thể tải chi tiết bài đọc.', type: 'error' })
-    } finally {
-      setLoadingDetail(false)
     }
   }
 
   const handleDeletePassage = async (id: string, title: string) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn xóa bài đọc: "${title}"?\nCác câu hỏi và đề thi liên quan sẽ bị xóa vĩnh viễn!`)) {
+    if (!window.confirm(`Bạn có chắc chắn muốn xóa bài đọc: "${title}"?\nCác câu hỏi liên quan sẽ bị xóa vĩnh viễn!`)) {
       return
     }
-
     try {
       await apiClient.delete(`/api/admin/passages/${id}`)
       setToast({ message: 'Đã xóa bài đọc thành công!', type: 'success' })
@@ -207,12 +241,12 @@ export default function AdminPage() {
     const payload: QuestionSchemaItem[] = [
       {
         jlpt_level: level,
-        skill: skill,
+        skill,
         question_type: qType,
         passage_id: skill === 'READING' ? passageId.trim() : null,
         passage_text: skill === 'READING' ? passageText.trim() : null,
         question_text: questionText.trim(),
-        options: options,
+        options,
         explanation: explanation.trim(),
       },
     ]
@@ -265,7 +299,7 @@ export default function AdminPage() {
       <header className="border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
         <h1 className="text-2xl font-bold text-bauhaus-foreground">Khu Vực Quản Trị Hệ Thống (Admin CMS)</h1>
         <p className="mt-1 text-sm text-gray-600">
-          Quản lý danh sách bài đọc, ngân hàng câu hỏi và import dữ liệu đề thi JLPT.
+          Quản lý bài đọc, ngân hàng câu hỏi và giám sát danh sách người dùng.
         </p>
       </header>
 
@@ -293,7 +327,7 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* Navigation Tabs */}
+      {/* Navigation 4 Tabs */}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -303,6 +337,15 @@ export default function AdminPage() {
           }`}
         >
           Danh Sách Bài Đọc ({totalPassages})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('users')}
+          className={`border-2 border-bauhaus-foreground px-5 py-2 font-bold shadow-hard transition ${
+            activeTab === 'users' ? 'bg-purple-600 text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
+          }`}
+        >
+          Quản Lý Người Dùng ({users.length})
         </button>
         <button
           type="button"
@@ -324,10 +367,9 @@ export default function AdminPage() {
         </button>
       </div>
 
-      {/* TAB 1: DANH SÁCH BÀI ĐỌC (TABLE + FILTER + PAGINATION) */}
+      {/* TAB 1: DANH SÁCH BÀI ĐỌC */}
       {activeTab === 'list' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
-          {/* Filter Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-bauhaus-foreground pb-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold">Lọc Level:</span>
@@ -358,14 +400,13 @@ export default function AdminPage() {
               />
               <button
                 type="submit"
-                className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-3 py-1 text-sm font-bold text-white shadow-hard active:translate-x-[1px] active:translate-y-[1px]"
+                className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-3 py-1 text-sm font-bold text-white shadow-hard"
               >
                 Tìm
               </button>
             </form>
           </div>
 
-          {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
@@ -394,13 +435,9 @@ export default function AdminPage() {
                           {p.jlpt_level}
                         </span>
                       </td>
-                      <td className="max-w-md truncate p-3 font-medium" title={p.title}>
-                        {p.title}
-                      </td>
+                      <td className="max-w-md truncate p-3 font-medium" title={p.title}>{p.title}</td>
                       <td className="p-3 text-xs font-mono text-gray-600">{p.source_url}</td>
-                      <td className="p-3 text-center font-bold text-bauhaus-blue">
-                        {p.question_count} câu
-                      </td>
+                      <td className="p-3 text-center font-bold text-bauhaus-blue">{p.question_count} câu</td>
                       <td className="space-x-2 p-3 text-right">
                         <button
                           type="button"
@@ -424,7 +461,6 @@ export default function AdminPage() {
             </table>
           </div>
 
-          {/* Pagination */}
           <div className="flex items-center justify-between border-t-2 border-bauhaus-foreground pt-4 text-sm font-bold">
             <span>Trang {currentPage} / {totalPages}</span>
             <div className="flex gap-2">
@@ -449,7 +485,91 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* TAB 2: FORM NHẬP THỦ CÔNG */}
+      {/* TAB 2: QUẢN LÝ NGƯỜI DÙNG */}
+      {activeTab === 'users' && (
+        <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
+          <div className="flex items-center justify-between border-b-2 border-bauhaus-foreground pb-3">
+            <div>
+              <h2 className="text-lg font-bold text-bauhaus-foreground">Danh Sách Học Viên & Quản Trị Viên</h2>
+              <p className="text-xs text-gray-500">Giám sát tài khoản, cấp độ mục tiêu và phân quyền hệ thống.</p>
+            </div>
+            <button
+              type="button"
+              onClick={fetchUsers}
+              className="border-2 border-bauhaus-foreground bg-gray-100 px-3 py-1 text-xs font-bold shadow-hard hover:bg-white"
+            >
+              Làm mới ↻
+            </button>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b-2 border-bauhaus-foreground bg-gray-100">
+                  <th className="p-3 font-bold">Họ và Tên</th>
+                  <th className="p-3 font-bold">Email</th>
+                  <th className="p-3 text-center font-bold">Mục tiêu</th>
+                  <th className="p-3 text-center font-bold">Vai trò</th>
+                  <th className="p-3 text-center font-bold">Đã nộp bài</th>
+                  <th className="p-3 font-bold">Ngày tham gia</th>
+                  <th className="p-3 text-right font-bold">Phân quyền</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loadingUsers ? (
+                  <tr>
+                    <td colSpan={7} className="p-6 text-center text-gray-500">Đang tải danh sách người dùng...</td>
+                  </tr>
+                ) : users.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="p-6 text-center text-gray-500">Chưa có người dùng nào.</td>
+                  </tr>
+                ) : (
+                  users.map((u) => (
+                    <tr key={u.id} className="border-b border-gray-200 hover:bg-gray-50">
+                      <td className="p-3 font-bold text-bauhaus-foreground">{u.full_name}</td>
+                      <td className="p-3 font-mono text-xs">{u.email}</td>
+                      <td className="p-3 text-center">
+                        <span className="border border-bauhaus-foreground bg-gray-100 px-2 py-0.5 text-xs font-bold">
+                          {u.target_level}
+                        </span>
+                      </td>
+                      <td className="p-3 text-center">
+                        <span
+                          className={`border px-2 py-0.5 text-xs font-extrabold uppercase ${
+                            u.role === 'admin'
+                              ? 'border-bauhaus-foreground bg-bauhaus-yellow text-black'
+                              : 'border-gray-300 bg-gray-100 text-gray-700'
+                          }`}
+                        >
+                          {u.role}
+                        </span>
+                      </td>
+                      <td className="p-3 text-center font-bold text-bauhaus-blue">{u.attempt_count} lần</td>
+                      <td className="p-3 text-xs text-gray-600">{u.created_at}</td>
+                      <td className="p-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleRole(u)}
+                          className={`border-2 border-bauhaus-foreground px-2.5 py-1 text-xs font-bold shadow-hard transition ${
+                            u.role === 'admin'
+                              ? 'bg-gray-100 text-bauhaus-foreground hover:bg-red-100'
+                              : 'bg-bauhaus-yellow text-black hover:brightness-95'
+                          }`}
+                        >
+                          {u.role === 'admin' ? 'Hạ quyền User' : 'Thăng cấp Admin'}
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* TAB 3: FORM NHẬP THỦ CÔNG */}
       {activeTab === 'form' && (
         <form onSubmit={handleFormSubmit} className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -586,7 +706,7 @@ export default function AdminPage() {
         </form>
       )}
 
-      {/* TAB 3: IMPORT FILE JSON */}
+      {/* TAB 4: IMPORT FILE JSON */}
       {activeTab === 'json' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div>
