@@ -168,6 +168,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     fetchStats()
+    fetchUsers()
   }, [])
 
   useEffect(() => {
