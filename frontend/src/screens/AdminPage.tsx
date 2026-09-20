@@ -37,6 +37,7 @@ interface PassageListItem {
   clean_content: string
   has_furigana: boolean
   question_count: number
+  question_types?: string[]
   created_at: string | null
 }
 
@@ -115,6 +116,7 @@ export default function AdminPage() {
   const [passages, setPassages] = useState<PassageListItem[]>([])
   const [totalPassages, setTotalPassages] = useState(0)
   const [filterLevel, setFilterLevel] = useState<string>('ALL')
+  const [passageFilterType, setPassageFilterType] = useState<string>('ALL')
   const [searchKeyword, setSearchKeyword] = useState<string>('')
   const [currentPage, setCurrentPage] = useState(1)
   const pageSize = 10
@@ -169,6 +171,7 @@ export default function AdminPage() {
     try {
       const params: Record<string, any> = { page: currentPage, page_size: pageSize }
       if (filterLevel !== 'ALL') params.level = filterLevel
+      if (passageFilterType !== 'ALL') params.q_type = passageFilterType
       if (searchKeyword.trim()) params.keyword = searchKeyword.trim()
 
       const res = await apiClient.get<{ total: number; items: PassageListItem[] }>('/api/admin/passages', { params })
@@ -219,9 +222,15 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (activeTab === 'list') fetchPassages()
+  }, [activeTab, filterLevel, passageFilterType, currentPage])
+
+  useEffect(() => {
     if (activeTab === 'vocab') fetchVocabQuestions()
+  }, [activeTab, vocabFilterLevel, vocabFilterType, vocabPage])
+
+  useEffect(() => {
     if (activeTab === 'users') fetchUsers()
-  }, [activeTab, filterLevel, currentPage, vocabFilterLevel, vocabFilterType, vocabPage])
+  }, [activeTab])
 
   // ==========================================
   // HANDLERS
@@ -454,7 +463,7 @@ export default function AdminPage() {
         </button>
       </div>
 
-      {/* TAB 1: DANH SÁCH BÀI ĐỌC (FULL CỘT HÀNH ĐỘNG, NÚT XÓA, NÚT CHI TIẾT & MODAL) */}
+      {/* TAB 1: DANH SÁCH BÀI ĐỌC (FULL DẠNG BÀI + FILTER DẠNG BÀI + MODAL + NÚT XÓA & CHI TIẾT) */}
       {activeTab === 'list' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-bauhaus-foreground pb-4">
@@ -475,6 +484,22 @@ export default function AdminPage() {
                   {lvl}
                 </button>
               ))}
+
+              <select
+                value={passageFilterType}
+                onChange={(e) => {
+                  setPassageFilterType(e.target.value)
+                  setCurrentPage(1)
+                }}
+                className="ml-2 border-2 border-bauhaus-foreground p-1 text-xs font-bold"
+              >
+                <option value="ALL">Tất cả dạng bài</option>
+                {QUESTION_TYPES.READING.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <form onSubmit={handleSearchPassage} className="flex gap-2">
@@ -499,6 +524,7 @@ export default function AdminPage() {
               <thead>
                 <tr className="border-b-2 border-bauhaus-foreground bg-gray-100">
                   <th className="p-3 font-bold">Cấp độ</th>
+                  <th className="p-3 font-bold">Dạng bài</th>
                   <th className="p-3 font-bold">Tiêu đề bài đọc</th>
                   <th className="p-3 font-bold">Mã bài (Source ID)</th>
                   <th className="p-3 text-center font-bold">Số câu hỏi</th>
@@ -508,11 +534,11 @@ export default function AdminPage() {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={5} className="p-6 text-center text-gray-500">Đang tải danh sách bài đọc...</td>
+                    <td colSpan={6} className="p-6 text-center text-gray-500">Đang tải danh sách bài đọc...</td>
                   </tr>
                 ) : passages.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="p-6 text-center text-gray-500">Không tìm thấy bài đọc nào phù hợp.</td>
+                    <td colSpan={6} className="p-6 text-center text-gray-500">Không tìm thấy bài đọc nào phù hợp.</td>
                   </tr>
                 ) : (
                   passages.map((p) => (
@@ -521,6 +547,19 @@ export default function AdminPage() {
                         <span className="border border-bauhaus-foreground bg-bauhaus-yellow px-2 py-0.5 text-xs font-bold">
                           {p.jlpt_level}
                         </span>
+                      </td>
+                      <td className="p-3">
+                        <div className="flex flex-wrap gap-1">
+                          {p.question_types && p.question_types.length > 0 ? (
+                            p.question_types.map((t) => (
+                              <span key={t} className="border border-gray-400 bg-gray-100 px-1.5 py-0.5 text-[10px] font-mono font-bold text-gray-700">
+                                {t}
+                              </span>
+                            ))
+                          ) : (
+                            <span className="text-xs text-gray-400">-</span>
+                          )}
+                        </div>
                       </td>
                       <td className="max-w-md truncate p-3 font-medium" title={p.title}>{p.title}</td>
                       <td className="p-3 text-xs font-mono text-gray-600">{p.source_url}</td>
@@ -572,7 +611,7 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* TAB 2: NGÂN HÀNG TỪ VỰNG (MỚI THÊM ĐỦ BỘ LỌC + PHÂN TRANG + XÓA) */}
+      {/* TAB 2: NGÂN HÀNG TỪ VỰNG */}
       {activeTab === 'vocab' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-bauhaus-foreground pb-4">
@@ -711,7 +750,7 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* TAB 3: QUẢN LÝ NGƯỜI DÙNG (FULL ĐỔI QUYỀN ROLE, NÚT LÀM MỚI, NGÀY THAM GIA) */}
+      {/* TAB 3: QUẢN LÝ NGƯỜI DÙNG */}
       {activeTab === 'users' && (
         <section className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
           <div className="flex items-center justify-between border-b-2 border-bauhaus-foreground pb-3">
@@ -973,7 +1012,7 @@ export default function AdminPage() {
         </section>
       )}
 
-      {/* DETAIL MODAL (NGUYÊN BẢN 100% CỦA PHẦN READING BÀI ĐỌC) */}
+      {/* DETAIL MODAL (NGUYÊN BẢN CỦA PHẦN READING BÀI ĐỌC) */}
       {detailModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto border-4 border-bauhaus-foreground bg-white p-6 shadow-hard">

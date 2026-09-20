@@ -94,12 +94,13 @@ def get_admin_dashboard_stats(db: Session = Depends(get_db)):
 @router.get("/passages")
 def list_passages(
     level: Optional[str] = Query(None, description="Lọc theo cấp độ: N1, N2, N3, N4, N5"),
+    q_type: Optional[str] = Query(None, description="Lọc theo dạng bài đọc"),
     keyword: Optional[str] = Query(None, description="Tìm kiếm tiêu đề hoặc nội dung"),
     page: int = Query(1, ge=1),
     page_size: int = Query(10, ge=1, le=50),
     db: Session = Depends(get_db),
 ):
-    """Lấy danh sách bài đọc kèm số lượng câu hỏi và phân trang"""
+    """Lấy danh sách bài đọc kèm dạng bài, số lượng câu hỏi và phân trang"""
     query = db.query(ReadingPassage)
     
     if level and level != "ALL":
@@ -111,20 +112,30 @@ def list_passages(
             ReadingPassage.clean_content.ilike(f"%{keyword}%")
         )
 
+    # Lọc theo dạng bài nếu có chọn
+    if q_type and q_type != "ALL":
+        query = query.join(Exam, Exam.passage_id == ReadingPassage.id)\
+                     .join(Question, Question.exam_id == Exam.id)\
+                     .filter(Question.question_type == q_type)\
+                     .distinct()
+
     total = query.count()
     offset = (page - 1) * page_size
     passages = query.order_by(ReadingPassage.created_at.desc()).offset(offset).limit(page_size).all()
 
-    # Gom câu hỏi cho từng bài đọc
     items = []
     for p in passages:
-        # Đếm số câu hỏi thuộc các exam gắn với passage này
-        question_count = (
-            db.query(Question)
+        # Lấy danh sách các câu hỏi gắn với passage này
+        questions = (
+            db.query(Question.question_type)
             .join(Exam, Question.exam_id == Exam.id)
             .filter(Exam.passage_id == p.id)
-            .count()
+            .all()
         )
+        
+        # Tập hợp các dạng bài có trong bài đọc (thường là 1 dạng chính: READING_SHORT,...)
+        types_set = list(set(q[0] for q in questions if q[0]))
+
         items.append({
             "id": str(p.id),
             "title": p.title,
@@ -132,7 +143,8 @@ def list_passages(
             "jlpt_level": p.jlpt_level,
             "clean_content": p.clean_content,
             "has_furigana": bool(p.raw_html),
-            "question_count": question_count,
+            "question_count": len(questions),
+            "question_types": types_set,
             "created_at": p.created_at.isoformat() if p.created_at else None,
         })
 
@@ -142,7 +154,6 @@ def list_passages(
         "page_size": page_size,
         "items": items,
     }
-
 
 @router.get("/passages/{passage_id}")
 def get_passage_detail(passage_id: uuid.UUID, db: Session = Depends(get_db)):
