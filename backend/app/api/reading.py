@@ -1,7 +1,8 @@
+from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-from uuid import UUID
+from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.sql.expression import func
 from app.core.database import get_db
 from app.models.database import Question, ReadingPassage
 from app.schemas.reading import ReadingGenerateRequest, ReadingPassageOut
@@ -38,8 +39,7 @@ class ReadingSubmitOut(BaseModel):
 
 @router.get("/passages", response_model=list[ReadingPassageOut])
 def get_sample_passages(db: Session = Depends(get_db)):
-    """Lấy danh sách bài đọc mẫu đã seed trong DB để lấy ID test."""
-    return db.query(ReadingPassage).all()
+    return db.query(ReadingPassage).order_by(func.random()).limit(10).all()
 
 
 @router.post("/generate-questions", response_model=list[QuestionOut])
@@ -56,24 +56,31 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
     if len(set(question_ids)) != len(question_ids):
         raise HTTPException(status_code=400, detail="Mỗi câu hỏi chỉ được nộp một đáp án.")
 
-    questions = db.query(Question).filter(Question.id.in_(question_ids)).all()
+    # Dùng joinedload để load sẵn toàn bộ options kèm theo câu hỏi
+    questions = (
+        db.query(Question)
+        .options(joinedload(Question.options))
+        .filter(Question.id.in_(question_ids))
+        .all()
+    )
+    
     questions_by_id = {question.id: question for question in questions}
     missing_ids = [question_id for question_id in question_ids if question_id not in questions_by_id]
     if missing_ids:
         raise HTTPException(status_code=404, detail="Không tìm thấy câu hỏi trong bài đọc.")
 
-    if request.exam_id and any(question.exam_id != request.exam_id for question in questions):
-        raise HTTPException(status_code=400, detail="Câu hỏi không thuộc đề đọc đã chọn.")
-
     results = []
     for answer in request.answers:
         question = questions_by_id[answer.question_id]
+        
+        # Tìm key của option có is_correct == True
         correct = next((option.option_key for option in question.options if option.is_correct), None)
         if correct is None:
-            raise HTTPException(status_code=500, detail="Câu hỏi chưa có đáp án đúng.")
+            raise HTTPException(status_code=500, detail=f"Câu hỏi {question.id} chưa có đáp án đúng trong DB.")
+
         results.append(ReadingReviewOut(
             question_id=question.id,
-            is_correct=answer.selected_option == correct,
+            is_correct=(answer.selected_option == correct),
             correct_option=correct,
             explanation=question.explanation,
             evidence=question.evidence,
