@@ -210,6 +210,7 @@ async def grade_translation(request: TranslationGradeRequest) -> TranslationGrad
         messages=messages,
         temperature=0.1,  # Nhiệt độ thấp đảm bảo AI bám sát quy tắc khảo thí
         ollama_schema=RUBRIC_JSON_SCHEMA,
+        num_predict=600,
     )
 
     user_trans = request.user_translation.strip()

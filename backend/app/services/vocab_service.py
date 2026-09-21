@@ -271,61 +271,36 @@ def lookup_word(q: str) -> list[dict]:
 
 def _build_enrich_messages(request: VocabEnrichRequest) -> list[dict[str, str]]:
     system_prompt = """Bạn là chuyên gia ngôn ngữ tiếng Nhật và khảo thí luyện thi JLPT.
-Nhiệm vụ của bạn là phân tích từ vựng mục tiêu thật sâu sắc, thực tế, hữu ích cho người học.
+Nhiệm vụ của bạn là phân tích từ vựng mục tiêu thật sâu sắc, chuẩn xác về mặt ngữ nghĩa và văn hóa doanh nghiệp/đời sống Nhật Bản.
 
-QUY TẮC CỐT LÕI:
-1. Mọi phần dịch nghĩa, giải thích ngữ cảnh, sắc thái và giải thích đáp án trắc nghiệm BẮT BUỘC 100% VIẾT BẰNG TIẾNG VIỆT TỰ NHIÊN, DỄ HIỂU. Tuyệt đối KHÔNG dùng chữ Hán giản thể Trung Quốc.
-2. Từ vựng tiếng Nhật luôn dùng chuẩn Shinjitai (chữ Hán hiện đại của Nhật Bản).
-3. KHÔNG ĐƯỢC để trống dữ liệu. Bắt buộc cung cấp đầy đủ:
-   - synonyms (Từ đồng nghĩa/gần nghĩa): 1-3 từ, mỗi từ gồm {"word": str, "reading": str, "meaning": str}.
-   - antonyms (Từ trái nghĩa/ngược sắc thái): 1-3 từ, mỗi từ gồm {"word": str, "reading": str, "meaning": str}.
-   - nuance_note: Phân tích sâu 2-3 câu: Hoàn cảnh sử dụng, mức độ trang trọng (văn nói/văn viết), các kết hợp từ hay gặp (collocations).
-   - confusable_words: Danh sách các chuỗi (string) chỉ rõ từ dễ nhầm kèm lý do. Định dạng: "Từ_Kanji (cách đọc) - lý do dễ nhầm".
-   - mini_quiz: Một câu trắc nghiệm điền từ vào chỗ trống (dấu ___). Dấu ___ CHÍNH LÀ VỊ TRÍ CỦA TỪ ĐANG XÉT. 4 phương án A, B, C, D phải là 4 từ tiếng Nhật dễ gây nhầm lẫn để người học chọn đúng từ mục tiêu trong ngữ cảnh cụ thể.
-
-VÍ DỤ MẪU:
-Input: word="毎日", jlpt_level="N5"
-Output JSON:
-{
-  "synonyms": [
-    {"word": "日々", "reading": "ひび", "meaning": "ngày ngày, từng ngày một"},
-    {"word": "日常", "reading": "にちじょう", "meaning": "thường ngày, thường nhật"}
-  ],
-  "antonyms": [
-    {"word": "たまに", "reading": "たまに", "meaning": "thỉnh thoảng, hiếm khi"},
-    {"word": "時々", "reading": "ときどき", "meaning": "đôi khi, thỉnh thoảng"}
-  ],
-  "nuance_note": "毎日 diễn tả tần suất diễn ra đều đặn không ngắt quãng ngày nào. Thường đứng đầu câu hoặc làm phó từ bổ nghĩa trực tiếp cho động từ chỉ thói quen mà không cần thêm trợ từ に.",
-  "confusable_words": [
-    "日々 (ひび) - Nhấn mạnh dòng chảy thời gian từng ngày trôi qua, mang tính văn chương hơn",
-    "毎度 (まいど) - Mang nghĩa 'mỗi lần', hay dùng trong ngữ cảnh kinh doanh, chào khách hàng",
-    "日頃 (ひごろ) - Chỉ thói quen thông thường trong cuộc sống hằng ngày"
-  ],
-  "mini_quiz": {
-    "question_text": "健康のために、___ 朝6時に起きてジョギングをしています。",
-    "option_a": "毎日",
-    "option_b": "毎度",
-    "option_c": "日々",
-    "option_d": "日頃",
-    "correct_option": "A",
-    "explanation": "Để diễn tả thói quen lặp lại đều đặn mỗi ngày (朝6時に起きて), ta dùng '毎日'. '毎度' dùng cho mỗi lần phục vụ/gặp mặt, '日々' mang tính chiêm nghiệm thời gian."
-  }
-}"""
+QUY TẮC BẮT BUỘC:
+1. NGÔN NGỮ: 100% phần dịch nghĩa, giải thích ngữ cảnh, sắc thái, lý do nhầm lẫn và giải thích đáp án trắc nghiệm PHẢI VIẾT BẰNG TIẾNG VIỆT HOÀN TOÀN. TUYỆT ĐỐI KHÔNG dùng chữ Hán giản thể Trung Quốc và KHÔNG tự ý chêm phiên âm Romaji.
+2. CHUẨN KANJI: Từ vựng tiếng Nhật luôn dùng chuẩn Kanji Shinjitai của Nhật Bản kèm cách đọc Furigana Hiragana chuẩn.
+3. BẮT BUỘC ĐẦY ĐỦ CÁC TRƯỜNG DỮ LIỆU (TUYỆT ĐỐI CẤM ĐỂ MẢNG RỖNG):
+   - "synonyms": BẮT BUỘC cung cấp từ 1 đến 3 từ đồng nghĩa hoặc cùng trường từ vựng liên quan (Ví dụ 社長 -> 会長, 経営者, 代表).
+   - "antonyms": BẮT BUỘC cung cấp từ 1 đến 3 từ trái nghĩa hoặc đối lập cấp bậc/vai trò (Ví dụ 社長 -> 社員, 部下, 従業員).
+   - "nuance_note": Đi thẳng vào bản chất: Đối tượng sử dụng, cấp bậc, tính trang trọng, văn cảnh tự nhiên và các kết hợp từ (collocations) chuẩn mực.
+   - "confusable_words": So sánh rạch ròi ranh giới giữa các từ tương đồng (Ví dụ: 社長 là Giám đốc điều hành trực tiếp, 会長 là Chủ tịch HĐQT, 経営者 là Nhà quản lý nói chung).
+4. QUY TẮC BẮT BUỘC CHO MINI QUIZ (TRẮC NGHIỆM TỪ VỰNG):
+   - ĐÂY LÀ BÀI TEST TỪ VỰNG, TUYỆT ĐỐI CẤM RA BÀI TEST TRỢ TỪ.
+   - Chỗ trống '___' BẮT BUỘC phải là vị trí của chính từ đang xét.
+   - 4 phương án (option_a, option_b, option_c, option_d) PHẢI LÀ 4 TỪ TIẾNG NHẬT có liên quan.
+   - Câu hỏi tiếng Nhật phải tự nhiên, chuẩn ngữ pháp khi điền đáp án đúng vào."""
 
     user_prompt = f"""Hãy phân tích chuyên sâu từ vựng tiếng Nhật sau:
-- word: "{request.word}"
-- jlpt_level: "{request.jlpt_level}"
+- Từ mục tiêu: "{request.word}"
+- Cấp độ JLPT: "{request.jlpt_level}"
 
 YÊU CẦU:
-- Bắt buộc trả về đúng cấu trúc JSON, không để trống trường nào.
-- confusable_words phải là danh sách các chuỗi (list of string).
-- Dấu ___ trong mini_quiz bắt buộc là vị trí của "{request.word}", và 3 phương án nhiễu phải là các từ gần nghĩa hoặc dễ gây nhầm lẫn để thử thách người học."""
+- BẮT BUỘC sinh đủ dữ liệu cho synonyms (1-3 từ) và antonyms (1-3 từ), không được để trống.
+- Bốn phương án trắc nghiệm mini_quiz A, B, C, D phải là 4 từ vựng tiếng Nhật.
+- 'correct_option': Chữ cái (A, B, C hoặc D) chứa từ "{request.word}".
+- 'explanation': Giải thích chi tiết bằng tiếng Việt vì sao chọn từ đó."""
 
     return [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
     ]
-
 
 def _clean_chinese_characters(text: str) -> str:
     """Tự động thay thế chữ Hán giản thể sang Kanji tiếng Nhật."""
@@ -371,6 +346,7 @@ async def enrich_word(request: VocabEnrichRequest) -> VocabEnrichSchema:
         messages=messages,
         temperature=0.2,
         ollama_schema=json_schema,
+        num_predict=1200,
     )
 
     cleaned_dict = _sanitize_enrich_dict(raw_dict)

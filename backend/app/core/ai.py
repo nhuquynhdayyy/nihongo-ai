@@ -40,6 +40,7 @@ class OllamaClient:
         temperature: float,
         *,
         ollama_schema: dict,
+        num_predict: int = 1024,
         response_model: type[BaseModel] | None = None,  # không dùng, giữ để khớp call site
     ) -> dict:
         """
@@ -53,8 +54,7 @@ class OllamaClient:
             "options": {
                 "temperature": temperature,
                 "num_ctx": 4096,
-                # Hạ xuống 512 token để tăng tốc sinh kết quả và tránh timeout
-                "num_predict": 512,
+                "num_predict": num_predict,
             },
             "stream": False,
         }
