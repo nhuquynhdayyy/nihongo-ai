@@ -10,6 +10,7 @@ import type { AnswerableQuestion } from '../types/question'
 
 type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 type PracticeType = 'grammar' | 'vocab'
+
 type VocabQuestionType =
   | 'VOCAB_READING'
   | 'KANJI_IDENTIFY'
@@ -17,27 +18,52 @@ type VocabQuestionType =
   | 'VOCAB_CONTEXT'
   | 'SYNONYM_REPLACE'
   | 'VOCAB_USAGE'
-type GrammarQuestionType = 'PARTICLE' | 'VERB_FORM'
+
+type GrammarQuestionType =
+  | 'ALL'
+  | 'GRAMMAR_SELECTION'
+  | 'SENTENCE_ORDER'
+  | 'GRAMMAR_PASSAGE'
 
 const endpoints: Record<PracticeType, string> = {
   grammar: '/api/grammar/generate-questions',
   vocab: '/api/vocab/generate-questions',
 }
 
+const GRAMMAR_TYPES = [
+  { value: 'ALL', label: 'Tất cả dạng bài (Ngẫu nhiên)' },
+  { value: 'GRAMMAR_SELECTION', label: 'Điền ngữ pháp câu đơn' },
+  { value: 'SENTENCE_ORDER', label: 'Sắp xếp câu dạng sao (★)' },
+  { value: 'GRAMMAR_PASSAGE', label: 'Điền ngữ pháp đoạn văn' },
+]
+
+const VOCAB_TYPES = [
+  { value: 'ALL', label: 'Tất cả dạng bài (Ngẫu nhiên)' },
+  { value: 'VOCAB_READING', label: 'Cách đọc Hiragana (漢字読み)' },
+  { value: 'KANJI_IDENTIFY', label: 'Chọn chữ Hán (表記)' },
+  { value: 'WORD_FORMATION', label: 'Từ ghép / Phái sinh (語形成 - N2)' },
+  { value: 'VOCAB_CONTEXT', label: 'Điền theo ngữ cảnh (文脈規定)' },
+  { value: 'SYNONYM_REPLACE', label: 'Tìm từ gần nghĩa (言い換え類義)' },
+  { value: 'VOCAB_USAGE', label: 'Cách dùng từ (用法)' },
+]
+
 export default function PracticeScreen() {
   const [level, setLevel] = useState<Level>('N3')
-  const [practiceType, setPracticeType] = useState<PracticeType>('vocab')
-  const [grammarQuestionType, setGrammarQuestionType] = useState<GrammarQuestionType>('PARTICLE')
-  const [vocabQuestionType, setVocabQuestionType] = useState<VocabQuestionType>('VOCAB_READING')
+  const [practiceType, setPracticeType] = useState<PracticeType>('grammar')
+  const [grammarQuestionType, setGrammarQuestionType] = useState<GrammarQuestionType>('ALL')
+  const [vocabQuestionType, setVocabQuestionType] = useState<string>('ALL')
+  const [questionCount, setQuestionCount] = useState<number>(5)
   const [answers, setAnswers] = useState<boolean[]>([])
+
   const endpoint = endpoints[practiceType]
   const params = useMemo(
     () =>
       practiceType === 'grammar'
-        ? { level, count: 5, question_type: grammarQuestionType }
-        : { level, count: 5, question_type: vocabQuestionType },
-    [grammarQuestionType, level, practiceType, vocabQuestionType],
+        ? { level, count: questionCount, question_type: grammarQuestionType }
+        : { level, count: questionCount, question_type: vocabQuestionType },
+    [grammarQuestionType, level, practiceType, questionCount, vocabQuestionType],
   )
+
   const mutation = useGenerateQuestions(endpoint)
   const answerMutation = useCheckGrammarAnswer(
     practiceType === 'grammar' ? '/api/grammar/check-answer' : '/api/vocab/check-answer',
@@ -62,16 +88,6 @@ export default function PracticeScreen() {
     resetPractice()
   }
 
-  const handleVocabQuestionTypeChange = (nextType: VocabQuestionType) => {
-    setVocabQuestionType(nextType)
-    resetPractice()
-  }
-
-  const handleGrammarQuestionTypeChange = (nextType: GrammarQuestionType) => {
-    setGrammarQuestionType(nextType)
-    resetPractice()
-  }
-
   const startPractice = () => {
     setAnswers([])
     answerMutation.reset()
@@ -82,13 +98,14 @@ export default function PracticeScreen() {
     <section className="space-y-5">
       <div className="grid gap-5 border-2 border-bauhaus-foreground bg-white p-4 shadow-hard md:grid-cols-[minmax(0,1fr)_auto] md:border-4 md:p-6 md:shadow-hard-lg md:items-end">
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+          {/* Cấp độ */}
           <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
             <span className="flex items-center justify-between gap-2">
               Cấp độ <Badge>{level}</Badge>
             </span>
             <select
               aria-label="Cấp độ"
-              className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 text-bauhaus-foreground"
+              className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
               value={level}
               onChange={(event) => handleLevelChange(event.target.value as Level)}
             >
@@ -100,16 +117,15 @@ export default function PracticeScreen() {
             </select>
           </label>
 
+          {/* Loại bài */}
           <fieldset className="grid gap-1">
             <legend className="text-sm font-bold text-bauhaus-foreground">Loại bài</legend>
             <div className="flex h-12 border-2 border-bauhaus-foreground bg-bauhaus-muted p-1">
               <button
                 type="button"
-                className={`bauhaus-focus px-3 text-sm font-bold transition duration-200 ${
+                className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
                   practiceType === 'grammar'
-                    ? grammarQuestionType === 'PARTICLE'
-                      ? 'bg-bauhaus-yellow text-bauhaus-foreground shadow-hard'
-                      : 'bg-bauhaus-blue text-white shadow-hard'
+                    ? 'border-2 border-bauhaus-foreground bg-amber-500 text-white shadow-hard'
                     : 'text-bauhaus-foreground hover:bg-white'
                 }`}
                 onClick={() => handlePracticeTypeChange('grammar')}
@@ -118,9 +134,9 @@ export default function PracticeScreen() {
               </button>
               <button
                 type="button"
-                className={`bauhaus-focus px-3 text-sm font-bold transition duration-200 ${
+                className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
                   practiceType === 'vocab'
-                    ? 'bg-bauhaus-blue text-white shadow-hard'
+                    ? 'border-2 border-bauhaus-foreground bg-bauhaus-blue text-white shadow-hard'
                     : 'text-bauhaus-foreground hover:bg-white'
                 }`}
                 onClick={() => handlePracticeTypeChange('vocab')}
@@ -130,48 +146,72 @@ export default function PracticeScreen() {
             </div>
           </fieldset>
 
+          {/* Dạng ngữ pháp */}
           {practiceType === 'grammar' && (
             <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
               Dạng ngữ pháp
               <select
                 aria-label="Dạng ngữ pháp"
-                className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 text-bauhaus-foreground"
+                className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
                 value={grammarQuestionType}
-                onChange={(event) =>
-                  handleGrammarQuestionTypeChange(event.target.value as GrammarQuestionType)
-                }
+                onChange={(event) => {
+                  setGrammarQuestionType(event.target.value as GrammarQuestionType)
+                  resetPractice()
+                }}
               >
-                <option value="PARTICLE">Điền trợ từ</option>
-                <option value="VERB_FORM">Chia thể động từ</option>
+                {GRAMMAR_TYPES.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
               </select>
             </label>
           )}
 
+          {/* Dạng từ vựng */}
           {practiceType === 'vocab' && (
             <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
               Dạng từ vựng
               <select
                 aria-label="Dạng từ vựng"
-                className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 text-bauhaus-foreground"
+                className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
                 value={vocabQuestionType}
-                onChange={(event) =>
-                  handleVocabQuestionTypeChange(event.target.value as VocabQuestionType)
-                }
+                onChange={(event) => {
+                  setVocabQuestionType(event.target.value)
+                  resetPractice()
+                }}
               >
-                <option value="VOCAB_READING">Cách đọc Hiragana (漢字読み)</option>
-                <option value="KANJI_IDENTIFY">Chọn chữ Hán (表記)</option>
-                <option value="WORD_FORMATION">Từ ghép / Phái sinh (語形成 - N2)</option>
-                <option value="VOCAB_CONTEXT">Điền theo ngữ cảnh (文脈規定)</option>
-                <option value="SYNONYM_REPLACE">Tìm từ gần nghĩa (言い換え類義)</option>
-                <option value="VOCAB_USAGE">Cách dùng từ (用法)</option>
+                {VOCAB_TYPES.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
               </select>
             </label>
           )}
+
+          {/* Số lượng câu hỏi */}
+          <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
+            Số lượng câu
+            <select
+              aria-label="Số lượng câu"
+              className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+              value={questionCount}
+              onChange={(event) => {
+                setQuestionCount(Number(event.target.value))
+                resetPractice()
+              }}
+            >
+              <option value={5}>5 câu</option>
+              <option value={10}>10 câu</option>
+              <option value={15}>15 câu</option>
+            </select>
+          </label>
         </div>
 
         <Button
           type="button"
-          variant={practiceType === 'grammar' && grammarQuestionType === 'PARTICLE' ? 'yellow' : 'primary'}
+          variant={practiceType === 'grammar' ? 'yellow' : 'primary'}
           className="h-12 w-full md:min-w-52 md:w-auto"
           disabled={mutation.isPending}
           onClick={startPractice}
@@ -190,7 +230,7 @@ export default function PracticeScreen() {
       {mutation.isPending && (
         <div role="status" className="flex items-center justify-center gap-3 rounded-none border-2 border-bauhaus-foreground bg-white p-6 text-center text-bauhaus-foreground">
           <span className="h-5 w-5 animate-spin rounded-full border-2 border-bauhaus-blue border-t-transparent" aria-hidden="true" />
-          Đang tải câu hỏi từ hệ thống...
+          Đang tải câu hỏi từ cơ sở dữ liệu...
         </div>
       )}
 
@@ -198,10 +238,10 @@ export default function PracticeScreen() {
 
       {!mutation.isPending && mutation.data && (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-4 text-sm text-bauhaus-foreground">
+          <div className="flex flex-wrap gap-4 text-sm font-bold text-bauhaus-foreground">
             <span>Câu {Math.min(answeredCount + 1, questions.length)} / {questions.length}</span>
-            <span>Đúng: {correctCount}</span>
-            <span>Sai: {answeredCount - correctCount}</span>
+            <span className="text-emerald-700">Đúng: {correctCount}</span>
+            <span className="text-rose-700">Sai: {answeredCount - correctCount}</span>
             <span>Tỷ lệ đúng: {answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0}%</span>
           </div>
 
@@ -221,4 +261,4 @@ export default function PracticeScreen() {
       )}
     </section>
   )
-}
+} 
