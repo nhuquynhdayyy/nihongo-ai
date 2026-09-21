@@ -80,6 +80,9 @@ export default function QuestionCard({
                   ? 'border-bauhaus-foreground bg-bauhaus-yellow text-bauhaus-foreground shadow-hard'
                   : 'border-bauhaus-blue bg-blue-50 text-bauhaus-foreground'
                 : 'border-2 border-bauhaus-foreground bg-white hover:bg-bauhaus-muted'
+
+          const optionHtml = DOMPurify.sanitize(option.option_text, { ALLOWED_TAGS: ['u', 'br'] })
+
           return (
             <button
               key={option.option_key}
@@ -93,7 +96,7 @@ export default function QuestionCard({
               }}
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-current text-sm font-black">{option.option_key}</span>
-              <span>{option.option_text}</span>
+              <span dangerouslySetInnerHTML={{ __html: optionHtml }} />
             </button>
           )
         })}
@@ -113,18 +116,35 @@ export default function QuestionCard({
 
       {result?.is_correct && <div className="mt-4 border-t-4 border-bauhaus-blue bg-blue-50 px-3 py-3 text-sm text-bauhaus-foreground">
         <p className="font-medium">Đúng</p>
-        <p className="mt-1">Bạn đã chọn: {answeredKey}{selectedOptionText ? ` - ${selectedOptionText}` : ''}</p>
+        <p className="mt-1">
+          Bạn đã chọn: {answeredKey}
+          {selectedOptionText ? (
+            <> - <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(selectedOptionText, { ALLOWED_TAGS: ['u', 'br'] }) }} /></>
+          ) : ''}
+        </p>
         <p className="mt-1">Vì sao đúng: {result.explanation || fallbackExplanation}</p>
         {result.evidence && <p className="mt-1">Dẫn chứng: {result.evidence}</p>}
       </div>}
+
       {result && !result.is_correct && <div className="mt-4 border-t-4 border-bauhaus-red bg-red-50 px-3 py-3 text-sm text-bauhaus-foreground">
         <p className="font-medium">Sai</p>
-        <p className="mt-1 font-medium">Bạn đã chọn: {answeredKey}{selectedOptionText ? ` - ${selectedOptionText}` : ''}</p>
+        <p className="mt-1 font-medium">
+          Bạn đã chọn: {answeredKey}
+          {selectedOptionText ? (
+            <> - <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(selectedOptionText, { ALLOWED_TAGS: ['u', 'br'] }) }} /></>
+          ) : ''}
+        </p>
         <p className="mt-1">Vì sao sai: Lựa chọn này không phù hợp với ngữ cảnh của câu hỏi.</p>
-        <p className="mt-1 font-medium text-bauhaus-blue">Đáp án đúng: {result.correct_option}{correctOptionText ? ` - ${correctOptionText}` : ''}</p>
+        <p className="mt-1 font-medium text-bauhaus-blue">
+          Đáp án đúng: {result.correct_option}
+          {correctOptionText ? (
+            <> - <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(correctOptionText, { ALLOWED_TAGS: ['u', 'br'] }) }} /></>
+          ) : ''}
+        </p>
         <p className="mt-1">Vì sao đúng: {result.explanation || fallbackExplanation}</p>
         {result.evidence && <p className="mt-1">Dẫn chứng: {result.evidence}</p>}
       </div>}
+
       {answerError && <p role="alert" className="mt-3 border-t-4 border-bauhaus-foreground bg-red-50 px-3 py-2 text-sm text-bauhaus-red">Không thể chấm đáp án. Vui lòng thử lại.</p>}
     </article>
   )

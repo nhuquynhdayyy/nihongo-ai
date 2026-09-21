@@ -8,9 +8,15 @@ import { useCheckGrammarAnswer } from '../hooks/useCheckGrammarAnswer'
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
 import type { AnswerableQuestion } from '../types/question'
 
-type Level = 'N5' | 'N4' | 'N3'
+type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 type PracticeType = 'grammar' | 'vocab'
-type VocabQuestionType = 'VOCAB_READING' | 'KANJI_IDENTIFY'
+type VocabQuestionType =
+  | 'VOCAB_READING'
+  | 'KANJI_IDENTIFY'
+  | 'WORD_FORMATION'
+  | 'VOCAB_CONTEXT'
+  | 'SYNONYM_REPLACE'
+  | 'VOCAB_USAGE'
 type GrammarQuestionType = 'PARTICLE' | 'VERB_FORM'
 
 const endpoints: Record<PracticeType, string> = {
@@ -19,16 +25,17 @@ const endpoints: Record<PracticeType, string> = {
 }
 
 export default function PracticeScreen() {
-  const [level, setLevel] = useState<Level>('N5')
-  const [practiceType, setPracticeType] = useState<PracticeType>('grammar')
+  const [level, setLevel] = useState<Level>('N3')
+  const [practiceType, setPracticeType] = useState<PracticeType>('vocab')
   const [grammarQuestionType, setGrammarQuestionType] = useState<GrammarQuestionType>('PARTICLE')
   const [vocabQuestionType, setVocabQuestionType] = useState<VocabQuestionType>('VOCAB_READING')
   const [answers, setAnswers] = useState<boolean[]>([])
   const endpoint = endpoints[practiceType]
   const params = useMemo(
-    () => practiceType === 'grammar'
-      ? { level, count: 5, question_type: grammarQuestionType }
-      : { level, count: 5, question_type: vocabQuestionType },
+    () =>
+      practiceType === 'grammar'
+        ? { level, count: 5, question_type: grammarQuestionType }
+        : { level, count: 5, question_type: vocabQuestionType },
     [grammarQuestionType, level, practiceType, vocabQuestionType],
   )
   const mutation = useGenerateQuestions(endpoint)
@@ -76,20 +83,53 @@ export default function PracticeScreen() {
       <div className="grid gap-5 border-2 border-bauhaus-foreground bg-white p-4 shadow-hard md:grid-cols-[minmax(0,1fr)_auto] md:border-4 md:p-6 md:shadow-hard-lg md:items-end">
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
           <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
-            <span className="flex items-center justify-between gap-2">Cấp độ <Badge>{level}</Badge></span>
-            <select aria-label="Cấp độ" className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 text-bauhaus-foreground" value={level} onChange={(event) => handleLevelChange(event.target.value as Level)}>
+            <span className="flex items-center justify-between gap-2">
+              Cấp độ <Badge>{level}</Badge>
+            </span>
+            <select
+              aria-label="Cấp độ"
+              className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 text-bauhaus-foreground"
+              value={level}
+              onChange={(event) => handleLevelChange(event.target.value as Level)}
+            >
               <option value="N5">N5</option>
               <option value="N4">N4</option>
               <option value="N3">N3</option>
+              <option value="N2">N2</option>
+              <option value="N1">N1</option>
             </select>
           </label>
+
           <fieldset className="grid gap-1">
             <legend className="text-sm font-bold text-bauhaus-foreground">Loại bài</legend>
             <div className="flex h-12 border-2 border-bauhaus-foreground bg-bauhaus-muted p-1">
-              <button type="button" className={`bauhaus-focus px-3 text-sm font-bold transition duration-200 ${practiceType === 'grammar' ? (grammarQuestionType === 'PARTICLE' ? 'bg-bauhaus-yellow text-bauhaus-foreground shadow-hard' : 'bg-bauhaus-blue text-white shadow-hard') : 'text-bauhaus-foreground hover:bg-white'}`} onClick={() => handlePracticeTypeChange('grammar')}>Ngữ pháp</button>
-              <button type="button" className={`bauhaus-focus px-3 text-sm font-bold transition duration-200 ${practiceType === 'vocab' ? 'bg-bauhaus-blue text-white shadow-hard' : 'text-bauhaus-foreground hover:bg-white'}`} onClick={() => handlePracticeTypeChange('vocab')}>Từ vựng</button>
+              <button
+                type="button"
+                className={`bauhaus-focus px-3 text-sm font-bold transition duration-200 ${
+                  practiceType === 'grammar'
+                    ? grammarQuestionType === 'PARTICLE'
+                      ? 'bg-bauhaus-yellow text-bauhaus-foreground shadow-hard'
+                      : 'bg-bauhaus-blue text-white shadow-hard'
+                    : 'text-bauhaus-foreground hover:bg-white'
+                }`}
+                onClick={() => handlePracticeTypeChange('grammar')}
+              >
+                Ngữ pháp
+              </button>
+              <button
+                type="button"
+                className={`bauhaus-focus px-3 text-sm font-bold transition duration-200 ${
+                  practiceType === 'vocab'
+                    ? 'bg-bauhaus-blue text-white shadow-hard'
+                    : 'text-bauhaus-foreground hover:bg-white'
+                }`}
+                onClick={() => handlePracticeTypeChange('vocab')}
+              >
+                Từ vựng
+              </button>
             </div>
           </fieldset>
+
           {practiceType === 'grammar' && (
             <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
               Dạng ngữ pháp
@@ -97,13 +137,16 @@ export default function PracticeScreen() {
                 aria-label="Dạng ngữ pháp"
                 className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 text-bauhaus-foreground"
                 value={grammarQuestionType}
-                onChange={(event) => handleGrammarQuestionTypeChange(event.target.value as GrammarQuestionType)}
+                onChange={(event) =>
+                  handleGrammarQuestionTypeChange(event.target.value as GrammarQuestionType)
+                }
               >
                 <option value="PARTICLE">Điền trợ từ</option>
                 <option value="VERB_FORM">Chia thể động từ</option>
               </select>
             </label>
           )}
+
           {practiceType === 'vocab' && (
             <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
               Dạng từ vựng
@@ -111,21 +154,48 @@ export default function PracticeScreen() {
                 aria-label="Dạng từ vựng"
                 className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 text-bauhaus-foreground"
                 value={vocabQuestionType}
-                onChange={(event) => handleVocabQuestionTypeChange(event.target.value as VocabQuestionType)}
+                onChange={(event) =>
+                  handleVocabQuestionTypeChange(event.target.value as VocabQuestionType)
+                }
               >
-                <option value="VOCAB_READING">Chọn cách đọc Kanji</option>
-                <option value="KANJI_IDENTIFY">Chọn Kanji theo cách đọc</option>
+                <option value="VOCAB_READING">Cách đọc Hiragana (漢字読み)</option>
+                <option value="KANJI_IDENTIFY">Chọn chữ Hán (表記)</option>
+                <option value="WORD_FORMATION">Từ ghép / Phái sinh (語形成 - N2)</option>
+                <option value="VOCAB_CONTEXT">Điền theo ngữ cảnh (文脈規定)</option>
+                <option value="SYNONYM_REPLACE">Tìm từ gần nghĩa (言い換え類義)</option>
+                <option value="VOCAB_USAGE">Cách dùng từ (用法)</option>
               </select>
             </label>
           )}
         </div>
-        <Button type="button" variant={practiceType === 'grammar' && grammarQuestionType === 'PARTICLE' ? 'yellow' : 'primary'} className="h-12 w-full md:min-w-52 md:w-auto" disabled={mutation.isPending} onClick={startPractice}>
-          {mutation.isPending ? <span className="inline-flex items-center gap-2"><span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" aria-hidden="true" />Đang tạo...</span> : 'Bắt đầu luyện tập'}
+
+        <Button
+          type="button"
+          variant={practiceType === 'grammar' && grammarQuestionType === 'PARTICLE' ? 'yellow' : 'primary'}
+          className="h-12 w-full md:min-w-52 md:w-auto"
+          disabled={mutation.isPending}
+          onClick={startPractice}
+        >
+          {mutation.isPending ? (
+            <span className="inline-flex items-center gap-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" aria-hidden="true" />
+              Đang tải đề...
+            </span>
+          ) : (
+            'Bắt đầu luyện tập'
+          )}
         </Button>
       </div>
 
-      {mutation.isPending && <div role="status" className="flex items-center justify-center gap-3 rounded-none border-2 border-bauhaus-foreground bg-white p-6 text-center text-bauhaus-foreground"><span className="h-5 w-5 animate-spin rounded-full border-2 border-bauhaus-blue border-t-transparent" aria-hidden="true" />Đang tải câu hỏi...</div>}
+      {mutation.isPending && (
+        <div role="status" className="flex items-center justify-center gap-3 rounded-none border-2 border-bauhaus-foreground bg-white p-6 text-center text-bauhaus-foreground">
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-bauhaus-blue border-t-transparent" aria-hidden="true" />
+          Đang tải câu hỏi từ hệ thống...
+        </div>
+      )}
+
       {mutation.isError && <Toast message="Không thể tải câu hỏi. Vui lòng thử lại." />}
+
       {!mutation.isPending && mutation.data && (
         <div className="space-y-4">
           <div className="flex flex-wrap gap-4 text-sm text-bauhaus-foreground">
@@ -134,13 +204,18 @@ export default function PracticeScreen() {
             <span>Sai: {answeredCount - correctCount}</span>
             <span>Tỷ lệ đúng: {answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0}%</span>
           </div>
+
           <div className="grid gap-4">
-            {questions.map((question, index) => <QuestionCard
-              key={question.id ?? index}
-              question={question}
-              onAnswer={(isCorrect) => setAnswers((current) => [...current, isCorrect])}
-              onCheckAnswer={(questionId, selectedOption) => answerMutation.mutateAsync({ question_id: questionId, selected_option: selectedOption })}
-            />)}
+            {questions.map((question, index) => (
+              <QuestionCard
+                key={question.id ?? index}
+                question={question}
+                onAnswer={(isCorrect) => setAnswers((current) => [...current, isCorrect])}
+                onCheckAnswer={(questionId, selectedOption) =>
+                  answerMutation.mutateAsync({ question_id: questionId, selected_option: selectedOption })
+                }
+              />
+            ))}
           </div>
         </div>
       )}
