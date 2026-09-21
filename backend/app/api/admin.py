@@ -7,7 +7,12 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.database import get_db
-from app.models.database import Exam, Question, QuestionOption, ReadingPassage
+from app.models.database import Exam, Question, QuestionOption, ReadingPassage, User, UserAttempt
+
+try:
+    from app.api.endpoints.auth import require_admin
+except ImportError:
+    from app.api.auth import require_admin
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -67,7 +72,6 @@ def _create_furigana_html(text: str) -> str:
 
 @router.get("/stats")
 def get_admin_dashboard_stats(db: Session = Depends(get_db)):
-    """Thống kê tổng quan ngân hàng đề thi"""
     total_passages = db.query(ReadingPassage).count()
     total_questions = db.query(Question).count()
     
@@ -100,7 +104,6 @@ def list_passages(
     page_size: int = Query(10, ge=1, le=50),
     db: Session = Depends(get_db),
 ):
-    """Lấy danh sách bài đọc kèm dạng bài, số lượng câu hỏi và phân trang"""
     query = db.query(ReadingPassage)
     
     if level and level != "ALL":
@@ -112,7 +115,6 @@ def list_passages(
             ReadingPassage.clean_content.ilike(f"%{keyword}%")
         )
 
-    # Lọc theo dạng bài nếu có chọn
     if q_type and q_type != "ALL":
         query = query.join(Exam, Exam.passage_id == ReadingPassage.id)\
                      .join(Question, Question.exam_id == Exam.id)\
@@ -125,15 +127,12 @@ def list_passages(
 
     items = []
     for p in passages:
-        # Lấy danh sách các câu hỏi gắn với passage này
         questions = (
             db.query(Question.question_type)
             .join(Exam, Question.exam_id == Exam.id)
             .filter(Exam.passage_id == p.id)
             .all()
         )
-        
-        # Tập hợp các dạng bài có trong bài đọc (thường là 1 dạng chính: READING_SHORT,...)
         types_set = list(set(q[0] for q in questions if q[0]))
 
         items.append({
@@ -155,9 +154,9 @@ def list_passages(
         "items": items,
     }
 
+
 @router.get("/passages/{passage_id}")
 def get_passage_detail(passage_id: uuid.UUID, db: Session = Depends(get_db)):
-    """Xem chi tiết bài đọc kèm toàn bộ câu hỏi và đáp án"""
     passage = db.query(ReadingPassage).filter(ReadingPassage.id == passage_id).first()
     if not passage:
         raise HTTPException(status_code=404, detail="Không tìm thấy bài đọc")
@@ -201,7 +200,6 @@ def get_passage_detail(passage_id: uuid.UUID, db: Session = Depends(get_db)):
 
 @router.delete("/passages/{passage_id}")
 def delete_passage(passage_id: uuid.UUID, db: Session = Depends(get_db)):
-    """Xóa bài đọc và xóa cascade toàn bộ câu hỏi/đáp án liên quan"""
     passage = db.query(ReadingPassage).filter(ReadingPassage.id == passage_id).first()
     if not passage:
         raise HTTPException(status_code=404, detail="Không tìm thấy bài đọc")
@@ -318,15 +316,12 @@ def import_questions_from_schema(items: List[ExamQuestionItemSchema], db: Sessio
         "total_questions": created_questions_count,
     }
 
-from app.api.auth import require_admin
-from app.models.database import User, UserAttempt
 
 @router.get("/users")
 def get_user_list(
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin)
 ):
-    """Lấy danh sách người dùng kèm số lần làm bài"""
     users = db.query(User).order_by(User.created_at.desc()).all()
     result = []
     for u in users:
@@ -342,20 +337,21 @@ def get_user_list(
         })
     return result
 
+
 @router.patch("/users/{user_id}/role")
 def update_user_role(
     user_id: uuid.UUID,
-    role: str = Query(..., regex="^(user|admin)$"),
+    role: str = Query(..., pattern="^(user|admin)$"),
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin)
 ):
-    """Cấp quyền hoặc hạ quyền người dùng"""
     target_user = db.query(User).filter(User.id == user_id).first()
     if not target_user:
         raise HTTPException(status_code=404, detail="Không tìm thấy người dùng")
     target_user.role = role
     db.commit()
     return {"message": f"Đã đổi quyền của {target_user.email} thành {role}"}
+
 
 @router.get("/questions")
 def list_questions(
@@ -367,11 +363,13 @@ def list_questions(
     page_size: int = Query(10, ge=1, le=50),
     db: Session = Depends(get_db),
 ):
-    """Lấy danh sách câu hỏi theo kỹ năng kèm options và phân trang"""
     query = (
         db.query(Question)
         .join(Exam, Question.exam_id == Exam.id)
-        .options(joinedload(Question.options), joinedload(Question.exam))
+        .options(
+            joinedload(Question.options),
+            joinedload(Question.exam).joinedload(Exam.passage)  # Lấy kèm bài đọc nếu có
+        )
         .filter(Exam.skill_type == skill.upper())
     )
 
@@ -390,12 +388,15 @@ def list_questions(
 
     items = []
     for q in questions:
+        passage = q.exam.passage if q.exam and q.exam.passage else None
         items.append({
             "id": str(q.id),
             "jlpt_level": q.exam.jlpt_level if q.exam else "",
             "question_type": q.question_type,
             "question_text": q.question_text,
             "explanation": q.explanation,
+            "passage_id": passage.source_url if passage else None,
+            "passage_text": passage.clean_content if passage else None,
             "options": [
                 {
                     "option_key": opt.option_key,
@@ -416,7 +417,6 @@ def list_questions(
 
 @router.delete("/questions/{question_id}")
 def delete_question(question_id: uuid.UUID, db: Session = Depends(get_db)):
-    """Xóa 1 câu hỏi cụ thể"""
     q = db.query(Question).filter(Question.id == question_id).first()
     if not q:
         raise HTTPException(status_code=404, detail="Không tìm thấy câu hỏi")
