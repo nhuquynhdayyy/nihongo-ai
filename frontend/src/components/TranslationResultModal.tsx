@@ -65,8 +65,9 @@ export default function TranslationResultModal({
     result.suggested_sentence ??
     'Chưa có câu gợi ý.'
 
+  // Thang điểm tổng: Backend trả về thang 10 (total_score từ 0 đến 10)
   const overall = result.overall_score ?? result.total_score ?? 0
-  const maxScore = isMockShape ? 100 : 5
+  const maxTotalScore = isMockShape ? 100 : 10
 
   // Hỗ trợ cả 2 định dạng lỗi từ backend
   const errorList = (result as any).detected_errors ?? result.errors ?? []
@@ -86,26 +87,25 @@ export default function TranslationResultModal({
 
           <button
             type="button"
-            className="rounded-none border-2 border-bauhaus-foreground px-3 py-2 text-sm"
+            className="rounded-none border-2 border-bauhaus-foreground px-3 py-2 text-sm font-bold hover:bg-gray-100"
             onClick={onClose}
           >
             Đóng
           </button>
         </div>
 
-        {/* Overall Score */}
-        <div className="mt-4 flex justify-center">
+        {/* Overall Score: Hiển thị đúng phần trăm (%) và thang điểm 10 */}
+        <div className="mt-4 flex flex-col items-center justify-center gap-1">
           <ScoreBadge
-            score={isMockShape ? overall : overall * 10}
+            score={isMockShape ? overall : Math.round(overall * 10)}
             suffix="%"
           />
-
-          <span className="sr-only">
-            {overall}/{maxScore}
+          <span className="text-sm font-bold text-gray-600">
+            {overall} / {maxTotalScore}
           </span>
         </div>
 
-        {/* 4 tiêu chí */}
+        {/* 4 tiêu chí thành phần (mỗi tiêu chí chấm theo thang 5) */}
         <div className="mt-4 grid gap-3">
           {criteria.map(([name, weight, score, feedback]) => (
             <RubricScore
@@ -113,7 +113,7 @@ export default function TranslationResultModal({
               name={name}
               weight={weight}
               score={score}
-              maxScore={maxScore}
+              maxScore={5}
               comment={feedback}
             />
           ))}
@@ -121,12 +121,12 @@ export default function TranslationResultModal({
 
         {/* Nhận xét tổng quan */}
         {overallFeedback && (
-          <div className="mt-4 rounded-none bg-yellow-50 p-3 text-sm text-bauhaus-foreground">
+          <div className="mt-4 rounded-none border border-yellow-300 bg-yellow-50 p-3 text-sm text-bauhaus-foreground">
             <h3 className="font-semibold text-bauhaus-foreground">
               Nhận xét chung
             </h3>
 
-            <p className="mt-1">{overallFeedback}</p>
+            <p className="mt-1 leading-relaxed">{overallFeedback}</p>
           </div>
         )}
 
@@ -140,30 +140,30 @@ export default function TranslationResultModal({
             {errorList.map((error: any, index: number) => (
               <div
                 key={`${error.type || 'error'}-${index}`}
-                className="rounded-none bg-red-50 p-3 text-sm text-bauhaus-red"
+                className="rounded-none border border-red-300 bg-red-50 p-3 text-sm text-bauhaus-red"
               >
                 <p>
-                  <mark className="border-t-4 border-bauhaus-foreground bg-rose-200 px-1">
+                  <mark className="border-t-4 border-bauhaus-foreground bg-rose-200 px-1 font-bold">
                     {error.original_part || error.found}
                   </mark>{' '}
-                  → {error.correction}
+                  → <strong>{error.correction}</strong>
                 </p>
 
-                <p className="mt-1">{error.explanation}</p>
+                <p className="mt-1 text-xs text-gray-700">{error.explanation}</p>
               </div>
             ))}
           </div>
         ) : (
-          <p className="mt-4 rounded-none bg-blue-50 p-3 text-sm text-emerald-900">
-            Không có lỗi.
+          <p className="mt-4 rounded-none border border-emerald-300 bg-emerald-50 p-3 text-sm font-bold text-emerald-900">
+            ✓ Không có lỗi sai nào được phát hiện.
           </p>
         )}
 
         {/* Gợi ý bản xứ */}
-        <p className="mt-4 rounded-none bg-sky-50 p-3 text-sm text-sky-900">
+        <div className="mt-4 rounded-none border border-sky-300 bg-sky-50 p-3 text-sm text-sky-900">
           <span className="font-semibold">Gợi ý bản xứ:</span>{' '}
-          {suggested}
-        </p>
+          <span className="italic">{suggested}</span>
+        </div>
       </Card>
     </div>
   )

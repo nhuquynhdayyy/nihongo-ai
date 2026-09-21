@@ -1,5 +1,18 @@
 from pydantic import BaseModel, Field
-from typing import Literal
+from typing import Literal, Optional
+
+
+class TranslationChallengeRequest(BaseModel):
+    jlpt_level: str = Field(default="N3", pattern="^N[1-5]$")
+    direction: Literal["vi_to_ja", "ja_to_vi"] = "vi_to_ja"
+
+
+class TranslationChallengeResponse(BaseModel):
+    original_sentence: str = Field(..., description="Câu gốc do máy tạo")
+    target_grammar_point: Optional[str] = Field(default=None, description="Điểm ngữ pháp mục tiêu")
+    hint: Optional[str] = Field(default=None, description="Gợi ý từ vựng / cấu trúc")
+    jlpt_level: str
+    direction: Literal["vi_to_ja", "ja_to_vi"]
 
 
 class TranslationErrorDetail(BaseModel):
@@ -15,7 +28,6 @@ class RubricScoreSchema(BaseModel):
     meaning_score: float = Field(..., ge=0, le=5, description="Truyền tải đúng ý")
     naturalness_score: float = Field(..., ge=0, le=5, description="Diễn đạt tự nhiên")
 
-    # Nhận xét riêng từng tiêu chí
     grammar_feedback: str | None = Field(default=None, description="Nhận xét riêng về ngữ pháp")
     vocab_feedback: str | None = Field(default=None, description="Nhận xét riêng về từ vựng")
     meaning_feedback: str | None = Field(default=None, description="Nhận xét riêng về ngữ nghĩa")
