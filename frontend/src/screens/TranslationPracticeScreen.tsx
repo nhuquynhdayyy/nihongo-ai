@@ -73,6 +73,7 @@ export default function TranslationPracticeScreen() {
       user_translation: text.trim(),
       direction,
       jlpt_level: level,
+      target_grammar_point: targetGrammar ?? undefined,
     }
     mutation.mutate(payload, { onSuccess: () => setIsModalOpen(true) })
   }

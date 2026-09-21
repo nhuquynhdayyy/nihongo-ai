@@ -1,6 +1,6 @@
 """
 ai.py — CHỐT KIẾN TRÚC: chỉ dùng Ollama local.
-Đã fix lỗi ReadTimeout bằng việc chỉ định tường minh read_timeout = 180s.
+Đã fix lỗi ReadTimeout bằng việc chỉ định tường minh timeout = 180s và tối ưu num_predict.
 """
 
 from __future__ import annotations
@@ -30,7 +30,9 @@ class OllamaClient:
     ) -> None:
         self.base_url = (base_url or settings.OLLAMA_BASE_URL).rstrip("/")
         self.model = model or settings.OLLAMA_MODEL
-        self.timeout = float(timeout or settings.OLLAMA_TIMEOUT_SECONDS)
+        # Đảm bảo timeout luôn tối thiểu là 180 giây để không bị ngắt giữa chừng
+        config_timeout = getattr(settings, "OLLAMA_TIMEOUT_SECONDS", 180.0)
+        self.timeout = float(timeout or max(float(config_timeout), 180.0))
 
     async def chat_json(
         self,
@@ -51,12 +53,13 @@ class OllamaClient:
             "options": {
                 "temperature": temperature,
                 "num_ctx": 4096,
-                "num_predict": 1024,
+                # Hạ xuống 512 token để tăng tốc sinh kết quả và tránh timeout
+                "num_predict": 512,
             },
             "stream": False,
         }
 
-        # Thiết lập rõ ràng toàn bộ chỉ số timeout, đặc biệt là read timeout
+        # Thiết lập rõ ràng toàn bộ chỉ số timeout
         custom_timeout = httpx.Timeout(
             timeout=self.timeout,
             connect=15.0,

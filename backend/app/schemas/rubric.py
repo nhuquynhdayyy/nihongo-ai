@@ -43,7 +43,7 @@ class TranslationGradeRequest(BaseModel):
     user_translation: str
     direction: Literal["vi_to_ja", "ja_to_vi"]
     jlpt_level: str = Field(..., pattern="^N[1-5]$")
-
+    target_grammar_point: Optional[str] = Field(default=None, description="Điểm ngữ pháp mục tiêu của đề bài")
 
 class TranslationGradeResponse(RubricScoreSchema):
     total_score: float = Field(..., ge=0, le=10)

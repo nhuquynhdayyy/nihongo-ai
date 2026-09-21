@@ -134,23 +134,48 @@ def build_prompt_messages(request: TranslationGradeRequest) -> list[dict]:
     is_vi_to_ja = request.direction == "vi_to_ja"
 
     system_instruction = (
-        "Bạn là giám khảo chấm thi biên dịch Nhật - Việt chuyên nghiệp.\n"
-        "QUY TẮC BẤT DI BẤT DỊCH:\n"
-        "1. NGÔN NGỮ GIẢI THÍCH: 100% TẤT CẢ các nhận xét và giải thích lỗi PHẢI VIẾT BẰNG TIẾNG VIỆT HOÀN TOÀN.\n"
-        "2. TUYỆT ĐỐI CẤM SỬ DỤNG TIẾNG TRUNG QUỐC (Cấm chữ Hán giản thể như: 现在, 怎么样, 的, 是, 这里应该, 更加自然...).\n"
-        "3. TÔN TRỌNG NGHĨA CÂU GỐC: Chỉ đánh giá dựa trên những từ thực tế xuất hiện trong câu gốc. CẤM tự bịa ra những từ không hề có trong câu gốc.\n"
-        "4. NẾU BÀI DỊCH ĐÃ CHÍNH XÁC VÀ TỰ NHIÊN: Cho điểm tối đa 5.0/5.0 cho từng tiêu chí và 'detected_errors' PHẢI LÀ MẢNG RỖNG []. CẤM cố tình bịa lỗi vặt để trừ điểm."
+        "Bạn là giám khảo khảo thí biên dịch Nhật - Việt công tâm và chính xác cấp độ JLPT.\n"
+        "QUY TẮC KHẢO THÍ BẮT BUỘC:\n"
+        "1. NGÔN NGỮ GIẢI THÍCH: 100% nhận xét và explanation PHẢI viết bằng TIẾNG VIỆT HOÀN TOÀN.\n"
+        "2. TUYỆT ĐỐI CẤM SỬ DỤNG TIẾNG TRUNG QUỐC (chữ Hán giản thể) và TUYỆT ĐỐI CẤM CHÊM TIẾNG ANH/ROMAJI "
+        "(ví dụ: CẤM viết 'snacks', phải dùng từ tiếng Nhật chuẩn như 'お菓子' hay 'スナック菓子').\n"
+        "3. ĐÁNH GIÁ CHUẨN XÁC THÌ VÀ NGỮ PHÁP (TENSE & GRAMMAR):\n"
+        "   - Nếu câu gốc diễn tả hành động đã diễn ra trong quá khứ ('đã...', 'đành phải...'), câu tiếng Nhật BẮT BUỘC chia quá khứ (〜た / 〜せざるを得なかった). Nếu chia hiện tại thì đây là lỗi sai thì, phải trừ điểm.\n"
+        "   - Chú ý chia động từ nhóm 3 với các mẫu ngữ pháp đặc biệt (ví dụ: する + ざるを得ない BẮT BUỘC biến thành 'せざるを得ない', nếu viết '退職ざるを得ない' là sai ngữ pháp thiếu chữ せ).\n"
+        "   - CẤM nhận xét 'thiếu trợ từ' nếu trong câu học viên ĐÃ CÓ trợ từ đó.\n"
+        "4. TÍNH ĐỒNG BỘ TUYỆT ĐỐI GIỮA NHẬN XÉT, LỖI VÀ ĐIỂM SỐ:\n"
+        "   - BẤT KỲ KHI NÀO bài làm có tiêu chí bị trừ điểm (điểm < 4.8) hoặc trong nhận xét có nhắc đến cụm từ 'chưa tự nhiên / nên thay bằng / sai...': BẮT BUỘC PHẢI TẠO ÍT NHẤT 1 OBJECT TRONG 'detected_errors' để hiển thị cách sửa cho học viên.\n"
+        "   - TUYỆT ĐỐI CẤM để 'detected_errors': [] khi đã trừ điểm hoặc khi đã chê bài làm trong phần nhận xét.\n"
+        "   - 'detected_errors' CHỈ ĐƯỢC PHÉP LÀ MẢNG RỖNG [] DUY NHẤT KHI tất cả các tiêu chí đều đạt điểm tuyệt đối (5.0/5.0) và câu dịch hoàn hảo."
     )
 
     if is_vi_to_ja:
+        grammar_context = (
+            f"- Điểm ngữ pháp mục tiêu bài thi: {request.target_grammar_point}\n"
+            if getattr(request, "target_grammar_point", None)
+            else ""
+        )
         user_task = (
             f"CHẤM BÀI DỊCH VIỆT → NHẬT (JLPT {request.jlpt_level}):\n"
             f"- Câu gốc (Tiếng Việt): \"{request.original_sentence}\"\n"
-            f"- Bài dịch của học viên (Tiếng Nhật): \"{request.user_translation}\"\n\n"
-            "Yêu cầu:\n"
-            "- Đánh giá bài dịch tiếng Nhật của học viên.\n"
-            "- 'native_suggestion': Phải là 1 câu tiếng Nhật tự nhiên, chuẩn Kanji Shinjitai.\n"
-            "- 'detected_errors': Chỉ liệt kê lỗi nếu câu tiếng Nhật của học viên bị sai trợ từ, ngữ pháp, Kanji."
+            f"- Bài dịch của học viên (Tiếng Nhật): \"{request.user_translation}\"\n"
+            f"{grammar_context}\n"
+            "QUY TẮC ĐÁNH GIÁ CHUYÊN MÔN:\n"
+            "1. NHẬN ĐỊNH CHÍNH XÁC VỀ THÌ (TENSE) VÀ THỂ ĐỘNG TỪ:\n"
+            "   - CÂU THÓI QUEN / QUY LUẬT LẶP LẠI: Những câu có từ 'hễ...', 'mỗi khi...', 'luôn...', 'thường xuyên...' là THÌ HIỆN TẠI (diễn tả quy luật, thói quen). Động từ kết thúc bằng 〜する, 〜している, 〜たびに, 〜と là HOÀN TOÀN CHÍNH XÁC. TUYỆT ĐỐI CẤM nhận xét đây là thì quá khứ.\n"
+            "   - THỂ PHỦ ĐỊNH HIỆN TẠI: Đuôi 〜ない, 〜されない, 〜できない là HIỆN TẠI/TƯƠNG LAI, CẤM nhận xét là thì quá khứ.\n"
+            "   - THÌ QUÁ KHỨ VÀ CHIA ĐỘNG TỪ CHUẨN XÁC: Chỉ khi câu gốc tiếng Việt có dấu hiệu quá khứ ('đã...', 'hôm qua...') thì động từ mới chia thể quá khứ (〜た / 〜ました). ĐẶC BIỆT chú ý động từ nhóm 1 (ví dụ 頑張る -> 頑張りました/頑張った; nếu học viên viết sai thể lai tạp như '頑張りしました' thì phải chỉ rõ là chia sai thể động từ nhóm 1, chứ không phải học viên chưa chia quá khứ).\n"
+            "   - TUYỆT ĐỐI KHÔNG mâu thuẫn: Nếu câu gợi ý sửa của bạn kết thúc bằng đuôi hiện tại (〜する, 〜確認する) thì cấm nói bài học viên sai vì 'cần dùng thì quá khứ'.\n"
+            "2. CHẤM ĐÚNG TỪ VỰNG VÀ KANJI (COLLOCATIONS & KANJI):\n"
+            "   - SOI KỸ KANJI VÀ TỪ ĐỒNG ÂM: Phân biệt rõ các Kanji dễ nhầm (ví dụ: '一周' là 1 vòng đua/chu kỳ quanh sân, còn '1 tuần lễ' phải là '一週間'). Nếu học viên dùng sai chữ Hán/từ vựng thì BẮT BUỘC trừ điểm tại 'vocab_score' và ghi rõ vào 'detected_errors'.\n"
+            "   - Khuyến khích dùng từ ghép chuẩn đời sống/công sở (ví dụ: 'kiểm tra lại' -> 再確認する; 'hoàn thành dự án' -> プロジェクトの完了/完成; 'trì hoãn' -> 延期する/遅らせる).\n"
+            "   - CẤM tự ý bịa hoặc chú thích sai phiên âm Romaji vào nhận xét.\n"
+            "3. BẢN DỊCH BẢN XỨ ('native_suggestion'):\n"
+            "   - BẮT BUỘC phải truyền tải trọn vẹn thông điệp câu gốc, chuẩn văn phong tiếng Nhật tự nhiên, chữ Hán Shinjitai.\n"
+            f"   - Ưu tiên sử dụng đúng mẫu ngữ pháp chuẩn cấp độ {request.jlpt_level} tương ứng (ví dụ: 〜たびに, 〜ともなると, 〜わけにはいかない...).\n"
+            "   - TUYỆT ĐỐI KHÔNG chêm tiếng Anh, Romaji hoặc chữ Hán giản thể Trung Quốc.\n"
+            "4. BÓC TÁCH LỖI ('detected_errors'):\n"
+            "   - Nếu câu học viên có lỗi chia động từ (như '頑張りしました' -> '頑張りました') hoặc dùng nhầm Kanji ('一周' -> '一週間'): trích đúng 'original_part', đưa 'correction' và giải thích ngắn gọn, chính xác bằng tiếng Việt."
         )
     else:
         user_task = (
@@ -159,9 +184,8 @@ def build_prompt_messages(request: TranslationGradeRequest) -> list[dict]:
             f"- Bài dịch của học viên (Tiếng Việt): \"{request.user_translation}\"\n\n"
             "Yêu cầu:\n"
             "- Đánh giá bài dịch tiếng Việt của học viên so với câu gốc tiếng Nhật.\n"
-            "- 'native_suggestion': BẮT BUỘC là 1 câu TIẾNG VIỆT tự nhiên của người Việt.\n"
-            "- 'detected_errors': Chỉ tìm lỗi nếu câu TIẾNG VIỆT của học viên dịch sai nghĩa, câu lủng củng. Nếu câu tiếng Việt đã dịch chuẩn thì để detected_errors = [].\n"
-            "- TUYỆT ĐỐI KHÔNG nhận xét hay sửa lỗi bằng tiếng Trung Quốc."
+            "- 'native_suggestion': BẮT BUỘC là 1 câu TIẾNG VIỆT tự nhiên, trau chuốt của người bản xứ.\n"
+            "- 'detected_errors': Chỉ liệt kê nếu câu TIẾNG VIỆT dịch sai nghĩa, câu lủng củng, thiếu ý."
         )
 
     return [
@@ -172,7 +196,10 @@ def build_prompt_messages(request: TranslationGradeRequest) -> list[dict]:
 
 def _has_chinese_simplified(text: str) -> bool:
     """Kiểm tra xem text có chứa các từ/ký tự tiếng Trung giản thể phổ biến hay không."""
-    simplified_indicators = ["现在", "怎么样", "这里", "应该", "使用", "代替", "因为", "更符合", "日常对话", "更加自然", "表达了"]
+    simplified_indicators = [
+        "现在", "怎么样", "这里", "应该", "使用", "代替",
+        "因为", "更符合", "日常对话", "更加自然", "表达了", "的时候", "新的",
+    ]
     return any(ind in text for ind in simplified_indicators)
 
 
@@ -181,41 +208,74 @@ async def grade_translation(request: TranslationGradeRequest) -> TranslationGrad
 
     raw_dict = await ai_client.chat_json(
         messages=messages,
-        temperature=0.1,  # Hạ nhiệt độ xuống thấp nhất để AI tập trung vào logic, không bịa đặt
+        temperature=0.1,  # Nhiệt độ thấp đảm bảo AI bám sát quy tắc khảo thí
         ollama_schema=RUBRIC_JSON_SCHEMA,
     )
 
-    # 1. Quét lỗi tiếng Trung: Nếu AI lỡ sinh tiếng Trung vào detected_errors thì xóa bỏ ngay
+    user_trans = request.user_translation.strip()
+
+    # 1. Quét và làm sạch danh sách lỗi do AI sinh ra
     cleaned_errors = []
     for err in raw_dict.get("detected_errors", []):
         exp = err.get("explanation", "")
         orig = err.get("original_part", "")
         corr = err.get("correction", "")
+
+        # Bỏ qua nếu dính chữ Hán giản thể / tiếng Trung
         if _has_chinese_simplified(exp) or _has_chinese_simplified(corr) or _has_chinese_simplified(orig):
-            continue  # Bỏ qua lỗi bịa tiếng Trung
+            continue
+
+        # Bỏ qua nếu AI bắt lỗi "thiếu trợ từ" nhưng thực tế học viên đã viết trợ từ đó
+        if "thiếu trợ từ" in exp.lower():
+            is_false_alarm = False
+            for p in ["が", "を", "に", "で", "へ", "は"]:
+                if f"'{p}'" in exp or f"’{p}’" in exp or f" {p} " in exp:
+                    if p in user_trans:
+                        is_false_alarm = True
+                        break
+            if is_false_alarm:
+                continue
+
+        # Bỏ qua nếu 'original_part' hoàn toàn không xuất hiện trong bài làm
+        if orig and orig not in user_trans and not any(ch in user_trans for ch in orig):
+            continue
+
         cleaned_errors.append(err)
+
     raw_dict["detected_errors"] = cleaned_errors
 
-    # 2. Logic công nhận điểm: Nếu sau khi lọc không còn lỗi nào, nâng điểm lên tối đa
-    user_trans = request.user_translation.strip().rstrip(".!。！？")
-    if len(raw_dict["detected_errors"]) == 0:
-        # Nếu không có lỗi thực sự, các điểm trừ vô căn cứ phải được khôi phục
-        raw_dict["grammar_score"] = max(float(raw_dict.get("grammar_score", 5.0)), 4.8)
-        raw_dict["vocab_score"] = max(float(raw_dict.get("vocab_score", 5.0)), 4.8)
-        raw_dict["meaning_score"] = max(float(raw_dict.get("meaning_score", 5.0)), 4.8)
-        raw_dict["naturalness_score"] = max(float(raw_dict.get("naturalness_score", 5.0)), 4.8)
+    # 2. Xử lý làm sạch câu gợi ý native_suggestion (chặn tiếng Anh / Romaji)
+    native_sugg = raw_dict.get("native_suggestion", "").strip()
+    native_sugg = native_sugg.replace("snacks", "お菓子").replace("snack", "お菓子")
+    if request.direction == "ja_to_vi" and (re.search(r"[\u3040-\u309F\u30A0-\u30FF]", native_sugg) or _has_chinese_simplified(native_sugg)):
+        native_sugg = request.user_translation
+    raw_dict["native_suggestion"] = native_sugg
 
+    # 3. Logic công nhận điểm chuẩn:
+    # Nếu câu của học viên thực sự trùng khớp với gợi ý bản xứ, cho điểm tối đa
+    clean_user = user_trans.rstrip(".!。！？").lower()
+    clean_native = native_sugg.rstrip(".!。！？").lower()
+    if clean_user == clean_native:
+        raw_dict["detected_errors"] = []
+        raw_dict["grammar_score"] = 5.0
+        raw_dict["vocab_score"] = 5.0
+        raw_dict["meaning_score"] = 5.0
+        raw_dict["naturalness_score"] = 5.0
+    else:
+        # Nếu vẫn còn lỗi sai thực sự trong detected_errors, điểm số của tiêu chí sai không được vượt quá 3.5
+        if len(cleaned_errors) > 0:
+            for field in ["grammar_score", "vocab_score"]:
+                if field in raw_dict and isinstance(raw_dict[field], (int, float)):
+                    raw_dict[field] = min(float(raw_dict[field]), 3.5)
+
+    # Đảm bảo điểm số luôn nằm chuẩn trong thang 0.0 - 5.0
     for field in ["grammar_score", "vocab_score", "meaning_score", "naturalness_score"]:
         if field in raw_dict and isinstance(raw_dict[field], (int, float)):
             raw_dict[field] = min(max(float(raw_dict[field]), 0.0), 5.0)
 
-    # Nếu chiều dịch là Nhật -> Việt mà native_suggestion bị lỡ sinh tiếng Nhật/Trung thì fallback về chính bài học viên (nếu đúng)
-    native_sugg = raw_dict.get("native_suggestion", "").strip()
-    if request.direction == "ja_to_vi" and (re.search(r"[\u3040-\u309F\u30A0-\u30FF]", native_sugg) or _has_chinese_simplified(native_sugg)):
-        raw_dict["native_suggestion"] = request.user_translation
-
     rubric = RubricScoreSchema.model_validate(raw_dict)
 
+    # Tính điểm tổng thang 10
     raw_total = sum(getattr(rubric, field) * weight for field, weight in RUBRIC_WEIGHTS.items())
     total_score_10 = round((raw_total / 5.0) * 10.0, 1)
 
