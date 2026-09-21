@@ -16,8 +16,6 @@ from app.services.nlp_tokenizer import (
     _lemma_of, _pos1_of, get_tagger,
 )
 
-
-
 HANVIET_MAP_PATH = Path(__file__).resolve().parents[1] / "data" / "hanviet_map.json"
 HANVIET_OVERRIDES_PATH = Path(__file__).resolve().parents[1] / "data" / "hanviet_overrides.json"
 DICTIONARY_PATH = Path(__file__).resolve().parents[1] / "data" / "dictionary_full.json"
@@ -59,10 +57,9 @@ def _katakana_to_hiragana(text: str) -> str:
     )
 
 
-
 def _split_okurigana(surface: str) -> tuple[str, str]:
     """
-    Tách surface thành (phần không-hiragana, okurigana suffix hiếp).
+    Tách surface thành (phần không-hiragana, okurigana suffix).
     Ví dụ: '食べます' → ('食', 'べます'), '毎朝' → ('毎朝', '').
     """
     i = len(surface)
@@ -73,12 +70,7 @@ def _split_okurigana(surface: str) -> tuple[str, str]:
 
 def annotate_furigana(text: str) -> list[dict]:
     """
-    Tokenize văn bản tiếng Nhật và trả về list segment dạng::
-
-        [{"text": str, "ruby": str | None}, ...]
-
-    Chỉ gắn ruby vào phần Kanji thực sự. Okurigana (Hiragana dính sau
-    Kanji, ví dụ べます trong 食べます) được tách ra và để ruby = None.
+    Tokenize văn bản tiếng Nhật và trả về list segment.
     """
     if not text or not text.strip():
         return [{"text": text, "ruby": None}]
@@ -91,17 +83,14 @@ def annotate_furigana(text: str) -> list[dict]:
         raw_kana = getattr(token.feature, "kana", None) or ""
         reading = _katakana_to_hiragana(raw_kana)
 
-        # Không có reading, hoặc không có Kanji trong surface → text thẳng
         if not reading or not KANJI_PATTERN.search(surface):
             segments.append({"text": surface, "ruby": None})
             continue
 
-        # Kanji thuần (reading == surface khi Hiragana) → trường hợp hiếm, bỏ qua
         if reading == surface:
             segments.append({"text": surface, "ruby": None})
             continue
 
-        # Tách okurigana suffix
         kanji_prefix, hira_suffix = _split_okurigana(surface)
 
         if hira_suffix and reading.endswith(hira_suffix):
@@ -110,15 +99,13 @@ def annotate_furigana(text: str) -> list[dict]:
                 segments.append({"text": kanji_prefix, "ruby": kanji_reading})
                 segments.append({"text": hira_suffix, "ruby": None})
             else:
-                # Fallback: không tách được → ruby cả token
                 segments.append({"text": surface, "ruby": reading})
         else:
-            # Kanji thuần hoặc prefix Hiragana (gg: ご飯) → ruby cả token
             segments.append({"text": surface, "ruby": reading})
 
     return segments
 
-# Bảng ánh xạ chuyển đổi chữ Hán giản thể Trung Quốc sang Kanji chuẩn Nhật (Shinjitai)
+
 SIMPLIFIED_TO_JAPANESE_KANJI = {
     "远": "遠",
     "近": "近",
@@ -151,15 +138,12 @@ SIMPLIFIED_TO_JAPANESE_KANJI = {
 @lru_cache(maxsize=1)
 def _load_hanviet_map() -> dict[str, str]:
     hanviet_map: dict[str, str] = {}
-
     if HANVIET_MAP_PATH.exists():
         with HANVIET_MAP_PATH.open(encoding="utf-8") as file:
             hanviet_map.update(json.load(file))
-
     if HANVIET_OVERRIDES_PATH.exists():
         with HANVIET_OVERRIDES_PATH.open(encoding="utf-8") as file:
             hanviet_map.update(json.load(file))
-
     return hanviet_map
 
 
@@ -177,12 +161,6 @@ def get_hanviet(dictionary_form: str) -> str:
 
 @lru_cache(maxsize=1)
 def _load_kanjidic() -> dict[str, dict]:
-    """
-    Load app/data/kanjidic.json và cache lại (đọc file 1 lần / process).
-
-    Format: {"食": {"onyomi": ["ショク", "ジキ"], "kunyomi": ["た.べる", "く.う"]}, ...}
-    Trả về dict rỗng nếu file chưa tồn tại.
-    """
     if not KANJIDIC_PATH.exists():
         return {}
     with KANJIDIC_PATH.open(encoding="utf-8") as file:
@@ -190,13 +168,6 @@ def _load_kanjidic() -> dict[str, dict]:
 
 
 def get_kanji_details(kanji_chars: list[str]) -> dict[str, dict]:
-    """
-    Tra onyomi + kunyomi cho từng ký tự Hán trong danh sách.
-
-    Trả về dict {char: {"onyomi": [...], "kunyomi": [...]}},
-    chỉ bao gồm các ký tự có dữ liệu trong KANJIDIC2.
-    Ký tự không tìm thấy bị bỏ qua (không thêm key rỗng).
-    """
     kanjidic = _load_kanjidic()
     result: dict[str, dict] = {}
     for char in kanji_chars:
@@ -210,7 +181,6 @@ def get_kanji_details(kanji_chars: list[str]) -> dict[str, dict]:
 def _load_dictionary() -> list[dict[str, Any]]:
     if not DICTIONARY_PATH.exists():
         return []
-
     with DICTIONARY_PATH.open(encoding="utf-8") as file:
         return json.load(file)
 
@@ -241,7 +211,6 @@ def _normalize_query(q: str) -> list[str]:
         return []
 
     normalized: list[str] = [query]
-
     if LATIN_PATTERN.search(query):
         hiragana = romkan.to_hiragana(query.lower())
         if hiragana and hiragana not in normalized:
@@ -280,8 +249,6 @@ def _format_result(entry: dict[str, Any]) -> dict[str, Any]:
         "jlpt_level": entry.get("jlpt_level"),
         "hanviet": get_hanviet(dictionary_form) or entry.get("hanviet") or None,
         "example_sentence": entry.get("example_sentence"),
-        # kanji_details: {char: {onyomi: [...], kunyomi: [...]}} — từ KANJIDIC2
-        # Chỉ có dữ liệu với các chữ Hán đã biết trong kanjidic.json.
         "kanji_details": get_kanji_details(kanji_chars) or None,
     }
 
@@ -303,40 +270,56 @@ def lookup_word(q: str) -> list[dict]:
 
 
 def _build_enrich_messages(request: VocabEnrichRequest) -> list[dict[str, str]]:
-    system_prompt = """Bạn là trợ lý tiếng Nhật chuyên sâu cho người Việt học JLPT.
-Quy tắc bất biến:
-1. Mọi phần dịch nghĩa, giải thích ngữ pháp, giải thích câu hỏi (meaning, nuance_note, explanation) BẮT BUỘC viết 100% bằng TIẾNG VIỆT HOÀN TOÀN. Tuyệt đối KHÔNG viết tiếng Trung Quốc (không dùng giản thể, không xuất hiện từ tiếng Trung như 亲近, 接近).
-2. Kanji luôn dùng chuẩn tiếng Nhật (Shinjitai), ví dụ: 遠さ, 気, 勉強 (cấm dùng 远, 气, 学习).
-3. Trong mini_quiz:
-   - Câu hỏi question_text PHẢI tự nhiên và TUÂN THỦ NGHIÊM NGẶT ngữ pháp tiếng Nhật:
-     + Nếu từ là danh từ (như 〜さ, 〜み): Thường đi kèm trợ từ (〜の [từ] が..., [từ] を感じる, [từ] がある). TUYỆT ĐỐI KHÔNG ghép dạng cụt ngủn sai ngữ pháp như "〜から [danh từ] です".
-     + Nếu từ là tính từ hoặc động từ: Chia đúng thể ngữ pháp trong câu.
-   - Đáp án đúng (correct_option) bắt buộc phải là từ vựng đang xét.
+    system_prompt = """Bạn là chuyên gia ngôn ngữ tiếng Nhật và khảo thí luyện thi JLPT.
+Nhiệm vụ của bạn là phân tích từ vựng mục tiêu thật sâu sắc, thực tế, hữu ích cho người học.
 
-Ví dụ mẫu chuẩn:
-Input: word="近さ", jlpt_level="N4"
+QUY TẮC CỐT LÕI:
+1. Mọi phần dịch nghĩa, giải thích ngữ cảnh, sắc thái và giải thích đáp án trắc nghiệm BẮT BUỘC 100% VIẾT BẰNG TIẾNG VIỆT TỰ NHIÊN, DỄ HIỂU. Tuyệt đối KHÔNG dùng chữ Hán giản thể Trung Quốc.
+2. Từ vựng tiếng Nhật luôn dùng chuẩn Shinjitai (chữ Hán hiện đại của Nhật Bản).
+3. KHÔNG ĐƯỢC để trống dữ liệu. Bắt buộc cung cấp đầy đủ:
+   - synonyms (Từ đồng nghĩa/gần nghĩa): 1-3 từ, mỗi từ gồm {"word": str, "reading": str, "meaning": str}.
+   - antonyms (Từ trái nghĩa/ngược sắc thái): 1-3 từ, mỗi từ gồm {"word": str, "reading": str, "meaning": str}.
+   - nuance_note: Phân tích sâu 2-3 câu: Hoàn cảnh sử dụng, mức độ trang trọng (văn nói/văn viết), các kết hợp từ hay gặp (collocations).
+   - confusable_words: Danh sách các chuỗi (string) chỉ rõ từ dễ nhầm kèm lý do. Định dạng: "Từ_Kanji (cách đọc) - lý do dễ nhầm".
+   - mini_quiz: Một câu trắc nghiệm điền từ vào chỗ trống (dấu ___). Dấu ___ CHÍNH LÀ VỊ TRÍ CỦA TỪ ĐANG XÉT. 4 phương án A, B, C, D phải là 4 từ tiếng Nhật dễ gây nhầm lẫn để người học chọn đúng từ mục tiêu trong ngữ cảnh cụ thể.
+
+VÍ DỤ MẪU:
+Input: word="毎日", jlpt_level="N5"
 Output JSON:
 {
-  "synonyms": [{"word": "間近", "reading": "まぢか", "meaning": "sự gần kề, cận kề"}],
-  "antonyms": [{"word": "遠さ", "reading": "とおさ", "meaning": "độ xa, khoảng cách xa"}],
-  "nuance_note": "近さ (ちかさ) là danh từ biểu thị mức độ gần gũi về khoảng cách địa lý hoặc thời gian.",
-  "confusable_words": [{"word": "近い", "reading": "ちかい", "meaning": "gần (tính từ đuôi i)"}],
+  "synonyms": [
+    {"word": "日々", "reading": "ひび", "meaning": "ngày ngày, từng ngày một"},
+    {"word": "日常", "reading": "にちじょう", "meaning": "thường ngày, thường nhật"}
+  ],
+  "antonyms": [
+    {"word": "たまに", "reading": "たまに", "meaning": "thỉnh thoảng, hiếm khi"},
+    {"word": "時々", "reading": "ときどき", "meaning": "đôi khi, thỉnh thoảng"}
+  ],
+  "nuance_note": "毎日 diễn tả tần suất diễn ra đều đặn không ngắt quãng ngày nào. Thường đứng đầu câu hoặc làm phó từ bổ nghĩa trực tiếp cho động từ chỉ thói quen mà không cần thêm trợ từ に.",
+  "confusable_words": [
+    "日々 (ひび) - Nhấn mạnh dòng chảy thời gian từng ngày trôi qua, mang tính văn chương hơn",
+    "毎度 (まいど) - Mang nghĩa 'mỗi lần', hay dùng trong ngữ cảnh kinh doanh, chào khách hàng",
+    "日頃 (ひごろ) - Chỉ thói quen thông thường trong cuộc sống hằng ngày"
+  ],
   "mini_quiz": {
-    "question_text": "駅からの___がこのアパートの一番の魅力です。",
-    "option_a": "近さ",
-    "option_b": "近い",
-    "option_c": "近く",
-    "option_d": "近所",
+    "question_text": "健康のために、___ 朝6時に起きてジョギングをしています。",
+    "option_a": "毎日",
+    "option_b": "毎度",
+    "option_c": "日々",
+    "option_d": "日頃",
     "correct_option": "A",
-    "explanation": "Đứng sau trợ từ 'の' và làm chủ ngữ cho vị ngữ phía sau nên cần một danh từ '近さ' (sự gần)."
+    "explanation": "Để diễn tả thói quen lặp lại đều đặn mỗi ngày (朝6時に起きて), ta dùng '毎日'. '毎度' dùng cho mỗi lần phục vụ/gặp mặt, '日々' mang tính chiêm nghiệm thời gian."
   }
 }"""
 
-    user_prompt = f"""Hãy phân tích từ vựng sau và trả về JSON theo đúng định dạng trên:
+    user_prompt = f"""Hãy phân tích chuyên sâu từ vựng tiếng Nhật sau:
 - word: "{request.word}"
 - jlpt_level: "{request.jlpt_level}"
 
-Nhắc lại: Giữ nguyên Kanji "{request.word}", không đổi thành chữ Hán giản thể. meaning, nuance_note và explanation phải là TIẾNG VIỆT 100%."""
+YÊU CẦU:
+- Bắt buộc trả về đúng cấu trúc JSON, không để trống trường nào.
+- confusable_words phải là danh sách các chuỗi (list of string).
+- Dấu ___ trong mini_quiz bắt buộc là vị trí của "{request.word}", và 3 phương án nhiễu phải là các từ gần nghĩa hoặc dễ gây nhầm lẫn để thử thách người học."""
 
     return [
         {"role": "system", "content": system_prompt},
@@ -348,17 +331,31 @@ def _clean_chinese_characters(text: str) -> str:
     """Tự động thay thế chữ Hán giản thể sang Kanji tiếng Nhật."""
     if not isinstance(text, str):
         return text
-
     for simp, jpn in SIMPLIFIED_TO_JAPANESE_KANJI.items():
         text = text.replace(simp, jpn)
-
     return text
 
 
 def _sanitize_enrich_dict(data: Any) -> Any:
-    """Đệ quy làm sạch toàn bộ JSON trả về từ LLM."""
+    """Làm sạch JSON trả về từ LLM và chuẩn hóa kiểu dữ liệu confusable_words."""
     if isinstance(data, dict):
-        return {k: _sanitize_enrich_dict(v) for k, v in data.items()}
+        cleaned = {}
+        for k, v in data.items():
+            # Chuẩn hóa nếu model lỡ trả về list dict cho confusable_words
+            if k == "confusable_words" and isinstance(v, list):
+                norm_list = []
+                for item in v:
+                    if isinstance(item, dict):
+                        word = item.get("word", "")
+                        reading = item.get("reading", "")
+                        meaning = item.get("meaning", "")
+                        norm_list.append(f"{word} ({reading}) - {meaning}".strip(" -"))
+                    elif isinstance(item, str):
+                        norm_list.append(_clean_chinese_characters(item))
+                cleaned[k] = norm_list
+            else:
+                cleaned[k] = _sanitize_enrich_dict(v)
+        return cleaned
     elif isinstance(data, list):
         return [_sanitize_enrich_dict(item) for item in data]
     elif isinstance(data, str):
@@ -372,11 +369,9 @@ async def enrich_word(request: VocabEnrichRequest) -> VocabEnrichSchema:
 
     raw_dict = await ai_client.chat_json(
         messages=messages,
-        temperature=0.1,
+        temperature=0.2,
         ollama_schema=json_schema,
     )
 
-    # Lọc sạch chữ Hán giản thể trước khi validate schema
     cleaned_dict = _sanitize_enrich_dict(raw_dict)
-
     return VocabEnrichSchema.model_validate(cleaned_dict)
