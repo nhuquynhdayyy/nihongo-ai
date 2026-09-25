@@ -65,16 +65,23 @@ _tagger_lock = threading.Lock()
 # ---------------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
-def get_tagger() -> fugashi.Tagger:
+def get_tagger():
     """
-    Khởi tạo fugashi.Tagger dùng dictionary unidic-lite (đóng gói sẵn qua pip,
-    không cần cài MeCab ở hệ điều hành, kể cả trên Windows).
-
-    fugashi.Tagger() không thread-safe khi khởi tạo đồng thời lần đầu (dùng
-    lru_cache + lock để đảm bảo chỉ khởi tạo 1 lần).
+    Khởi tạo fugashi.Tagger dùng dictionary UniDic / UniDic-lite.
+    Thử fugashi.Tagger() mặc định, nếu UniDic chưa download thì fallback về unidic-lite.
     """
     with _tagger_lock:
-        return fugashi.Tagger()
+        try:
+            return fugashi.Tagger()
+        except Exception:
+            try:
+                import unidic_lite
+                return fugashi.GenericTagger(f'-d "{unidic_lite.DICDIR}"')
+            except Exception as e:
+                raise RuntimeError(
+                    "Không thể khởi tạo fugashi Tagger. Hãy đảm bảo đã chạy `python -m unidic download` "
+                    "hoặc cài `pip install unidic-lite`."
+                ) from e
 
 
 def _pos1_of(word) -> str:
