@@ -41,12 +41,15 @@ function App() {
   return (
     <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
       <header className="border-b-4 border-bauhaus-foreground bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold">NihonGo AI</h1>
-            <p className="text-sm text-bauhaus-foreground">Luy&#x1ec7;n JLPT v&#x1edb;i c&#x00e2;u h&#x1ecf;i sinh b&#x1edf;i AI</p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-2 sm:flex-row sm:justify-between">
+          <div className="flex h-20 shrink-0 items-center overflow-hidden sm:h-24">
+            <img
+              src="/nihongo-ai-logo-cropped.png"
+              alt="Nihongo AI"
+              className="block h-full w-auto max-w-[60vw] object-contain"
+            />
           </div>
-          <nav className="flex flex-wrap border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="M&#x00e0;n h&#x00ec;nh">
+          <nav className="flex flex-wrap justify-center border-2 border-bauhaus-foreground bg-bauhaus-muted p-1 shadow-hard" aria-label="M&#x00e0;n h&#x00ec;nh">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
