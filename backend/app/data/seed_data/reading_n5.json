@@ -1,0 +1,1097 @@
+[
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_01",
+    "passage_text": "アパートの皆さんへ\n来週の月曜日と火曜日の午前１０時から午後５時までエレベーターを使わないでください。階段を使ってください。",
+    "question_text": "アパートの人は、来週の月曜日と火曜日には、外に出る時、どうしますか。",
+    "options": [
+      {"option_key": "A", "option_text": "来週の月曜日の午前１１時には、階段を使います。", "is_correct": true},
+      {"option_key": "B", "option_text": "来週の月曜日の午後３時には、エレベーターを使います。", "is_correct": false},
+      {"option_key": "C", "option_text": "来週の火曜日の午前１１時には、エレベーターを使います。", "is_correct": false},
+      {"option_key": "D", "option_text": "来週の火曜日の午後３時には、階段を使いません。", "is_correct": false}
+    ],
+    "explanation": "Từ 10h sáng đến 5h chiều thứ Hai và thứ Ba không dùng thang máy mà phải dùng cầu thang bộ. Lúc 11h sáng thứ Hai nằm trong khung giờ cấm nên phải dùng cầu thang bộ."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_02",
+    "passage_text": "きのうのよる１０時に友だちのうちに電話をしましたが、友だちはいませんでした。１時間あとでもういちどかけました。でも友だちはまだかえっていませんでした。わたしは１１時ごろねました。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "わたしはきのうのよる友だちと話したあとでねました。", "is_correct": false},
+      {"option_key": "B", "option_text": "わたしはきのうのよる友だちに１かいしか電話しませんでした。", "is_correct": false},
+      {"option_key": "C", "option_text": "わたしはきのうのよる友だちと２かい電話で話しました。", "is_correct": false},
+      {"option_key": "D", "option_text": "わたしはきのうのよる友だちと電話で話しませんでした。", "is_correct": true}
+    ],
+    "explanation": "Cả hai lần gọi (10h và 1 tiếng sau đó) bạn đều chưa về, nên người viết không nói chuyện được với bạn qua điện thoại."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_03",
+    "passage_text": "先月わたしは学校の友達といっしょに、おきなわへ旅行に行きました。わたしたちは、旅行の前に、おきなわから来た日本人の友達にいろいろ（ア）。友達は、「おきなわはとうきょうよりずっと南だから、とても暑いよ。（イ）、夏の服をたくさん持っていったほうがいい」と言いました。そのころとうきょうはまだ４月だったので、きおんが１４どぐらいでした。（ウ）、わたしはおしいれのおくから、夏の洋服を出して、かばんにいっぱい入れて出かけることにしました。２はく３日の旅行ですが、一日中、おきなわの町をけんぶつしたり、海で泳いだりするので、ようふくはたくさんあったほうがいいと思ったのです。",
+    "question_text": "（ア）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "話しました", "is_correct": false},
+      {"option_key": "B", "option_text": "答えました", "is_correct": false},
+      {"option_key": "C", "option_text": "呼びました", "is_correct": false},
+      {"option_key": "D", "option_text": "聞きました", "is_correct": true}
+    ],
+    "explanation": "Trước chuyến đi đã hỏi người bạn người Nhật đến từ Okinawa nhiều điều (いろいろ聞きました)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_03",
+    "passage_text": "先月わたしは学校の友達といっしょに、おきなわへ旅行に行きました。わたしたちは、旅行の前に、おきなわから来た日本人の友達にいろいろ（ア）。友達は、「おきなわはとうきょうよりずっと南だから、とても暑いよ。（イ）、夏の服をたくさん持っていったほうがいい」と言いました。そのころとうきょうはまだ４月だったので、きおんが１４どぐらいでした。（ウ）、わたしはおしいれのおくから、夏の洋服を出して、かばんにいっぱい入れて出かけることにしました。２はく３日の旅行ですが、一日中、おきなわの町をけんぶつしたり、海で泳いだりするので、ようふくはたくさんあったほうがいいと思ったのです。",
+    "question_text": "（イ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "だから", "is_correct": true},
+      {"option_key": "B", "option_text": "それから", "is_correct": false},
+      {"option_key": "C", "option_text": "すると", "is_correct": false},
+      {"option_key": "D", "option_text": "だけど", "is_correct": false}
+    ],
+    "explanation": "Quan hệ chỉ nguyên nhân: Okinawa rất nóng, vì thế (だから) nên mang nhiều quần áo mùa hè."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_03",
+    "passage_text": "先月わたしは学校の友達といっしょに、おきなわへ旅行に行きました。わたしたちは、旅行の前に、おきなわから来た日本人の友達にいろいろ（ア）。友達は、「おきなわはとうきょうよりずっと南だから、とても暑いよ。（イ）、夏の服をたくさん持っていったほうがいい」と言いました。そのころとうきょうはまだ４月だったので、きおんが１４どぐらいでした。（ウ）、わたしはおしいれのおくから、夏の洋服を出して、かばんにいっぱい入れて出かけることにしました。２はく３日の旅行ですが、一日中、おきなわの町をけんぶつしたり、海で泳いだりするので、ようふくはたくさんあったほうがいいと思ったのです。",
+    "question_text": "（ウ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "そうすると", "is_correct": false},
+      {"option_key": "B", "option_text": "ところが", "is_correct": false},
+      {"option_key": "C", "option_text": "それで", "is_correct": true},
+      {"option_key": "D", "option_text": "それに", "is_correct": false}
+    ],
+    "explanation": "Dùng 'それで' (chính vì thế) để diễn tả hành động tiếp theo bắt nguồn từ lời dặn của bạn."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_04",
+    "passage_text": "学生: すみません。この本をかりたいです。\nとしょかんの人: この学校の学生ですか。\n学生: はい。\nとしょかんの人: では、はじめにこのかみに名前とじゅうしょと電話ばんごうを書いてぐださい。\n学生: はい。\nとしょかんの人: 書きましたか。\n学生: はい。\nとしょかんの人: これはじしょですね。としょかんの中でつかってぐださい。\n学生: はい、わかりました。では、この７さつをかしてぐださい。\nとしょかんの人: ああ、学生は４さつまでです。\n学生: そうですか。では、この３さつはかりません。\nとしょかんの人: わかりました。では、こちらの本は２しゅうかん、ざっしは1しゅうかんでかえしてぐださい。きょうは１５日ですから、[_______]\n学生: はい、わかりました。",
+    "question_text": "[_______] には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "本は２９日、ざっしは２２日です。", "is_correct": true},
+      {"option_key": "B", "option_text": "本は２２日、ざっしは２９日です。", "is_correct": false},
+      {"option_key": "C", "option_text": "本もざっしも２９日です。", "is_correct": false},
+      {"option_key": "D", "option_text": "本もざっしも２２日です。", "is_correct": false}
+    ],
+    "explanation": "Hôm nay ngày 15: Sách mượn 2 tuần (15+14=29), tạp chí mượn 1 tuần (15+7=22)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_04",
+    "passage_text": "学生: すみません。この本をかりたいです。\nとしょかんの人: この学校の学生ですか。\n学生: はい。\nとしょかんの人: では、はじめにこのかみに名前とじゅうしょと電話ばんごうを書いてぐださい。\n学生: はい。\nとしょかんの人: 書きましたか。\n学生: はい。\nとしょかんの人: これはじしょですね。としょかんの中でつかってぐださい。\n学生: はい、わかりました。では、この７さつをかしてぐださい。\nとしょかんの人: ああ、学生は４さつまでです。\n学生: そうですか。では、この３さつはかりません。\nとしょかんの人: わかりました。では、こちらの本は２しゅうかん、ざっしは1しゅうかんでかえしてぐださい。きょうは１５日ですから、[_______]\n学生: はい、わかりました。",
+    "question_text": "この学生は何さつかりましたか。",
+    "options": [
+      {"option_key": "A", "option_text": "３さつ", "is_correct": false},
+      {"option_key": "B", "option_text": "４さつ", "is_correct": true},
+      {"option_key": "C", "option_text": "５さつ", "is_correct": false},
+      {"option_key": "D", "option_text": "６さつ", "is_correct": false}
+    ],
+    "explanation": "Ban đầu định mượn 7 cuốn nhưng quy định tối đa 4 cuốn nên bớt lại 3 cuốn, mượn 4 cuốn."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_04",
+    "passage_text": "学生: すみません。この本をかりたいです。\nとしょかんの人: この学校の学生ですか。\n学生: はい。\nとしょかんの人: では、はじめにこのかみに名前とじゅうしょと電話ばんごうを書いてぐださい。\n学生: はい。\nとしょかんの人: 書きましたか。\n学生: はい。\nとしょかんの人: これはじしょですね。としょかんの中でつかってぐださい。\n学生: はい、わかりました。では、この７さつをかしてぐださい。\nとしょかんの人: ああ、学生は４さつまでです。\n学生: そうですか。では、この３さつはかりません。\nとしょかんの人: わかりました。では、こちらの本は２しゅうかん、ざっしは1しゅうかんでかえしてぐださい。きょうは１５日ですから、[_______]\n学生: はい、わかりました。",
+    "question_text": "この学生はとしょかんで何をしましたか。",
+    "options": [
+      {"option_key": "A", "option_text": "本に名前を書きました。", "is_correct": false},
+      {"option_key": "B", "option_text": "かみに本の名前を書きました。", "is_correct": false},
+      {"option_key": "C", "option_text": "じしょをかりました。", "is_correct": false},
+      {"option_key": "D", "option_text": "本とざっしをかりました。", "is_correct": true}
+    ],
+    "explanation": "Từ điển chỉ được đọc tại chỗ, học sinh mượn sách và tạp chí mang về."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_04",
+    "passage_text": "学生: すみません。この本をかりたいです。\nとしょかんの人: この学校の学生ですか。\n学生: はい。\nとしょかんの人: では、はじめにこのかみに名前とじゅうしょと電話ばんごうを書いてぐださい。\n学生: はい。\nとしょかんの人: 書きましたか。\n学生: はい。\nとしょかんの人: これはじしょですね。としょかんの中でつかってぐださい。\n学生: はい、わかりました。では、この７さつをかしてぐださい。\nとしょかんの人: ああ、学生は４さつまでです。\n学生: そうですか。では、この３さつはかりません。\nとしょかんの人: わかりました。では、こちらの本は２しゅうかん、ざっしは1しゅうかんでかえしてぐださい。きょうは１５日ですから、[_______]\n学生: はい、わかりました。",
+    "question_text": "このとしょかんで学生ができることは何ですか。",
+    "options": [
+      {"option_key": "A", "option_text": "ざっしを２しゅうかんかりること", "is_correct": false},
+      {"option_key": "B", "option_text": "本を５さつかりること", "is_correct": false},
+      {"option_key": "C", "option_text": "本やざっしを４さつまでかりること", "is_correct": true},
+      {"option_key": "D", "option_text": "本とじしょを１しゅうかんかりること", "is_correct": false}
+    ],
+    "explanation": "Học sinh được mượn sách và tạp chí tối đa 4 cuốn (本やざっしを４さつまで)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_05",
+    "passage_text": "リン「むらたさん、ちょっといいですか。」\nむらた「はい、なんですか。」\nリン「明日病院へ行きますから、じゅぎょうに出ません。明日の夜電話しますから、宿題をおしえてください。」\nむらた「はい、わかりました。」",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "むらたさんはきょうしゅくだいをおしえます。", "is_correct": false},
+      {"option_key": "B", "option_text": "りんさんはきょうじゅぎょうを休みます。", "is_correct": false},
+      {"option_key": "C", "option_text": "むらたさんはあしたびょういんへ行きます。", "is_correct": false},
+      {"option_key": "D", "option_text": "りんさんはむらたさんに電話します。", "is_correct": true}
+    ],
+    "explanation": "Rin nói rõ: '明日の夜電話しますから' (Tối mai mình sẽ gọi điện cho bạn)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_06",
+    "passage_text": "Ａ「きのうかさを買いました。」\nＢ「あ、そのかさですか。きれいなかさですね。高かったですか。」\nＡ「いいえ。きょねん買ったのは高くておもかったですが、このかさはかるくていいです。」",
+    "question_text": "きのう買ったかさはどんなかさですか。",
+    "options": [
+      {"option_key": "A", "option_text": "高くておもいです。", "is_correct": false},
+      {"option_key": "B", "option_text": "安いですが、おもいです。", "is_correct": false},
+      {"option_key": "C", "option_text": "かるくてきれいです。", "is_correct": true},
+      {"option_key": "D", "option_text": "きれいですが、高いです。", "is_correct": false}
+    ],
+    "explanation": "Người B khen ô đẹp (きれい), người A nói ô này nhẹ và tốt (かるくていい)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_07",
+    "passage_text": "わたしたちはまいあさうたのれんしゅうをします。けさのれんしゅうは９時２０分から１時間でした。山川さんと大山さんは来ませんでした。高木さんは３０分おそく来ました。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "れんしゅうを休んだ人は３人です。", "is_correct": false},
+      {"option_key": "B", "option_text": "れんしゅうは９時２０分から１時までです。", "is_correct": false},
+      {"option_key": "C", "option_text": "高木さんは１時間れんしゅうしました。", "is_correct": false},
+      {"option_key": "D", "option_text": "高木さんは９時５０分にれんしゅうに来ました。", "is_correct": true}
+    ],
+    "explanation": "Luyện tập bắt đầu lúc 9:20, Takagi đến muộn 30 phút nên đến lúc 9:50."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_08",
+    "passage_text": "パク: すみません、あの上にある本を見たいです。（ ア ）。\n店の人: はい、わかりました。（ イ ）。\nパク: あれです。あの『にほんご』と書いてある本です。\n店の人: これですか。\nパク: いいえ、かんじじゃなくてひらがなで『にほんご』と書いてある本です。\n店の人: ああ、これですか。\nパク: はい、それです。それはいくらですか。\n店の人: ３０００円です。\nパク: ３０００円ですか。ちょっと高いですね。（ウ）すみません。\n店の人: いいえ。またどうぞ。",
+    "question_text": "（ア）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "とりますか", "is_correct": false},
+      {"option_key": "B", "option_text": "とりましょうか", "is_correct": false},
+      {"option_key": "C", "option_text": "とっていますか", "is_correct": false},
+      {"option_key": "D", "option_text": "とってくださいませんか", "is_correct": true}
+    ],
+    "explanation": "Dùng 〜てくださいませんか để nhờ nhân viên lấy đồ trên cao xuống giúp mình một cách lịch sự."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_08",
+    "passage_text": "パク: すみません、あの上にある本を見たいです。（ ア ）。\n店の人: はい、わかりました。（ イ ）。\nパク: あれです。あの『にほんご』と書いてある本です。\n店の人: これですか。\nパク: いいえ、かんじじゃなくてひらがなで『にほんご』と書いてある本です。\n店の人: ああ、これですか。\nパク: はい、それです。それはいくらですか。\n店の人: ３０００円です。\nパク: ３０００円ですか。ちょっと高いですね。（ウ）すみません。\n店の人: いいえ。またどうぞ。",
+    "question_text": "（イ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "どの本ですか", "is_correct": true},
+      {"option_key": "B", "option_text": "どれが本ですか", "is_correct": false},
+      {"option_key": "C", "option_text": "これは本ですか", "is_correct": false},
+      {"option_key": "D", "option_text": "この本はありませんか", "is_correct": false}
+    ],
+    "explanation": "Nhân viên hỏi rõ là quyển sách nào trong số đó (どの本ですか)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_08",
+    "passage_text": "パク: すみません、あの上にある本を見たいです。（ ア ）。\n店の人: はい、わかりました。（ イ ）。\nパク: あれです。あの『にほんご』と書いてある本です。\n店の人: これですか。\nパク: いいえ、かんじじゃなくてひらがなで『にほんご』と書いてある本です。\n店の人: ああ、これですか。\nパク: はい、それです。それはいくらですか。\n店の人: ３０００円です。\nパク: ３０００円ですか。ちょっと高いですね。（ウ）すみません。\n店の人: いいえ。またどうぞ。",
+    "question_text": "（ウ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "じゃ、それです", "is_correct": false},
+      {"option_key": "B", "option_text": "じゃ、いいです", "is_correct": true},
+      {"option_key": "C", "option_text": "じゃ、それにします", "is_correct": false},
+      {"option_key": "D", "option_text": "じゃ、そうしましょう", "is_correct": false}
+    ],
+    "explanation": "Thấy giá đắt nên Park từ chối khéo không mua nữa bằng câu: 'じゃ、いいです' (Vậy thôi ạ)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_09",
+    "passage_text": "新しいパン屋です！\n私たちがまいあさこの店でパンを作ります。野菜は入っているパンもあります。ほかに、甘いパンもあります。\n１０月３日の月曜日からです。\n１０月５日まで甘いパンを安く売ります。\n皆さん、どうぞ来てください。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "毎週月曜日はパンが安いです。", "is_correct": false},
+      {"option_key": "B", "option_text": "パンはまいばん店で作ります。", "is_correct": false},
+      {"option_key": "C", "option_text": "１０月３日からいろいろなパンを売ります。", "is_correct": true},
+      {"option_key": "D", "option_text": "野菜が入っているパンは甘いです。", "is_correct": false}
+    ],
+    "explanation": "Cửa hàng mở bán từ thứ Hai ngày 3/10 và bán nhiều loại bánh khác nhau (bánh rau củ, bánh ngọt)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_10",
+    "passage_text": "わたしのうちにくろいねことちゃいろのいぬがいます。どちらもとてもかわいいです。いつも外であそんでいます。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "ねこもいぬもくろいです。", "is_correct": false},
+      {"option_key": "B", "option_text": "ねこもいぬもかわいいです。", "is_correct": true},
+      {"option_key": "C", "option_text": "ねこは外であそびますが、いぬはあそびません。", "is_correct": false},
+      {"option_key": "D", "option_text": "ねこはくろくないですが、いぬはくろいです。", "is_correct": false}
+    ],
+    "explanation": "Trong bài nêu: 'どちらもとてもかわいいです' (Cả hai con đều rất dễ thương)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_11",
+    "passage_text": "田中さんは絵を見るのが好きです。一人でゆっくりと好きな絵を見るために、今年は５月の休みに外国へ行くことにしました。でも、一人で飛行機に乗るのははじめてで、少し心配でした。旅行した国では、日本と時間が違うので、はじめは少しねむくなりました。また食べ物もからかったので、水をたくさん飲みすぎて、お腹が痛くなってしまいました。でも、見たかった絵をゆっくり見ることができたので、そんなことはすぐ忘れてしまいました。田中さんは、旅行中に友達になった人は、今でも手紙を書いています。",
+    "question_text": "田中さんはどんなことが好きですか。",
+    "options": [
+      {"option_key": "A", "option_text": "友達と美術館に行くこと", "is_correct": false},
+      {"option_key": "B", "option_text": "一人でゆっくり絵を見ること", "is_correct": true},
+      {"option_key": "C", "option_text": "５月の休みに旅行に行くこと", "is_correct": false},
+      {"option_key": "D", "option_text": "外国に行って友達に手紙を書くこと", "is_correct": false}
+    ],
+    "explanation": "Câu đầu tiên: '一人でゆっくりと好きな絵を見るために...' (Để một mình thong thả ngắm tranh yêu thích)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_11",
+    "passage_text": "田中さんは絵を見るのが好きです。一人でゆっくりと好きな絵を見るために、今年は５月の休みに外国へ行くことにしました。でも、一人で飛行機に乗るのははじめてで、少し心配でした。旅行した国では、日本と時間が違うので、はじめは少しねむくなりました。また食べ物もからかったので、水をたくさん飲みすぎて、お腹が痛くなってしまいました。でも、見たかった絵をゆっくり見ることができたので、そんなことはすぐ忘れてしまいました。田中さんは、旅行中に友達になった人は、今でも手紙を書いています。",
+    "question_text": "田中さんは旅行に行く前にどんなことが心配でしたか。",
+    "options": [
+      {"option_key": "A", "option_text": "はじめて一人で飛行機に乗ること", "is_correct": true},
+      {"option_key": "B", "option_text": "食べ物がからくて水を飲みすぎること", "is_correct": false},
+      {"option_key": "C", "option_text": "旅行した国でねむくなってしまうこと", "is_correct": false},
+      {"option_key": "D", "option_text": "水を飲みすぎてお腹が痛くなること", "is_correct": false}
+    ],
+    "explanation": "Trong bài: '一人で飛行機に乗るのははじめてで、少し心配でした' (Lần đầu đi máy bay một mình nên hơi lo lắng)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_12",
+    "passage_text": "わたしの家から会社までちかてつでもバスでも行ける。バスはやすいが、乗るところまで遠いし、長い時間待たなければならない。ちかてつはバスにくらべると高いが、駅は近い。さいきんは運動のために天気のいい日だけは遠くまで歩いてバスに乗ることにしている。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "この人はいつもバスに乗る", "is_correct": false},
+      {"option_key": "B", "option_text": "この人はいつもちかてつに乗る", "is_correct": false},
+      {"option_key": "C", "option_text": "この人は雨の日はバスに乗る", "is_correct": false},
+      {"option_key": "D", "option_text": "この人は雨の日はちかてつに乗る", "is_correct": true}
+    ],
+    "explanation": "Người viết chỉ đi bộ xa để đi xe buýt vào ngày đẹp trời (天気のいい日だけ), do đó ngày mưa sẽ đi tàu điện ngầm."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_13",
+    "passage_text": "すずき  「あのう、すみません。きのう電車にかさをわすれました。」\n駅の人  「どこに行く電車ですか。」\nすずき  「さくら駅に行く電車です。９時１５分につばき駅でのって、あやめ駅でおりました。」\n駅の人  「そうですか。どんなかさですか。」\nすずき  「長くて大きいかさです。いろはくろです。」\n駅の人  「長くてくろいかさですね。」\nすずき  「はい。」駅の人「ちょっとまってください…これはみじかいですね…あ、ありました。え-、２本あります。かさには名前が書いてありますか。」\nすずき  「はい、すずきと書いてあります。」\n駅の人  「すずき……。ああ、こちらですね。」\nすずき  「そうです。 _______！ありがとうございました。」",
+    "question_text": "_______ には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "けっこうです", "is_correct": false},
+      {"option_key": "B", "option_text": "こちらこそ", "is_correct": false},
+      {"option_key": "C", "option_text": "いいですね", "is_correct": false},
+      {"option_key": "D", "option_text": "よかった", "is_correct": true}
+    ],
+    "explanation": "Khi tìm lại được đồ bị mất, thốt lên cảm thán nhẹ nhõm: 'よかった' (May quá!)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_13",
+    "passage_text": "すずき  「あのう、すみません。きのう電車にかさをわすれました。」\n駅の人  「どこに行く電車ですか。」\nすずき  「さくら駅に行く電車です。９時１５分につばき駅でのって、あやめ駅でおりました。」\n駅の人  「そうですか。どんなかさですか。」\nすずき  「長くて大きいかさです。いろはくろです。」\n駅の人  「長くてくろいかさですね。」\nすずき  「はい。」駅の人「ちょっとまってください…これはみじかいですね…あ、ありました。え-、２本あります。かさには名前が書いてありますか。」\nすずき  「はい、すずきと書いてあります。」\n駅の人  「すずき……。ああ、こちらですね。」\nすずき  「そうです。 _______！ありがとうございました。」",
+    "question_text": "今日すずきさんはどうして駅の人と話しましたか。",
+    "options": [
+      {"option_key": "A", "option_text": "かさに名前を書いたから", "is_correct": false},
+      {"option_key": "B", "option_text": "かさをわすれたから", "is_correct": true},
+      {"option_key": "C", "option_text": "電車にのりたかったから", "is_correct": false},
+      {"option_key": "D", "option_text": "さくら駅に行きたかったから", "is_correct": false}
+    ],
+    "explanation": "Câu đầu tiên: Suzuki nói 'きのう電車にかさをわすれました' (Hôm qua tôi quên ô trên tàu điện)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_13",
+    "passage_text": "すずき  「あのう、すみません。きのう電車にかさをわすれました。」\n駅の人  「どこに行く電車ですか。」\nすずき  「さくら駅に行く電車です。９時１５分につばき駅でのって、あやめ駅でおりました。」\n駅の人  「そうですか。どんなかさですか。」\nすずき  「長くて大きいかさです。いろはくろです。」\n駅の人  「長くてくろいかさですね。」\nすずき  「はい。」駅の人「ちょっとまってください…これはみじかいですね…あ、ありました。え-、２本あります。かさには名前が書いてありますか。」\nすずき  「はい、すずきと書いてあります。」\n駅の人  「すずき……。ああ、こちらですね。」\nすずき  「そうです。 _______！ありがとうございました。」",
+    "question_text": "すずきさんのかさはつぎのどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "みじかいかさで、名前が書いてあります。", "is_correct": false},
+      {"option_key": "B", "option_text": "くろいかさで、名前が書いてあります。", "is_correct": true},
+      {"option_key": "C", "option_text": "長いかさで、名前は書いてありません。", "is_correct": false},
+      {"option_key": "D", "option_text": "大きいかさで、名前は書いてありません。", "is_correct": false}
+    ],
+    "explanation": "Chiếc ô màu đen (くろ) và có viết tên Suzuki (すずきと書いてあります)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_14",
+    "passage_text": "王さんの日記\n昨日なおこさんと銀座のデパートに行った。なおこさんと１０時に駅の西口で会う約束をしていたが、１０時半になっても、なおこさんは来なかった。東口とまちがえたかもしれないと思って、東口のほうへ行ってみたが、やはりなおこさんはいなかった。おかしいと思ってなおこさんの家に電話をしたら、なおこさんはまだ家にいて、１２時の約束だと思っていたと言った。なおこさんがすぐ出てきてくれたので、１１時には会うことができた。",
+    "question_text": "王さんはどうしてなおこさんと１０時に会うことができなかったのですか。",
+    "options": [
+      {"option_key": "A", "option_text": "王さんが西口と東口をまちがえていたからです。", "is_correct": false},
+      {"option_key": "B", "option_text": "王さんが１０時と１１時をまちがえていたからです。", "is_correct": false},
+      {"option_key": "C", "option_text": "なおこさんが西口と東口をまちがえていたからです。", "is_correct": false},
+      {"option_key": "D", "option_text": "なおこさんが１０時と１２時をまちがえていたからです。", "is_correct": true}
+    ],
+    "explanation": "Naoko nghĩ rằng hẹn lúc 12h (なおこさんはまだ家にいて、１２時の約束だと思っていた)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_15",
+    "passage_text": "まち子さんは４年前におんがくをべんきょうしに外国へ行きました。それまでぎんこうにつとめていました。２年前に日本にかえってきました。それからずっとギタ－をおしえています。",
+    "question_text": "まち子さんは今何をしていますか。",
+    "options": [
+      {"option_key": "A", "option_text": "日本でぎんこうにつとめています。", "is_correct": false},
+      {"option_key": "B", "option_text": "外国でぎんこうにつとめています。", "is_correct": false},
+      {"option_key": "C", "option_text": "日本でギタ－をおしえています。", "is_correct": true},
+      {"option_key": "D", "option_text": "外国でギタ－をおしえています。", "is_correct": false}
+    ],
+    "explanation": "Sau khi về Nhật cách đây 2 năm, Machiko luôn dạy đàn guitar ở Nhật (ずっとギタ－をおしえています)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_16",
+    "passage_text": "土曜日と日曜日は忙しくないです。わたしは１０時ごろ起きます。そして、朝ごはんを食べます。それから、区のたいいくかんでうんどうをします。ゆうがた近くのスーパーへ行きます。肉や野菜や牛乳などを買います。ときどき友達といっしょに国の料理を作ります。そして、いっしょに宿題をします。\n\n一週間はとてもはやいです。毎日同じせいかつです。しかし、このせいかつはたのしいです。",
+    "question_text": "この人のせいかつとあわないものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "しゅうまつはひまではありません。", "is_correct": true},
+      {"option_key": "B", "option_text": "朝ごはんを食べたあと、うんどうをします。", "is_correct": false},
+      {"option_key": "C", "option_text": "ちかくのスーパーでやさいやミルクなどを買います。", "is_correct": false},
+      {"option_key": "D", "option_text": "友達といっしょに料理を作ったり、宿題をしたりします。", "is_correct": false}
+    ],
+    "explanation": "Đầu đoạn văn khẳng định '土曜日と日曜日は忙しくないです' (Thứ Bảy và Chủ Nhật không bận, tức là rảnh rỗi), do đó câu A nói cuối tuần không rảnh là không khớp."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_17",
+    "passage_text": "Ａ 「このおんがくはとてもいいですよ。いっしょに聞きましょう。テープレコーダーはありますか。」\nＢ 「ええ。後ろに ありますよ。」\nＡ 「これは（ ア ）つかいますか。おしえてください。」\nＢ 「はじめに、そのボタンをおしてください。」\nＡ 「（ イ ）。」\nＢ 「いいえ、あおいボタンです。」\nＡ 「ああ、わかりました。（ ウ ）白いボタンですか。」\nＢ 「いいえ、その前に、ここにテープを入れてください。」\nＡ 「はい、入れました。これでいいですか。」",
+    "question_text": "（ア）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "なぜ", "is_correct": false},
+      {"option_key": "B", "option_text": "どう", "is_correct": true},
+      {"option_key": "C", "option_text": "どんなに", "is_correct": false},
+      {"option_key": "D", "option_text": "なにが", "is_correct": false}
+    ],
+    "explanation": "Hỏi cách sử dụng: 'これはどうつかいますか' (Cái này dùng như thế nào?)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_17",
+    "passage_text": "Ａ 「このおんがくはとてもいいですよ。いっしょに聞きましょう。テープレコーダーはありますか。」\nＢ 「ええ。後ろに ありますよ。」\nＡ 「これは（ ア ）つかいますか。おしえてください。」\nＢ 「はじめに、そのボタンをおしてください。」\nＡ 「（ イ ）。」\nＢ 「いいえ、あおいボタンです。」\nＡ 「ああ、わかりました。（ ウ ）白いボタンですか。」\nＢ 「いいえ、その前に、ここにテープを入れてください。」\nＡ 「はい、入れました。これでいいですか。」",
+    "question_text": "（イ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "これですね", "is_correct": true},
+      {"option_key": "B", "option_text": "どれですか", "is_correct": false},
+      {"option_key": "C", "option_text": "あおいボタンですね", "is_correct": false},
+      {"option_key": "D", "option_text": "ええ、そうです", "is_correct": false}
+    ],
+    "explanation": "A chỉ vào một nút để hỏi 'Cái này phải không?' (これですね), B trả lời 'Không, nút màu xanh cơ'."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_17",
+    "passage_text": "Ａ 「このおんがくはとてもいいですよ。いっしょに聞きましょう。テープレコーダーはありますか。」\nＢ 「ええ。後ろに ありますよ。」\nＡ 「これは（ ア ）つかいますか。おしえてください。」\nＢ 「はじめに、そのボタンをおしてください。」\nＡ 「（ イ ）。」\nＢ 「いいえ、あおいボタンです。」\nＡ 「ああ、わかりました。（ ウ ）白いボタンですか。」\nＢ 「いいえ、その前に、ここにテープを入れてください。」\nＡ 「はい、入れました。これでいいですか。」",
+    "question_text": "（ウ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "それは", "is_correct": false},
+      {"option_key": "B", "option_text": "つぎから", "is_correct": false},
+      {"option_key": "C", "option_text": "つぎに", "is_correct": true},
+      {"option_key": "D", "option_text": "それでは", "is_correct": false}
+    ],
+    "explanation": "Hỏi bước tiếp theo: 'つぎに白いボタンですか' (Tiếp theo là nút màu trắng à?)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_17",
+    "passage_text": "Ａ 「このおんがくはとてもいいですよ。いっしょに聞きましょう。テープレコーダーはありますか。」\nＢ 「ええ。後ろに ありますよ。」\nＡ 「これは（ ア ）つかいますか。おしえてください。」\nＢ 「はじめに、そのボタンをおしてください。」\nＡ 「（ イ ）。」\nＢ 「いいえ、あおいボタンです。」\nＡ 「ああ、わかりました。（ ウ ）白いボタンですか。」\nＢ 「いいえ、その前に、ここにテープを入れてください。」\nＡ 「はい、入れました。これでいいですか。」",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "白いボタンをおしてから、テープを入れます。", "is_correct": false},
+      {"option_key": "B", "option_text": "白いボタンをおしてから、あおいボタンをおします。", "is_correct": false},
+      {"option_key": "C", "option_text": "テープを入れてから、あおいボタンをおします。", "is_correct": false},
+      {"option_key": "D", "option_text": "あおいボタンをおしてから、テープを入れます。", "is_correct": true}
+    ],
+    "explanation": "Quy trình được hướng dẫn: Nhấn nút màu xanh trước (はじめに、あおいボタンをおしてください), sau đó mới cho băng vào (その前に、ここにテープを入れてください)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_18",
+    "passage_text": "ａ「すみません、こうばんはどこですか。」\nｂ「こうばんですか。そこにはしがありますね。そのはしをわたってまっすぐ行ってください。左側にありますよ。」\nａ「そうですか。ここからどれぐらいかかりますか。」\nｂ「そうですね。５分ぐらいでしょう。」",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "はしはこうばんの左にあります。", "is_correct": false},
+      {"option_key": "B", "option_text": "こうばんははしのよこにあります。", "is_correct": false},
+      {"option_key": "C", "option_text": "こうばんははしのむこうにあります。", "is_correct": true},
+      {"option_key": "D", "option_text": "はしはここから５分ぐらいかかります。", "is_correct": false}
+    ],
+    "explanation": "Người hướng dẫn bảo qua cầu đi thẳng (そのはしをわたってまっすぐ行ってください) nên đồn cảnh sát nằm ở phía bên kia cầu (はしのむこう)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_19",
+    "passage_text": "すずき「もしもす、ヤンさんですか。すずきです。あした、いっしょに東山こうえんへ行きませんか。わたしはよくさんぽをしますが、ひろくてきれいですよ。」\nヤン 「いいですね。でも、東山こうえんへどう行きますか。わたしはわかりません。」\nすずき 「じゃ、あした東山駅で会いましょう。」\nヤン 「何時にしますか。」\nすずき 「１０時はどうですか。」\nヤン 「（ ア ）。９時半はどうですか。」\nすずき 「いいですよ。駅の前にきっさてんがあるから、その前で（ イ ）。」\nヤン 「わかりました。ひるごはんをもって行きますか。」\nすずき 「こうえんのちかくにいいレストランがあるから、そこでいっしょに食べませんが。駅の前のきっさてんは高いですが、こうえんのちかくのレスロランは安くておいしいですよ。」\nヤン 「それはいいですね。じゃ、そうしましょう。」",
+    "question_text": "やんさんとすずきさんははじめて東山こうえんへ行きますか。",
+    "options": [
+      {"option_key": "A", "option_text": "ヤンさんもすずきさんもはじめてです。", "is_correct": false},
+      {"option_key": "B", "option_text": "ヤンさんもすずきさんも前に行きました。", "is_correct": false},
+      {"option_key": "C", "option_text": "ヤンさんははじめてですが、すずきさんは前に行きました。", "is_correct": true},
+      {"option_key": "D", "option_text": "すずきさんははじめてですが、やんさんは前に行きました。", "is_correct": false}
+    ],
+    "explanation": "Suzuki thường xuyên đi dạo ở đó (わたしはよくさんぽをしますが), còn Yang thì chưa biết đường đi (どう行きますか。わたしはわかりません)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_19",
+    "passage_text": "すずき「もしもす、ヤンさんですか。すずきです。あした、いっしょに東山こうえんへ行きませんか。わたしはよくさんぽをしますが、ひろくてきれいですよ。」\nヤン 「いいですね。でも、東山こうえんへどう行きますか。わたしはわかりません。」\nすずき 「じゃ、あした東山駅で会いましょう。」\nヤン 「何時にしますか。」\nすずき 「１０時はどうですか。」\nヤン 「（ ア ）。９時半はどうですか。」\nすずき 「いいですよ。駅の前にきっさてんがあるから、その前で（ イ ）。」\nヤン 「わかりました。ひるごはんをもって行きますか。」\nすずき 「こうえんのちかくにいいレストランがあるから、そこでいっしょに食べませんが。駅の前のきっさてんは高いですが、こうえんのちかくのレスロランは安くておいしいですよ。」\nヤン 「それはいいですね。じゃ、そうしましょう。」",
+    "question_text": "（ ア ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "１０時に行きましょう。", "is_correct": false},
+      {"option_key": "B", "option_text": "１０時はちょっと・・・", "is_correct": true},
+      {"option_key": "C", "option_text": "１０時がいいですね。", "is_correct": false},
+      {"option_key": "D", "option_text": "１０時はおそいです。", "is_correct": false}
+    ],
+    "explanation": "Yang muốn đổi sang 9h30 nên dùng cách từ chối khéo lịch 10h: '１０時はちょっと…'."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_19",
+    "passage_text": "すずき「もしもす、ヤンさんですか。すずきです。あした、いっしょに東山こうえんへ行きませんか。わたしはよくさんぽをしますが、ひろくてきれいですよ。」\nヤン 「いいですね。でも、東山こうえんへどう行きますか。わたしはわかりません。」\nすずき 「じゃ、あした東山駅で会いましょう。」\nヤン 「何時にしますか。」\nすずき 「１０時はどうですか。」\nヤン 「（ ア ）。９時半はどうですか。」\nすずき 「いいですよ。駅の前にきっさてんがあるから、その前で（ イ ）。」\nヤン 「わかりました。ひるごはんをもって行きますか。」\nすずき 「こうえんのちかくにいいレストランがあるから、そこでいっしょに食べませんが。駅の前のきっさてんは高いですが、こうえんのちかくのレスロランは安くておいしいですよ。」\nヤン 「それはいいですね。じゃ、そうしましょう。」",
+    "question_text": "（ イ ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "まっています", "is_correct": true},
+      {"option_key": "B", "option_text": "まつでしょう", "is_correct": false},
+      {"option_key": "C", "option_text": "まちました", "is_correct": false},
+      {"option_key": "D", "option_text": "まちません", "is_correct": false}
+    ],
+    "explanation": "Hẹn đợi trước quán giải khát: 'その前でまっています' (Tôi sẽ đợi ở phía trước quán nhé)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_19",
+    "passage_text": "すずき「もしもす、ヤンさんですか。すずきです。あした、いっしょに東山こうえんへ行きませんか。わたしはよくさんぽをしますが、ひろくてきれいですよ。」\nヤン 「いいですね。でも、東山こうえんへどう行きますか。わたしはわかりません。」\nすずき 「じゃ、あした東山駅で会いましょう。」\nヤン 「何時にしますか。」\nすずき 「１０時はどうですか。」\nヤン 「（ ア ）。９時半はどうですか。」\nすずき 「いいですよ。駅の前にきっさてんがあるから、その前で（ イ ）。」\nヤン 「わかりました。ひるごはんをもって行きますか。」\nすずき 「こうえんのちかくにいいレストランがあるから、そこでいっしょに食べませんが。駅の前のきっさてんは高いですが、こうえんのちかくのレスロランは安くておいしいですよ。」\nヤン 「それはいいですね。じゃ、そうしましょう。」",
+    "question_text": "ひるごはんはどこで食べますか。",
+    "options": [
+      {"option_key": "A", "option_text": "駅の前のきっさてんで食べます。", "is_correct": false},
+      {"option_key": "B", "option_text": "こうえんの中のきっさてんで食べます。", "is_correct": false},
+      {"option_key": "C", "option_text": "駅のちかくのレストランで食べます。", "is_correct": false},
+      {"option_key": "D", "option_text": "こうえんのちかくのレストランで食べます。", "is_correct": true}
+    ],
+    "explanation": "Suzuki rủ: 'こうえんのちかくにいいレストランがあるから、そこでいっしょに食べませんか' (Gần công viên có nhà hàng ngon, chúng ta cùng ăn ở đó nhé)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_20",
+    "passage_text": "土よう日に会社の人と山へあそびに行きました。２時間あるいて山の上につきました。そこでひるごはんを食べて１時間休みました。ちょっとつかれましたが、たのしかったです。山で食べたごはんはとてもおいしかったです。また行きたいです。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "山の上まで２時間あるきました。", "is_correct": true},
+      {"option_key": "B", "option_text": "ひるごはんをつくってつかれました。", "is_correct": false},
+      {"option_key": "C", "option_text": "２時間休んでひるごはんを食べました。", "is_correct": false},
+      {"option_key": "D", "option_text": "つかれたからもう山へ行きたくないです。", "is_correct": false}
+    ],
+    "explanation": "Câu thứ hai nêu rõ: '２時間あるいて山の上につきました' (Đi bộ 2 tiếng thì lên đến đỉnh núi)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_21",
+    "passage_text": "わたしはきょねんの１０月に日本へ来ました。今、とうきょうのアパートにひとりですんでいます。へやはひろいですが、駅からとおいからべんりじゃありません。もっと駅にちかいへやにすみたいです。でも、駅にちかいへやは高いです。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "わたしのへやは駅からとおいですが、ひろいです。", "is_correct": true},
+      {"option_key": "B", "option_text": "わたしのへやは駅にちかいですが、少し高いです。", "is_correct": false},
+      {"option_key": "C", "option_text": "わたしのへやは駅にちかいですが、ひとくありません。", "is_correct": false},
+      {"option_key": "D", "option_text": "わたしのへやは駅から少しとおいですが、べんりです。", "is_correct": false}
+    ],
+    "explanation": "Trong bài: 'へやはひろいですが、駅からとおいからべんりじゃありません' (Phòng rộng nhưng xa ga nên không tiện)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_22",
+    "passage_text": "明日車で中山へ行く。うちから山までふつうは３時間ぐらいかかる。でも、明日は土曜日で、道がこむから、少し早く家を出たほうがいいだろう。１１時までには山に着きたい。着いたら、すぐ昼ごはんを食べるつもりだ。\n\n中山には美しい湖があって、たくさんの人が遊びに来る。天気がよければ、泳いだり、魚をつったりすることができる。ふねにも乗れる。わたしは、魚がつりたい。でも、天気があまりよくなかったら、つりはやめて、山でめずらしい花や鳥を見ようと思う。\n\n湖のそばににんぎょうの美術館がある。日本のだけでなく、世界中のにんぎょうがかざってあるらしい。時間があったら、見てみたい。帰りにいなかの家によって、両親と一緒に晩ご飯を食べるつもりだ。母の料理はひさしぶりなので、とてもたのしみだ。",
+    "question_text": "明日この人はどうして早く出かけますか。",
+    "options": [
+      {"option_key": "A", "option_text": "土曜日で車が多いから", "is_correct": true},
+      {"option_key": "B", "option_text": "美しい湖があるから", "is_correct": false},
+      {"option_key": "C", "option_text": "めずらしい花や鳥がいるから", "is_correct": false},
+      {"option_key": "D", "option_text": "あまり天気がよくないから", "is_correct": false}
+    ],
+    "explanation": "Vì ngày mai là thứ Bảy, đường sẽ đông đúc xe cộ (明日は土曜日で、道がこむから)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_22",
+    "passage_text": "明日車で中山へ行く。うちから山までふつうは３時間ぐらいかかる。でも、明日は土曜日で、道がこむから、少し早く家を出たほうがいいだろう。１１時までには山に着きたい。着いたら、すぐ昼ごはんを食べるつもりだ。\n\n中山には美しい湖があって、たくさんの人が遊びに来る。天気がよければ、泳いだり、魚をつったりすることができる。ふねにも乗れる。わたしは、魚がつりたい。でも、天気があまりよくなかったら、つりはやめて、山でめずらしい花や鳥を見ようと思う。\n\n湖のそばににんぎょうの美術館がある。日本のだけでなく、世界中のにんぎょうがかざってあるらしい。時間があったら、見てみたい。帰りにいなかの家によって、両親と一緒に晩ご飯を食べるつもりだ。母の料理はひさしぶりなので、とてもたのしみだ。",
+    "question_text": "この人は明日天気がよかったら、何をしますか。",
+    "options": [
+      {"option_key": "A", "option_text": "花や鳥を見ます", "is_correct": false},
+      {"option_key": "B", "option_text": "湖で泳ぎます", "is_correct": false},
+      {"option_key": "C", "option_text": "ふねに乗ります", "is_correct": false},
+      {"option_key": "D", "option_text": "魚をつります", "is_correct": true}
+    ],
+    "explanation": "Đoạn 2 nêu: '天気がよければ...わたしは、魚がつりたい' (Nếu thời tiết đẹp thì tôi muốn câu cá)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_22",
+    "passage_text": "明日車で中山へ行く。うちから山までふつうは３時間ぐらいかかる。でも、明日は土曜日で、道がこむから、少し早く家を出たほうがいいだろう。１１時までには山に着きたい。着いたら、すぐ昼ごはんを食べるつもりだ。\n\n中山には美しい湖があって、たくさんの人が遊びに来る。天気がよければ、泳いだり、魚をつったりすることができる。ふねにも乗れる。わたしは、魚がつりたい。でも、天気があまりよくなかったら、つりはやめて、山でめずらしい花や鳥を見ようと思う。\n\n湖のそばににんぎょうの美術館がある。日本のだけでなく、世界中のにんぎょうがかざってあるらしい。時間があったら、見てみたい。帰りにいなかの家によって、両親と一緒に晩ご飯を食べるつもりだ。母の料理はひさしぶりなので、とてもたのしみだ。",
+    "question_text": "この人は美術館に行きますか。",
+    "options": [
+      {"option_key": "A", "option_text": "行かないつもりです", "is_correct": false},
+      {"option_key": "B", "option_text": "行くかもしれません", "is_correct": true},
+      {"option_key": "C", "option_text": "行きません", "is_correct": false},
+      {"option_key": "D", "option_text": "行きたくないです", "is_correct": false}
+    ],
+    "explanation": "Tác giả viết: '時間があったら、見てみたい' (Nếu có thời gian thì muốn xem thử), tức là có thể sẽ đi nếu kịp."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_23",
+    "passage_text": "きのうは友だちのいえへ行って、友だちがつくったりょうりを食べました。すこしからかったです。でも、とてもおいしかったです。わたしも友だちもたくさん食べました。また食べたいです。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "わたしはりょうりをつくりました。", "is_correct": false},
+      {"option_key": "B", "option_text": "友だちはりょうりがじょうずです。", "is_correct": true},
+      {"option_key": "C", "option_text": "りょうりはおいしくありませんでした。", "is_correct": false},
+      {"option_key": "D", "option_text": "友だちはあまり食べませんでした。", "is_correct": false}
+    ],
+    "explanation": "Bạn nấu ăn rất ngon (とてもおいしかったです) nên bạn nấu ăn giỏi."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_24",
+    "passage_text": "田中さんへ\nおとといはどうもありがとう。雨がたくさん降りましたから、田中さんに傘を借りてよかったです。借りた傘はドアのところに置きます。それから昨日作ったお菓子も置きます。どうぞ食べてください。\n９月１０日 午後７時 鈴木より",
+    "question_text": "鈴木さんは９月１０日に何をしましたか。",
+    "options": [
+      {"option_key": "A", "option_text": "お菓子を買いました。", "is_correct": false},
+      {"option_key": "B", "option_text": "傘を借りました。", "is_correct": false},
+      {"option_key": "C", "option_text": "傘を返しました。", "is_correct": true},
+      {"option_key": "D", "option_text": "お菓子を作りました。", "is_correct": false}
+    ],
+    "explanation": "Thư viết ngày 10/9 báo rằng Suzuki đã để trả lại cây ô mượn ở ngay cửa (借りた傘はドアのところに置きます)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_25",
+    "passage_text": "このたてものの中ではしずかにえを見てください。しゃしんをとらないでください。たばこもこまります。たばこは外ですってください。えを見ながら食べたり飲んだりしないでください。",
+    "question_text": "あなたはこのたてものの中で何をしますか。",
+    "options": [
+      {"option_key": "A", "option_text": "えを見ます。", "is_correct": true},
+      {"option_key": "B", "option_text": "たばこをすいます。", "is_correct": false},
+      {"option_key": "C", "option_text": "ごはんを食べます。", "is_correct": false},
+      {"option_key": "D", "option_text": "しゃしんをとります。", "is_correct": false}
+    ],
+    "explanation": "Quy định cấm chụp ảnh, cấm hút thuốc, cấm ăn uống; chỉ được yên lặng ngắm tranh (しずかにえを見てください)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_26",
+    "passage_text": "けさ、山川さんは７時におきました。あさごはんを食べる前にシャワーをあびました。あさごはんを食べながらテレビを見ました。あさごはんを食べたあとで、新聞を読みました。それから会社へ行きました。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "あさごはんのあとでテレビを見ました。", "is_correct": false},
+      {"option_key": "B", "option_text": "あさごはんをたべながら新聞を読みました。", "is_correct": false},
+      {"option_key": "C", "option_text": "テレビを見る前にあさごはんを食べました。", "is_correct": false},
+      {"option_key": "D", "option_text": "シャワーをあびたあとであさごはんを食べました。", "is_correct": true}
+    ],
+    "explanation": "Yamakawa tắm vòi sen trước khi ăn sáng (あさごはんを食べる前にシャワーをあびました), nghĩa là tắm xong rồi mới ăn sáng."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_27",
+    "passage_text": "リンさんへ\n今日は先に帰ります。リンさんに借りたノートは明日持ってきます。\nそれから私の本は、まだ使いませんから、どうぞゆっくり読んでください。\nさくらより",
+    "question_text": "さくらさんは明日何をすると書いてありますか。",
+    "options": [
+      {"option_key": "A", "option_text": "本を読みます。", "is_correct": false},
+      {"option_key": "B", "option_text": "ノートを借ります。", "is_correct": false},
+      {"option_key": "C", "option_text": "ノートを返します。", "is_correct": true},
+      {"option_key": "D", "option_text": "本とノートを使います。", "is_correct": false}
+    ],
+    "explanation": "Sakura viết: 'リンさんに借りたノートは明日持ってきます' (Vở mượn của Rin mai mình sẽ mang đến trả)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_28",
+    "passage_text": "かぜですね。くすりを出しますから、きょうから３日飲んでください。あさ、ひる、ばんのごはんの後とねる前に飲んでください。",
+    "question_text": "ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "くすりは３日飲みます。１日３かいごはんの前に飲みます。", "is_correct": false},
+      {"option_key": "B", "option_text": "くすりは３日飲みます。１日３かいごはんの後で飲みます。", "is_correct": false},
+      {"option_key": "C", "option_text": "くすりは１日４かい、ごはんの前とよるねる前に飲みます。", "is_correct": false},
+      {"option_key": "D", "option_text": "くすりは１日４かい、ごはんの後とよるねる前に飲みます。", "is_correct": true}
+    ],
+    "explanation": "Uống sau 3 bữa ăn (sáng, trưa, tối) và trước khi đi ngủ, tổng cộng là 4 lần một ngày."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_29",
+    "passage_text": "駅から学校まで\n\n駅の前の道をまっすぐ行って橋を渡ります。そこから５分歩きます。右に病院があります。学校は病院のとなりです。駅から学校まで１０分ぐらいです。",
+    "question_text": "ただしいいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "学校は駅から歩いて５分です。", "is_correct": false},
+      {"option_key": "B", "option_text": "学校は橋から歩いて１０分です。", "is_correct": false},
+      {"option_key": "C", "option_text": "学校は駅の横の建物です。", "is_correct": false},
+      {"option_key": "D", "option_text": "学校は病院の横の建物です。", "is_correct": true}
+    ],
+    "explanation": "Trong bài chỉ đường: '学校は病院のとなりです' (Trường học nằm ngay cạnh bệnh viện)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_30",
+    "passage_text": "しずかさん、お元気ですか。（ア）。この前の同窓会で会ってから（イ）会っていませんね。\n（ウ）６月１８日金曜日は、わたしの誕生日なんです。みんなに会いたいので、誕生パーティーをひらくことにしました。わたしの家はアパートだし、せまいので、近くのお店をよやくしました。しょうたいした人は、なおみさんやひろみさんなど、しずかさんが知っている人ばかりです。かいひを２千５百円いただきますから、プレゼントなどのご心配はいりません。場所は地図を入れておいたので、来てください。\nつごうがわるいばあいは、おてすうですが、前の日までにわたしのところにお電話をお願いします。それでは、ぜひ来てください。待っています。\n明子より",
+    "question_text": "（ア）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "しつれいします", "is_correct": false},
+      {"option_key": "B", "option_text": "ごめんください", "is_correct": false},
+      {"option_key": "C", "option_text": "ごぶさたしています", "is_correct": true},
+      {"option_key": "D", "option_text": "ようこそ", "is_correct": false}
+    ],
+    "explanation": "Lời chào mở đầu thư khi đã lâu không liên lạc: 'ごぶさたしています' (Lâu rồi không liên lạc với bạn)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_30",
+    "passage_text": "しずかさん、お元気ですか。（ア）。この前の同窓会で会ってから（イ）会っていませんね。\n（ウ）６月１８日金曜日は、わたしの誕生日なんです。みんなに会いたいので、誕生パーティーをひらくことにしました。わたしの家はアパートだし、せまいので、近くのお店をよやくしました。しょうたいした人は、なおみさんやひろみさんなど、しずかさんが知っている人ばかりです。かいひを２千５百円いただきますから、プレゼントなどのご心配はいりません。場所は地図を入れておいたので、来てください。\nつごうがわるいばあいは、おてすうですが、前の日までにわたしのところにお電話をお願いします。それでは、ぜひ来てください。待っています。\n明子より",
+    "question_text": "（イ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "あまり", "is_correct": false},
+      {"option_key": "B", "option_text": "ほとんど", "is_correct": true},
+      {"option_key": "C", "option_text": "よくは", "is_correct": false},
+      {"option_key": "D", "option_text": "たくさん", "is_correct": false}
+    ],
+    "explanation": "'ほとんど会っていませんね' (Hầu như chúng ta chưa gặp lại nhau)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_30",
+    "passage_text": "しずかさん、お元気ですか。（ア）。この前の同窓会で会ってから（イ）会っていませんね。\n（ウ）６月１８日金曜日は、わたしの誕生日なんです。みんなに会いたいので、誕生パーティーをひらくことにしました。わたしの家はアパートだし、せまいので、近くのお店をよやくしました。しょうたいした人は、なおみさんやひろみさんなど、しずかさんが知っている人ばかりです。かいひを２千５百円いただきますから、プレゼントなどのご心配はいりません。場所は地図を入れておいたので、来てください。\nつごうがわるいばあいは、おてすうですが、前の日までにわたしのところにお電話をお願いします。それでは、ぜひ来てください。待っています。\n明子より",
+    "question_text": "（ウ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "ところが", "is_correct": false},
+      {"option_key": "B", "option_text": "ところで", "is_correct": false},
+      {"option_key": "C", "option_text": "じつは", "is_correct": true},
+      {"option_key": "D", "option_text": "これは", "is_correct": false}
+    ],
+    "explanation": "Dùng 'じつは' (thực ra là...) để bắt đầu trình bày lý do chính của bức thư."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_31",
+    "passage_text": "ａ「すみません、こうばんはどこですか。」\nｂ「こうばんですか。そこにはしがありますね。そのはしをわたってまっすぐ行ってください。左側にありますよ。」\nａ「そうですか。ここからどれぐらいかかりますか。」\nｂ「そうですね。５分ぐらいでしょう。」",
+    "question_text": "『しつもん』 ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "はしはこうばんの左にあります。", "is_correct": false},
+      {"option_key": "B", "option_text": "こうばんははしのよこにあります。", "is_correct": false},
+      {"option_key": "C", "option_text": "こうばんははしのむこうにあります。", "is_correct": true},
+      {"option_key": "D", "option_text": "はしはここから５分ぐらいかかります。", "is_correct": false}
+    ],
+    "explanation": "Đồn cảnh sát ở phía bên kia cầu (はしのむこう)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_32",
+    "passage_text": "先生「つくえの上に本をおかないでください。」\n学生 「あ、すみません。つくえの中に入れますか。」\n先生 「いいえ、本はかばんの中に入れてください。つくえの上にはえんぴつだけおいてください。では、テストをします。」",
+    "question_text": "『しつもん』 テストのとき本はどこにおきますか。",
+    "options": [
+      {"option_key": "A", "option_text": "かばんの中です。", "is_correct": true},
+      {"option_key": "B", "option_text": "つくえの中です。", "is_correct": false},
+      {"option_key": "C", "option_text": "つくえの上です。", "is_correct": false},
+      {"option_key": "D", "option_text": "かばんの上です。", "is_correct": false}
+    ],
+    "explanation": "Giáo viên dặn: '本はかばんの中に入れてください' (Sách thì hãy cất vào trong cặp)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_33",
+    "passage_text": "ヤン 「もそもし、大山さんですか。ヤンです。」\n大山 「アメリカにいるヤンさん？おげんきですか。」\nヤン 「はい。げんきです。大山さん、おたんじょうび、おめでとうございます。」\n大山 「ああ、ヤンさん、わたしのたんじょうびをまだおぼえていましたか。ありがとうございます。」\nヤン 「もちろんです。でもことしはいっしょにたんじょうびのパーティーができませんでしたね。もうパーティーをしましたか。」\n大山 「ええ。きのうかいしゃのともだちとケーキを食べたり、ダンスをしたりしてたのしかったですよ。あしたはかぞくとレストランへ行きます。」\nヤン 「（ア）」\n大山 「来月しごとでアメリカへ行きますからヤンさんにもいちどあいたいですね。」\nヤン 「ほんとうですか。（イ）そのときは電話をください。」",
+    "question_text": "『しつもん』 （ア）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "そうでした", "is_correct": false},
+      {"option_key": "B", "option_text": "そうですか", "is_correct": true},
+      {"option_key": "C", "option_text": "そうしましょう", "is_correct": false},
+      {"option_key": "D", "option_text": "そうします", "is_correct": false}
+    ],
+    "explanation": "Dùng 'そうですか' để tiếp nhận thông tin mà đối phương vừa kể lại."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_33",
+    "passage_text": "ヤン 「もそもし、大山さんですか。ヤンです。」\n大山 「アメリカにいるヤンさん？おげんきですか。」\nヤン 「はい。げんきです。大山さん、おたんじょうび、おめでとうございます。」\n大山 「ああ、ヤンさん、わたしのたんじょうびをまだおぼえていましたか。ありがとうございます。」\nヤン 「もちろんです。でもことしはいっしょにたんじょうびのパーティーができませんでしたね。もうパーティーをしましたか。」\n大山 「ええ。きのうかいしゃのともだちとケーキを食べたり、ダンスをしたりしてたのしかったですよ。あしたはかぞくとレストランへ行きます。」\nヤン 「（ア）」\n大山 「来月しごとでアメリカへ行きますからヤンさんにもいちどあいたいですね。」\nヤン 「ほんとうですか。（イ）そのときは電話をください。」",
+    "question_text": "『しつもん』 （イ）には何を入れますか。",
+    "options": [
+      {"option_key": "A", "option_text": "じゃあ", "is_correct": true},
+      {"option_key": "B", "option_text": "たぶん", "is_correct": false},
+      {"option_key": "C", "option_text": "どうも", "is_correct": false},
+      {"option_key": "D", "option_text": "あれから", "is_correct": false}
+    ],
+    "explanation": "Dùng 'じゃあ' (vậy thì...) khi nghe bạn sắp sang Mỹ: 'じゃあ、そのときは電話をください'."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_33",
+    "passage_text": "ヤン 「もそもし、大山さんですか。ヤンです。」\n大山 「アメリカにいるヤンさん？おげんきですか。」\nヤン 「はい。げんきです。大山さん、おたんじょうび、おめでとうございます。」\n大山 「ああ、ヤンさん、わたしのたんじょうびをまだおぼえていましたか。ありがとうございます。」\nヤン 「もちろんです。でもことしはいっしょにたんじょうびのパーティーができませんでしたね。もうパーティーをしましたか。」\n大山 「ええ。きのうかいしゃのともだちとケーキを食べたり、ダンスをしたりしてたのしかったですよ。あしたはかぞくとレストランへ行きます。」\nヤン 「（ア）」\n大山 「来月しごとでアメリカへ行きますからヤンさんにもいちどあいたいですね。」\nヤン 「ほんとうですか。（イ）そのときは電話をください。」",
+    "question_text": "『しつもん』 ヤンさんはどうして大山に電話をしましたか。",
+    "options": [
+      {"option_key": "A", "option_text": "大山さんにあいたいから電話しまあした", "is_correct": false},
+      {"option_key": "B", "option_text": "大山さんがアメリカに行くから電話しました", "is_correct": false},
+      {"option_key": "C", "option_text": "大山さんがパーティーをするから電話しました", "is_correct": false},
+      {"option_key": "D", "option_text": "大山さんのたんじょうびから電話しました", "is_correct": true}
+    ],
+    "explanation": "Yang gọi điện chúc mừng sinh nhật Oyama (おたんじょうび、おめでとうございます)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_33",
+    "passage_text": "ヤン 「もそもし、大山さんですか。ヤンです。」\n大山 「アメリカにいるヤンさん？おげんきですか。」\nヤン 「はい。げんきです。大山さん、おたんじょうび、おめでとうございます。」\n大山 「ああ、ヤンさん、わたしのたんじょうびをまだおぼえていましたか。ありがとうございます。」\nヤン 「もちろんです。でもことしはいっしょにたんじょうびのパーティーができませんでしたね。もうパーティーをしましたか。」\n大山 「ええ。きのうかいしゃのともだちとケーキを食べたり、ダンスをしたりしてたのしかったですよ。あしたはかぞくとレストランへ行きます。」\nヤン 「（ア）」\n大山 「来月しごとでアメリカへ行きますからヤンさんにもいちどあいたいですね。」\nヤン 「ほんとうですか。（イ）そのときは電話をください。」",
+    "question_text": "『しつもん』 ただしいものはどれですか。",
+    "options": [
+      {"option_key": "A", "option_text": "大山さんはあしたかいしゃのともだちとパーティーをします。", "is_correct": false},
+      {"option_key": "B", "option_text": "大山さんはきのうかいしゃのともだちとパーティーをしました。", "is_correct": true},
+      {"option_key": "C", "option_text": "大山さんはあしたたんじょうびからともだちとレストランへ行きます。", "is_correct": false},
+      {"option_key": "D", "option_text": "大山さんはきのうたんじょうびだったからかぞくとパーティーをしました。", "is_correct": false}
+    ],
+    "explanation": "Oyama kể: 'きのうかいしゃのともだちとケーキを食べたり、ダンスをしたりしてたのしかったですよ' (Hôm qua tôi đã liên hoan với bạn ở công ty)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_34",
+    "passage_text": "わたしはかいしゃにつとめています。かいしゃの休みは、日よう日だけですから「１」は、することがたくさんあります。そうじやせんたくやかいものです。そうじとせんたくは、すぐにおわります。「２」、かいものは、時間がかかります。たいていあさ１１時ごろから２時ごろまでかかります。かうものがたくさんある「３」です。はじめに、ちかくのみせに行って、やさいやくだものなど、おもいものをかいます。それからいちどいえにかえって、つぎにかるいものをかいに「カネヤ」というみせに行きます。「カネヤ」は、「４」けれどもやすいのです。",
+    "question_text": "「１」には、なにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "きのう", "is_correct": false},
+      {"option_key": "B", "option_text": "よる", "is_correct": false},
+      {"option_key": "C", "option_text": "かいしゃ", "is_correct": false},
+      {"option_key": "D", "option_text": "日よう日", "is_correct": true}
+    ],
+    "explanation": "Công ty chỉ nghỉ vào Chủ nhật, vì vậy vào Chủ nhật (日よう日) có rất nhiều việc phải làm."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_34",
+    "passage_text": "わたしはかいしゃにつとめています。かいしゃの休みは、日よう日だけですから「１」は、することがたくさんあります。そうじやせんたくやかいものです。そうじとせんたくは、すぐにおわります。「２」、かいものは、時間がかかります。たいていあさ１１時ごろから２時ごろまでかかります。かうものがたくさんある「３」です。はじめに、ちかくのみせに行って、やさいやくだものなど、おもいものをかいます。それからいちどいえにかえって、つぎにかるいものをかいに「カネヤ」というみせに行きます。「カネヤ」は、「４」けれどもやすいのです。",
+    "question_text": "「２」には、なにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "しかし", "is_correct": true},
+      {"option_key": "B", "option_text": "それでは", "is_correct": false},
+      {"option_key": "C", "option_text": "ちょうど", "is_correct": false},
+      {"option_key": "D", "option_text": "じゃあ", "is_correct": false}
+    ],
+    "explanation": "Dọn dẹp và giặt giũ thì xong ngay, 'nhưng mà' (しかし) mua sắm thì tốn nhiều thời gian."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_34",
+    "passage_text": "わたしはかいしゃにつとめています。かいしゃの休みは、日よう日だけですから「１」は、することがたくさんあります。そうじやせんたくやかいものです。そうじとせんたくは、すぐにおわります。「２」、かいものは、時間がかかります。たいていあさ１１時ごろから２時ごろまでかかります。かうものがたくさんある「３」です。はじめに、ちかくのみせに行って、やさいやくだものなど、おもいものをかいます。それからいちどいえにかえって、つぎにかるいものをかいに「カネヤ」というみせに行きます。「カネヤ」は、「４」けれどもやすいのです。",
+    "question_text": "「３」には、なにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "まで", "is_correct": false},
+      {"option_key": "B", "option_text": "から", "is_correct": true},
+      {"option_key": "C", "option_text": "でも", "is_correct": false},
+      {"option_key": "D", "option_text": "ながら", "is_correct": false}
+    ],
+    "explanation": "Giải thích nguyên nhân tốn thời gian: 'かうものがたくさんあるからです' (Bởi vì có rất nhiều đồ phải mua)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_34",
+    "passage_text": "わたしはかいしゃにつとめています。かいしゃの休みは、日よう日だけですから「１」は、することがたくさんあります。そうじやせんたくやかいものです。そうじとせんたくは、すぐにおわります。「２」、かいものは、時間がかかります。たいていあさ１１時ごろから２時ごろまでかかります。かうものがたくさんある「３」です。はじめに、ちかくのみせに行って、やさいやくだものなど、おもいものをかいます。それからいちどいえにかえって、つぎにかるいものをかいに「カネヤ」というみせに行きます。「カネヤ」は、「４」けれどもやすいのです。",
+    "question_text": "「４」には、なにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "とおく", "is_correct": false},
+      {"option_key": "B", "option_text": "ちかく", "is_correct": false},
+      {"option_key": "C", "option_text": "とおい", "is_correct": true},
+      {"option_key": "D", "option_text": "ちかい", "is_correct": false}
+    ],
+    "explanation": "Trước liên từ けれども đi với tính từ đuôi i nguyên thể: 'とおいけれどもやすい' (Mặc dù xa nhưng mà rẻ)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_35",
+    "passage_text": "きのう、本をかって、よる３時間ぐらい読みました。２５０ページの本ですが、まだ１００ページぐらいあります。",
+    "question_text": "「しつもん」この人は、何ページ読みましたか。",
+    "options": [
+      {"option_key": "A", "option_text": "５０ページぐらい", "is_correct": false},
+      {"option_key": "B", "option_text": "１５０ページぐらい", "is_correct": true},
+      {"option_key": "C", "option_text": "２００ページぐらい", "is_correct": false},
+      {"option_key": "D", "option_text": "２５０ページぐらい", "is_correct": false}
+    ],
+    "explanation": "Quyển sách 250 trang, vẫn còn khoảng 100 trang chưa đọc, nên đã đọc được 250 - 100 = khoảng 150 trang (150ページぐらい)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_36",
+    "passage_text": "きのうケーキを１０こかった。ばんごはんのあといもうととふたりで２こずつたべた。おいしかった。",
+    "question_text": "「しつもん」ケーキはいまいくつありますか。",
+    "options": [
+      {"option_key": "A", "option_text": "２こ", "is_correct": false},
+      {"option_key": "B", "option_text": "４こ", "is_correct": false},
+      {"option_key": "C", "option_text": "６こ", "is_correct": true},
+      {"option_key": "D", "option_text": "８こ", "is_correct": false}
+    ],
+    "explanation": "Mua 10 chiếc bánh, hai người ăn mỗi người 2 chiếc (tổng ăn 4 chiếc), vậy còn lại 10 - 4 = 6 chiếc (6こ)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_37",
+    "passage_text": "「うちでこの本をよんでください。すこしむずかしいですが、とても「１」ですから、がんばってください。知らない「２」がはいっていますが、はじめはじしょをひかないでぜんぶ「３」ください。つぎにじしょをひきながらもう「４」よんでください。いいですか。２かいよむんですよ。」",
+    "question_text": "1. 「１」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "おもしろい", "is_correct": true},
+      {"option_key": "B", "option_text": "つまらない", "is_correct": false},
+      {"option_key": "C", "option_text": "やさしい", "is_correct": false},
+      {"option_key": "D", "option_text": "むずかしい", "is_correct": false}
+    ],
+    "explanation": "Mặc dù khó nhưng rất thú vị (おもしろい) nên hãy cố gắng lên."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_37",
+    "passage_text": "「うちでこの本をよんでください。すこしむずかしいですが、とても「１」ですから、がんばってください。知らない「２」がはいっていますが、はじめはじしょをひかないでぜんぶ「３」ください。つぎにじしょをひきながらもう「４」よんでください。いいですか。２かいよむんですよ。」",
+    "question_text": "2. 「２」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "本", "is_correct": false},
+      {"option_key": "B", "option_text": "ことば", "is_correct": true},
+      {"option_key": "C", "option_text": "じしょ", "is_correct": false},
+      {"option_key": "D", "option_text": "人", "is_correct": false}
+    ],
+    "explanation": "Có chứa những 'từ vựng' mà em chưa biết (知らないことば)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_37",
+    "passage_text": "「うちでこの本をよんでください。すこしむずかしいですが、とても「１」ですから、がんばってください。知らない「２」がはいっていますが、はじめはじしょをひかないでぜんぶ「３」ください。つぎにじしょをひきながらもう「４」よんでください。いいですか。２かいよむんですよ。」",
+    "question_text": "3. 「３」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "はなして", "is_correct": false},
+      {"option_key": "B", "option_text": "よんで", "is_correct": true},
+      {"option_key": "C", "option_text": "ひいて", "is_correct": false},
+      {"option_key": "D", "option_text": "はいって", "is_correct": false}
+    ],
+    "explanation": "Lúc đầu chưa cần tra từ điển mà hãy 'đọc' hết một lượt (ぜんぶよんでください)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_37",
+    "passage_text": "「うちでこの本をよんでください。すこしむずかしいですが、とても「１」ですから、がんばってください。知らない「２」がはいっていますが、はじめはじしょをひかないでぜんぶ「３」ください。つぎにじしょをひきながらもう「４」よんでください。いいですか。２かいよむんですよ。」",
+    "question_text": "4. 「４」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "いっさつ", "is_correct": false},
+      {"option_key": "B", "option_text": "ひとり", "is_correct": false},
+      {"option_key": "C", "option_text": "いっぽん", "is_correct": false},
+      {"option_key": "D", "option_text": "いちど", "is_correct": true}
+    ],
+    "explanation": "Đọc lại thêm một lần nữa: 'もういちどよんでください'."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_38",
+    "passage_text": "サングラスというのはふつうなつのてんきのいい日にかけるめがねだが、わたしはふゆによくつかう。日本ではふゆによくつよい風がふくからだ。",
+    "question_text": "この人がサングラスをかけるのはどうしてですか。",
+    "options": [
+      {"option_key": "A", "option_text": "風がつよいからです", "is_correct": true},
+      {"option_key": "B", "option_text": "さむいからです", "is_correct": false},
+      {"option_key": "C", "option_text": "てんきがいいからです", "is_correct": false},
+      {"option_key": "D", "option_text": "あついからです", "is_correct": false}
+    ],
+    "explanation": "Câu cuối giải thích: '日本ではふゆによくつよい風がふくからだ' (Vì ở Nhật mùa đông gió thổi rất mạnh)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_SHORT",
+    "passage_id": "n5_reading_39",
+    "passage_text": "こんしゅうのもくよう日のパーティーに出る人は、まえの日にキムさんに６００円はらってください。おかねをはらってパーティーに来なかった人には、つぎの日にキムさんがはんぶんかえします。",
+    "question_text": "「しつもん」リンさんはおかねをはらいましたが、パーティーに行きませんでした。キムさんはリンさんにいついくらかえしますか。",
+    "options": [
+      {"option_key": "A", "option_text": "もくよう日に６００円かえします", "is_correct": false},
+      {"option_key": "B", "option_text": "もくよう日に３００円かえします", "is_correct": false},
+      {"option_key": "C", "option_text": "きんよう日に６００円かえします", "is_correct": false},
+      {"option_key": "D", "option_text": "きんよう日に３００円かえします", "is_correct": true}
+    ],
+    "explanation": "Tiệc tổ chức vào thứ Năm. Người không đến sẽ được trả lại một nửa tiền (300 yên) vào ngày hôm sau (tức thứ Sáu)."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_40",
+    "passage_text": "きのうはともだちと「１」でえいがに行きました。えいがは２じかんぐらいでおわりました。ひるごはんのじかんに「２」のでしょくどうにはいってごはんをたべました。「３」デパートでかいものをしました。すこしつかれたけれど、「４」いちにちでした。",
+    "question_text": "7. 「１」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "ふたり", "is_correct": true},
+      {"option_key": "B", "option_text": "ににん", "is_correct": false},
+      {"option_key": "C", "option_text": "ににち", "is_correct": false},
+      {"option_key": "D", "option_text": "にかい", "is_correct": false}
+    ],
+    "explanation": "Đi xem phim 2 người (hai người cùng đi): 'ふたりで'."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_40",
+    "passage_text": "きのうはともだちと「１」でえいがに行きました。えいがは２じかんぐらいでおわりました。ひるごはんのじかんに「２」のでしょくどうにはいってごはんをたべました。「３」デパートでかいものをしました。すこしつかれたけれど、「４」いちにちでした。",
+    "question_text": "8. 「２」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "いた", "is_correct": false},
+      {"option_key": "B", "option_text": "した", "is_correct": false},
+      {"option_key": "C", "option_text": "なった", "is_correct": true},
+      {"option_key": "D", "option_text": "たべた", "is_correct": false}
+    ],
+    "explanation": "Đến giờ ăn trưa: 'ひるごはんのじかんになったので'."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_40",
+    "passage_text": "きのうはともだちと「１」でえいがに行きました。えいがは２じかんぶりのでおわりました。ひるごはんのじかんに「２」のでしょくどうにはいってごはんをたべました。「３」デパートでかいものをしました。すこしつかれたけれど、「４」いちにちでした。",
+    "question_text": "9. 「３」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "それでは", "is_correct": false},
+      {"option_key": "B", "option_text": "そのまえ", "is_correct": false},
+      {"option_key": "C", "option_text": "そのうち", "is_correct": false},
+      {"option_key": "D", "option_text": "それから", "is_correct": true}
+    ],
+    "explanation": "Nối chuỗi hành động theo thời gian: Sau khi ăn cơm xong, sau đó (それから) đi mua sắm."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_MEDIUM",
+    "passage_id": "n5_reading_40",
+    "passage_text": "きのうはともだちと「１」でえいがに行きました。えいがは２じかんぐらいでおわりました。ひるごはんのじかんに「２」のでしょくどうにはいってごはんをたべました。「３」デパートでかいものをしました。すこしつかれたけれど、「４」いちにちでした。",
+    "question_text": "10. 「４」にはなにをいれますか。",
+    "options": [
+      {"option_key": "A", "option_text": "わるい", "is_correct": false},
+      {"option_key": "B", "option_text": "たのしい", "is_correct": true},
+      {"option_key": "C", "option_text": "きたない", "is_correct": false},
+      {"option_key": "D", "option_text": "むずかしい", "is_correct": false}
+    ],
+    "explanation": "Hơi mệt một chút nhưng là một ngày rất vui vẻ: 'たのしいいちにちでした'."
+  },
+  {
+    "jlpt_level": "N5",
+    "skill": "READING",
+    "question_type": "READING_INFO",
+    "passage_id": "n5_reading_info_01",
+    "passage_text": "【さくら日本語学校の バスツアー】\n\n日にち： 10月15日（日曜日）\n行き先： 富士山\n\nじかん：\n・学校の前にあつまる時間： 午前8時30分\n・学校にかえる時間： 午後6時ごろ\n\nりょうきん：\n・学生： 2,000円\n・学生の家族： 3,000円\n※昼ごはん代も含みます。\n\nもうしこみ：\n・10月5日（木曜日）の午後5時までに、学校のじむしょでお金をはらってください。\n・先着40人までです。",
+    "question_text": "さくら日本語学校の学生のヤンさんは、国から来たお母さんとふたりでツアーに参加したいです。ヤンさんはどうしなければなりませんか。",
+    "options": [
+      {"option_key": "A", "option_text": "10月5日までに事務室で4,000円払います。", "is_correct": false},
+      {"option_key": "B", "option_text": "10月5日までに事務室で5,000円払います。", "is_correct": true},
+      {"option_key": "C", "option_text": "10月15日にバスの中で4,000円払います。", "is_correct": false},
+      {"option_key": "D", "option_text": "10月15日にバスの中で5,000円払います。", "is_correct": false}
+    ],
+    "explanation": "Chi phí gồm: Yang là học sinh (2.000 yên) + mẹ là gia đình của học sinh (3.000 yên) = 5.000 yên. Hạn nộp tiền là trước 5h chiều ngày 5 tháng 10 tại văn phòng nhà trường."
+  }
+]

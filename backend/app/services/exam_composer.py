@@ -1,7 +1,9 @@
 import random
+import traceback
 import uuid
-from sqlalchemy.orm import Session
-from app.models.database import Exam, Question, ReadingPassage
+from sqlalchemy import func
+from sqlalchemy.orm import Session, joinedload
+from app.models.database import Exam, Question, QuestionOption, ReadingPassage
 from app.schemas.exam import ExamGenerateRequest, ExamGenerateResponse, ReadingPassageOut
 from app.schemas.question import QuestionOut, QuestionOptionOut
 from app.schemas.reading import ReadingGenerateRequest
@@ -10,39 +12,33 @@ from app.services.reading_service import generate_reading_questions
 from app.services.vocab_ai import generate_vocab_questions
 from app.services.grammar_ai import generate_grammar_questions_batch
 
-# ---------------------------------------------------------------------------
-# TỪ VỰNG THẬT — Gọi từ vocab_ai của Nguyên
-# ---------------------------------------------------------------------------
-def get_vocab_questions(db: Session, level: str, n: int) -> list[QuestionOut]:
+
+# =====================================================================
+# PHẦN TỪ VỰNG (VOCAB) - GIỮ NGUYÊN LOGIC CŨ
+# =====================================================================
+async def get_vocab_questions(db: Session, level: str, n: int) -> list[QuestionOut]:
     try:
         req = VocabGenerateRequest(jlpt_level=level, count=n, question_type="VOCAB_READING")
-        questions = generate_vocab_questions(db, req)
+        questions = await generate_vocab_questions(db, req)
         if len(questions) >= n:
             return questions
         return [_fake_question(f"[MOCK-VOCAB] Question {i + 1} {level}") for i in range(n)]
     except Exception:
-        # Fallback dữ liệu nếu vocab service gặp lỗi hoặc hết quota
         return [_fake_question(f"[MOCK-VOCAB] Câu {i+1} cấp {level}") for i in range(n)]
 
-# ---------------------------------------------------------------------------
-# NGỮ PHÁP — Gọi từ grammar_ai của Phúc
-# ---------------------------------------------------------------------------
-# def get_grammar_questions(db: Session, level: str, n: int) -> list[QuestionOut]:
-#     try:
-#         return generate_grammar_questions_batch(level=level, count=n)
-#     except Exception:
-#         # Fallback dữ liệu giả lập nếu chưa có mẫu ngữ pháp trong DB hoặc AI lỗi
-#         return [_fake_question(f"[MOCK-GRAMMAR] Câu {i+1} cấp {level}") for i in range(n)]
-import traceback
 
-def get_grammar_questions(db: Session, level: str, n: int) -> list[QuestionOut]:
+# =====================================================================
+# PHẦN NGỮ PHÁP (GRAMMAR) - GIỮ NGUYÊN LOGIC CŨ
+# =====================================================================
+async def get_grammar_questions(db: Session, level: str, n: int) -> list[QuestionOut]:
     try:
-        return generate_grammar_questions_batch(level=level, count=n)
-    except Exception as e:
+        return await generate_grammar_questions_batch(level=level, count=n)
+    except Exception:
         print("====== LỖI RUNTIME CỦA GRAMMAR AI ======")
         traceback.print_exc()
         print("========================================")
         return [_fake_question(f"[MOCK-GRAMMAR] Câu {i+1} cấp {level}") for i in range(n)]
+
 
 def _fake_question(text: str) -> QuestionOut:
     options = [
@@ -53,50 +49,61 @@ def _fake_question(text: str) -> QuestionOut:
         id=uuid.uuid4(),
         question_text=text,
         question_type="GRAMMAR_CHOICE",
-        options=options
+        options=options,
     )
 
-# ---------------------------------------------------------------------------
-# ĐỌC HIỂU THẬT — sử dụng Reading Service từ Task 3.1
-# ---------------------------------------------------------------------------
-def get_reading_questions(db: Session, level: str, n: int) -> tuple[list[Question], ReadingPassage | None]:
-    """Trả về danh sách Question ORM objects và đối tượng ReadingPassage."""
-    passage = (
-        db.query(ReadingPassage)
-        .filter(ReadingPassage.jlpt_level == level)
-        .order_by(ReadingPassage.id)
+
+# =====================================================================
+# PHẦN ĐỌC HIỂU (READING) - SỬA LẠI: BỐC TRỰC TIẾP TỪ DATABASE
+# =====================================================================
+async def get_reading_questions(db: Session, level: str, n: int) -> tuple[list[Question], ReadingPassage | None]:
+    """
+    Lấy ngẫu nhiên 1 đề bài đọc kèm toàn bộ câu hỏi và đáp án từ Database
+    """
+    exam = (
+        db.query(Exam)
+        .options(
+            joinedload(Exam.passage),
+            joinedload(Exam.questions).joinedload(Question.options),
+        )
+        .filter(
+            Exam.jlpt_level == level.upper(),
+            Exam.skill_type == "READING",
+            Exam.passage_id.isnot(None),
+        )
+        .order_by(func.random())
         .first()
     )
-    if not passage:
+
+    if not exam or not exam.passage:
         return [], None
 
-    request = ReadingGenerateRequest(passage_id=passage.id, num_questions=n)
-    generate_reading_questions(db, request)
+    questions = exam.questions
+    if n > 0 and len(questions) > n:
+        questions = questions[:n]
 
-    questions = (
-        db.query(Question)
-        .filter(Question.question_type == "READING_COMPREHENSION")
-        .order_by(Question.id.desc())
-        .limit(n)
-        .all()
-    )
-    return questions, passage
+    return questions, exam.passage
 
 
-def compose_exam(db: Session, request: ExamGenerateRequest) -> ExamGenerateResponse:
+# =====================================================================
+# SOẠN ĐỀ (COMPOSE EXAM) - TÍCH HỢP READING TỪ DB
+# =====================================================================
+async def compose_exam(db: Session, request: ExamGenerateRequest) -> ExamGenerateResponse:
     composite_exam = Exam(
         id=uuid.uuid4(),
         title=f"Đề tổng hợp {request.skill_type} - {request.jlpt_level}",
         jlpt_level=request.jlpt_level,
         skill_type=request.skill_type,
-        is_generated_by_ai=True,
+        is_generated_by_ai=False,
     )
     db.add(composite_exam)
     db.flush()
 
     n = request.num_questions
+
+    # 1. KỸ NĂNG VOCAB (Giữ nguyên luồng cũ)
     if request.skill_type == "VOCAB":
-        vocab_qs = get_vocab_questions(db, request.jlpt_level, n)
+        vocab_qs = await get_vocab_questions(db, request.jlpt_level, n)
         db.commit()
         return ExamGenerateResponse(
             id=composite_exam.id,
@@ -107,66 +114,94 @@ def compose_exam(db: Session, request: ExamGenerateRequest) -> ExamGenerateRespo
             questions=vocab_qs,
         )
 
+    # 2. KỸ NĂNG READING (Bốc từ DB, format đúng QuestionOut schema)
     if request.skill_type == "READING":
-        reading_qs_orm, passage_orm = get_reading_questions(db, request.jlpt_level, n)
-        for question in reading_qs_orm:
-            question.exam_id = composite_exam.id
+        reading_qs_orm, passage_orm = await get_reading_questions(db, request.jlpt_level, n)
 
-        db.commit()
-        db.refresh(composite_exam)
+        questions_out = []
+        for q in reading_qs_orm:
+            options_out = [
+                QuestionOptionOut(
+                    id=opt.id,
+                    option_key=opt.option_key,
+                    option_text=opt.option_text,
+                )
+                for opt in q.options
+            ]
+            questions_out.append(
+                QuestionOut(
+                    id=q.id,
+                    question_text=q.question_text,
+                    question_type=q.question_type,
+                    options=options_out,
+                )
+            )
 
         passage_data = None
         if passage_orm:
+            clean_txt = getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", ""))
             passage_data = ReadingPassageOut(
                 id=passage_orm.id,
                 title=passage_orm.title,
-                clean_text=getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", "")),
-                clean_content=getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", "")),
+                clean_text=clean_txt,
+                clean_content=clean_txt,
                 raw_html=passage_orm.raw_html or "",
                 jlpt_level=passage_orm.jlpt_level,
             )
 
+        db.commit()
         return ExamGenerateResponse(
             id=composite_exam.id,
             title=composite_exam.title,
             jlpt_level=composite_exam.jlpt_level,
             skill_type=composite_exam.skill_type,
             created_at=composite_exam.created_at,
-            questions=[QuestionOut.model_validate(question) for question in reading_qs_orm],
+            questions=questions_out,
             passage=passage_data,
         )
 
+    # 3. KỸ NĂNG TỔNG HỢP (Vocab/Grammar giữ nguyên AI, Reading bốc từ DB)
     n_each = max(1, n // 3)
-    n_reading = max(0, n - 2 * n_each)
+    n_reading = max(1, n - 2 * n_each)
 
-    vocab_qs = get_vocab_questions(db, request.jlpt_level, n_each)
-    grammar_qs = get_grammar_questions(db, request.jlpt_level, n_each)
-    reading_result = get_reading_questions(db, request.jlpt_level, n_reading)
-    if isinstance(reading_result, tuple):
-        reading_qs_orm, passage_orm = reading_result
-    else:
-        reading_qs_orm, passage_orm = reading_result, None
+    vocab_qs = await get_vocab_questions(db, request.jlpt_level, n_each)
+    grammar_qs = await get_grammar_questions(db, request.jlpt_level, n_each)
+    reading_qs_orm, passage_orm = await get_reading_questions(db, request.jlpt_level, n_reading)
 
+    reading_qs = []
     for q in reading_qs_orm:
-        q.exam_id = composite_exam.id
+        options_out = [
+            QuestionOptionOut(
+                id=opt.id,
+                option_key=opt.option_key,
+                option_text=opt.option_text,
+            )
+            for opt in q.options
+        ]
+        reading_qs.append(
+            QuestionOut(
+                id=q.id,
+                question_text=q.question_text,
+                question_type=q.question_type,
+                options=options_out,
+            )
+        )
 
-    db.commit()
-    db.refresh(composite_exam)
-
-    reading_qs = [QuestionOut.model_validate(q) for q in reading_qs_orm]
     all_questions = vocab_qs + grammar_qs + reading_qs
 
     passage_data = None
     if passage_orm:
+        clean_txt = getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", ""))
         passage_data = ReadingPassageOut(
             id=passage_orm.id,
             title=passage_orm.title,
-            clean_text=getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", "")),
-            clean_content=getattr(passage_orm, "clean_content", getattr(passage_orm, "clean_text", "")),
+            clean_text=clean_txt,
+            clean_content=clean_txt,
             raw_html=passage_orm.raw_html or "",
             jlpt_level=passage_orm.jlpt_level,
         )
 
+    db.commit()
     return ExamGenerateResponse(
         id=composite_exam.id,
         title=composite_exam.title,

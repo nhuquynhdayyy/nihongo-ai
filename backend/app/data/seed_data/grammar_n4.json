@@ -1,0 +1,3102 @@
+[
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "あの人は病気ではない ___ くすりをたくさん飲んでいます。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ので",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ために",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "のに",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "から",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜のに」 diễn tả sự ngược đời: Mặc dù không bệnh nhưng lại uống nhiều thuốc."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "これから日本に行くけど１週間で戻る。戻ったらすぐに会いたいと思う。それまで、なにも ___ 。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "決めないようほしい",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "決めないほしい",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "決めなくてほしい",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "決めないでほしい",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc mong muốn người khác không làm gì: 「〜ないでほしい」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "社長から電話が ___ とき、私は子供とピクニックに出かける準備をしていた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "かかってきた",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "かかっていった",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "かかっておいた",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "かかってみた",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜てくる」 chỉ hướng hành động tiến đến phía mình: 電話がかかってきた."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "でもあなたと話が ___ よ。だって二人で話をしたことなんて一度もなかったものな。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "できてよい",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "できてよかった",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "できたらよかった",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "できればよかった",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜てよかった」 diễn tả sự hài lòng vì kết quả quá khứ."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼は私たちが部屋に入った ___ ドアを閉めた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ごで",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "あとで",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "まえで",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "まえに",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「V-ta + あとで」= Sau khi làm gì."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "このバスは郵便局の前 ___ 通りますか？",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "で",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "に",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "へ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "を",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Động từ di chuyển 通る đi với trợ từ 「を」 chỉ không gian đi qua."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この本のほうがあなたには ___ はずだ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "わかったやすい",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "わかるやすい",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "わかりやすい",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "わかってやすい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「V-stem + やすい」= Dễ làm gì: わかりやすい."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "電車を待っていたとき、わたしは友だち ___ 名前を呼ばれました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "を",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "が",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "に",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "で",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc bị động: Trợ từ 「に」 chỉ tác nhân tác động."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "昨日は仕事を守れる ___ が不安だった。しかしいまは、命を守れる ___ が不安だ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "かどうか/かどうか",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "か/か",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "じゃないか/じゃないか",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "の/の",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc câu hỏi gián tiếp 「〜かどうか」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "明日の夕方 ___ 東京に戻りたい。アルバイトに行かなければならないから。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "までで",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "まで",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "にまで",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "までに",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc chỉ hạn chót hoàn thành: 「〜までに」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "男の子がバケツ一杯の水をもって帰る ___ 一時間近くもかかった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "のに",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "のを",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "のは",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ので",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「V-ru + のに」 chỉ sự tốn kém thời gian/công sức."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "食事は果物と野菜 ___ にしています。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しか",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "だけ",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "など",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "くらい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜だけにする」= Chỉ giới hạn trong một đối tượng."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "三週間たっても彼女 ___ 返事は来なかった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "までの",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "からの",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "のまでの",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "のからの",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「Danh từ + からの + Danh từ」= Phản hồi từ ai đó."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "あなた ___ 一番したいことはなんですか？",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "が",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "は",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "に",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "も",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Chủ ngữ trong mệnh đề định ngữ dùng trợ từ 「が」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "このとき、二階でことんという音 ___ が誰も気づかなかった。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "をした",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "になった",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "にした",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "がした",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Diễn tả hiện tượng tự nhiên: 「音/匂いがする」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "兄さんったら、寝ながら ___ するもんだから、僕は半分ぐらいしか眠れないよ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "動きまわるし、しゃべるし",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "動きまわると、しゃべると",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "動きまわったり、しゃべったり",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "動きまわっても、しゃべっても",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc liệt kê hành động: 「V1-tari, V2-tari suru」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "今日はうんと楽しんで、好きなだけ ___ つもりよ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "食べ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "食べる",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "食べている",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "食べよう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc dự định: 「V-ru + つもりです」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "電話で彼に叫んだ ___ わ。「そんなの違うじゃない」って。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ことがいます",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ことがいました",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ことがあります",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "ことがありました",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Kinh nghiệm quá khứ: 「V-ta + ことがあります」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "子どものころきらいだったやさいが、さいきん ___ ようになりました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "食べる",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "食べた",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "食べられる",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "食べられた",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「V-can + ようになる」= Trở nên có thể làm gì."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "わたしは弟に ___ と思って、この本を買いました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "読ませよう",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "読ませる",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "読みたい",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "読みたがる",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc ý chí sai khiến: 読ませようと思う."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "私はどうしても家に帰らなければ ___ 。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "いかない",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ならない",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "なってない",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "いってない",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc bắt buộc: 「〜なければならない」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "窓の外では雨が ___ いる。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "降りつづけて",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "降ってつづけて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "降るつづけて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "降ったつづけて",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「V-stem + つづける」= Tiếp tục làm gì."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "高木くんはこの仕事が気に入らなかった ___ だけど、僕はとっても楽しかったです。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "みたい",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "のみたい",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "にみたい",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "なみたい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc phán đoán: 「V-plain + みたい」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "生まれた ___ の子牛が立ち上がり、歩こうとしている。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "だけ",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "とき",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ところ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ばかり",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc vừa mới xong: 「V-ta + ばかり」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "Ａ「今すぐ何かして働きたいと思うわ。」Ｂ「何かやさしいお料理を ___ どうですか？」",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "習うと",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "習うなら",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "習っても",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "習ったら",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc gợi ý: 「〜たらどうですか」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "しゃべりたくない ___ 、しゃべらなくてもいいですよ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "のたら",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "のなら",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "のと",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "のは",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc điều kiện tiếp nhận thông tin: 「〜のなら」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "中国を旅しているあいだ、実家への連絡はあまり ___ 。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "した",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "しないでいた",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "していた",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "していなかった",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Phủ định quá khứ tiếp diễn với あまり: あまりしていなかった."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "機械工作をすごいと言ったけど、鈴木は手を ___ 。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "汚しがらなかった",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "汚したくなかった",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "汚したがらなくなった",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "汚したがらなかった",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc tâm lý người thứ ba: 汚したがらなかった."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "駅へ行きたいんですが、どう ___ いいですか。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "行って",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "行けば",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "行くなら",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "行くのは",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc hỏi lời khuyên: 「どう + V-ba + いいですか」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "けさはいつもより早く学校へ行きました。しかし、山田さんはもう ___ 。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "きます",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "きています",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "きてでした",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "きていました",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Trạng thái đã hiện diện trong quá khứ: きていました."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "今日は寒いので、風邪をひいて ___ そうです。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しまい",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "み",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "いき",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "おき",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「V-te + しまいそうです」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼は「クラシック音楽」をタップした。悲しいメロディーと歌詞が ___ 。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "流れはじめた",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "流れいった",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "流れつづけた",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "流れみた",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc bắt đầu: 「V-stem + はじめる」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "わたしはけさ山田さんがひとりで ___ を見ました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "走る",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "走ること",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "走っているの",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "走っていること",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Nhìn thấy trực tiếp hành động: 「V-te iru + のを見る」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼とはじめてデートした ___ 、新しい生活をはじめたいと思っていました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "とき",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "ところ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "あと",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ごろ",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Mốc thời gian: 「V-ta + とき」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "十五分 ___ パトカーのサイレンがきこえた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "おきに",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "までに",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ように",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "あとに",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Khoảng cách thời gian lặp lại: 「〜おきに」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "両親はふたりともわたしを理解して ___ いた。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "あげて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "くれて",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "やって",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "もらって",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Hành động có lợi cho mình: 「〜てくれる」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "これから新宿駅で松本さんに ___ 予定です。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "会っている",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "会える",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "会おう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "会う",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc dự định: 「V-ru + 予定です」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "このようなプロダクトを開発させて ___ 。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "いる",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ほしい",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "ひつよう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "したい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Xin phép/mong muốn được phép làm: 「〜させてほしい」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "同じような趣味を持つ人の集まりに参加 ___ はいかがでしょうか？",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "していて",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "していった",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "してきて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "してみて",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Thử làm và gợi ý: 「〜てみる」 -> 参加してみてはいかがでしょうか."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "日本語の勉強を ___ ために、毎日復習します。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "忘れない",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "忘れないで",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "忘れないの",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "忘れないに",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc chỉ mục đích phủ định: V-nai + ために."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "雨が ___ そうだから、傘を持っていきます。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "降り",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "降る",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "降って",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "降った",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc suy đoán sắp xảy ra: V-stem + そうだ."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この部屋は 電気代が ___ ようになっています。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "節約できる",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "節約して",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "節約するの",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "節約した",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc thiết kế/cơ chế: V-can + ようになっている."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "風邪をひいたので、薬を ___ おきます。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "飲んで",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "飲む",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "飲んだ",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "飲み",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc chuẩn bị trước: V-te + おく."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼は 忙しそうだから、手伝って ___ にしましょう。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "あげない",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "あげて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "あげる",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "あげた",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc quyết định không làm: 〜ないことにする."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この本は とても 役に ___。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "立ちました",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "なりました",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "行きました",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "来ました",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cụm từ Cấu trúc 役に立つ (có ích)."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "先生に 推薦状を ___ いただきました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "書いて",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "書かせて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "書かれて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "書かなく",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc nhờ vả thể khiêm nhường: 〜ていただく."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "荷物が 重そうだから、お持ち ___。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "しましょう",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "になりましょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "なさみましょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "くださいましょう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc khiêm nhường đề nghị: お〜する."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "社長は もう お帰りに ___。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "なりました",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "しました",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "見せました",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "あげました",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc tôn kính ngữ: お〜になる."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "明日までに レポートを 出さ___ばなりません。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "なけれ",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "ない",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "なく",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "なくて",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc bắt buộc: 〜なければならない."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "会議の前に 資料を 準備して ___ます。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "おく",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "いき",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "き",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "しまい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc làm sẵn: V-te + おく."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "日本語が だんだん 話せる___ なりました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ように",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "ために",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ことに",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ものに",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc thay đổi khả năng: V-can + ようになる."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "旅行の 準備は もう ___ あります。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "して",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "する",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "した",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "し",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc trạng thái sẵn có do người làm: V-te + ある."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "窓が ___ います。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "あいて",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "あけて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "あく",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "あける",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Trạng thái tự động từ: V-te + いる."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "危ないですから、ここに入らないで ___。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ください",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "いいです",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "いけません",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "なります",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Yêu cầu đừng làm gì: 〜ないでください."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "どんなに 忙しく___、毎日 運動します。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ても",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "でも",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "のに",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "から",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc dù có...đến đâu: Adj-i (bỏ い) + くても."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "彼は 諦めずに 努力し___。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "つづけました",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "はじめました",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "おわりました",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "すぎました",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc tiếp tục làm gì: V-stem + つづける."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "食べ___と、お腹が 痛くなりますよ。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "すぎると",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "すぎたら",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "すぎて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "すぎれば",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc làm quá mức: V-stem + すぎる."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "明日 雨が 降ったら、家に ___ つもりです。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "いる",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "いて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "いた",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "いよう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc ý định: V-ru + つもりです."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "熱が ___ように、暖かくして 寝ます。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "下がる",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "下げて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "下がった",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "下がるの",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc cầu mong/mục đích tự động từ: V-ru + ように."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_SELECTION",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この ケーキは 美味し___ですね。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "そう",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "らしい",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "よう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "みたい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc nhìn trông có vẻ: Adj-i (bỏ い) + そう."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "富士山が ___ ___ ★ ___ 知っていますか。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "か",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "どこ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "に",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ある",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc câu hỏi gián tiếp 「〜か知っていますか」: どこに + ある + か. Vị trí ★ là 「ある」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "毎日 ___ ★ ___ ___ ね。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ふって",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ばかり",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "雨",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "います",
+        "is_correct": false
+      }
+    ],
+    "explanation": "「〜ばかり〜ている」diễn tả sự lặp đi lặp lại: 雨ばかりふっています. Vị trí ★ là 「ばかり」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "田中さんは ___ ★ ___ ___ います。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "勉強",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "して",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "おそく",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "まで",
+        "is_correct": true
+      }
+    ],
+    "explanation": "「おそくまで」= đến muộn: 勉強している. Vị trí ★ là 「まで」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "音楽を ___ ★ ___ ___ 飲みました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "を",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ながら",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "聞き",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "コーヒー",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜ながら」(vừa...vừa...): 聞きながら. Vị trí ★ là 「ながら」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "田中さんは ___ ___ ___ ★ けっこんしました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "の",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "妹",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "リーさん",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "と",
+        "is_correct": true
+      }
+    ],
+    "explanation": "「Aの妹と結婚する」. Vị trí ★ là trợ từ 「と」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "すみませんが、___ ___ ★ ___ いいでしょうか。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "駅",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "には",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "どう",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "行ったら",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc hỏi đường 「どう行ったらいいですか」. Vị trí ★ là 「どう」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "みかんは 安くて ___ ★ ___ ___ あります。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "も",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "し",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "えいよう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "おいしい",
+        "is_correct": false
+      }
+    ],
+    "explanation": "「〜し、〜し」liệt kê lý do: おいしいし、えいようもある. Vị trí ★ là 「し」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "あつくて ___ ___ ___ ★ ねて しまいました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "エアコン",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "まま",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "つけた",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "を",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜たまま」= giữ nguyên trạng thái. Vị trí ★ là 「まま」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "山田さんは ___ ___ ___ ★ です。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "何でも",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "スポーツ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "じょうず",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "なら",
+        "is_correct": false
+      }
+    ],
+    "explanation": "「スポーツなら」= nếu nói về thể thao. Vị trí ★ là 「じょうず」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "これは ___ ___ ★ ___ です。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "が",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ヤンさん",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "え",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "かいた",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Mệnh đề bổ nghĩa: ヤンさんがかいた + え. Vị trí ★ là 「かいた」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "漢字を ___ ★ ___ ___ です。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "むずかしい",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "は",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "の",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "書く",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Danh từ hóa 「の」: 書くのは. Vị trí ★ là 「の」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "どんなに ★ ___ ___ ___ くださいね。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "読んで",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "は",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "メール",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "いそがしくても",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc 「どんなに〜ても」. Vị trí ★ là 「いそがしくても」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "おさけを ___ ★ ___ ___ 悪く なりました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "むりに",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "飲まされて",
+        "is_correct": true
+      },
+      {
+        "option_key": "C",
+        "option_text": "気持ち",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "が",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Bị động gây phiền toái: 飲まされて. Vị trí ★ là 「飲まされて」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "ヤンさんは 山田さんに ___ ___ ★ ___ です。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "さそわれた",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "に",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "そう",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "映画",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc truyền đạt 「〜そうです」. Vị trí ★ là 「そう」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "電車に ___ ___ ___ ★ しまいました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "を",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "かさ",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "きて",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "わすれて",
+        "is_correct": false
+      }
+    ],
+    "explanation": "「〜てくる」+「〜てしまう」: わすれてきてしまいました. Vị trí ★ là 「きて」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "★ ___ ___ ___ ことは ありません。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "どんなに",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "しすぎる",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "勉強",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "しても",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「どんなに〜ても」. Vị trí ★ là 「どんなに」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "冬が ___ ___ ___ ★ 始めました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "が",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "来て",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ゆき",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ふり",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc 「〜はじめる」. Vị trí ★ là 「ふり」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この ジュースは ___ ___ ★ ___ ので、あまく ありません。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "が",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "さとう",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "入して",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "いない",
+        "is_correct": false
+      }
+    ],
+    "explanation": "「〜が入っていない」. Vị trí ★ là 「入って」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "リーさんは 何度も ___ ___ ★ ___ あきらめませんでした。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "試験",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "に",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "が",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "おちました",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Nối câu đối lập: 落ちましたが. Vị trí ★ là 「おちました」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "この ★ ___ ___ ___ 質問は ありませんか。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "問題",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "に",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "何か",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ついて",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜について」. Vị trí ★ là 「問題」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "少し ___ ___ ★ ___ なりました。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "話せる",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "が",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "日本語",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ように",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜ようになる」. Vị trí ★ là 「話せる」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "いくら ___ ★ ___ ___ かわりません。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "は",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "はたらいて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "きゅうりょう",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "も",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Cấu trúc 「いくら〜ても」. Vị trí ★ là 「も」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "ゲーム ___ ★ ___ ___ 勉強しなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "して いない",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "すこしは",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "で",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ばかり",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc 「〜ばかりしている」. Vị trí ★ là 「していない」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "わたしの ___ ___ ★ よく 飲まれて います。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "ワイン",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "この",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "が",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "国では",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Bị động chỉ thói quen: 飲まれている. Vị trí ★ là 「が」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "SENTENCE_ORDER",
+    "passage_id": null,
+    "passage_text": null,
+    "question_text": "朝 ★ ___ ___ ___ ねむい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "起きて いた",
+        "is_correct": false
+      },
+      {
+        "option_key": "B",
+        "option_text": "ので",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "まで",
+        "is_correct": true
+      },
+      {
+        "option_key": "D",
+        "option_text": "とても",
+        "is_correct": false
+      }
+    ],
+    "explanation": "「朝まで」= đến sáng. Vị trí ★ là 「まで」."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_01",
+    "passage_text": "【文章 1】\n初めての野球\nパホモフ セリク\n\n日本に来る前に まんがで 野球という スポーツを知って、きょうみをもちました。でも、私の国では、野球をしている人を 見たことが ありません。道具もないので、野球はできませんでした。\n先週の土曜日 にともだちが入っている 野球クラブの見学に行きました。クラブの人たちに さそわれて、ずっとやりたかった 野球の練習を 初めてすることになりました。[1] 野球ができることになって、うれしかったです。ボールを打つのは難しかったです。でも、クラブの人たちが やさしく [2] 。野球は やはり おもしろいスポーツだと思いました。[3] クラブに入ることにしました。\nこれから 毎日 クラブで たくさん 練習します。そして、いつか試合に [4] 。",
+    "question_text": "[1] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "温泉へ",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "温泉が",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "温泉を",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "温泉で",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Chỉ điểm đến: 温泉へ行く."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_01",
+    "passage_text": "【文章 1】\n初めての野球\nパホモフ セリク\n\n日本に来る前に まんがで 野球という スポーツを知って、きょうみをもちました。でも、私の国では、野球をしている人を 見たことが ありません。道具もないので、野球はできませんでした。\n先週の土曜日 にともだちが入っている 野球クラブの見学に行きました。クラブの人たちに さそわれて、ずっとやりたかった 野球の練習を 初めてすることになりました。[1] 野球ができることになって、うれしかったです。ボールを打つのは難しかったです。でも、クラブの人たちが やさしく [2] 。野球は やはり おもしろいスポーツだと思いました。[3] クラブに入ることにしました。\nこれから 毎日 クラブで たくさん 練習します。そして、いつか試合に [4] 。",
+    "question_text": "[2] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "てくれた",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "てあげた",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "てもらった",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "てやった",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Hành động có lợi cho mình: 教えてくれた."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_01",
+    "passage_text": "【文章 1】\n初めての野球\nパホモフ セリク\n\n日本に来る前に まんがで 野球という スポーツを知って、きょうみをもちました。でも、私の国では、野球をしている人を 見たことが ありません。道具もないので、野球はできませんでした。\n先週の土曜日 にともだちが入っている 野球クラブの見学に行きました。クラブの人たちに さそわれて、ずっとやりたかった 野球の練習を 初めてすることになりました。[1] 野球ができることになって、うれしかったです。ボールを打つのは難しかったです。でも、クラブの人たちが やさしく [2] 。野球は やはり おもしろいスポーツだと思いました。[3] クラブに入ることにしました。\nこれから 毎日 クラブで たくさん 練習します。そして、いつか試合に [4] 。",
+    "question_text": "[3] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "とれました",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "とりました",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "とられて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "とらせました",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Mệt mỏi giải tỏa (tự động từ): 疲れがとれました."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_01",
+    "passage_text": "【文章 1】\n初めての野球\nパホモフ セリク\n\n日本に来る前に まんがで 野球という スポーツを知って、きょうみをもちました。でも、私の国では、野球をしている人を 見たことが ありません。道具もないので、野球はできませんでした。\n先週の土曜日 にともだちが入っている 野球クラブの見学に行きました。クラブの人たちに さそわれて、ずっとやりたかった 野球の練習を 初めてすることになりました。[1] 野球ができることになって、うれしかったです。ボールを打つのは難しかったです。でも、クラブの人たちが やさしく [2] 。野球は やはり おもしろいスポーツだと思いました。[3] クラブに入ることにしました。\nこれから 毎日 クラブで たくさん 練習します。そして、いつか試合に [4] 。",
+    "question_text": "[4] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "あったら",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "あれば",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "あっても",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "あるなら",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Giả định cơ hội tương lai: 機会があったら."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_01",
+    "passage_text": "【文章 1】\n初めての野球\nパホモフ セリク\n\n日本に来る前に まんがで 野球という スポーツを知って、きょうみをもちました。でも、私の国では、野球をしている人を 見たことが ありません。道具もないので、野球はできませんでした。\n先週の土曜日 にともだちが入っている 野球クラブの見学に行きました。クラブの人たちに さそわれて、ずっとやりたかった 野球の練習を 初めてすることになりました。[1] 野球ができることになって、うれしかったです。ボールを打つのは難しかったです。でも、クラブの人たちが やさしく [2] 。野球は やはり おもしろいスポーツだと思いました。[3] クラブに入ることにしました。\nこれから 毎日 クラブで たくさん 練習します。そして、いつか試合に [4] 。",
+    "question_text": "[5] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "そして",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "しかし",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "だから",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "つまり",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Từ nối bổ sung ý: そして."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_02",
+    "passage_text": "【文章 2】\nわたしは 料理を 作る のが 好きです。高校生の ときから、母に 料理を [1] 始めました。最初は 上手に 作れませんでしたが、何回も 練習する [2] 、だんだん おいしく 作れるように なりました。最近は、自分の ためだけに 作る [3] なく、家族にも 振る舞うように しています。みんなが 「おいしい」と 言って 食べて [4] ときが、一番 嬉しいです。将来は 自分の レストランを [5] つもりです。",
+    "question_text": "[1] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "習い",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "習う",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "習って",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "習った",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Bắt đầu làm gì: 習い始めました."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_02",
+    "passage_text": "【文章 2】\nわたしは 料理を 作る のが 好きです。高校生の ときから、母に 料理を [1] 始めました。最初は 上手に 作れませんでしたが、何回も 練習する [2] 、だんだん おいしく 作れるように なりました。最近は、自分の ためだけに 作る [3] なく、家族にも 振る舞うように しています。みんなが 「おいしい」と 言って 食べて [4] ときが、一番 嬉しいです。将来は 自分の レストランを [5] つもりです。",
+    "question_text": "[2] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "うちに",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "まえに",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "あとで",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "あいだに",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Trong quá trình thực hành: 練習するうちに."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_02",
+    "passage_text": "【文章 2】\nわたしは 料理を 作る のが 好きです。高校生の ときから、母に 料理を [1] 始めました。最初は 上手に 作れませんでしたが、何回も 練習する [2] 、だんだん おいしく 作れるように なりました。最近は、自分の ためだけに 作る [3] なく、家族にも 振る舞うように しています。みんなが 「おいしい」と 言って 食べて [4] ときが、一番 嬉しいです。将来は 自分の レストランを [5] つもりです。",
+    "question_text": "[3] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "だけ",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "しか",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "ほど",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "ばかり",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Không chỉ...mà còn: 作るだけでなく."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_02",
+    "passage_text": "【文章 2】\nわたしは 料理を 作る のが 好きです。高校生の ときから、母に 料理を [1] 始めました。最初は 上手に 作れませんでしたが、何回も 練習する [2] 、だんだん おいしく 作れるように なりました。最近は、自分の ためだけに 作る [3] なく、家族にも 振る舞うように しています。みんなが 「おいしい」と 言って 食べて [4] ときが、一番 嬉しいです。将来は 自分の レストランを [5] つもりです。",
+    "question_text": "[4] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "くれる",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "あげると",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "もらうと",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "やる",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Hành động có lợi cho mình: 食べてくれるとき."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_02",
+    "passage_text": "【文章 2】\nわたしは 料理を 作る のが 好きです。高校生の ときから、母に 料理を [1] 始めました。最初は 上手に 作れませんでしたが、何回も 練習する [2] 、だんだん おいしく 作れるように なりました。最近は、自分の ためだけに 作る [3] なく、家族にも 振る舞うように しています。みんなが 「おいしい」と 言って 食べて [4] ときが、一番 嬉しいです。将来は 自分の レストランを [5] つもりです。",
+    "question_text": "[5] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "開く",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "開いて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "開いた",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "開こう",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Cấu trúc dự định: 開くつもりです."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_03",
+    "passage_text": "【文章 3】\n昨日の 夜、突然 台風が 来て、大きな 雨が [1] 始めました。風も 強くて、窓が ガタガタ 音を [2] いました。わたしは 怖くなって、電気を [3] まま、ベッドに 入りました。幸い、朝には 台風が [4] 、空が きれいに 晴れて いました。無事に 朝を 迎える ことが [5] 、本当に よかったです。",
+    "question_text": "[1] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "降り",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "降る",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "降って",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "降った",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Mưa bắt đầu rơi: 降り始めました."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_03",
+    "passage_text": "【文章 3】\n昨日の 夜、突然 台風が 来て、大きな 雨が [1] 始めました。風も 強くて、窓が ガタガタ 音を [2] いました。わたしは 怖くなって、電気を [3] まま、ベッドに 入りました。幸い、朝には 台風が [4] 、空が きれいに 晴れて いました。無事に 朝を 迎える ことが [5] 、本当に よかったです。",
+    "question_text": "[2] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "立てて",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "して",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "なって",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "出して",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Phát ra tiếng động: 音を立てていました."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_03",
+    "passage_text": "【文章 3】\n昨日の 夜、突然 台風が 来て、大きな 雨が [1] 始めました。風も 強くて、窓が ガタガタ 音を [2] いました。わたしは 怖くなって、電気を [3] まま、ベッドに 入りました。幸い、朝には 台風が [4] 、空が きれいに 晴れて いました。無事に 朝を 迎える ことが [5] 、本当に よかったです。",
+    "question_text": "[3] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "つけた",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "つける",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "つけて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "つけ",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Giữ nguyên trạng thái để đèn: つけたまま."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_03",
+    "passage_text": "【文章 3】\n昨日の 夜、突然 台風が 来て、大きな 雨が [1] 始めました。風も 強くて、窓が ガタガタ 音を [2] いました。わたしは 怖くなって、電気を [3] まま、ベッドに 入りました。幸い、朝には 台風が [4] 、空が きれいに 晴れて いました。無事に 朝を 迎える ことが [5] 、本当に よかったです。",
+    "question_text": "[4] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "通り過ぎて",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "行って",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "消えて",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "なくなって",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Bão đi qua: 通り過ぎて."
+  },
+  {
+    "jlpt_level": "N4",
+    "skill": "GRAMMAR",
+    "question_type": "GRAMMAR_PASSAGE",
+    "passage_id": "n4_grammar_passage_03",
+    "passage_text": "【文章 3】\n昨日の 夜、突然 台風が 来て、大きな 雨が [1] 始めました。風も 強くて、窓が ガタガタ 音を [2] いました。わたしは 怖くなって、電気を [3] まま、ベッドに 入りました。幸い、朝には 台風が [4] 、空が きれいに 晴れて いました。無事に 朝を 迎える ことが [5] 、本当に よかったです。",
+    "question_text": "[5] に入る最もよいものを一つ選びなさい。",
+    "options": [
+      {
+        "option_key": "A",
+        "option_text": "できて",
+        "is_correct": true
+      },
+      {
+        "option_key": "B",
+        "option_text": "できていて",
+        "is_correct": false
+      },
+      {
+        "option_key": "C",
+        "option_text": "できてから",
+        "is_correct": false
+      },
+      {
+        "option_key": "D",
+        "option_text": "できてまで",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Có thể đón buổi sáng: 迎えることができて."
+  }
+]

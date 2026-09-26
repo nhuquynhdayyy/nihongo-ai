@@ -1,0 +1,3970 @@
+[
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "今回のマラソン大会は、過去最大の<u>規模</u>で行われた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きぼ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "ぎぼ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "きも",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ぎも",
+                "is_correct": false
+            }
+        ],
+        "explanation": "規模 đọc là きぼ (quy mô). Các đáp án còn lại là cách đọc sai."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "異文化に<u>触れた</u>のがきっかけで、この仕事を始めた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ふれた",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "なれた",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "めぐまれた",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あこがれた",
+                "is_correct": false
+            }
+        ],
+        "explanation": "触れる (ふれる): chạm vào, tiếp xúc. 異文化に触れる = tiếp xúc với văn hóa khác."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "話し合いでは、少数意見も<u>尊重</u>しよう。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "けいちょう",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "けいじゅう",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "そんちょう",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "そんじゅう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "尊重 (そんちょう): tôn trọng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "けがの<u>治療</u>に2か月かかった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "じりょ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ちりょ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "じりょう",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ちりょう",
+                "is_correct": true
+            }
+        ],
+        "explanation": "治療 (ちりょう): điều trị. Đây là từ 3 âm (ち・りょ・う), phải có りょう."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "花屋の<u>隣</u>に空き地があります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "うら",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "となり",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "そば",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "むかい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "隣 (となり): bên cạnh. 花屋の隣 = bên cạnh tiệm hoa."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "来月、スポーツ大会が<u>かいさい</u>される。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "開催",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "開幕",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "開演",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "開講",
+                "is_correct": false
+            }
+        ],
+        "explanation": "開催 (かいさい): tổ chức (sự kiện). 開幕 = khai mạc, 開演 = bắt đầu biểu diễn, 開講 = khai giảng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "小林さんは<u>たより</u>になる人だ。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "依り",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "任り",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "頼り",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "援り",
+                "is_correct": false
+            }
+        ],
+        "explanation": "頼り (たより): chỗ dựa. 頼りになる人 = người đáng tin cậy."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "最近忙しくて生活のリズムが<u>みだれて</u>いる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "破れて",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "乱れて",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "荒れて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "暴れて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "乱れる (みだれる): rối loạn, xáo trộn. 生活のリズムが乱れる = nhịp sinh hoạt bị đảo lộn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "東京駅までの<u>うんちん</u>はいくらですか。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "運貸",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "運費",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "運賃",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "運貨",
+                "is_correct": false
+            }
+        ],
+        "explanation": "運賃 (うんちん): cước vận chuyển, tiền vé (tàu, xe)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "近くの公園でドラマの<u>さつえい</u>が行われた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "録映",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "撮映",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "録影",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "撮影",
+                "is_correct": true
+            }
+        ],
+        "explanation": "撮影 (さつえい): quay phim, chụp ảnh."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "昨日の試合は、私たちのチームが2（　）1で勝った。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "反",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "比",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "差",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "対",
+                "is_correct": true
+            }
+        ],
+        "explanation": "Tỷ số dùng 「対」: 2対1 (にたいいち)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "1年前のテレビドラマが、来週から（　）放送される。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "改",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "再",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "更",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "復",
+                "is_correct": false
+            }
+        ],
+        "explanation": "再放送: phát sóng lại. 再 = lại lần nữa."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "このレストランは予約（　）です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "則",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "法",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "制",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "系",
+                "is_correct": false
+            }
+        ],
+        "explanation": "予約制: chế độ phải đặt chỗ trước. 制 = chế độ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この大学は就職（　）が高い。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "率",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "割",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "度",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "倍",
+                "is_correct": false
+            }
+        ],
+        "explanation": "就職率: tỷ lệ có việc làm. 率 = tỷ lệ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "今は（　）制度からの移行時期だ。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "先",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "旧",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "昔",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "元",
+                "is_correct": false
+            }
+        ],
+        "explanation": "旧制度: chế độ cũ. 旧 = cũ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あの町の人口は（　）減少している。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "軽々と",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "順々に",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "徐々に",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "細々と",
+                "is_correct": false
+            }
+        ],
+        "explanation": "徐々に (じょじょに): dần dần. 軽々と = nhẹ nhàng, 順々に = lần lượt, 細々と = eo hẹp/nhỏ nhặt."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "最近、物価が（　）している。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "増加",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "上達",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "増大",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "上昇",
+                "is_correct": true
+            }
+        ],
+        "explanation": "物価が上昇する: vật giá tăng. 上達 = tiến bộ (kỹ năng)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "多くの人が旅行する（　）は、飛行機のチケットが高い。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "シリーズ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "タイム",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "シーズン",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "チャンス",
+                "is_correct": false
+            }
+        ],
+        "explanation": "シーズン: mùa (cao điểm). 旅行するシーズン = mùa du lịch."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "私の上司はとても（　）で、今まで怒ったのを見たことがない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "優良",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "温暖",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "良性",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "温厚",
+                "is_correct": true
+            }
+        ],
+        "explanation": "温厚 (おんこう): hiền hòa, điềm đạm (tính cách). 温暖 dùng cho khí hậu."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この数カ月、新しいゲームが（　）発売されている。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "相次いで",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "間もなく",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ぐんぐん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "すいすい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "相次いで (あいついで): liên tiếp, hết cái này đến cái khác."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "池田さんはまじめすぎて、冗談が（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "当たらない",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "渡らない",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "構わない",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "通じない",
+                "is_correct": true
+            }
+        ],
+        "explanation": "冗談が通じない: không hiểu/không đùa được. 通じる = thông hiểu."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "このホテルの宿泊料金には、朝食も（　）いる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "含まれて",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "納めれて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "割り込まれて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "詰め込まれて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "含まれる (ふくまれる): được bao gồm. 料金に朝食も含まれている = giá đã gồm bữa sáng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あまり<u>勝手な</u>ことは言わないでください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "わがままな",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "うるさい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "消極的な",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "情けない",
+                "is_correct": false
+            }
+        ],
+        "explanation": "勝手な = わがままな: ích kỷ, tùy tiện."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あの人は<u>たびたび</u>夜遅くに電話をかけてくる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "たまに",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "何度も",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "たいてい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "突然",
+                "is_correct": false
+            }
+        ],
+        "explanation": "たびたび = 何度も: nhiều lần, thường xuyên."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この靴は<u>ぶかぶか</u>だ。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "とても重い",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "とても小さい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "とても軽い",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "とても大きい",
+                "is_correct": true
+            }
+        ],
+        "explanation": "ぶかぶか: rộng thùng thình → とても大きい."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "同じ分野の専門家でも、立場によって<u>見解</u>が異なる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "教え方",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "調べ方",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "考え方",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "決め方",
+                "is_correct": false
+            }
+        ],
+        "explanation": "見解 = 考え方: quan điểm, cách nhìn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "先週、車を<u>レンタル</u>した。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "修理した",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "借りた",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "検査した",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "買った",
+                "is_correct": false
+            }
+        ],
+        "explanation": "レンタルする = 借りる: thuê, mượn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "はずす",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "歯医者で虫歯を<u>はずして</u>もらった。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "腕時計を<u>はずして</u>、机の上に置いた。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "家に入る前に、靴の汚れを<u>はずした</u>。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "食事の後、テーブルから皿を<u>はずした</u>。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "はずす: tháo ra (đồ đeo, gắn trên người/vật). Các câu khác cần dùng: 抜く (răng sâu), 落とす (vết bẩn), 下げる (đĩa)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "普及",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "携帯電話は急速に<u>普及</u>してきている。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "今、若者の間ではこんなうわさが<u>普及</u>している。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "この病気は人から人へ<u>普及</u>する可能性がある。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あの大臣の発言は国際問題にまで<u>普及</u>した。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "普及: phổ biến, lan rộng (sản phẩm, công nghệ, chế độ). Các câu khác nên dùng 広まる/感染する/発展する."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "注目",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きれいな眺めに<u>注目</u>して、時間がたつのを忘れた。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "寝不足で<u>注目</u>が足りないと、仕事でミスが多くなる。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "来月の選挙の結果が<u>注目</u>されている。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "この問題を別の<u>注目</u>から見てみよう。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "注目: chú ý, theo dõi. 結果が注目されている = kết quả đang được chú ý. (1) 見とれて, (2) 注意, (4) 視点 mới đúng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ふさわしい",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "中川さんの指摘は、いつも<u>ふさわしい</u>です。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "彼は責任感が強く、この仕事のリーダーに<u>ふさわしい</u>。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "私に<u>ふさわしい</u>サイズの帽子がやっと見つかった。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "私、あの人とは性格が<u>ふさわしい</u>んです。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ふさわしい: xứng đáng, phù hợp (với địa vị, vai trò). (1) 的確, (3) 合う, (4) 合わない mới đúng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "保つ",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "山田さんは、いつも約束の時間を<u>保つ</u>人です。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "一人で全部食べないで、私の分も<u>保って</u>おいてください。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "あとで捨てるので、ごみはそのまま<u>保って</u>おいていいですよ。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "健康を<u>保つ</u>ためには、バランスのいい食事と運動が大切だ。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "保つ: giữ, duy trì (trạng thái). 健康を保つ = giữ gìn sức khỏe. (1) 守る, (2) 残す/取る, (3) 置く."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "これは水をきれいにする<u>装置</u>です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しょち",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "しょうち",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "そち",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "そうち",
+                "is_correct": true
+            }
+        ],
+        "explanation": "装置 (そうち): thiết bị, bộ phận máy."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この店の客は女性が80％を<u>占める</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しめる",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "つめる",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "せめる",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "うめる",
+                "is_correct": false
+            }
+        ],
+        "explanation": "占める (しめる): chiếm (tỷ lệ). 女性が80％を占める = phụ nữ chiếm 80%."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "間違って、大事なメールを<u>削除</u>してしまった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しょうじ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "しょうじょ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "さくじ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "さくじょ",
+                "is_correct": true
+            }
+        ],
+        "explanation": "削除 (さくじょ): xóa bỏ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "今回の国際会議では人口問題が議論の<u>焦点</u>になった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "しょうてん",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "しゅうてん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "じょうてん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "じゅうてん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "焦点 (しょうてん): tiêu điểm, trọng tâm."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "最近は、「就職活動」を<u>略して</u>「就活」と言うことがある。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "やくして",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かくして",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "りゃくして",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "きゃくして",
+                "is_correct": false
+            }
+        ],
+        "explanation": "略す (りゃくす): viết/nói tắt, lược bớt."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "先生の一言が、私をこの研究に<u>みちびいて</u>くれた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "招いて",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "導いて",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "誘いて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "伴いて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "導く (みちびく): dẫn dắt. 招く = mời, 伴う = đi kèm."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "こわれやすいので、丁寧に<u>あつかって</u>ください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "拠って",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "吸って",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "扱って",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "処って",
+                "is_correct": false
+            }
+        ],
+        "explanation": "扱う (あつかう): xử lý, đối xử với đồ vật. 丁寧に扱う = cẩn thận."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ゼミには<u>せっきょくてき</u>に参加してほしい。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "責局的",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "積局的",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "責極的",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "積極的",
+                "is_correct": true
+            }
+        ],
+        "explanation": "積極的 (せっきょくてき): tích cực, chủ động."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "最初のうちは<u>ていこう</u>を感じていたが、いつの間にか慣れてしまった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "底抗",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "抵抗",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "底坑",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "抵坑",
+                "is_correct": false
+            }
+        ],
+        "explanation": "抵抗 (ていこう): sự chống cự, cảm giác khó chấp nhận."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "昨日から<u>かた</u>が痛いんです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "腰",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "腹",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "背",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "肩",
+                "is_correct": true
+            }
+        ],
+        "explanation": "肩 (かた): vai. 腰 = eo/hông, 腹 = bụng, 背 = lưng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "その事件の犯人は、ビジネスマン（　）の男だったらしい。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "状",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "式",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "風",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "流",
+                "is_correct": false
+            }
+        ],
+        "explanation": "〜風 (ふう): kiểu, phong cách. ビジネスマン風の男 = người đàn ông trông giống doanh nhân."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "今はまだ（　）採用だが、いずれ本採用になるはずだ。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "副",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "短",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "仮",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "半",
+                "is_correct": false
+            }
+        ],
+        "explanation": "仮採用 (かりさいよう): tuyển dụng tạm thời (thử việc). Đối lập với 本採用."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ここは国際（　）の豊かな都市として知られている。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "質",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "香",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "気",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "色",
+                "is_correct": true
+            }
+        ],
+        "explanation": "国際色豊か: đậm màu sắc quốc tế. 〜色 = màu sắc, đặc trưng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "レポートの課題で、（　）外国の教育事情を調べて、違いを表にまとめた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "数",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "多",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "総",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "諸",
+                "is_correct": true
+            }
+        ],
+        "explanation": "諸外国 (しょがいこく): các nước (nước ngoài). 諸 = các, nhiều."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "A社は、（　）価格の商品で市場の拡大を狙っている。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "低",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "安",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "少",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "下",
+                "is_correct": false
+            }
+        ],
+        "explanation": "低価格 (ていかかく): giá thấp. 低 = thấp."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "子どもが遊んだあとは、おもちゃが（　）いる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "飛び越えて",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "散らかって",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "見わたして",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "落ち込んで",
+                "is_correct": false
+            }
+        ],
+        "explanation": "散らかる (ちらかる): bừa bộn, vương vãi."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "田中選手はサッカーの日本代表に選ばれたが、けがを理由に代表を（　）した。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "避難",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "逃避",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "退場",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "辞退",
+                "is_correct": true
+            }
+        ],
+        "explanation": "辞退 (じたい): từ chối không nhận/không tham gia. 代表を辞退した = từ chối làm đại diện."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "今回の調査で（　）結果は、今後のサービス向上に生かしていきたい。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "にぎった",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "はさんだ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "得た",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "込めた",
+                "is_correct": false
+            }
+        ],
+        "explanation": "結果を得る: thu được kết quả. 調査で得た結果 = kết quả thu được từ khảo sát."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "大きな荷物を（　）いたので、携帯電話に出られなかった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "だいて",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "いだいて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かかえて",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "だきしめて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "抱える (かかえる): ôm, mang trên tay (đồ vật lớn). 抱く/いだく thiên về ôm ấp, mang trong lòng; 抱きしめる = ôm chặt."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "法律が（　）されて、申請方法が以前とは大幅に変わりました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "改正",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "改造",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "転換",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "変換",
+                "is_correct": false
+            }
+        ],
+        "explanation": "改正 (かいせい): sửa đổi (luật, quy định). 改造 = cải tạo (vật, công trình)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "読書に（　）なっていて、友達との約束の時間を忘れていた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "好調に",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "夢中に",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "頑固に",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "強引に",
+                "is_correct": false
+            }
+        ],
+        "explanation": "夢中になる: mải mê, say sưa."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "目が覚めたが、まだ時間が早かったので、しばらくベッドで（　）していた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ごろごろ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "ぶらぶら",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ゆらゆら",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "うろうろ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ごろごろ: nằm ườn, lăn lộn thư giãn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この問題は、<u>ただちに</u>部長に報告しなければならない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "あとで",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "すぐに",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "くわしく",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "きちんと",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ただちに = すぐに: ngay lập tức."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "隣の部屋から<u>奇妙な</u>音が聞こえる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "変な",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "にぎやかな",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "大きな",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "嫌な",
+                "is_correct": false
+            }
+        ],
+        "explanation": "奇妙な = 変な: kỳ lạ, khác thường."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "明日までに、この資料を<u>仕上げて</u>おいてください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "出して",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "直して",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "完成させて",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "移動させて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "仕上げる = 完成させる: hoàn thành."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>日中</u>はアルバイトに行っています。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "平日",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "休日",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "夜間",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "昼間",
+                "is_correct": true
+            }
+        ],
+        "explanation": "日中 (にっちゅう) = 昼間 (ひるま): ban ngày."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "このタオルとシャツは<u>しめっている</u>ね。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "まだきれいになっていない",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "まだ乾いていない",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "もうきれいになっている",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "もう乾いている",
+                "is_correct": false
+            }
+        ],
+        "explanation": "湿っている (しめっている): còn ẩm = まだ乾いていない."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "とぼしい",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "このスープは塩味が<u>とぼしい</u>。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "この国は天然資源に<u>とぼしい</u>。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "音量が<u>とぼしく</u>て聞こえにくい。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "この商品には<u>とぼしい</u>需要しかない。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "とぼしい: nghèo nàn, thiếu thốn (tài nguyên, kinh nghiệm, kiến thức…). Các câu khác nên dùng 薄い/小さい/少ない."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "矛盾",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "山田さんはみんなで決めたことに<u>矛盾</u>している。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "北半球と南半球では夏と冬が<u>矛盾</u>している。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "あの人の言ったことは、この前の話と<u>矛盾</u>している。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "穏やかな彼女がロックを聞くなんて、<u>矛盾</u>している。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "矛盾: mâu thuẫn (hai điều nói/làm không khớp nhau). (1) 反対, (2) 逆, (4) 意外 mới đúng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "問い合わせる",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ご質問はこの電話番号にお<u>問い合わせ</u>ください。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "街で知らない人に道を<u>問い合わせ</u>られた。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "週末は映画を見に行かないかと、妹に<u>問い合わせ</u>た。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "言葉の正確な意味は辞書に<u>問い合わせ</u>よう。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "問い合わせる: hỏi, liên hệ để xác nhận thông tin (với nơi có thẩm quyền). (2) 尋ねる, (3) 誘う, (4) 調べる."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "交代",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "時計の電池が切れてしまったので、新しいのに<u>交代</u>した。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "少し疲れたので、友達に運転を<u>交代</u>してもらった。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "用事ができて、待ち合わせの時間を1時から3時に<u>交代</u>してもらった。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "今年の4月に前の会社をやめて、今の会社に<u>交代</u>した。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "交代: thay phiên, đổi người làm. 運転を交代 = đổi người lái. (1) 交換, (3) 変更, (4) 転職."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "合同",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "複数の大学が<u>合同</u>でスポーツ大会を行った。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "みんなの<u>合同</u>で、イベントの準備は着々と進んでいる。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "三つの市の<u>合同</u>で、県で一番大きな市が誕生した。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "寮ではみんなが<u>合同</u>でシャワールームを使っている。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "合同: (nhiều tổ chức) cùng liên hợp tổ chức. (2) 協力, (3) 合併, (4) 共同."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "迷惑なメールの受信を<u>拒否</u>したい。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "きょうひ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "きょうふ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "きょひ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "きょふ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "拒否 (きょひ): từ chối, chặn. Cả 拒 (きょ) và 否 (ひ) đều là âm ngắn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "鈴木選手は試合の後、多くの記者に<u>囲まれて</u>質問を受けていた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "かこまれて",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "つつまれて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "はさまれて",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "つかまれて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "囲む (かこむ): bao quanh. 囲まれる = bị vây quanh."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "何とか<u>損害</u>を最小限に抑えることができた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "さいかい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "さいがい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "そんかい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "そんがい",
+                "is_correct": true
+            }
+        ],
+        "explanation": "損害 (そんがい): thiệt hại. 災害 (さいがい) = thiên tai là từ khác."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この<u>現象</u>は、これまでの理論では説明ができない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "げんそう",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "げんしょう",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "げんぞう",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "げんじょう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "現象 (げんしょう): hiện tượng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "私は今まで人を<u>憎い</u>と思ったことがない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "こわい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ひどい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "にくい",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "ずるい",
+                "is_correct": false
+            }
+        ],
+        "explanation": "憎い (にくい): đáng ghét, căm ghét."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "多くの人が集まったため、会場の中は<u>こんらん</u>していた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "混乱",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "混雑",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "困乱",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "困雑",
+                "is_correct": false
+            }
+        ],
+        "explanation": "混乱 (こんらん): hỗn loạn. 混雑 đọc là こんざつ (đông đúc)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この計画は<u>じゅんちょう</u>に進んでいる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "準長",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "準調",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "順長",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "順調",
+                "is_correct": true
+            }
+        ],
+        "explanation": "順調 (じゅんちょう): thuận lợi, suôn sẻ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "新製品の販売権に関し、A社とB社が<u>あらそって</u>いる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "争って",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "戦って",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "競って",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "抗って",
+                "is_correct": false
+            }
+        ],
+        "explanation": "争う (あらそう): tranh giành, tranh chấp. 戦う = chiến đấu, 競う (きそう) = thi đua, 抗う (あらがう) = chống cự."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "先生に<u>してき</u>された部分を直して、レポートを再提出した。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "指的",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "指摘",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "支的",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "支摘",
+                "is_correct": false
+            }
+        ],
+        "explanation": "指摘 (してき): chỉ ra (lỗi, vấn đề)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この絵は空の色がとても<u>あざやか</u>だ。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "照やか",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "晴やか",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "鮮やか",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "濃やか",
+                "is_correct": false
+            }
+        ],
+        "explanation": "鮮やか (あざやか): tươi sáng, rực rỡ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "試合会場には、各チームの応援（　）も来ている。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "党",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "団",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "集",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "族",
+                "is_correct": false
+            }
+        ],
+        "explanation": "応援団: đội cổ vũ. 団 = nhóm, đoàn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "その計画は自然環境に（　）影響を与えかねない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "陰",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "劣",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "危",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "悪",
+                "is_correct": true
+            }
+        ],
+        "explanation": "悪影響: ảnh hưởng xấu. 悪 = xấu."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "今回の実験の成功（　）は高いと言われている。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "倍",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "割",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "比",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "率",
+                "is_correct": true
+            }
+        ],
+        "explanation": "成功率: tỷ lệ thành công. 率 = tỷ lệ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "彼の話はあまりに現実（　）していて、誰も同意しなかった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "抜け",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "落ち",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "離れ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "逃げ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "現実離れ: xa rời thực tế. 離れ = rời xa."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この辺りはヨーロッパ（　）の家が多くて、日本だとは思えない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "風",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "状",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "態",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "類",
+                "is_correct": false
+            }
+        ],
+        "explanation": "ヨーロッパ風: phong cách châu Âu. 〜風 = kiểu, phong cách."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "日本の10年後の人口を、様々なデータから（　）した。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "予測",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "予報",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "予感",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "予習",
+                "is_correct": false
+            }
+        ],
+        "explanation": "予測 (よそく): dự đoán dựa trên dữ liệu. 予報 = dự báo (thời tiết), 予感 = linh cảm, 予習 = học trước."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "川の水が茶色く（　）いて、底の方が見えない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "くもって",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "かくれて",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "にごって",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "くずれて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "濁る (にごる): (nước) đục."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この書類に必要なことを記入して窓口に提出すれば、手続きは（　）します。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "完了",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "決定",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "実現",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "達成",
+                "is_correct": false
+            }
+        ],
+        "explanation": "完了 (かんりょう): hoàn tất. 手続きが完了する = thủ tục hoàn tất."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "栄養の（　）を考えて、いろいろなものを食べましょう。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ストレス",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "バランス",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "チェンジ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ステップ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "栄養のバランス: sự cân bằng dinh dưỡng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この店の料理は、量が（　）あるので、たくさん食べる人に人気があります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ふんわり",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "すっきり",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "たっぷり",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "ぼんやり",
+                "is_correct": false
+            }
+        ],
+        "explanation": "たっぷり: đầy đặn, nhiều. 量がたっぷりある = phần ăn rất nhiều."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "二人の間には意見の（　）があり、なかなか議論が進まない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "対比",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "間隔",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "大別",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "相違",
+                "is_correct": true
+            }
+        ],
+        "explanation": "意見の相違 (そうい): sự khác biệt ý kiến. 対比 = đối chiếu, 間隔 = khoảng cách, 大別 = phân loại đại thể."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "約束の時間より早く来てしまったので、喫茶店に入って時間を（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "やぶった",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "つぶした",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "こわした",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "はずした",
+                "is_correct": false
+            }
+        ],
+        "explanation": "時間をつぶす: giết thời gian."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "明日は今日より<u>やや</u>涼しくなると思います。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "絶対",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "もっと",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "たぶん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "少し",
+                "is_correct": true
+            }
+        ],
+        "explanation": "やや = 少し: hơi, một chút."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "私はこれくらいの<u>テンポ</u>の曲が歌いやすいと思う。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "速さ",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "長さ",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "高さ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "明るさ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "テンポ = 速さ: nhịp độ, tốc độ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "昨日、<u>妙な</u>話を聞いた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "うれしい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "変な",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "なつかしい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "嫌な",
+                "is_correct": false
+            }
+        ],
+        "explanation": "妙な = 変な: kỳ lạ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "高橋さんは、<u>ささやくように</u>話した。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "急いで",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "ゆっくり",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "大声で",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "小声で",
+                "is_correct": true
+            }
+        ],
+        "explanation": "ささやく = 小声で話す: thì thầm, nói nhỏ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "鈴木氏は、<u>かつて</u>フランスに住んでいた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "確か",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "主に",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "以前",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "しばらく",
+                "is_correct": false
+            }
+        ],
+        "explanation": "かつて = 以前: trước đây, ngày xưa."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "作成",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "外国語の練習のために、話す機会を多く<u>作成</u>している。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "今週中に会議の資料を<u>作成</u>しておいてください。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "この地域で<u>作成</u>された果物はとてもおいしい。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "友人と共同で新しい会社を<u>作成</u>することにした。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "作成 (さくせい): soạn thảo, lập (tài liệu, kế hoạch, văn bản). (1) 作る, (3) 作られた/栽培された, (4) 設立."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "いったん",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "私はまだ海外に<u>いったん</u>も行ったことがないので、いつか行きたいと思っている。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "彼とはずいぶん前に<u>いったん</u>しか会っていないが、顔も名前もよく覚えている。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "部長は外出先から会社に<u>いったん</u>戻ったが、すぐにまた出かけた。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "学生のころは、友人と1週間に<u>いったん</u>映画を見に行った。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "いったん: một lần, tạm thời (sau đó tiếp tục hành động khác). 会社にいったん戻る = tạm quay về công ty. (1)(2) 一度, (4) 一度/一回."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "思いつく",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "今は大変だが、将来成功している自分の姿を<u>思いつく</u>と、頑張ろうと思える。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "このアイディアは仕事中ではなく、散歩しているときに<u>思いついた</u>。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "佐藤さんに初めて会ったとき、この人とは親友になれそうだと<u>思いついた</u>。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "この写真を見ると、いつも学生時代のことを<u>思いついて</u>、同級生に会いたくなる。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "思いつく: chợt nảy ra (ý tưởng, cách làm). (1) 思い浮かべる, (3) 思った, (4) 思い出す."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "中断",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "参加の希望者が集まらないので、来週のイベントは<u>中断</u>されることになった。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "この山には、曲がって枯れた木や<u>中断</u>した木がたくさんある。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "林さんは今勤めている会社を<u>中断</u>して、別の会社に転職するらしい。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "雨が強くなって試合が<u>中断</u>されているが、恐らく再開は難しいだろう。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "中断: gián đoạn giữa chừng (có thể tiếp tục sau). (1) 中止, (2) 折れた, (3) 辞めて."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "たくましい",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "両親は今までどんな苦労にも負けずに、<u>たくましく</u>生きてきた。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "このひもは細くてすぐ切れそうなので、もっと<u>たくましい</u>のが欲しい。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "森さんは仕事の経験が<u>たくましい</u>ので、上司から信頼されている。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "昼になって急に日ざしが<u>たくましく</u>なったので、帽子をかぶった。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "たくましい: mạnh mẽ, kiên cường, cường tráng. (2) 太い/丈夫な, (3) 豊富な, (4) 強く."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "私は少し<u>怖い</u>と思いました。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "つらい",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "きつい",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ゆるい",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "こわい",
+                "is_correct": true
+            }
+        ],
+        "explanation": "怖い (こわい): sợ, đáng sợ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この食品は<u>冷蔵庫</u>で保存してください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "れいとうこ",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "れいぞうこう",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "れいぞうこ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "れいとうこう",
+                "is_correct": false
+            }
+        ],
+        "explanation": "冷蔵庫 (れいぞうこ): tủ lạnh. 冷凍庫 (れいとうこ) là tủ đông."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "今年の支出は<u>総額</u>で約5,300万円だった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "こうがく",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "そうがく",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "そうかく",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "こうかく",
+                "is_correct": false
+            }
+        ],
+        "explanation": "総額 (そうがく): tổng số tiền."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "まだ<u>湿って</u>いるから、もう少し待ちましょう。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "こおって",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "にごって",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "しめって",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "たまって",
+                "is_correct": false
+            }
+        ],
+        "explanation": "湿る (しめる): ẩm, ướt."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_READING",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "応募者には<u>抽選</u>でプレゼントが当たります。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ちゅうせん",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "ちゅうぜん",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "つうせん",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "つうぜん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "抽選 (ちゅうせん): bốc thăm, rút thăm."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この国にはまだ<u>ゆたか</u>な自然が残されている。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "恵か",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "富か",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "豊か",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "満か",
+                "is_correct": false
+            }
+        ],
+        "explanation": "豊か (ゆたか): phong phú, dồi dào."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "このセミナーの目標は、「自分で考える力」を<u>やしなう</u>ことです。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "得う",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "築う",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "育う",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "養う",
+                "is_correct": true
+            }
+        ],
+        "explanation": "養う (やしなう): bồi dưỡng, nuôi dưỡng (năng lực). 考える力を養う."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "ガラスの<u>はへん</u>を踏まないように気をつけてください。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "破片",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "被片",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "破辺",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "被辺",
+                "is_correct": false
+            }
+        ],
+        "explanation": "破片 (はへん): mảnh vỡ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "工場の入り口には夜間でも<u>けいび</u>の人がいる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "警秘",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "警備",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "係備",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "係秘",
+                "is_correct": false
+            }
+        ],
+        "explanation": "警備 (けいび): canh gác, bảo vệ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "KANJI_IDENTIFY",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "時間がないので、詳しい説明は<u>はぶきます</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "略きます",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "除きます",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "省きます",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "抜きます",
+                "is_correct": false
+            }
+        ],
+        "explanation": "省く (はぶく): lược bỏ, bỏ qua. 説明を省く = lược bớt phần giải thích."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "正月もスキー（　）は、人でいっぱいだ。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "所",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "場",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "区",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "地",
+                "is_correct": false
+            }
+        ],
+        "explanation": "スキー場: khu trượt tuyết. 〜場 = nơi, địa điểm."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "（　）学期から新しいプログラムが始まる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "明",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "近",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "隣",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "来",
+                "is_correct": true
+            }
+        ],
+        "explanation": "来学期: học kỳ sau. 来〜 = tiếp theo (来月, 来週, 来学期)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "この高校は進学（　）が非常に高く、ほとんどの生徒が大学に進む。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "量",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "値",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "率",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "割",
+                "is_correct": false
+            }
+        ],
+        "explanation": "進学率: tỷ lệ học lên. 率 = tỷ lệ."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "大臣の下に二人の（　）大臣がいるのが一般的です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "補",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "助",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "次",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "副",
+                "is_correct": true
+            }
+        ],
+        "explanation": "副大臣 (ふくだいじん): thứ trưởng. 副 = phó."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "WORD_FORMATION",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "スポーツテストの結果を学年（　）に見ると、一年生だけが昨年を上回っていた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "別",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "境",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "段",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "節",
+                "is_correct": false
+            }
+        ],
+        "explanation": "学年別: theo từng khối lớp. 〜別 = phân theo."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "昨日の試合では実力を（　）できず、一試合目で負けてしまった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "表現",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "明示",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "公開",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "発揮",
+                "is_correct": true
+            }
+        ],
+        "explanation": "実力を発揮する: phát huy hết năng lực."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "料理本を見ながら、自分の好みに合うように味付けを（　）する。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "コメント",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "デザイン",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "アレンジ",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "ケア",
+                "is_correct": false
+            }
+        ],
+        "explanation": "アレンジ: điều chỉnh, biến tấu (theo ý mình)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "あの人が描く絵には、ほかの人の絵にはない（　）の雰囲気がある。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "専属",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "独特",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "限定",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "孤立",
+                "is_correct": false
+            }
+        ],
+        "explanation": "独特 (どくとく): độc đáo, đặc trưng riêng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "父は、どんなに忙しいときでも、朝の運動を（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "空けない",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "離さない",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "奪わない",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "欠かさない",
+                "is_correct": true
+            }
+        ],
+        "explanation": "欠かさない: không bỏ, luôn duy trì đều đặn. 朝の運動を欠かさない = không bỏ buổi tập sáng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "クイズの答えがわからなくて（　）答えたのに、正解だった。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "でたらめに",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "わがままに",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "ぎざぎざに",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ごちゃごちゃに",
+                "is_correct": false
+            }
+        ],
+        "explanation": "でたらめに: bừa bãi, đại khái. わがまま = ích kỷ, ぎざぎざ = răng cưa, ごちゃごちゃ = lộn xộn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "昨夜はこの冬でいちばんの寒さとなり、最低気温はマイナス20度に（　）。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "減った",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "達した",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "通じた",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "沈んだ",
+                "is_correct": false
+            }
+        ],
+        "explanation": "〜に達する: đạt đến (mức). 気温がマイナス20度に達した."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_CONTEXT",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "来月の結婚式に向けて準備が（　）進んでいる。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "着々と",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "慎重に",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "いちいち",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "ぐんぐん",
+                "is_correct": false
+            }
+        ],
+        "explanation": "着々と (ちゃくちゃくと): đều đặn, từng bước một."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "車にボールを<u>当てて</u>、しかられた。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "ぶつけて",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "隠して",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "落として",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "詰めて",
+                "is_correct": false
+            }
+        ],
+        "explanation": "当てる = ぶつける: làm cho va vào, ném trúng."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "その作家は<u>あわれな</u>人生を送った。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "退屈な",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "おかしな",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "かわいそうな",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "不安な",
+                "is_correct": false
+            }
+        ],
+        "explanation": "あわれな = かわいそうな: đáng thương."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "<u>当分</u>は使わない予定です。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "これから",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "全部",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "今回",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "しばらく",
+                "is_correct": true
+            }
+        ],
+        "explanation": "当分 = しばらく: trong một thời gian (tới)."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "留学の話が<u>一転した</u>。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "急に止まった",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "すっかり変わった",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "少し進んだ",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "とうとう許された",
+                "is_correct": false
+            }
+        ],
+        "explanation": "一転する = すっかり変わる: thay đổi hoàn toàn."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "SYNONYM_REPLACE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "テストの前日になって<u>じたばたしても</u>しかたない。",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "慌てても",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "心配しても",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "緊張しても",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "悩んでも",
+                "is_correct": false
+            }
+        ],
+        "explanation": "じたばたする = 慌てる: cuống lên, vùng vẫy vô ích."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "役目",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "次の公演で、私は医者の<u>役目</u>を演じる。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "健康のために、毎朝散歩することが<u>役目</u>になっている。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "池田さんが今日の掃除の<u>役目</u>だ。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "部下に仕事を教えるのは、課長の<u>役目</u>の一つだ。",
+                "is_correct": true
+            }
+        ],
+        "explanation": "役目 (やくめ): vai trò, nhiệm vụ gắn với chức vụ. (1) 役, (2) 日課, (3) 当番."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "最寄り",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "<u>最寄り</u>の店までは、歩いて30分だ。",
+                "is_correct": true
+            },
+            {
+                "option_key": "B",
+                "option_text": "彼女は私の<u>最寄り</u>の友達だ。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "<u>最寄り</u>の試験は来月にある。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "電車の中で<u>最寄り</u>の人に足を踏まれた。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "最寄り (もより): gần nhất (ga, cửa hàng…). Chỉ dùng cho địa điểm. (2) 親しい, (3) 直近の, (4) 近くの."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "解約",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "大臣は、内容に誤りがあったと述べ、昨日の発言を<u>解約</u>した。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "1年の留学を終えて国へ帰るので、銀行の口座を<u>解約</u>した。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "やむをえない理由により、A社との面会を<u>解約</u>した。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "あの会社は今年は赤字を<u>解約</u>することができた。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "解約: hủy hợp đồng/tài khoản. 銀行の口座を解約する. (1) 撤回, (3) キャンセル, (4) 解消."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "演説",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "卒業生代表の森さんは卒業式での<u>演説</u>で、先生方への感謝の気持ちを述べた。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "首相は昨日の国会での<u>演説</u>で、経済対策を最優先するとの決意を述べた。",
+                "is_correct": true
+            },
+            {
+                "option_key": "C",
+                "option_text": "決勝進出が決まった中島選手は試合後の<u>演説</u>で、必ず優勝すると述べた。",
+                "is_correct": false
+            },
+            {
+                "option_key": "D",
+                "option_text": "A社の社長は記者会見の<u>演説</u>で、今後の事業方針について述べた。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "演説: diễn thuyết, phát biểu chính thức về chủ trương/ý kiến trước công chúng (chính trị gia…). (1) スピーチ/挨拶, (3) インタビュー, (4) 発表/説明."
+    },
+    {
+        "jlpt_level": "N2",
+        "skill": "VOCAB",
+        "question_type": "VOCAB_USAGE",
+        "passage_id": null,
+        "passage_text": null,
+        "question_text": "きっぱり",
+        "options": [
+            {
+                "option_key": "A",
+                "option_text": "めがねをかけると、遠くの物も<u>きっぱり</u>見えるようになる。",
+                "is_correct": false
+            },
+            {
+                "option_key": "B",
+                "option_text": "このラーメンはもう何度も食べたので、<u>きっぱり</u>飽きてしまった。",
+                "is_correct": false
+            },
+            {
+                "option_key": "C",
+                "option_text": "鈴木さんは石川さんからのデートの誘いを<u>きっぱり</u>断った。",
+                "is_correct": true
+            },
+            {
+                "option_key": "D",
+                "option_text": "むかしのことはなかなか<u>きっぱり</u>思い出せない。",
+                "is_correct": false
+            }
+        ],
+        "explanation": "きっぱり: dứt khoát, rõ ràng (từ chối, tuyên bố). (1) はっきり, (2) すっかり, (4) はっきり/さっぱり."
+    }
+]

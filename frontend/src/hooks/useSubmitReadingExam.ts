@@ -6,7 +6,7 @@ import type { ReadingSubmitRequest, ReadingSubmitResponse } from '../types/readi
 export function useSubmitReadingExam() {
   return useMutation({
     mutationFn: async (payload: ReadingSubmitRequest) => {
-      const { data } = await apiClient.post<ReadingSubmitResponse>('/api/reading/submit', payload)
+    const { data } = await apiClient.post<ReadingSubmitResponse>('/api/exams/submit', payload)
       return data
     },
   })

@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from sqlalchemy import (
-    Column, String, Text, Boolean, Integer, Numeric,
+    CheckConstraint, Column, String, Text, Boolean, Integer, Numeric,
     ForeignKey, DateTime
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
@@ -17,7 +17,11 @@ class User(Base):
     target_level = Column(String(10), default="N3")
     created_at = Column(DateTime, default=datetime.utcnow)
 
+    full_name = Column(String(255), nullable=True)
+    role = Column(String(50), default="user", nullable=False)  # "user" hoặc "admin"
+    
     attempts = relationship("UserAttempt", back_populates="user", cascade="all, delete-orphan")
+    submissions = relationship("ExamSubmission", back_populates="user", cascade="all, delete-orphan")
     weaknesses = relationship("UserWeaknessTracking", back_populates="user", cascade="all, delete-orphan")
 
 
@@ -66,6 +70,33 @@ class Exam(Base):
     passage = relationship("ReadingPassage", back_populates="exams")
     questions = relationship("Question", back_populates="exam", cascade="all, delete-orphan")
     attempts = relationship("UserAttempt", back_populates="exam")
+    submissions = relationship("ExamSubmission", back_populates="exam")
+
+
+class ExamSubmission(Base):
+    """Immutable result of one user submission for an exam."""
+
+    __tablename__ = "exam_submissions"
+    __table_args__ = (
+        CheckConstraint("exam_type IN ('vocab', 'grammar', 'reading')", name="ck_exam_submissions_exam_type"),
+        CheckConstraint("total_questions >= 0", name="ck_exam_submissions_total_questions_non_negative"),
+        CheckConstraint("correct_count >= 0 AND correct_count <= total_questions", name="ck_exam_submissions_correct_count_valid"),
+        CheckConstraint("score >= 0 AND score <= 100", name="ck_exam_submissions_score_range"),
+        CheckConstraint("duration_seconds >= 0", name="ck_exam_submissions_duration_non_negative"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    exam_id = Column(UUID(as_uuid=True), ForeignKey("exams.id", ondelete="RESTRICT"), nullable=False, index=True)
+    exam_type = Column(String(20), nullable=False, index=True)
+    total_questions = Column(Integer, nullable=False)
+    correct_count = Column(Integer, nullable=False)
+    score = Column(Numeric(5, 2), nullable=False)
+    duration_seconds = Column(Integer, nullable=False, default=0)
+    submitted_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+    user = relationship("User", back_populates="submissions")
+    exam = relationship("Exam", back_populates="submissions")
 
 
 class Question(Base):

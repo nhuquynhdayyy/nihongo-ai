@@ -1,9 +1,12 @@
+from typing import Optional
+from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-from uuid import UUID
+from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.sql.expression import func
+
 from app.core.database import get_db
-from app.models.database import Question, ReadingPassage
+from app.models.database import Exam, Question, ReadingPassage
 from app.schemas.reading import ReadingGenerateRequest, ReadingPassageOut
 from app.schemas.question import QuestionOut
 from app.services.reading_service import generate_reading_questions
@@ -35,15 +38,88 @@ class ReadingSubmitOut(BaseModel):
     percentage: int
     results: list[ReadingReviewOut]
 
+
+class ReadingPracticeRequest(BaseModel):
+    level: str = Field(default="N3", description="Cấp độ JLPT: N1, N2, N3, N4, N5")
+    question_type: Optional[str] = Field(default="ALL", description="Dạng bài đọc hiểu")
+
+
+@router.post("/practice-exam")
+def get_practice_exam(request: ReadingPracticeRequest, db: Session = Depends(get_db)):
+    """Lấy ngẫu nhiên 1 bài đọc hiểu kèm câu hỏi từ database theo Level và Dạng bài"""
+    req_level = request.level.upper()
+    req_type = request.question_type or "ALL"
+
+    query = (
+        db.query(Exam)
+        .options(
+            joinedload(Exam.passage),
+            joinedload(Exam.questions).joinedload(Question.options),
+        )
+        .filter(
+            Exam.skill_type == "READING",
+            Exam.jlpt_level == req_level,
+            Exam.passage_id.isnot(None),
+        )
+    )
+
+    if req_type != "ALL":
+        query = query.join(Question, Question.exam_id == Exam.id).filter(
+            Question.question_type == req_type
+        )
+
+    # Lấy ngẫu nhiên 1 bài đọc phù hợp
+    exam = query.order_by(func.random()).first()
+
+    if not exam or not exam.passage:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Chưa có bài đọc nào cho cấp độ {req_level} với dạng bài đã chọn trong database.",
+        )
+
+    # Chuyển đổi dữ liệu chuẩn giao diện frontend
+    questions_data = []
+    for q in sorted(exam.questions, key=lambda x: str(x.id)):
+        correct_opt = next((opt.option_key for opt in q.options if opt.is_correct), None)
+        questions_data.append({
+            "id": str(q.id),
+            "question_text": q.question_text,
+            "question_type": q.question_type,
+            "explanation": q.explanation,
+            "evidence": q.evidence,
+            "correct_option": correct_opt,
+            "options": [
+                {
+                    "id": str(opt.id),
+                    "option_key": opt.option_key,
+                    "option_text": opt.option_text,
+                }
+                for opt in sorted(q.options, key=lambda x: x.option_key)
+            ],
+        })
+
+    return {
+        "exam_id": str(exam.id),
+        "passage": {
+            "id": str(exam.passage.id),
+            "title": exam.passage.title,
+            "clean_text": exam.passage.clean_content,
+            "clean_content": exam.passage.clean_content,
+            "raw_html": exam.passage.raw_html,
+        },
+        "questions": questions_data,
+    }
+
+
 @router.get("/passages", response_model=list[ReadingPassageOut])
 def get_sample_passages(db: Session = Depends(get_db)):
-    """Lấy danh sách bài đọc mẫu đã seed trong DB để lấy ID test."""
-    return db.query(ReadingPassage).all()
+    return db.query(ReadingPassage).order_by(func.random()).limit(10).all()
+
 
 @router.post("/generate-questions", response_model=list[QuestionOut])
-def generate(request: ReadingGenerateRequest, db: Session = Depends(get_db)):
+async def generate(request: ReadingGenerateRequest, db: Session = Depends(get_db)):
     try:
-        return generate_reading_questions(db, request)
+        return await generate_reading_questions(db, request)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
@@ -54,28 +130,34 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
     if len(set(question_ids)) != len(question_ids):
         raise HTTPException(status_code=400, detail="Mỗi câu hỏi chỉ được nộp một đáp án.")
 
-    questions = db.query(Question).filter(Question.id.in_(question_ids)).all()
+    questions = (
+        db.query(Question)
+        .options(joinedload(Question.options))
+        .filter(Question.id.in_(question_ids))
+        .all()
+    )
+
     questions_by_id = {question.id: question for question in questions}
     missing_ids = [question_id for question_id in question_ids if question_id not in questions_by_id]
     if missing_ids:
         raise HTTPException(status_code=404, detail="Không tìm thấy câu hỏi trong bài đọc.")
-
-    if request.exam_id and any(question.exam_id != request.exam_id for question in questions):
-        raise HTTPException(status_code=400, detail="Câu hỏi không thuộc đề đọc đã chọn.")
 
     results = []
     for answer in request.answers:
         question = questions_by_id[answer.question_id]
         correct = next((option.option_key for option in question.options if option.is_correct), None)
         if correct is None:
-            raise HTTPException(status_code=500, detail="Câu hỏi chưa có đáp án đúng.")
-        results.append(ReadingReviewOut(
-            question_id=question.id,
-            is_correct=answer.selected_option == correct,
-            correct_option=correct,
-            explanation=question.explanation,
-            evidence=question.evidence,
-        ))
+            raise HTTPException(status_code=500, detail=f"Câu hỏi {question.id} chưa có đáp án đúng trong DB.")
+
+        results.append(
+            ReadingReviewOut(
+                question_id=question.id,
+                is_correct=(answer.selected_option == correct),
+                correct_option=correct,
+                explanation=question.explanation,
+                evidence=question.evidence,
+            )
+        )
 
     correct_count = sum(result.is_correct for result in results)
     return ReadingSubmitOut(

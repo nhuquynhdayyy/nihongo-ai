@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict
 from uuid import UUID
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 from app.schemas.question import QuestionOut
 
 
@@ -31,3 +31,40 @@ class ExamGenerateResponse(BaseModel):
     created_at: datetime
     questions: list[QuestionOut]
     passage: Optional[ReadingPassageOut] = None
+
+
+class ExamAnswerIn(BaseModel):
+    question_id: UUID
+    selected_option: Optional[Literal["A", "B", "C", "D"]] = None
+
+
+class ExamSubmitRequest(BaseModel):
+    exam_id: UUID
+    exam_type: Literal["vocab", "grammar", "reading"]
+    answers: list[ExamAnswerIn] = Field(default_factory=list)
+    started_at: Optional[datetime] = None
+
+
+class ExamAnswerResult(BaseModel):
+    question_id: UUID
+    selected_option: Optional[Literal["A", "B", "C", "D"]] = None
+    correct_option: Literal["A", "B", "C", "D"]
+    is_correct: bool
+    explanation: Optional[str] = None
+    evidence: Optional[str] = None
+
+
+class ExamSubmitResponse(BaseModel):
+    submission_id: UUID
+    exam_id: UUID
+    exam_type: Literal["vocab", "grammar", "reading"]
+    total_questions: int
+    correct_count: int
+    score: float
+    duration_seconds: int
+    submitted_at: datetime
+    results: list[ExamAnswerResult]
+    # Backward-compatible aliases used by the existing reading result UI.
+    total: int
+    correct: int
+    percentage: int

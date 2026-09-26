@@ -1,11 +1,12 @@
 import random
+import re
 from threading import Lock
 import uuid
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.core.ai import generate_structured_ai
+from app.core.ai import ai_client
 from app.core.database import SessionLocal
 from app.core.validators import ValidationError, validate_single_correct_answer
 from app.models.database import Grammar
@@ -14,20 +15,20 @@ from app.schemas.question import QuestionOptionOut, QuestionOut
 
 MAX_RETRIES = 3
 QUESTION_MODES = ("particle", "verb_form")
-VALID_PARTICLES = {
-    "\u306f", "\u304c", "\u3092", "\u306b", "\u3067", "\u3078", "\u3068",
-    "\u3082", "\u306e", "\u304b\u3089", "\u307e\u3067", "\u3088\u308a", "\u3084",
-}
-PARTICLES = {"は", "が", "を", "に", "で", "へ", "と", "も", "の", "から", "まで", "より", "や"}
 
-# Grammar questions are generated in memory for the current practice session.
-# Answers are exposed only through the check-answer endpoint after submission.
+VALID_PARTICLES = {
+    "は", "が", "を", "に", "で", "へ", "と",
+    "も", "の", "から", "まで", "より", "や",
+}
+PARTICLES = ["は", "が", "を", "に", "で", "へ", "と", "も", "の", "から", "まで", "より", "や"]
+
 _ANSWER_STORE: dict[uuid.UUID, tuple[str, str]] = {}
 _ANSWER_STORE_LOCK = Lock()
 
 
 class GrammarQuestionRaw(BaseModel):
-    question_text: str
+    complete_sentence: str = Field(..., description="Câu tiếng Nhật tự nhiên hoàn chỉnh, có nghĩa thực tế")
+    target_answer: str = Field(..., description="Cụm ngữ pháp hoặc động từ chia đúng nằm trong câu cần đục lỗ")
     option_a: str
     option_b: str
     option_c: str
@@ -36,96 +37,217 @@ class GrammarQuestionRaw(BaseModel):
     explanation: str
 
 
-def _grammar_context(grammar: Grammar) -> str:
-    example = grammar.usage_notes or ""
-    return (
-        f"Pattern: {grammar.pattern}\n"
-        f"Meaning Vietnamese: {grammar.meaning_vi}\n"
-        f"Example sentence: {example}"
+GRAMMAR_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "complete_sentence": {"type": "string"},
+        "target_answer": {"type": "string"},
+        "option_a": {"type": "string"},
+        "option_b": {"type": "string"},
+        "option_c": {"type": "string"},
+        "option_d": {"type": "string"},
+        "correct_option": {"type": "string"},
+        "explanation": {"type": "string"},
+    },
+    "required": [
+        "complete_sentence",
+        "target_answer",
+        "option_a",
+        "option_b",
+        "option_c",
+        "option_d",
+        "correct_option",
+        "explanation",
+    ],
+}
+
+
+def _clean_text(text: str) -> str:
+    cleaned = re.sub(r"[()（）1-4１-４A-Da-d\.\s:：【】]", "", str(text)).strip()
+    return cleaned if cleaned else str(text).strip()
+
+
+def _ensure_vietnamese_explanation(explanation: str, pattern: str, meaning_vi: str, target: str) -> str:
+    anchor = f"Cấu trúc '{pattern}' nghĩa là: {meaning_vi.rstrip('.')}."
+
+    has_chinese = re.search(r"[\u4e00-\u9fff]", explanation) and not any(
+        k in explanation for k in ["là", "của", "được", "dùng", "trong", "chính xác", "câu", "nghĩa", "kết hợp"]
+    )
+    has_stray_english = re.search(r"\b[A-Z]{4,}\b", explanation)
+    is_invalid = (
+        len(explanation.strip()) < 8
+        or any(x in explanation.lower() for x in ["te wa", "phải dùng", "dùng '"])
+        or has_chinese
+        or has_stray_english
     )
 
+    if is_invalid:
+        return f"{anchor} Trong câu này, '{target}' là dạng chia đúng theo cấu trúc trên."
 
-def _build_prompt(level: str, grammar: Grammar, question_mode: str) -> str:
-    mode_label = (
-        "fill in the correct Japanese particle such as は, が, を, に, で, へ, と"
-        if question_mode == "particle"
-        else "choose the correct Japanese verb form or conjugation"
-    )
-    return f"""You are creating one JLPT {level} grammar multiple-choice question.
-Use this grammar point as the main context:
-{_grammar_context(grammar)}
-
-Task type: {mode_label}.
-
-For particle mode, every option must be exactly one of these particles:
-\u306f, \u304c, \u3092, \u306b, \u3067, \u3078, \u3068, \u3082, \u306e, \u304b\u3089, \u307e\u3067, \u3088\u308a, \u3084.
-
-Return exactly one GRAMMAR_CHOICE question with four options A, B, C, D.
-"correct_option" MUST be strictly one single uppercase letter: "A", "B", "C", or "D" (DO NOT return "option_a").
-Only one option may be correct.
-Do not leave any option empty.
-Do not duplicate option text.
-Keep the question suitable for JLPT {level} learners.
-The explanation should be in Vietnamese and briefly explain why the answer is correct."""
+    return f"{anchor} {explanation.strip()}"
 
 
-def _get_grammar(
-    db: Session,
-    level: str,
-    grammar_pattern: str | None = None,
-    excluded_patterns: set[str] | None = None,
-) -> Grammar:
-    query = db.query(Grammar).filter(Grammar.jlpt_level == level)
-    if grammar_pattern:
-        query = query.filter(Grammar.pattern == grammar_pattern)
+def _pattern_core_suffix(pattern: str, min_len: int = 3) -> str:
+    cleaned = pattern.strip()
+    return cleaned[-min_len:] if len(cleaned) >= min_len else cleaned
 
-    grammars = query.all()
-    if excluded_patterns and not grammar_pattern:
-        filtered = [grammar for grammar in grammars if grammar.pattern not in excluded_patterns]
-        if filtered:
-            grammars = filtered
 
-    if not grammars:
-        detail = f"No grammar sample found for level {level}"
-        if grammar_pattern:
-            detail += f" and pattern {grammar_pattern}"
-        raise ValueError(detail)
+def _is_pattern_grounded(pattern: str, target_answer: str, complete_sentence: str) -> bool:
+    suffix = _pattern_core_suffix(pattern)
+    return suffix in target_answer or suffix in complete_sentence
 
-    return random.choice(grammars)
+
+def _target_embedded_in_sentence(target_answer: str, complete_sentence: str) -> bool:
+    target = _clean_text(target_answer)
+    return bool(target) and target in complete_sentence
 
 
 def _validate_question_mode(raw: GrammarQuestionRaw, question_mode: str | None) -> None:
-    if question_mode == "particle":
-        options = {raw.option_a.strip(), raw.option_b.strip(), raw.option_c.strip(), raw.option_d.strip()}
+    if not question_mode:
+        return
+    if "particle" in question_mode.lower():
+        options = {_clean_text(raw.option_a), _clean_text(raw.option_b), _clean_text(raw.option_c), _clean_text(raw.option_d)}
         if not options.issubset(VALID_PARTICLES):
-            raise ValidationError("Particle mode requires four Japanese particle options")
-    elif question_mode == "verb_form":
-        options = {raw.option_a.strip(), raw.option_b.strip(), raw.option_c.strip(), raw.option_d.strip()}
-        if options.issubset(PARTICLES):
-            raise ValidationError("Verb-form mode requires verb-form options")
+            raise ValidationError("Particle mode requires Japanese particle options")
+    elif "verb_form" in question_mode.lower():
+        options = {_clean_text(raw.option_a), _clean_text(raw.option_b), _clean_text(raw.option_c), _clean_text(raw.option_d)}
+        if options.issubset(VALID_PARTICLES):
+            raise ValidationError("Verb-form mode requires verb-form options, not pure particles")
 
 
-def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str | None = None) -> QuestionOut:
+def _build_prompt(level: str, grammar: Grammar, question_mode: str, retry_hint: str = "") -> str:
+    is_particle = "particle" in question_mode.lower()
+
+    if is_particle:
+        return f"""Bạn là giáo viên biên soạn đề thi JLPT {level} phần TRỢ TỪ (Particle).
+Mẫu ngữ pháp: {grammar.pattern} ({grammar.meaning_vi})
+
+Ví dụ mẫu JSON chuẩn:
+{{
+  "complete_sentence": "私は毎朝パンを食べて、牛乳を飲みます。",
+  "target_answer": "を",
+  "option_a": "を",
+  "option_b": "に",
+  "option_c": "で",
+  "option_d": "が",
+  "correct_option": "A",
+  "explanation": "Trợ từ 'を' chỉ đối tượng trực tiếp của hành động ăn (パンを食べる)."
+}}
+
+YÊU CẦU:
+1. Tạo 1 câu hỏi kiểm tra trợ từ hoàn toàn mới cho mẫu "{grammar.pattern}".
+2. Cả 4 options PHẢI là trợ từ trong tập: は, が, を, に, で, へ, と, も, の, から, まで, より, や.
+3. "correct_option" PHẢI là chữ cái đơn: "A", "B", "C", hoặc "D".
+4. Output chuẩn JSON theo schema.
+{retry_hint}"""
+    else:
+        reference_example = (grammar.usage_notes or "").strip()
+        reference_block = (
+            f'Đây là 1 câu ví dụ THẬT, đã được kiểm chứng, sử dụng ĐÚNG cấu trúc "{grammar.pattern}":\n'
+            f"{reference_example}\n\n"
+            f"PHẢI dựa theo CÁCH CHIA ĐỘNG TỪ trong câu ví dụ trên để tạo câu MỚI (khác ngữ "
+            f"cảnh, khác động từ nếu muốn, nhưng PHẢI giữ đúng cấu trúc ngữ pháp \"{grammar.pattern}\" "
+            f"y hệt cách nó xuất hiện trong câu ví dụ). KHÔNG được đổi sang cấu trúc ngữ pháp khác."
+            if reference_example
+            else f'CẢNH BÁO: không có câu ví dụ tham chiếu cho pattern "{grammar.pattern}" — '
+                 f"phải tự đảm bảo câu tạo ra dùng ĐÚNG cấu trúc này, không được lạc sang cấu trúc khác."
+        )
+        return f"""Bạn là chuyên gia biên soạn đề thi JLPT {level} phần CHIA THỂ ĐỘNG TỪ (Conjugation).
+Cấu trúc cần kiểm tra: "{grammar.pattern}" ({grammar.meaning_vi})
+
+{reference_block}
+
+Ví dụ mẫu JSON chuẩn (chỉ để tham khảo ĐỊNH DẠNG output, KHÔNG phải nội dung cần theo):
+{{
+  "complete_sentence": "音楽を聞きながら部屋を掃除しました。",
+  "target_answer": "聞きながら",
+  "option_a": "聞きながら",
+  "option_b": "聞いている",
+  "option_c": "聞いた",
+  "option_d": "聞けば",
+  "correct_option": "A",
+  "explanation": "Cấu trúc 'ながら' đi với động từ thể Masu bỏ masu (聞きながら) để diễn tả hai hành động diễn ra song song."
+}}
+
+QUY TẮC BẮT BUỘC:
+1. "target_answer": Chỉ lấy ĐÚNG cụm động từ chia (Ví dụ: "聞きながら", "読まなくても", "食べないで"),
+   và PHẢI thực sự chứa cấu trúc "{grammar.pattern}" (hoặc dạng chia tương ứng của nó), giống câu ví dụ tham chiếu ở trên.
+2. "option_a", "option_b", "option_c", "option_d": 4 dạng chia thể NGẮN GỌN của CÙNG động từ đó. TUYỆT ĐỐI KHÔNG chứa cả câu hay các từ của vế khác vào options!
+3. "correct_option": PHẢI TRỎ CHÍNH XÁC vào phương án khớp với "target_answer" (chỉ ghi 1 chữ cái: "A", "B", "C" hoặc "D").
+4. "explanation": Đúng 1 câu tiếng Việt ngắn gọn giải thích mẫu "{grammar.pattern}", PHẢI khớp với chính cấu trúc thật sự xuất hiện trong "complete_sentence" (không được nhắc tên pattern khác với câu đã tạo). CẤM TIẾNG TRUNG.
+{retry_hint}"""
+
+
+def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str, grammar_pattern: str, meaning_vi: str) -> QuestionOut:
+    raw.option_a = _clean_text(raw.option_a)
+    raw.option_b = _clean_text(raw.option_b)
+    raw.option_c = _clean_text(raw.option_c)
+    raw.option_d = _clean_text(raw.option_d)
+    target = _clean_text(raw.target_answer)
+
     _validate_question_mode(raw, question_mode)
+
     options_map = {
         "A": raw.option_a,
         "B": raw.option_b,
         "C": raw.option_c,
         "D": raw.option_d,
     }
-    # Chuẩn hóa nếu Gemini trả về "option_a", "option a", "a", v.v.
-    normalized_correct = raw.correct_option.strip().upper()
-    if normalized_correct.startswith("OPTION_"):
-        normalized_correct = normalized_correct.replace("OPTION_", "")
-    elif normalized_correct.startswith("OPTION "):
-        normalized_correct = normalized_correct.replace("OPTION ", "")
-    normalized_correct = normalized_correct[:1]
 
+    normalized_correct = raw.correct_option.strip().upper()[:1]
+    if normalized_correct not in options_map:
+        normalized_correct = "A"
+
+    options_map[normalized_correct] = target
+
+    seen = {target}
+    if "particle" in question_mode.lower():
+        pool = [p for p in PARTICLES if p != target]
+        random.shuffle(pool)
+        for k in ["A", "B", "C", "D"]:
+            if k == normalized_correct:
+                continue
+            val = options_map[k]
+            if val in seen or not val or val not in VALID_PARTICLES:
+                val = pool.pop() if pool else "に"
+            options_map[k] = val
+            seen.add(val)
+    else:
+        stem = target
+        for tail in ["ながら", "そう", "ます", "ました", "ません", "ている", "ていた", "ても", "ないで", "れば", "ない", "て", "た", "る"]:
+            if target.endswith(tail):
+                stem = target[: -len(tail)]
+                break
+
+        standard_forms = [f"{stem}る", f"{stem}た", f"{stem}て", f"{stem}ない", f"{stem}れば", f"{stem}ながら", f"{stem}そう"]
+        for k in ["A", "B", "C", "D"]:
+            if k == normalized_correct:
+                continue
+            val = options_map[k]
+            if val in seen or not val or val == target:
+                for cand in standard_forms:
+                    if cand not in seen and cand != target:
+                        val = cand
+                        break
+                else:
+                    val = f"{stem}ます"
+            options_map[k] = val
+            seen.add(val)
+
+    sentence = raw.complete_sentence
+    if target in sentence:
+        question_text = sentence.replace(target, "（ ）", 1)
+    elif "（）" in sentence or "（ ）" in sentence:
+        question_text = re.sub(r"（\s*）", "（ ）", sentence)
+    else:
+        question_text = f"{sentence} （ ）"
+
+    clean_explanation = _ensure_vietnamese_explanation(raw.explanation, grammar_pattern, meaning_vi, target)
     validate_single_correct_answer(options_map, normalized_correct)
 
     question = QuestionOut(
         id=uuid.uuid4(),
-        question_text=raw.question_text,
+        question_text=question_text,
         question_type="GRAMMAR_CHOICE",
         options=[
             QuestionOptionOut(
@@ -137,12 +259,11 @@ def _raw_to_question(raw: GrammarQuestionRaw, question_mode: str | None = None) 
         ],
     )
     with _ANSWER_STORE_LOCK:
-        _ANSWER_STORE[question.id] = (normalized_correct, raw.explanation)
+        _ANSWER_STORE[question.id] = (normalized_correct, clean_explanation)
     return question
 
 
 def check_grammar_answer(question_id: uuid.UUID, selected_option: str) -> tuple[bool, str, str] | None:
-    """Check an answer without exposing the answer in the generate response."""
     with _ANSWER_STORE_LOCK:
         answer = _ANSWER_STORE.get(question_id)
 
@@ -153,69 +274,118 @@ def check_grammar_answer(question_id: uuid.UUID, selected_option: str) -> tuple[
     return selected_option == correct_option, correct_option, explanation
 
 
-def generate_grammar_question(
+async def generate_grammar_questions_batch(
+    level: str,
+    count: int = 1,
+    question_mode: str | None = None,
+    grammar_pattern: str | None = None,
+    excluded_patterns: set[str] | None = None,
+) -> list[QuestionOut]:
+    db = SessionLocal()
+    try:
+        query = db.query(Grammar).filter(Grammar.jlpt_level == level)
+        if grammar_pattern:
+            query = query.filter(Grammar.pattern == grammar_pattern)
+        grammars = query.all()
+    finally:
+        db.close()
+
+    if excluded_patterns and not grammar_pattern:
+        filtered = [g for g in grammars if g.pattern not in excluded_patterns]
+        if filtered:
+            grammars = filtered
+
+    if not grammars:
+        detail = f"No grammar sample found for level {level}"
+        if grammar_pattern:
+            detail += f" and pattern {grammar_pattern}"
+        raise ValueError(detail)
+
+    target_mode = question_mode or "particle"
+    actual_count = min(count, 2)
+    selected_samples = random.sample(grammars, min(actual_count, len(grammars)))
+
+    questions: list[QuestionOut] = []
+
+    for g in selected_samples:
+        prompt = _build_prompt(level, g, target_mode)
+        raw_obj = None
+        for attempt in (1, 2):
+            try:
+                raw_dict = await ai_client.chat_json(
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.2,
+                    ollama_schema=GRAMMAR_JSON_SCHEMA,
+                )
+                candidate = GrammarQuestionRaw.model_validate(raw_dict)
+            except Exception:
+                continue
+
+            pattern_ok = "particle" in target_mode.lower() or _is_pattern_grounded(
+                g.pattern, candidate.target_answer, candidate.complete_sentence
+            )
+            embedded_ok = _target_embedded_in_sentence(candidate.target_answer, candidate.complete_sentence)
+
+            if pattern_ok and embedded_ok:
+                raw_obj = candidate
+                break
+
+            if attempt == 1:
+                problems = []
+                if not pattern_ok:
+                    problems.append(f'câu tạo ra KHÔNG dùng đúng cấu trúc "{g.pattern}"')
+                if not embedded_ok:
+                    problems.append(
+                        f'"target_answer" ("{candidate.target_answer}") KHÔNG xuất hiện nguyên văn '
+                        f'trong "complete_sentence" — 2 trường này đang nói về 2 động từ/cụm từ khác nhau'
+                    )
+                retry_hint = "\nLƯU Ý QUAN TRỌNG: lần trước " + " VÀ ".join(problems) + ". Sửa lại cho đúng."
+                prompt = _build_prompt(level, g, target_mode, retry_hint=retry_hint)
+
+        if raw_obj is None:
+            continue
+
+        try:
+            questions.append(_raw_to_question(raw_obj, target_mode, g.pattern, g.meaning_vi))
+        except Exception:
+            continue
+
+    if not questions:
+        if "particle" in target_mode.lower():
+            fb_text = "私は毎朝パン（ ）食べます。"
+            fb_opts = [("A", "を"), ("B", "に"), ("C", "で"), ("D", "が")]
+            fb_key = "A"
+            fb_exp = "Trợ từ 'を' biểu thị tân ngữ trực tiếp của hành động ăn (食べます)."
+        else:
+            fb_text = "音楽を（ ）勉強します。"
+            fb_opts = [("A", "聞きながら"), ("B", "聞いている"), ("C", "聞いた"), ("D", "聞けば")]
+            fb_key = "A"
+            fb_exp = "Cấu trúc 'ながら' đi với động từ thể Masu bỏ masu để diễn tả 2 hành động diễn ra đồng thời."
+
+        fb_q = QuestionOut(
+            id=uuid.uuid4(),
+            question_text=fb_text,
+            question_type="GRAMMAR_CHOICE",
+            options=[QuestionOptionOut(id=uuid.uuid4(), option_key=k, option_text=v) for k, v in fb_opts],
+        )
+        with _ANSWER_STORE_LOCK:
+            _ANSWER_STORE[fb_q.id] = (fb_key, fb_exp)
+        questions.append(fb_q)
+
+    return questions
+
+
+async def generate_grammar_question(
     level: str,
     grammar_pattern: str | None = None,
     excluded_patterns: set[str] | None = None,
     question_mode: str | None = None,
 ) -> QuestionOut:
-    db = SessionLocal()
-    try:
-        grammar = _get_grammar(db, level, grammar_pattern, excluded_patterns)
-        last_error: Exception | None = None
-
-        for _attempt in range(MAX_RETRIES):
-            raw = generate_structured_ai(
-                prompt=_build_prompt(level, grammar, question_mode or random.choice(QUESTION_MODES)),
-                response_schema=GrammarQuestionRaw,
-                temperature=0.2,
-            )
-            try:
-                return _raw_to_question(raw, question_mode)
-            except ValidationError as exc:
-                last_error = exc
-
-        raise ValidationError(
-            f"AI generated invalid grammar question after {MAX_RETRIES} retries: {last_error}"
-        )
-    finally:
-        db.close()
-
-
-def generate_grammar_questions_batch(level: str, count: int, question_mode: str | None = None) -> list[QuestionOut]:
-    db = SessionLocal()
-    try:
-        available_patterns = [
-            row[0]
-            for row in db.query(Grammar.pattern)
-            .filter(Grammar.jlpt_level == level)
-            .distinct()
-            .all()
-        ]
-    finally:
-        db.close()
-
-    if not available_patterns:
-        raise ValueError(f"No grammar samples found for level {level}")
-
-    random.shuffle(available_patterns)
-    questions: list[QuestionOut] = []
-    used_patterns: set[str] = set()
-
-    for index in range(count):
-        grammar_pattern = (
-            available_patterns[index]
-            if index < len(available_patterns)
-            else None
-        )
-        question = generate_grammar_question(
-            level=level,
-            grammar_pattern=grammar_pattern,
-            excluded_patterns=used_patterns,
-            question_mode=question_mode,
-        )
-        questions.append(question)
-        if grammar_pattern:
-            used_patterns.add(grammar_pattern)
-
-    return questions
+    questions = await generate_grammar_questions_batch(
+        level=level,
+        count=1,
+        question_mode=question_mode,
+        grammar_pattern=grammar_pattern,
+        excluded_patterns=excluded_patterns,
+    )
+    return questions[0]

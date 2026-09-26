@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 import { apiClient } from '../../lib/apiClient'
@@ -59,14 +59,16 @@ function formatPartOfSpeech(pos?: string | null) {
     .map((part) => part.trim())
     .filter(Boolean)
 
-  const isVerb = parts.includes('v1') || parts.some((part) => part.startsWith('v5')) || parts.includes('vs')
-  const transitivity = parts.includes('vi') && parts.includes('vt')
-    ? ' (tha/tự động từ)'
-    : parts.includes('vt')
-      ? ' (tha động từ)'
-      : parts.includes('vi')
-        ? ' (tự động từ)'
-        : ''
+  const isVerb =
+    parts.includes('v1') || parts.some((part) => part.startsWith('v5')) || parts.includes('vs')
+  const transitivity =
+    parts.includes('vi') && parts.includes('vt')
+      ? ' (tha/tự động từ)'
+      : parts.includes('vt')
+        ? ' (tha động từ)'
+        : parts.includes('vi')
+          ? ' (tự động từ)'
+          : ''
 
   if (parts.includes('n') && parts.includes('vs')) return `Danh từ / Động từ${transitivity}`
   if (parts.includes('n')) return 'Danh từ'
@@ -87,89 +89,144 @@ interface SearchBarProps {
   placeholder?: string
 }
 
-function useDebouncedValue(value: string, delayMs: number) {
-  const [debouncedValue, setDebouncedValue] = useState(value)
+export default function SearchBar({
+  onSelect,
+  placeholder = 'Tra từ vựng tiếng Nhật...',
+}: SearchBarProps) {
+  const [inputValue, setInputValue] = useState('')
+  const [isOpen, setIsOpen] = useState(false)
+  const wrapperRef = useRef<HTMLDivElement>(null)
+
+  // Giảm debounce xuống 180ms để phản hồi gần như tức thì khi dừng tay
+  const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => setDebouncedValue(value), delayMs)
-    return () => window.clearTimeout(timeoutId)
-  }, [delayMs, value])
-
-  return debouncedValue
-}
-
-export default function SearchBar({ onSelect, placeholder = 'Tra từ vựng tiếng Nhật...' }: SearchBarProps) {
-  const [inputValue, setInputValue] = useState('')
-  const [isFocused, setIsFocused] = useState(false)
-  const debouncedQuery = useDebouncedValue(inputValue.trim(), 400)
+    const trimmed = inputValue.trim()
+    if (!trimmed) {
+      setSearchQuery('')
+      return
+    }
+    const timer = setTimeout(() => {
+      setSearchQuery(trimmed)
+    }, 180)
+    return () => clearTimeout(timer)
+  }, [inputValue])
 
   const lookupQuery = useQuery({
-    queryKey: ['vocab-lookup', debouncedQuery],
+    queryKey: ['vocab-lookup', searchQuery],
     queryFn: async () => {
-      const { data } = await apiClient.get<VocabLookupResult[]>('/api/vocab/lookup', {
-        params: { q: debouncedQuery },
+      const { data } = await apiClient.get('/api/vocab/lookup', {
+        params: { q: searchQuery },
       })
       return data
     },
-    enabled: debouncedQuery.length > 0,
+    enabled: searchQuery.length > 0,
+    staleTime: 1000 * 60 * 10, // Cache 10 phút
+    refetchOnWindowFocus: false,
     retry: false,
   })
 
-  const suggestions = useMemo(() => lookupQuery.data ?? [], [lookupQuery.data])
-  const showSuggestions = isFocused && suggestions.length > 0
+  const suggestions: VocabLookupResult[] = useMemo(() => lookupQuery.data ?? [], [lookupQuery.data])
+
+  // Xử lý click ra ngoài để đóng dropdown tự nhiên, không dùng blur timeout dễ lỗi IME
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const handleSelect = (item: VocabLookupResult) => {
     setInputValue(item.word)
-    setIsFocused(false)
+    setIsOpen(false)
     onSelect(item)
   }
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault()
+      const query = inputValue.trim()
+      if (query) {
+        setSearchQuery(query)
+        if (suggestions.length > 0) {
+          handleSelect(suggestions[0])
+        }
+      }
+    } else if (event.key === 'Escape') {
+      setIsOpen(false)
+    }
+  }
+
+  const showDropdown = isOpen && inputValue.trim().length > 0
+
   return (
-    <div className="relative w-full">
-      <label htmlFor="vocab-search" className="mb-2 block text-sm font-bold uppercase tracking-wide text-bauhaus-foreground">
+    <div ref={wrapperRef} className="relative w-full">
+      <label htmlFor="vocab-search-input" className="sr-only">
         Tìm từ vựng
       </label>
       <input
-        id="vocab-search"
-        type="search"
+        id="vocab-search-input"
+        type="text"
         value={inputValue}
         placeholder={placeholder}
-        autoComplete="off"
-        className="bauhaus-focus w-full rounded-none border-2 border-bauhaus-foreground bg-white px-4 py-3 text-base text-bauhaus-foreground outline-none transition placeholder:text-slate-500 focus:border-bauhaus-blue focus:shadow-hard"
-        onBlur={() => window.setTimeout(() => setIsFocused(false), 150)}
-        onChange={(event) => setInputValue(event.target.value)}
-        onFocus={() => setIsFocused(true)}
+        className="w-full rounded-lg border border-gray-300 px-4 py-2 text-base shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+        onChange={(event) => {
+          setInputValue(event.target.value)
+          setIsOpen(true)
+        }}
+        onFocus={() => setIsOpen(true)}
+        onKeyDown={handleKeyDown}
       />
 
-      {lookupQuery.isFetching && debouncedQuery && (
-        <div className="absolute right-3 top-11 text-sm text-slate-500">Đang tìm...</div>
-      )}
+      {showDropdown && (
+        <div className="absolute z-10 mt-1 max-h-80 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg">
+          {lookupQuery.isFetching ? (
+            <div className="px-4 py-3 text-sm text-gray-400">Đang tra cứu từ điển...</div>
+          ) : suggestions.length > 0 ? (
+            <ul>
+              {suggestions.map((item) => (
+                <li key={item.word}>
+                  <button
+                    type="button"
+                    className="flex w-full flex-col items-start gap-1 px-4 py-2 text-left hover:bg-gray-50"
+                    onClick={() => handleSelect(item)}
+                  >
+                    <div className="flex w-full items-center justify-between">
+                      <span className="text-base font-semibold text-gray-900">{item.word}</span>
+                      {item.jlpt_level && (
+                        <span className="rounded bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
+                          {item.jlpt_level}
+                        </span>
+                      )}
+                    </div>
 
-      {showSuggestions && (
-        <div className="absolute left-0 right-0 z-20 mt-2 max-h-80 overflow-y-auto border-2 border-bauhaus-foreground bg-white shadow-hard">
-          {suggestions.map((item) => (
-            <button
-              key={`${item.word}-${item.furigana ?? ''}-${item.jlpt_level ?? ''}`}
-              type="button"
-              className="bauhaus-focus flex w-full flex-col gap-1 border-b-2 border-bauhaus-foreground px-4 py-3 text-left transition last:border-b-0 hover:bg-bauhaus-yellow focus:bg-bauhaus-yellow"
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => handleSelect(item)}
-            >
-              <span className="flex items-center gap-2">
-                <span className="text-lg font-bold text-bauhaus-foreground">{item.word}</span>
-                {item.jlpt_level && (
-                  <span className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-2 py-0.5 text-xs font-bold text-white">
-                    {item.jlpt_level}
-                  </span>
-                )}
-              </span>
-              {item.furigana && <span className="text-sm text-bauhaus-foreground">{item.furigana}</span>}
-              {item.pos && <span className="text-xs font-bold text-bauhaus-red">{formatPartOfSpeech(item.pos)}</span>}
-              {(item.meaning_vi || item.meaning_en) && (
-                <span className="line-clamp-1 text-sm text-bauhaus-foreground">{item.meaning_vi ?? item.meaning_en}</span>
-              )}
-            </button>
-          ))}
+                    {item.furigana && (
+                      <span className="text-sm text-gray-500">{item.furigana}</span>
+                    )}
+
+                    {item.pos && (
+                      <span className="text-xs italic text-gray-400">
+                        {formatPartOfSpeech(item.pos)}
+                      </span>
+                    )}
+
+                    {(item.meaning_vi || item.meaning_en) && (
+                      <span className="text-sm text-gray-700">
+                        {item.meaning_vi ?? item.meaning_en}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="px-4 py-3 text-sm text-gray-400">
+              Không tìm thấy từ này trong từ điển.
+            </div>
+          )}
         </div>
       )}
     </div>
