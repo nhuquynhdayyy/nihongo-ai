@@ -19,7 +19,7 @@ describe('App routes', () => {
     renderApp()
 
     expect(screen.getByRole('button', { name: 'Đọc hiểu' })).toHaveClass('bg-bauhaus-blue')
-    expect(screen.getByRole('heading', { name: 'Đọc hiểu' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Đọc Hiểu/i })).toBeInTheDocument()
   })
 
   it('updates the URL when switching screens', async () => {
@@ -29,6 +29,6 @@ describe('App routes', () => {
     await user.click(screen.getByRole('button', { name: 'Dịch câu' }))
 
     expect(window.location.pathname).toBe('/translation')
-    expect(screen.getByRole('heading', { name: 'Luyện dịch câu' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Luyện Dịch Câu/i })).toBeInTheDocument()
   })
 })

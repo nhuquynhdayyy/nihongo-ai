@@ -80,7 +80,7 @@ describe('QuestionCard', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
 
     expect(onCheckAnswer).toHaveBeenCalledWith('q1', 'A')
-    expect(await screen.findByText(/Đáp án đúng: B - o/)).toBeInTheDocument()
+    expect(await screen.findByText((_, el) => el?.tagName.toLowerCase() === 'p' && el.textContent?.includes('Đáp án đúng: B') === true)).toBeInTheDocument()
     expect(screen.getByText(/Vì sao đúng:.*The B option fits the sentence\./)).toBeInTheDocument()
     expect(onAnswer).toHaveBeenCalledWith(false)
   })
@@ -101,8 +101,8 @@ describe('QuestionCard', () => {
 
     expect(screen.getByRole('button', { name: /^A / })).toHaveClass('bg-bauhaus-red')
     expect(screen.getByRole('button', { name: /^B / })).toHaveClass('bg-bauhaus-blue')
-    expect(screen.getByText(/Bạn đã chọn: A - wa/)).toBeInTheDocument()
-    expect(screen.getByText(/Đáp án đúng: B - o/)).toBeInTheDocument()
+    expect(screen.getByText((_, el) => el?.tagName.toLowerCase() === 'p' && el.textContent?.includes('Bạn đã chọn: A') === true)).toBeInTheDocument()
+    expect(screen.getByText((_, el) => el?.tagName.toLowerCase() === 'p' && el.textContent?.includes('Đáp án đúng: B') === true)).toBeInTheDocument()
     expect(screen.getByText(/Vì sao sai:/)).toBeInTheDocument()
     expect(screen.getByText(/Vì sao đúng:/)).toBeInTheDocument()
   })

@@ -51,6 +51,15 @@ export const handlers = [
       results: [{ question_id: 'mock-1', is_correct: true, correct_option: 'A', explanation: 'Đáp án A đúng theo bài đọc.', evidence: 'Câu dẫn chứng trong bài đọc.' }],
     }),
   ),
+  http.post('http://localhost:8000/api/translation/challenge', () =>
+    HttpResponse.json({
+      original_sentence: '今日は勉強します。',
+      target_grammar_point: 'N3',
+      hint: 'study',
+      jlpt_level: 'N3',
+      direction: 'vi_to_ja',
+    }),
+  ),
   http.post('http://localhost:8000/api/translation/grade', () =>
     HttpResponse.json({
       grammar_score: 4,

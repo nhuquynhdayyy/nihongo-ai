@@ -4,20 +4,15 @@ import QuestionCard from '../components/QuestionCard'
 import Button from '../components/Button'
 import Badge from '../components/Badge'
 import Toast from '../components/Toast'
+import CountdownTimer from '../components/CountdownTimer'
+import QuestionSidebar from '../components/QuestionSidebar'
 import { useCheckGrammarAnswer } from '../hooks/useCheckGrammarAnswer'
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
-import type { AnswerableQuestion } from '../types/question'
+import type { AnswerableQuestion, GrammarAnswerResult } from '../types/question'
 
 type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 type PracticeType = 'grammar' | 'vocab'
-
-type VocabQuestionType =
-  | 'VOCAB_READING'
-  | 'KANJI_IDENTIFY'
-  | 'WORD_FORMATION'
-  | 'VOCAB_CONTEXT'
-  | 'SYNONYM_REPLACE'
-  | 'VOCAB_USAGE'
+type StudyMode = 'practice' | 'test'
 
 type GrammarQuestionType =
   | 'ALL'
@@ -48,12 +43,28 @@ const VOCAB_TYPES = [
 ]
 
 export default function PracticeScreen() {
+  const [mode, setMode] = useState<StudyMode>('practice')
   const [level, setLevel] = useState<Level>('N3')
   const [practiceType, setPracticeType] = useState<PracticeType>('grammar')
   const [grammarQuestionType, setGrammarQuestionType] = useState<GrammarQuestionType>('ALL')
   const [vocabQuestionType, setVocabQuestionType] = useState<string>('ALL')
   const [questionCount, setQuestionCount] = useState<number>(5)
+  
+  // Quản lý thời gian thi (có hỗ trợ Tự chọn / Custom)
+  const [timerOption, setTimerOption] = useState<string>('5')
+  const [customTimerMinutes, setCustomTimerMinutes] = useState<number>(10)
+  
   const [answers, setAnswers] = useState<boolean[]>([])
+  const [activeQuestionIndex, setActiveQuestionIndex] = useState<number>(0)
+
+  // State dành cho Chế độ Kiểm tra (Test Mode)
+  const [testSelections, setTestSelections] = useState<Record<string, 'A' | 'B' | 'C' | 'D'>>({})
+  const [testResults, setTestResults] = useState<Record<string, GrammarAnswerResult>>({})
+  const [isTestSubmitted, setIsTestSubmitted] = useState(false)
+  const [isSubmittingTest, setIsSubmittingTest] = useState(false)
+  const [testError, setTestError] = useState('')
+
+  const effectiveTimerMinutes = timerOption === 'custom' ? customTimerMinutes : Number(timerOption)
 
   const endpoint = endpoints[practiceType]
   const params = useMemo(
@@ -69,13 +80,36 @@ export default function PracticeScreen() {
     practiceType === 'grammar' ? '/api/grammar/check-answer' : '/api/vocab/check-answer',
   )
   const questions = (mutation.data ?? []) as AnswerableQuestion[]
-  const answeredCount = answers.length
-  const correctCount = answers.filter(Boolean).length
+  const hasQuestions = questions.length > 0
+  const answeredCount = mode === 'test' ? Object.keys(testSelections).length : answers.length
+  const correctCount = mode === 'test'
+    ? Object.values(testResults).filter((r) => r.is_correct).length
+    : answers.filter(Boolean).length
+
+  // Danh sách index các câu đã được chọn đáp án
+  const answeredIndexes = useMemo(() => {
+    if (mode === 'test') {
+      return questions
+        .map((q, idx) => (testSelections[q.id] ? idx : -1))
+        .filter((i) => i !== -1)
+    }
+    return answers.map((_, idx) => idx)
+  }, [answers, mode, questions, testSelections])
 
   const resetPractice = () => {
     setAnswers([])
+    setTestSelections({})
+    setTestResults({})
+    setIsTestSubmitted(false)
+    setTestError('')
+    setActiveQuestionIndex(0)
     mutation.reset()
     answerMutation.reset()
+  }
+
+  const handleModeChange = (newMode: StudyMode) => {
+    setMode(newMode)
+    resetPractice()
   }
 
   const handleLevelChange = (nextLevel: Level) => {
@@ -89,176 +123,411 @@ export default function PracticeScreen() {
   }
 
   const startPractice = () => {
-    setAnswers([])
-    answerMutation.reset()
+    resetPractice()
     mutation.mutate(params)
+  }
+
+  const handleFinishTest = async () => {
+    if (isTestSubmitted || isSubmittingTest) return
+    setIsSubmittingTest(true)
+    setTestError('')
+
+    try {
+      const resultsMap: Record<string, GrammarAnswerResult> = {}
+      for (const q of questions) {
+        const selected = testSelections[q.id]
+        if (q.correct_option) {
+          resultsMap[q.id] = {
+            is_correct: selected === q.correct_option,
+            selected_option: selected,
+            correct_option: q.correct_option,
+            explanation: q.explanation || 'Chưa có giải thích cho câu này.',
+          }
+        } else if (selected) {
+          try {
+            const res = await answerMutation.mutateAsync({
+              question_id: q.id,
+              selected_option: selected,
+            })
+            resultsMap[q.id] = {
+              ...res,
+              selected_option: selected,
+            }
+          } catch {
+            resultsMap[q.id] = {
+              is_correct: false,
+              selected_option: selected,
+              correct_option: 'A',
+              explanation: 'Không thể chấm câu hỏi này.',
+            }
+          }
+        } else {
+          resultsMap[q.id] = {
+            is_correct: false,
+            selected_option: undefined,
+            correct_option: q.correct_option || 'A',
+            explanation: 'Chưa chọn đáp án cho câu hỏi này.',
+          }
+        }
+      }
+      setTestResults(resultsMap)
+      setIsTestSubmitted(true)
+    } catch {
+      setTestError('Có lỗi xảy ra khi nộp bài. Vui lòng thử lại.')
+    } finally {
+      setIsSubmittingTest(false)
+    }
   }
 
   return (
     <section className="space-y-5">
-      <div className="grid gap-5 border-2 border-bauhaus-foreground bg-white p-4 shadow-hard md:grid-cols-[minmax(0,1fr)_auto] md:border-4 md:p-6 md:shadow-hard-lg md:items-end">
-        <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-          {/* Cấp độ */}
-          <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
-            <span className="flex items-center justify-between gap-2">
-              Cấp độ <Badge>{level}</Badge>
-            </span>
-            <select
-              aria-label="Cấp độ"
-              className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
-              value={level}
-              onChange={(event) => handleLevelChange(event.target.value as Level)}
+      {/* KHÔNG CÓ BÀI LÀM: Hiển thị Form Chọn Cấu Hình Đề Bài */}
+      {!hasQuestions && !mutation.isPending && (
+        <>
+          {/* CỤM SUB-TABS TÁCH BIỆT RÕ RÀNG: LUYỆN TẬP VS KIỂM TRA */}
+          <div className="flex border-4 border-bauhaus-foreground bg-white shadow-hard">
+            <button
+              type="button"
+              onClick={() => handleModeChange('practice')}
+              className={`bauhaus-focus flex-1 py-3.5 px-4 text-sm md:text-base font-black transition duration-200 ${
+                mode === 'practice'
+                  ? 'bg-amber-400 text-bauhaus-foreground shadow-inner border-b-4 border-bauhaus-foreground'
+                  : 'bg-gray-100 text-gray-600 hover:bg-white'
+              }`}
             >
-              <option value="N5">N5</option>
-              <option value="N4">N4</option>
-              <option value="N3">N3</option>
-              <option value="N2">N2</option>
-              <option value="N1">N1</option>
-            </select>
-          </label>
+              🏋️ Chế độ Luyện tập (Xem đáp án & tra từ ngay)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleModeChange('test')}
+              className={`bauhaus-focus flex-1 py-3.5 px-4 text-sm md:text-base font-black transition duration-200 ${
+                mode === 'test'
+                  ? 'bg-bauhaus-red text-white shadow-inner border-b-4 border-bauhaus-foreground'
+                  : 'bg-gray-100 text-gray-600 hover:bg-white'
+              }`}
+            >
+              ⏱️ Chế độ Kiểm tra / Thi thử (Tính giờ đếm ngược)
+            </button>
+          </div>
 
-          {/* Loại bài */}
-          <fieldset className="grid gap-1">
-            <legend className="text-sm font-bold text-bauhaus-foreground">Loại bài</legend>
-            <div className="flex h-12 border-2 border-bauhaus-foreground bg-bauhaus-muted p-1">
-              <button
-                type="button"
-                className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
-                  practiceType === 'grammar'
-                    ? 'border-2 border-bauhaus-foreground bg-amber-500 text-white shadow-hard'
-                    : 'text-bauhaus-foreground hover:bg-white'
-                }`}
-                onClick={() => handlePracticeTypeChange('grammar')}
-              >
-                Ngữ pháp
-              </button>
-              <button
-                type="button"
-                className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
-                  practiceType === 'vocab'
-                    ? 'border-2 border-bauhaus-foreground bg-bauhaus-blue text-white shadow-hard'
-                    : 'text-bauhaus-foreground hover:bg-white'
-                }`}
-                onClick={() => handlePracticeTypeChange('vocab')}
-              >
-                Từ vựng
-              </button>
+          {/* Control Panel Cấu hình bài làm */}
+          <div className="grid gap-5 border-2 border-bauhaus-foreground bg-white p-4 shadow-hard md:border-4 md:p-6 md:shadow-hard-lg">
+            <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+              <div>
+                <h2 className="text-xl font-black uppercase text-bauhaus-foreground">
+                  {mode === 'test' ? '⏱️ Đề Thi Trắc Nghiệm JLPT' : '🏋️ Luyện Tập Trắc Nghiệm JLPT'}
+                </h2>
+                <p className="text-xs text-gray-600 mt-0.5">
+                  {mode === 'test'
+                    ? 'Đồng hồ đếm ngược, khóa tra từ nhanh. Kết quả và giải thích hiển thị sau khi Nộp bài.'
+                    : 'Vừa làm vừa tra từ nhanh (Click-to-Search) và xem giải thích chi tiết tức thì.'}
+                </p>
+              </div>
+              <Badge>{level}</Badge>
             </div>
-          </fieldset>
 
-          {/* Dạng ngữ pháp */}
-          {practiceType === 'grammar' && (
-            <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
-              Dạng ngữ pháp
-              <select
-                aria-label="Dạng ngữ pháp"
-                className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
-                value={grammarQuestionType}
-                onChange={(event) => {
-                  setGrammarQuestionType(event.target.value as GrammarQuestionType)
-                  resetPractice()
-                }}
+            <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:items-end">
+              {/* Cấp độ */}
+              <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
+                Cấp độ JLPT
+                <select
+                  aria-label="Cấp độ"
+                  className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+                  value={level}
+                  onChange={(event) => handleLevelChange(event.target.value as Level)}
+                >
+                  <option value="N5">N5</option>
+                  <option value="N4">N4</option>
+                  <option value="N3">N3</option>
+                  <option value="N2">N2</option>
+                  <option value="N1">N1</option>
+                </select>
+              </label>
+
+              {/* Loại bài */}
+              <fieldset className="grid gap-1">
+                <legend className="text-sm font-bold text-bauhaus-foreground">Loại bài</legend>
+                <div className="flex h-12 border-2 border-bauhaus-foreground bg-bauhaus-muted p-1">
+                  <button
+                    type="button"
+                    className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
+                      practiceType === 'grammar'
+                        ? 'border-2 border-bauhaus-foreground bg-amber-500 text-white shadow-hard'
+                        : 'text-bauhaus-foreground hover:bg-white'
+                    }`}
+                    onClick={() => handlePracticeTypeChange('grammar')}
+                  >
+                    Ngữ pháp
+                  </button>
+                  <button
+                    type="button"
+                    className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
+                      practiceType === 'vocab'
+                        ? 'border-2 border-bauhaus-foreground bg-bauhaus-blue text-white shadow-hard'
+                        : 'text-bauhaus-foreground hover:bg-white'
+                    }`}
+                    onClick={() => handlePracticeTypeChange('vocab')}
+                  >
+                    Từ vựng
+                  </button>
+                </div>
+              </fieldset>
+
+              {/* Dạng ngữ pháp */}
+              {practiceType === 'grammar' && (
+                <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
+                  Dạng ngữ pháp
+                  <select
+                    aria-label="Dạng ngữ pháp"
+                    className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+                    value={grammarQuestionType}
+                    onChange={(event) => {
+                      setGrammarQuestionType(event.target.value as GrammarQuestionType)
+                      resetPractice()
+                    }}
+                  >
+                    {GRAMMAR_TYPES.map((t) => (
+                      <option key={t.value} value={t.value}>
+                        {t.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              {/* Dạng từ vựng */}
+              {practiceType === 'vocab' && (
+                <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
+                  Dạng từ vựng
+                  <select
+                    aria-label="Dạng từ vựng"
+                    className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+                    value={vocabQuestionType}
+                    onChange={(event) => {
+                      setVocabQuestionType(event.target.value)
+                      resetPractice()
+                    }}
+                  >
+                    {VOCAB_TYPES.map((t) => (
+                      <option key={t.value} value={t.value}>
+                        {t.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              {/* Số lượng câu hỏi */}
+              <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
+                Số lượng câu
+                <select
+                  aria-label="Số lượng câu"
+                  className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+                  value={questionCount}
+                  onChange={(event) => {
+                    setQuestionCount(Number(event.target.value))
+                    resetPractice()
+                  }}
+                >
+                  <option value={5}>5 câu</option>
+                  <option value={10}>10 câu</option>
+                  <option value={15}>15 câu</option>
+                </select>
+              </label>
+
+              {/* Cấu hình Thời gian (Dành riêng cho Test Mode - Hỗ trợ Tự chọn Custom) */}
+              {mode === 'test' && (
+                <div className="grid gap-2 text-sm font-bold text-bauhaus-foreground sm:col-span-2 lg:col-span-1">
+                  <span>Thời gian làm bài</span>
+                  <div className="flex gap-2">
+                    <select
+                      aria-label="Thời gian thi"
+                      className="bauhaus-focus h-12 flex-1 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+                      value={timerOption}
+                      onChange={(e) => {
+                        setTimerOption(e.target.value)
+                        resetPractice()
+                      }}
+                    >
+                      <option value="3">3 phút</option>
+                      <option value="5">5 phút (Khuyên dùng)</option>
+                      <option value="10">10 phút</option>
+                      <option value="15">15 phút</option>
+                      <option value="custom">✏️ Tự chọn...</option>
+                    </select>
+
+                    {timerOption === 'custom' && (
+                      <div className="flex items-center gap-1">
+                        <input
+                          type="number"
+                          min={1}
+                          max={180}
+                          aria-label="Số phút tự chọn"
+                          value={customTimerMinutes}
+                          onChange={(e) => {
+                            const val = Math.max(1, Number(e.target.value))
+                            setCustomTimerMinutes(val)
+                            resetPractice()
+                          }}
+                          className="bauhaus-focus h-12 w-20 border-2 border-bauhaus-foreground px-2 text-center font-black"
+                        />
+                        <span className="text-xs font-bold text-bauhaus-foreground">phút</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <Button
+                type="button"
+                variant={mode === 'test' ? 'danger' : practiceType === 'grammar' ? 'yellow' : 'primary'}
+                className="h-12 w-full md:min-w-64 md:w-auto text-base font-black"
+                disabled={mutation.isPending}
+                onClick={startPractice}
               >
-                {GRAMMAR_TYPES.map((t) => (
-                  <option key={t.value} value={t.value}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
+                {mode === 'test' ? (
+                  `⏱️ Bắt đầu thi (${effectiveTimerMinutes} phút)`
+                ) : (
+                  '🏋️ Bắt đầu luyện tập'
+                )}
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
 
-          {/* Dạng từ vựng */}
-          {practiceType === 'vocab' && (
-            <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
-              Dạng từ vựng
-              <select
-                aria-label="Dạng từ vựng"
-                className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
-                value={vocabQuestionType}
-                onChange={(event) => {
-                  setVocabQuestionType(event.target.value)
-                  resetPractice()
-                }}
-              >
-                {VOCAB_TYPES.map((t) => (
-                  <option key={t.value} value={t.value}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-
-          {/* Số lượng câu hỏi */}
-          <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
-            Số lượng câu
-            <select
-              aria-label="Số lượng câu"
-              className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
-              value={questionCount}
-              onChange={(event) => {
-                setQuestionCount(Number(event.target.value))
-                resetPractice()
-              }}
-            >
-              <option value={5}>5 câu</option>
-              <option value={10}>10 câu</option>
-              <option value={15}>15 câu</option>
-            </select>
-          </label>
-        </div>
-
-        <Button
-          type="button"
-          variant={practiceType === 'grammar' ? 'yellow' : 'primary'}
-          className="h-12 w-full md:min-w-52 md:w-auto"
-          disabled={mutation.isPending}
-          onClick={startPractice}
-        >
-          {mutation.isPending ? (
-            <span className="inline-flex items-center gap-2">
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" aria-hidden="true" />
-              Đang tải đề...
-            </span>
-          ) : (
-            'Bắt đầu luyện tập'
-          )}
-        </Button>
-      </div>
-
+      {/* TẠO ĐỀ: Hộp Trạng Thái Loading */}
       {mutation.isPending && (
-        <div role="status" className="flex items-center justify-center gap-3 rounded-none border-2 border-bauhaus-foreground bg-white p-6 text-center text-bauhaus-foreground">
-          <span className="h-5 w-5 animate-spin rounded-full border-2 border-bauhaus-blue border-t-transparent" aria-hidden="true" />
-          Đang tải câu hỏi từ cơ sở dữ liệu...
+        <div role="status" className="flex flex-col items-center justify-center gap-3 rounded-none border-4 border-bauhaus-foreground bg-white p-12 text-center text-bauhaus-foreground shadow-hard-lg">
+          <span className="h-8 w-8 animate-spin rounded-full border-4 border-bauhaus-blue border-t-transparent" aria-hidden="true" />
+          <p className="text-base font-bold uppercase tracking-wide">
+            Đang biên soạn câu hỏi {level} ({practiceType === 'grammar' ? 'Ngữ pháp' : 'Từ vựng'})...
+          </p>
         </div>
       )}
 
       {mutation.isError && <Toast message="Không thể tải câu hỏi. Vui lòng thử lại." />}
+      {testError && <Toast message={testError} onClose={() => setTestError('')} />}
 
-      {!mutation.isPending && mutation.data && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap gap-4 text-sm font-bold text-bauhaus-foreground">
-            <span>Câu {Math.min(answeredCount + 1, questions.length)} / {questions.length}</span>
-            <span className="text-emerald-700">Đúng: {correctCount}</span>
-            <span className="text-rose-700">Sai: {answeredCount - correctCount}</span>
-            <span>Tỷ lệ đúng: {answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0}%</span>
+      {/* ĐÃ CÓ BÀI LÀM: Ẩn Form Cấu Hình - Hiển Thị Trang Làm Bài Chuyên Nghiệp */}
+      {!mutation.isPending && hasQuestions && (
+        <div className="space-y-5">
+          {/* FLOATING SIDEBAR NAVIGATION ỐP VÀO MÉP PHẢI MÀN HÌNH */}
+          <QuestionSidebar
+            total={questions.length}
+            answeredIndexes={answeredIndexes}
+            currentIndex={activeQuestionIndex}
+            onNavigate={setActiveQuestionIndex}
+          />
+
+          {/* Thanh Header Chuyên Nghiệp của Màn Hình Làm Bài */}
+          <div className="sticky top-2 z-20 flex flex-wrap items-center justify-between gap-3 border-4 border-bauhaus-foreground bg-white p-4 shadow-hard-lg">
+            <div className="flex items-center gap-3">
+              <Badge>{level}</Badge>
+              <div>
+                <h3 className="text-base font-black uppercase text-bauhaus-foreground leading-tight">
+                  {mode === 'test' ? '⏱️ Đề Thi Trắc Nghiệm JLPT' : '🏋️ Bài Luyện Tập Trắc Nghiệm'}
+                </h3>
+                <p className="text-xs font-bold text-gray-600">
+                  Đã làm {answeredCount} / {questions.length} câu
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {mode === 'test' && !isTestSubmitted && (
+                <CountdownTimer
+                  initialSeconds={effectiveTimerMinutes * 60}
+                  onTimeUp={handleFinishTest}
+                  isPaused={isTestSubmitted}
+                />
+              )}
+
+              {mode === 'test' && !isTestSubmitted && (
+                <button
+                  type="button"
+                  onClick={handleFinishTest}
+                  disabled={isSubmittingTest}
+                  className="border-2 border-bauhaus-foreground bg-bauhaus-red px-5 py-2 text-sm font-black text-white shadow-hard transition duration-200 hover:brightness-95 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50"
+                >
+                  {isSubmittingTest ? 'Đang chấm...' : '📝 Nộp bài thi'}
+                </button>
+              )}
+
+              {/* Nút Đổi cấu hình / Thoát bài thi về lại màn hình chọn */}
+              <button
+                type="button"
+                onClick={resetPractice}
+                className="border-2 border-bauhaus-foreground bg-gray-100 px-3 py-2 text-xs font-bold text-bauhaus-foreground shadow-hard hover:bg-white active:translate-x-[1px] active:translate-y-[1px]"
+                title="Quay lại form cấu hình chọn đề khác"
+              >
+                ⚙️ Đổi đề / Thoát
+              </button>
+            </div>
           </div>
 
-          <div className="grid gap-4">
+          {/* Hộp Thống Kê Điểm Sau Khi Nộp Bài ở Test Mode */}
+          {mode === 'test' && isTestSubmitted && (
+            <div className="border-4 border-emerald-600 bg-emerald-50 p-5 shadow-hard-lg text-emerald-900">
+              <h3 className="text-lg font-black uppercase tracking-wide">
+                🏆 Kết Quả Bài Thi Trắc Nghiệm {level}
+              </h3>
+              <p className="mt-1 text-sm font-bold">
+                Bạn trả lời đúng <strong>{correctCount} / {questions.length}</strong> câu hỏi ({Math.round((correctCount / questions.length) * 100)}%).
+              </p>
+              <p className="mt-1 text-xs text-emerald-800">
+                Hãy cuộn xuống bên dưới để xem chi tiết từng câu trả lời đúng/sai và lời giải thích chi tiết!
+              </p>
+            </div>
+          )}
+
+          {/* Danh Sách Các Câu Hỏi */}
+          <div className="grid gap-5">
             {questions.map((question, index) => (
               <QuestionCard
                 key={question.id ?? index}
                 question={question}
-                onAnswer={(isCorrect) => setAnswers((current) => [...current, isCorrect])}
+                questionIndex={index}
+                disabledLookup={mode === 'test' && !isTestSubmitted} // Khóa Click-to-Search khi chưa nộp bài ở Test Mode
+                hideCheck={mode === 'test'}     // Ẩn nút Kiểm tra riêng khi ở Test Mode
+                selectedOption={testSelections[question.id]}
+                answerResult={mode === 'test' && isTestSubmitted ? testResults[question.id] : undefined}
+                onSelect={(selected) => {
+                  if (mode === 'test') {
+                    setTestSelections((prev) => ({ ...prev, [question.id]: selected }))
+                  }
+                  setActiveQuestionIndex(index)
+                }}
+                onAnswer={(isCorrect) => {
+                  if (mode === 'practice') {
+                    setAnswers((current) => [...current, isCorrect])
+                  }
+                  setActiveQuestionIndex(index)
+                }}
                 onCheckAnswer={(questionId, selectedOption) =>
                   answerMutation.mutateAsync({ question_id: questionId, selected_option: selectedOption })
                 }
               />
             ))}
           </div>
+
+          {/* Nút Nộp bài ở cuối trang cho Chế độ Kiểm tra */}
+          {mode === 'test' && !isTestSubmitted && (
+            <div className="flex justify-center pt-4 pb-8">
+              <button
+                type="button"
+                onClick={handleFinishTest}
+                disabled={isSubmittingTest}
+                className="border-4 border-bauhaus-foreground bg-bauhaus-red px-10 py-3.5 text-lg font-black text-white shadow-hard-lg transition hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              >
+                {isSubmittingTest ? 'Đang chấm điểm bài thi...' : '📝 Nộp bài thi ngay'}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </section>
   )
-} 
+}

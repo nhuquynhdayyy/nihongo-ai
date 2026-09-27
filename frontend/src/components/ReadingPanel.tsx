@@ -7,6 +7,7 @@ interface ReadingPanelProps {
   rawHtml: string
   furiganaOn: boolean
   evidence?: string
+  disabledLookup?: boolean
 }
 
 function highlightPlainText(text: string, evidence?: string) {
@@ -42,17 +43,25 @@ function highlightHtml(html: string, evidence?: string) {
   return DOMPurify.sanitize(parsed.body.innerHTML)
 }
 
-export default function ReadingPanel({ title = 'Bài đọc', cleanText, rawHtml, furiganaOn, evidence }: ReadingPanelProps) {
-  const safeHtml = highlightHtml(rawHtml, evidence)
+export default function ReadingPanel({
+  title = 'Bài đọc',
+  cleanText,
+  rawHtml,
+  furiganaOn,
+  evidence,
+  disabledLookup = false,
+}: ReadingPanelProps) {
+  const hasValidHtml = Boolean(rawHtml && rawHtml.trim().length > 0)
+  const safeHtml = hasValidHtml ? highlightHtml(rawHtml, evidence) : ''
 
   return (
-    <ClickToLookup>
+    <ClickToLookup disabled={disabledLookup}>
       <article className="rounded-none border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
         <h2 className="text-lg font-semibold text-bauhaus-foreground">{title}</h2>
-        {furiganaOn ? (
+        {furiganaOn && hasValidHtml ? (
           <div
             data-testid="reading-raw-html"
-            className="prose mt-4 max-w-none leading-8 text-bauhaus-foreground"
+            className="prose mt-4 max-w-none leading-[2.6rem] text-bauhaus-foreground"
             dangerouslySetInnerHTML={{ __html: safeHtml }}
           />
         ) : (

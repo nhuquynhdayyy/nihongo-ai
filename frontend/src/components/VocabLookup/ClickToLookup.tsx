@@ -9,6 +9,8 @@ export interface ClickToLookupProps {
   children?: React.ReactNode
   /** Additional CSS class names for the container */
   className?: string
+  /** Whether click-to-lookup functionality is disabled */
+  disabled?: boolean
 }
 
 interface PopoverPosition {
@@ -87,7 +89,7 @@ function formatPartOfSpeech(pos?: string | null) {
     .join(' / ')
 }
 
-export default function ClickToLookup({ text, children, className = '' }: ClickToLookupProps) {
+export default function ClickToLookup({ text, children, className = '', disabled = false }: ClickToLookupProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
 
@@ -111,6 +113,8 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
   }
 
   const handleMouseUp = async () => {
+    if (disabled) return
+
     const selection = window.getSelection()
     if (!selection || selection.isCollapsed) {
       return
@@ -254,6 +258,12 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
     window.speechSynthesis.speak(utterance)
   }
 
+  const normalizeJlptLevel = (level?: string | null): string | null => {
+    if (!level) return null
+    const upper = level.trim().toUpperCase()
+    return /^N[1-5]$/.test(upper) ? upper : null
+  }
+
   const handleToggleNotebook = async (vocab: VocabLookupResult) => {
     const token = localStorage.getItem('access_token')
     if (!token) {
@@ -275,14 +285,19 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
           vocab_word: vocab.word,
           vocab_reading: vocab.furigana || '',
           vocab_meaning: vocab.meaning_vi || vocab.meaning_en || 'Chưa có nghĩa.',
-          jlpt_level: vocab.jlpt_level || null,
+          jlpt_level: normalizeJlptLevel(vocab.jlpt_level),
         })
         setIsAddedToNotebook(true)
         setNotebookToast(`✓ Đã lưu "${vocab.word}" vào sổ tay!`)
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err)
-      setNotebookToast('Thao tác thất bại.')
+      if (err?.response?.status === 401) {
+        setNotebookToast('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.')
+      } else {
+        const detail = err?.response?.data?.detail
+        setNotebookToast(typeof detail === 'string' ? detail : 'Thao tác thất bại.')
+      }
     } finally {
       setIsAddingNotebook(false)
     }
