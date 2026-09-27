@@ -195,7 +195,7 @@ export default function PracticeScreen() {
                   : 'bg-gray-100 text-gray-600 hover:bg-white'
               }`}
             >
-              🏋️ Chế độ Luyện tập (Xem đáp án & tra từ ngay)
+              🏋️ Luyện tập (Xem đáp án & tra từ ngay)
             </button>
             <button
               type="button"
@@ -206,7 +206,7 @@ export default function PracticeScreen() {
                   : 'bg-gray-100 text-gray-600 hover:bg-white'
               }`}
             >
-              ⏱️ Chế độ Kiểm tra / Thi thử (Tính giờ đếm ngược)
+              ⏱️ Kiểm tra / Thi thử (Tính giờ đếm ngược)
             </button>
           </div>
 
