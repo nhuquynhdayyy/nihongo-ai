@@ -7,6 +7,7 @@ import VocabLookupScreen from './screens/VocabLookupScreen'
 import AdminPage from './screens/AdminPage'
 import ProfileScreen from './screens/ProfileScreen'
 import AuthModal, { UserProfile } from './components/AuthModal'
+import AiLoadingGameModal from './components/AiLoadingGameModal'
 
 
 const studyTabs = [
@@ -78,6 +79,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
+      <AiLoadingGameModal />
       <header className="border-b-4 border-bauhaus-foreground bg-white">
 
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
