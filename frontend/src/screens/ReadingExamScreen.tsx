@@ -4,8 +4,9 @@ import FuriganaToggle from '../components/FuriganaToggle'
 import QuestionCard from '../components/QuestionCard'
 import QuestionSidebar from '../components/QuestionSidebar'
 import ReadingPanel from '../components/ReadingPanel'
-import ReadingResultModal from '../components/ReadingResultModal'
+import ReadingResultScreen from './ReadingResultScreen'
 import ProgressSegmented from '../components/ProgressSegmented'
+import QuestionNavigator from '../components/QuestionNavigator'
 import Toast from '../components/Toast'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
@@ -50,6 +51,8 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
   const [result, setResult] = useState<ReadingSubmitResponse | null>(null)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [startedAt, setStartedAt] = useState(() => new Date().toISOString())
 
   const effectiveTimerMinutes = timerOption === 'custom' ? customTimerMinutes : Number(timerOption)
 
@@ -60,9 +63,9 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
 
   const answeredIndexes = useMemo(() => {
     if (!activeData) return []
-    return Object.keys(answers).map((id) =>
-      activeData.questions.findIndex((item) => item.id === id)
-    ).filter((idx) => idx !== -1)
+    return Object.keys(answers)
+      .map((id) => activeData.questions.findIndex((item) => item.id === id))
+      .filter((idx) => idx !== -1)
   }, [activeData, answers])
 
   const resetExam = () => {
@@ -72,6 +75,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
     setIsSubmitted(false)
     setSubmitError('')
     setCurrentIndex(0)
+    setConfirmOpen(false)
   }
 
   const handleModeChange = (newMode: StudyMode) => {
@@ -89,6 +93,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
         question_type: readingType,
       })
       setActiveData(res.data)
+      setStartedAt(new Date().toISOString())
     } catch (err: any) {
       const msg = err?.response?.data?.detail || 'Không thể tải đề đọc hiểu từ cơ sở dữ liệu.'
       setLoadError(msg)
@@ -97,12 +102,14 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
     }
   }
 
-  const handleSubmit = async () => {
+  // force = true: nộp thẳng, bỏ qua hộp thoại xác nhận (dùng khi hết giờ)
+  const handleSubmit = async (force = false) => {
     if (!activeData) return
-    if (answeredCount < activeData.questions.length && !result) {
-      setSubmitError(`Bạn còn ${activeData.questions.length - answeredCount} câu chưa trả lời.`)
+    if (!force && !confirmOpen) {
+      setConfirmOpen(true)
       return
     }
+    setConfirmOpen(false)
 
     setSubmitError('')
     const payload = activeData.questions.map((item) => ({
@@ -110,38 +117,20 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
       selected_option: answers[item.id] || ('A' as const),
     }))
 
-    const localResults: Array<ReadingReviewResult | null> = activeData.questions.map((item) => {
-      const selected = answers[item.id]
-      return item.correct_option
-        ? {
-            question_id: item.id,
-            is_correct: selected === item.correct_option,
-            selected_option: selected,
-            correct_option: item.correct_option,
-            explanation: item.explanation,
-            evidence: item.evidence,
-          }
-        : null
-    })
-
     try {
-      const submitted = localResults.every(Boolean)
-        ? {
-            total: localResults.length,
-            correct: localResults.filter((item) => item?.is_correct).length,
-            percentage: Math.round(
-              (localResults.filter((item) => item?.is_correct).length / localResults.length) * 100
-            ),
-            results: localResults.filter((item): item is ReadingReviewResult => Boolean(item)),
-          }
-        : await submitMutation.mutateAsync({ exam_id: activeData.exam_id, answers: payload })
+      const submitted = await submitMutation.mutateAsync({
+        exam_id: activeData.exam_id ?? '',
+        exam_type: 'reading',
+        started_at: startedAt,
+        answers: payload,
+      })
 
       const reviewWithSelections = submitted.results.map((item) => ({
         ...item,
         selected_option: item.selected_option ?? answers[item.question_id],
       }))
       setReview(Object.fromEntries(reviewWithSelections.map((item) => [item.question_id, item])))
-      setResult(submitted)
+      setResult({ ...submitted, results: reviewWithSelections })
       setIsSubmitted(true)
     } catch {
       setSubmitError('Không thể nộp bài. Vui lòng thử lại.')
@@ -164,7 +153,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
                 : 'bg-gray-100 text-gray-600 hover:bg-white'
             }`}
           >
-            🏋️ Luyện tập đọc hiểu 
+            🏋️ Luyện tập đọc hiểu
           </button>
           <button
             type="button"
@@ -297,6 +286,20 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
     )
   }
 
+  if (result) {
+    return (
+      <ReadingResultScreen
+        exam={activeData}
+        result={result}
+        onNewExam={() => {
+          setResult(null)
+          setActiveData(undefined)
+          resetExam()
+        }}
+      />
+    )
+  }
+
   const passage = activeData.passage
   return (
     <section className="space-y-5">
@@ -317,9 +320,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
             <h3 className="text-base font-black uppercase text-bauhaus-foreground leading-tight">
               {mode === 'test' ? '⏱️ Thi Thử Đọc Hiểu JLPT' : '🏋️ Luyện Tập Đọc Hiểu'}
             </h3>
-            <p className="text-xs font-bold text-gray-600">
-              Đã làm {progress} câu
-            </p>
+            <p className="text-xs font-bold text-gray-600">Đã làm {progress} câu</p>
           </div>
         </div>
 
@@ -327,7 +328,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
           {mode === 'test' && (
             <CountdownTimer
               initialSeconds={effectiveTimerMinutes * 60}
-              onTimeUp={handleSubmit}
+              onTimeUp={() => handleSubmit(true)}
               isPaused={isSubmitted || Boolean(result)}
             />
           )}
@@ -337,7 +338,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
               type="button"
               className="border-2 border-bauhaus-foreground bg-bauhaus-red px-5 py-2 text-sm font-black text-white shadow-hard transition duration-200 hover:brightness-95 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50"
               disabled={submitMutation.isPending}
-              onClick={handleSubmit}
+              onClick={() => handleSubmit()}
             >
               {submitMutation.isPending ? 'Đang nộp...' : 'Nộp bài'}
             </button>
@@ -389,34 +390,19 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
           />
         </div>
 
-        {/* Cột phải: Câu hỏi và Đáp án (Sticky + self-start ôm sát nội dung) */}
-        <aside className="space-y-3 md:sticky md:top-24 md:self-start">
-          {/* Thanh Tiêu Đề & Điều Hướng Chuyển Câu Sleek Bauhaus */}
-          <div className="flex items-center justify-between border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-2.5 shadow-hard text-bauhaus-foreground">
-            <span className="text-xs font-black uppercase tracking-wider">
-              📌 Câu {currentIndex + 1} / {activeData.questions.length}
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-                disabled={currentIndex === 0}
-                className="bauhaus-focus border border-bauhaus-foreground bg-white px-3 py-1 text-xs font-black text-bauhaus-foreground shadow-sm transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                ◀ Câu trước
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setCurrentIndex((prev) => Math.min(activeData.questions.length - 1, prev + 1))}
-                disabled={currentIndex === activeData.questions.length - 1}
-                className="bauhaus-focus border border-bauhaus-foreground bg-bauhaus-blue px-3 py-1 text-xs font-black text-white shadow-sm transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Câu tiếp theo ▶
-              </button>
-            </div>
-          </div>
-
+        {/* Cột phải: Câu hỏi và Đáp án */}
+        <aside className="grid gap-4 md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:self-start md:overflow-y-auto">
+          <ProgressSegmented
+            total={activeData.questions.length}
+            completed={answeredCount}
+            label="Tiến độ bài đọc"
+          />
+          <QuestionNavigator
+            total={activeData.questions.length}
+            currentIndex={currentIndex}
+            answeredIndexes={answeredIndexes}
+            onNavigate={setCurrentIndex}
+          />
           <QuestionCard
             key={question.id}
             question={question}
@@ -430,7 +416,28 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
         </aside>
       </section>
 
-      <ReadingResultModal isOpen={Boolean(result)} result={result} onClose={() => setResult(null)} />
+      {confirmOpen && (
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-30 grid place-items-center bg-bauhaus-foreground/70 p-4">
+          <div className="w-full max-w-md border-4 border-bauhaus-foreground bg-white p-5 shadow-hard-lg">
+            <h2 className="text-xl font-bold">Xác nhận nộp bài</h2>
+            {activeData.questions.length - answeredCount > 0 ? (
+              <p role="alert" className="mt-3 border-2 border-bauhaus-red bg-red-50 p-3 font-bold text-bauhaus-red">
+                Còn {activeData.questions.length - answeredCount} câu chưa hoàn thành
+              </p>
+            ) : (
+              <p className="mt-3">Bạn đã hoàn thành tất cả câu hỏi. Bạn có chắc muốn nộp bài?</p>
+            )}
+            <div className="mt-5 flex justify-end gap-3">
+              <Button type="button" variant="outline" onClick={() => setConfirmOpen(false)}>
+                Hủy
+              </Button>
+              <Button type="button" disabled={submitMutation.isPending} onClick={() => handleSubmit()}>
+                {submitMutation.isPending ? 'Đang nộp...' : 'Xác nhận'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

@@ -82,7 +82,21 @@ interface UserAdminItem {
   role: 'user' | 'admin'
   target_level: string
   attempt_count: number
-  created_at: string
+  created_at: string | null
+}
+
+interface UserActivity {
+  id: string
+  exam_type: 'reading' | 'vocab' | 'grammar'
+  total_questions: number
+  correct_count: number
+  score: number
+  duration_seconds: number
+  submitted_at: string | null
+}
+
+interface UserAdminDetail extends UserAdminItem {
+  submissions: UserActivity[]
 }
 
 const QUESTION_TYPES: Record<SkillType, { value: string; label: string }[]> = {
@@ -145,6 +159,8 @@ export default function AdminPage() {
   // 4. Users State
   const [users, setUsers] = useState<UserAdminItem[]>([])
   const [loadingUsers, setLoadingUsers] = useState(false)
+  const [userDetail, setUserDetail] = useState<UserAdminDetail | null>(null)
+  const [loadingUserDetail, setLoadingUserDetail] = useState(false)
 
   // 5. Form State
   const [level, setLevel] = useState<JLPTLevel>('N3')
@@ -300,6 +316,18 @@ export default function AdminPage() {
     } catch (err: any) {
       const msg = err?.response?.data?.detail || 'Thao tác đổi quyền thất bại.'
       setToast({ message: msg, type: 'error' })
+    }
+  }
+
+  const handleViewUserDetail = async (id: string) => {
+    setLoadingUserDetail(true)
+    try {
+      const res = await apiClient.get<UserAdminDetail>(`/api/admin/users/${id}`)
+      setUserDetail(res.data)
+    } catch {
+      setToast({ message: 'Không thể tải hoạt động của người dùng.', type: 'error' })
+    } finally {
+      setLoadingUserDetail(false)
     }
   }
 
@@ -1005,7 +1033,15 @@ export default function AdminPage() {
                 ) : (
                   users.map((u) => (
                     <tr key={u.id} className="border-b border-gray-200 hover:bg-gray-50">
-                      <td className="p-3 font-bold text-bauhaus-foreground">{u.full_name}</td>
+                      <td className="p-3 font-bold text-bauhaus-foreground">
+                        <button
+                          type="button"
+                          onClick={() => handleViewUserDetail(u.id)}
+                          className="text-left underline decoration-dotted underline-offset-4 hover:text-bauhaus-blue"
+                        >
+                          {u.full_name}
+                        </button>
+                      </td>
                       <td className="p-3 font-mono text-xs">{u.email}</td>
                       <td className="p-3 text-center">
                         <span className="border border-bauhaus-foreground bg-gray-100 px-2 py-0.5 text-xs font-bold">
@@ -1045,6 +1081,86 @@ export default function AdminPage() {
             </table>
           </div>
         </section>
+      )}
+
+      {userDetail && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-40 grid place-items-center bg-bauhaus-foreground/70 p-4"
+          onClick={() => setUserDetail(null)}
+        >
+          <section
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto border-4 border-bauhaus-foreground bg-white p-6 shadow-hard-lg"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b-2 border-bauhaus-foreground pb-3">
+              <div>
+                <h2 className="text-xl font-bold">Hoạt động tài khoản</h2>
+                <p className="mt-1 text-sm text-gray-600">{userDetail.full_name} · {userDetail.email}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setUserDetail(null)}
+                className="border-2 border-bauhaus-foreground bg-bauhaus-red px-2 py-0.5 font-bold text-white shadow-hard"
+                aria-label="Đóng"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+              <div className="border-2 border-bauhaus-foreground bg-gray-50 p-3">
+                <p className="text-xs font-bold uppercase text-gray-500">Mục tiêu</p>
+                <p className="mt-1 text-xl font-black">{userDetail.target_level}</p>
+              </div>
+              <div className="border-2 border-bauhaus-foreground bg-gray-50 p-3">
+                <p className="text-xs font-bold uppercase text-gray-500">Vai trò</p>
+                <p className="mt-1 text-xl font-black uppercase">{userDetail.role}</p>
+              </div>
+              <div className="border-2 border-bauhaus-foreground bg-gray-50 p-3">
+                <p className="text-xs font-bold uppercase text-gray-500">Đã nộp bài</p>
+                <p className="mt-1 text-xl font-black">{userDetail.submissions.length}</p>
+              </div>
+              <div className="border-2 border-bauhaus-foreground bg-gray-50 p-3">
+                <p className="text-xs font-bold uppercase text-gray-500">Ngày tham gia</p>
+                <p className="mt-1 text-sm font-bold">{userDetail.created_at?.replace('T', ' ').slice(0, 16) || '—'}</p>
+              </div>
+            </div>
+
+            <h3 className="mt-6 border-b-2 border-bauhaus-foreground pb-2 text-lg font-bold">Lịch sử hoạt động</h3>
+            {loadingUserDetail ? (
+              <p className="py-6 text-center text-gray-500">Đang tải...</p>
+            ) : userDetail.submissions.length === 0 ? (
+              <p className="py-6 text-center text-gray-500">Người dùng chưa có lần nộp bài nào.</p>
+            ) : (
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b-2 border-bauhaus-foreground bg-gray-100">
+                      <th className="p-3">Loại bài</th>
+                      <th className="p-3">Kết quả</th>
+                      <th className="p-3">Điểm</th>
+                      <th className="p-3">Thời gian</th>
+                      <th className="p-3">Ngày nộp</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {userDetail.submissions.map((submission) => (
+                      <tr key={submission.id} className="border-b border-gray-200">
+                        <td className="p-3 font-bold uppercase">{submission.exam_type}</td>
+                        <td className="p-3">{submission.correct_count}/{submission.total_questions} câu đúng</td>
+                        <td className="p-3 font-black text-bauhaus-blue">{submission.score}%</td>
+                        <td className="p-3">{Math.floor(submission.duration_seconds / 60)} phút</td>
+                        <td className="p-3 text-xs text-gray-600">{submission.submitted_at?.replace('T', ' ').slice(0, 16) || '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        </div>
       )}
 
       {/* TAB 5: FORM NHẬP THỦ CÔNG */}

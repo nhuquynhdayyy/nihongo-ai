@@ -1,0 +1,10 @@
+<svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fujiLogoTitle">
+  <title id="fujiLogoTitle">Nihongo AI Fuji logo</title>
+  <circle cx="360" cy="100" r="75" fill="#E63323" />
+  <path d="M80 250 L250 65 L420 250 Z" fill="#171717" />
+  <path
+    d="M250 65 L205 120 L225 112 L240 130 L255 108 L275 125 L295 105 Z"
+    fill="#F7F0DF"
+  />
+  <path d="M80 250 H420" stroke="#E63323" stroke-width="8" />
+</svg>

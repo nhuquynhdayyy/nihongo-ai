@@ -11,30 +11,32 @@ interface ReadingPanelProps {
 }
 
 function highlightPlainText(text: string, evidence?: string) {
-  if (!evidence?.trim()) return text
-  const parts = text.split(evidence)
+  const normalizedEvidence = evidence?.replace(/\s*\[(?:cite|citation):?\s*[^\]]+\]\s*$/i, '').trim()
+  if (!normalizedEvidence) return text
+  const parts = text.split(normalizedEvidence)
   if (parts.length === 1) return text
   return parts.flatMap((part, index) => index === parts.length - 1
     ? [part]
-    : [part, <mark key={`${evidence}-${index}`} className="bg-amber-200 px-1 font-bold text-slate-950">{evidence}</mark>])
+    : [part, <mark key={`${normalizedEvidence}-${index}`} className="bg-amber-200 px-1 font-bold text-slate-950">{normalizedEvidence}</mark>])
 }
 
 function highlightHtml(html: string, evidence?: string) {
   const safeHtml = DOMPurify.sanitize(html)
-  if (!evidence?.trim() || typeof document === 'undefined') return safeHtml
+  const normalizedEvidence = evidence?.replace(/\s*\[(?:cite|citation):?\s*[^\]]+\]\s*$/i, '').trim()
+  if (!normalizedEvidence || typeof document === 'undefined') return safeHtml
   const parsed = new DOMParser().parseFromString(safeHtml, 'text/html')
   const walker = parsed.createTreeWalker(parsed.body, NodeFilter.SHOW_TEXT)
   let node: Node | null = walker.nextNode()
   while (node) {
     const textNode = node as Text
-    const index = textNode.data.indexOf(evidence)
+    const index = textNode.data.indexOf(normalizedEvidence)
     if (index >= 0 && textNode.parentNode) {
       const mark = parsed.createElement('mark')
       mark.className = 'reading-evidence bg-amber-200 px-1 font-bold text-slate-950'
-      mark.textContent = evidence
+      mark.textContent = normalizedEvidence
       textNode.parentNode.insertBefore(parsed.createTextNode(textNode.data.slice(0, index)), textNode)
       textNode.parentNode.insertBefore(mark, textNode)
-      textNode.parentNode.insertBefore(parsed.createTextNode(textNode.data.slice(index + evidence.length)), textNode)
+      textNode.parentNode.insertBefore(parsed.createTextNode(textNode.data.slice(index + normalizedEvidence.length)), textNode)
       textNode.parentNode.removeChild(textNode)
       break
     }

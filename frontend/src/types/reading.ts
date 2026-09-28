@@ -27,15 +27,26 @@ export interface ExamGenerateResponse {
 }
 
 export interface ReadingSubmitRequest {
-  exam_id?: string
-  answers: Array<{ question_id: string; selected_option: 'A' | 'B' | 'C' | 'D' }>
+  exam_id: string
+  exam_type: 'reading'
+  started_at?: string
+  answers: Array<{ question_id: string; selected_option: 'A' | 'B' | 'C' | 'D' | null }>
 }
 
 export interface ReadingReviewResult extends GrammarAnswerResult {
   question_id: string
+  selected_option?: 'A' | 'B' | 'C' | 'D' | null
 }
 
 export interface ReadingSubmitResponse {
+  submission_id?: string
+  exam_id?: string
+  exam_type?: 'reading'
+  total_questions?: number
+  correct_count?: number
+  score?: number
+  duration_seconds?: number
+  submitted_at?: string
   total: number
   correct: number
   percentage: number

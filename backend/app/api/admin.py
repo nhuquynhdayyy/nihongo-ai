@@ -7,7 +7,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.database import get_db
-from app.models.database import Exam, Question, QuestionOption, ReadingPassage, User, UserAttempt
+from app.models.database import Exam, ExamSubmission, Question, QuestionOption, ReadingPassage, User
 
 try:
     from app.api.endpoints.auth import require_admin
@@ -325,17 +325,57 @@ def get_user_list(
     users = db.query(User).order_by(User.created_at.desc()).all()
     result = []
     for u in users:
-        attempt_count = db.query(UserAttempt).filter(UserAttempt.user_id == u.id).count()
+        submission_count = db.query(ExamSubmission).filter(ExamSubmission.user_id == u.id).count()
         result.append({
             "id": str(u.id),
             "email": u.email,
             "full_name": u.full_name or "Chưa cập nhật",
             "role": u.role,
             "target_level": u.target_level,
-            "attempt_count": attempt_count,
+            "attempt_count": submission_count,
+            "submission_count": submission_count,
             "created_at": u.created_at.strftime("%Y-%m-%d %H:%M") if u.created_at else ""
         })
     return result
+
+
+@router.get("/users/{user_id}")
+def get_user_detail(
+    user_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    admin: User = Depends(require_admin),
+):
+    target_user = db.query(User).filter(User.id == user_id).first()
+    if not target_user:
+        raise HTTPException(status_code=404, detail="KhÃ´ng tÃ¬m tháº¥y ngÆ°á»i dÃ¹ng")
+
+    submissions = (
+        db.query(ExamSubmission)
+        .filter(ExamSubmission.user_id == target_user.id)
+        .order_by(ExamSubmission.submitted_at.desc())
+        .all()
+    )
+
+    return {
+        "id": str(target_user.id),
+        "email": target_user.email,
+        "full_name": target_user.full_name or "ChÆ°a cáº­p nháº­t",
+        "role": target_user.role,
+        "target_level": target_user.target_level,
+        "created_at": target_user.created_at.isoformat() if target_user.created_at else None,
+        "submissions": [
+            {
+                "id": str(submission.id),
+                "exam_type": submission.exam_type,
+                "total_questions": submission.total_questions,
+                "correct_count": submission.correct_count,
+                "score": float(submission.score),
+                "duration_seconds": submission.duration_seconds,
+                "submitted_at": submission.submitted_at.isoformat() if submission.submitted_at else None,
+            }
+            for submission in submissions
+        ],
+    }
 
 
 @router.patch("/users/{user_id}/role")

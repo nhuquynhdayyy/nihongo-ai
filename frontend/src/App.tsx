@@ -6,7 +6,9 @@ import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
 import VocabLookupScreen from './screens/VocabLookupScreen'
 import NotebookScreen from './screens/NotebookScreen'
 import AdminPage from './screens/AdminPage'
+import ProfileScreen from './screens/ProfileScreen'
 import AuthModal, { UserProfile } from './components/AuthModal'
+
 
 const studyTabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
@@ -17,15 +19,17 @@ const studyTabs = [
 ] as const
 
 type TabId = (typeof studyTabs)[number]['id'] | 'admin'
+type AppTabId = TabId | 'profile'
 
-const getTabFromPath = (): TabId => {
+const getTabFromPath = (): AppTabId => {
   if (window.location.pathname === '/admin') return 'admin'
+  if (window.location.pathname === '/profile') return 'profile'
   const tab = studyTabs.find((item) => item.path === window.location.pathname)
   return tab?.id ?? 'practice'
 }
 
 function App() {
-  const [activeTab, setActiveTab] = useState<TabId>(getTabFromPath)
+  const [activeTab, setActiveTab] = useState<AppTabId>(getTabFromPath)
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
     const saved = localStorage.getItem('user_profile')
     return saved ? JSON.parse(saved) : null
@@ -34,7 +38,9 @@ function App() {
 
   useEffect(() => {
     const isAvailable =
-      studyTabs.some((t) => t.id === activeTab) || (activeTab === 'admin' && currentUser?.role === 'admin')
+      studyTabs.some((t) => t.id === activeTab) ||
+      (activeTab === 'admin' && currentUser?.role === 'admin') ||
+      (activeTab === 'profile' && Boolean(currentUser))
 
     if (!isAvailable) {
       window.history.replaceState({}, '', '/practice')
@@ -42,7 +48,11 @@ function App() {
       return
     }
 
-    const currentPath = activeTab === 'admin' ? '/admin' : studyTabs.find((t) => t.id === activeTab)?.path
+    const currentPath = activeTab === 'admin'
+      ? '/admin'
+      : activeTab === 'profile'
+        ? '/profile'
+        : studyTabs.find((t) => t.id === activeTab)?.path
     if (currentPath && currentPath !== window.location.pathname) {
       window.history.replaceState({}, '', currentPath)
     }
@@ -52,7 +62,7 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [activeTab, currentUser])
 
-  const navigateTo = (tabId: TabId, path: string) => {
+  const navigateTo = (tabId: AppTabId, path: string) => {
     if (tabId === activeTab) return
     window.history.pushState({}, '', path)
     setActiveTab(tabId)
@@ -62,7 +72,7 @@ function App() {
     localStorage.removeItem('access_token')
     localStorage.removeItem('user_profile')
     setCurrentUser(null)
-    if (activeTab === 'admin') {
+    if (activeTab === 'admin' || activeTab === 'profile') {
       window.history.pushState({}, '', '/practice')
       setActiveTab('practice')
     }
@@ -71,6 +81,7 @@ function App() {
   return (
     <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
       <header className="border-b-4 border-bauhaus-foreground bg-white">
+
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold">NihonGo AI</h1>
@@ -125,6 +136,13 @@ function App() {
                 </div>
                 <button
                   type="button"
+                  onClick={() => navigateTo('profile', '/profile')}
+                  className={`border-2 border-bauhaus-foreground px-3 py-1.5 text-xs font-bold shadow-hard transition duration-150 ${activeTab === 'profile' ? 'bg-bauhaus-blue text-white' : 'bg-white hover:bg-bauhaus-muted'}`}
+                >
+                  Hồ sơ
+                </button>
+                <button
+                  type="button"
                   onClick={handleLogout}
                   className="border-2 border-bauhaus-foreground bg-gray-100 px-3 py-1.5 text-xs font-bold shadow-hard transition duration-150 hover:bg-bauhaus-red hover:text-white active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
                 >
@@ -150,6 +168,12 @@ function App() {
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <ReadingExamScreen />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
+        {activeTab === 'profile' && currentUser && (
+          <ProfileScreen
+            currentUser={currentUser}
+            onProfileUpdated={(user) => setCurrentUser(user)}
+          />
+        )}
         {activeTab === 'admin' && currentUser?.role === 'admin' && <AdminPage />}
       </main>
 
