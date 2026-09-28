@@ -43,7 +43,7 @@ export const handlers = [
       questions: [question(1)],
     }),
   ),
-  http.post('http://localhost:8000/api/reading/submit', () =>
+  http.post('http://localhost:8000/api/exams/submit', () =>
     HttpResponse.json({
       total: 1,
       correct: 1,

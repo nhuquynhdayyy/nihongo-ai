@@ -1,4 +1,5 @@
 import type { ReadingSubmitResponse } from '../types/reading'
+import type { AnswerableQuestion } from '../types/question'
 import Button from './Button'
 import Card from './Card'
 import ScoreBadge from './ScoreBadge'
@@ -6,10 +7,11 @@ import ScoreBadge from './ScoreBadge'
 interface ReadingResultModalProps {
   isOpen: boolean
   result: ReadingSubmitResponse | null
+  questions?: AnswerableQuestion[]
   onClose: () => void
 }
 
-export default function ReadingResultModal({ isOpen, result, onClose }: ReadingResultModalProps) {
+export default function ReadingResultModal({ isOpen, result, questions = [], onClose }: ReadingResultModalProps) {
   if (!isOpen || !result) return null
 
   return (
@@ -23,6 +25,24 @@ export default function ReadingResultModal({ isOpen, result, onClose }: ReadingR
         <p className="mt-2 text-center text-lg font-bold">{result.correct}/{result.total} câu đúng</p>
         <p className="mt-2 text-center text-bauhaus-foreground">Tỷ lệ đúng: {result.percentage}%</p>
         <Button type="button" className="mt-5 w-full" onClick={onClose}>Xem lại câu trả lời</Button>
+        {result.duration_seconds !== undefined && (
+          <p className="mt-1 text-center text-sm text-gray-600">Thời gian: {result.duration_seconds}s</p>
+        )}
+        <div className="mt-5 max-h-72 space-y-2 overflow-y-auto border-t-2 border-bauhaus-foreground pt-3">
+          {result.results.map((item, index) => {
+            const question = questions.find((candidate) => candidate.id === item.question_id)
+            const selectedText = question?.options.find((option) => option.option_key === item.selected_option)?.option_text
+            const correctText = question?.options.find((option) => option.option_key === item.correct_option)?.option_text
+            return (
+              <div key={item.question_id} className={`border-2 p-2 text-sm ${item.is_correct ? 'border-bauhaus-blue bg-blue-50' : 'border-bauhaus-red bg-red-50'}`}>
+                <p className="font-bold">Câu {index + 1}: {item.is_correct ? 'Đúng' : item.selected_option ? 'Sai' : 'Chưa trả lời'}</p>
+                <p>Bạn chọn: {item.selected_option ? `${item.selected_option}${selectedText ? ` - ${selectedText}` : ''}` : 'Chưa trả lời'}</p>
+                <p>Đáp án đúng: {item.correct_option}{correctText ? ` - ${correctText}` : ''}</p>
+                {item.explanation && <p className="mt-1">{item.explanation}</p>}
+              </div>
+            )
+          })}
+        </div>
       </Card>
     </div>
   )

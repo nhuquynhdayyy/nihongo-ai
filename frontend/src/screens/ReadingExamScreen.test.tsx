@@ -48,10 +48,12 @@ describe('ReadingExamScreen', () => {
     await user.click(screen.getByRole('button', { name: /^A / }))
     await user.click(screen.getByRole('button', { name: 'Nộp bài' }))
 
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
-    expect(screen.getAllByText('1/1')[0]).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Đóng' }))
-    expect(screen.getByText((_, el) => el?.tagName.toLowerCase() === 'p' && el.textContent?.includes('Bạn đã chọn: A') === true)).toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Xác nhận' }))
+    expect(await screen.findByTestId('reading-result-screen')).toBeInTheDocument()
+    expect(screen.getByText('Đã nộp bài thành công')).toBeInTheDocument()
+    expect(screen.getByText('Đáp án đúng')).toBeInTheDocument()
+    expect(screen.getByText('Here')).toBeInTheDocument()
   })
 
   it('warns before submitting an incomplete exam', async () => {
@@ -60,6 +62,6 @@ describe('ReadingExamScreen', () => {
 
     await user.click(screen.getByRole('button', { name: 'Nộp bài' }))
 
-    expect(screen.getByRole('alert')).toHaveTextContent('1 câu chưa trả lời')
+    expect(screen.getByRole('alert')).toHaveTextContent('Còn 1 câu chưa hoàn thành')
   })
 })

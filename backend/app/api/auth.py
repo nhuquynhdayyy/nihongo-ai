@@ -1,9 +1,10 @@
 import uuid
+from datetime import datetime
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -14,7 +15,7 @@ from app.core.security import (
     get_password_hash,
     verify_password,
 )
-from app.models.database import User
+from app.models.database import ExamSubmission, User
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
@@ -44,6 +45,29 @@ class TokenOut(BaseModel):
     access_token: str
     token_type: str
     user: UserOut
+
+
+class ProfileUpdateIn(BaseModel):
+    target_level: str = Field(..., pattern="^N[1-5]$")
+
+
+class PasswordChangeIn(BaseModel):
+    current_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=8)
+
+
+class SubmissionHistoryOut(BaseModel):
+    id: uuid.UUID
+    exam_type: str
+    total_questions: int
+    correct_count: int
+    score: float
+    duration_seconds: int
+    submitted_at: datetime
+
+
+class ProfileOut(UserOut):
+    submissions: list[SubmissionHistoryOut]
 
 
 # --- Dependency: Lấy user hiện tại ---
@@ -117,3 +141,59 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
 @router.get("/me", response_model=UserOut)
 def get_current_user_profile(current_user: User = Depends(get_current_user)):
     return current_user
+
+
+@router.get("/profile", response_model=ProfileOut)
+def get_profile(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    submissions = (
+        db.query(ExamSubmission)
+        .filter(ExamSubmission.user_id == current_user.id)
+        .order_by(ExamSubmission.submitted_at.desc())
+        .all()
+    )
+    return {
+        "id": current_user.id,
+        "email": current_user.email,
+        "full_name": current_user.full_name,
+        "role": current_user.role,
+        "target_level": current_user.target_level,
+        "submissions": [
+            {
+                "id": submission.id,
+                "exam_type": submission.exam_type,
+                "total_questions": submission.total_questions,
+                "correct_count": submission.correct_count,
+                "score": float(submission.score),
+                "duration_seconds": submission.duration_seconds,
+                "submitted_at": submission.submitted_at,
+            }
+            for submission in submissions
+        ],
+    }
+
+
+@router.patch("/profile", response_model=UserOut)
+def update_profile(
+    request: ProfileUpdateIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    current_user.target_level = request.target_level
+    db.commit()
+    db.refresh(current_user)
+    return current_user
+
+
+@router.post("/change-password", status_code=status.HTTP_204_NO_CONTENT)
+def change_password(
+    request: PasswordChangeIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if not verify_password(request.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=400, detail="Mật khẩu hiện tại không chính xác.")
+    if request.current_password == request.new_password:
+        raise HTTPException(status_code=400, detail="Mật khẩu mới phải khác mật khẩu hiện tại.")
+
+    current_user.hashed_password = get_password_hash(request.new_password)
+    db.commit()
