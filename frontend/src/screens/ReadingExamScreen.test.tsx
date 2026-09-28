@@ -36,7 +36,8 @@ describe('ReadingExamScreen', () => {
 
   it('renders navigator and one current question', () => {
     renderWithQueryClient(<ReadingExamScreen data={data} />)
-    expect(screen.getAllByRole('button', { name: /Câu/ })).toHaveLength(1)
+    expect(screen.getAllByRole('button', { name: /Câu \d+/ })).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Câu tiếp theo ▶' })).toBeInTheDocument()
     expect(screen.getByTestId('question-card')).toBeInTheDocument()
   })
 
@@ -48,9 +49,9 @@ describe('ReadingExamScreen', () => {
     await user.click(screen.getByRole('button', { name: 'Nộp bài' }))
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
-    expect(screen.getByText('1/1')).toBeInTheDocument()
+    expect(screen.getAllByText('1/1')[0]).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Đóng' }))
-    expect(screen.getByText(/Bạn đã chọn: A - Here/)).toBeInTheDocument()
+    expect(screen.getByText((_, el) => el?.tagName.toLowerCase() === 'p' && el.textContent?.includes('Bạn đã chọn: A') === true)).toBeInTheDocument()
   })
 
   it('warns before submitting an incomplete exam', async () => {

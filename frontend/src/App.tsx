@@ -4,11 +4,13 @@ import PracticeScreen from './screens/PracticeScreen'
 import ReadingExamScreen from './screens/ReadingExamScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
 import VocabLookupScreen from './screens/VocabLookupScreen'
+import NotebookScreen from './screens/NotebookScreen'
 import AdminPage from './screens/AdminPage'
 import AuthModal, { UserProfile } from './components/AuthModal'
 
 const studyTabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
+  { id: 'notebook', path: '/notebook', label: 'Sổ tay' },
   { id: 'practice', path: '/practice', label: 'Luyện tập' },
   { id: 'reading', path: '/reading', label: 'Đọc hiểu' },
   { id: 'translation', path: '/translation', label: 'Dịch câu' },
@@ -144,6 +146,7 @@ function App() {
 
       <main className="mx-auto max-w-6xl px-4 py-6">
         {activeTab === 'lookup' && <VocabLookupScreen />}
+        {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <ReadingExamScreen />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}

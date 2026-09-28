@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from sqlalchemy import (
     Column, String, Text, Boolean, Integer, Numeric,
-    ForeignKey, DateTime
+    ForeignKey, DateTime, UniqueConstraint
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import declarative_base, relationship
@@ -139,3 +139,21 @@ class UserWeaknessTracking(Base):
     next_review_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User", back_populates="weaknesses")
+
+
+class UserNotebook(Base):
+    __tablename__ = "user_notebooks"
+    __table_args__ = (
+        UniqueConstraint("user_id", "vocab_word", name="uq_user_vocab_word"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    vocab_word = Column(String(255), nullable=False)
+    vocab_reading = Column(String(255), nullable=False)
+    vocab_meaning = Column(Text, nullable=False)
+    jlpt_level = Column(String(10), nullable=True)
+    is_memorized = Column(Boolean, default=False, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    user = relationship("User")

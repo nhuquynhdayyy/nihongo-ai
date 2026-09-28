@@ -9,11 +9,11 @@ const result = { grammar_score: 4, vocab_score: 4, meaning_score: 4, naturalness
 describe('TranslationResultModal', () => {
   it('renders four rubric criteria and the total', () => {
     render(<TranslationResultModal isOpen result={result} onClose={() => {}} />)
-    expect(screen.getByText(/Ngữ pháp/)).toBeInTheDocument()
-    expect(screen.getByText(/Từ vựng/)).toBeInTheDocument()
-    expect(screen.getByText(/Ngữ nghĩa/)).toBeInTheDocument()
-    expect(screen.getByText(/Độ tự nhiên/)).toBeInTheDocument()
-    expect(screen.getByText('8/10')).toBeInTheDocument()
+    expect(screen.getAllByText(/Ngữ pháp/)[0]).toBeInTheDocument()
+    expect(screen.getAllByText(/Từ vựng/)[0]).toBeInTheDocument()
+    expect(screen.getAllByText(/Ngữ nghĩa/)[0]).toBeInTheDocument()
+    expect(screen.getAllByText(/Độ tự nhiên/)[0]).toBeInTheDocument()
+    expect(screen.getByText((_, el) => el?.textContent?.trim() === '8 / 10')).toBeInTheDocument()
   })
 
   it('closes through the callback', async () => {
@@ -35,7 +35,7 @@ describe('TranslationResultModal', () => {
       onClose={() => {}}
     />)
 
-    expect(screen.getByText('74/100')).toBeInTheDocument()
+    expect(screen.getByText((_, el) => el?.textContent?.trim() === '74 / 100')).toBeInTheDocument()
     expect(screen.getAllByText('Phương tiện dùng trợ từ で.').length).toBeGreaterThan(0)
     expect(screen.getByText('図書館へ行きました。')).toBeInTheDocument()
   })

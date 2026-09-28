@@ -56,7 +56,7 @@ export default function TranslationResultModal({
       ]
 
   const overallFeedback =
-    result.detailed_feedback ??
+    (result as any).detailed_feedback ??
     result.error_analysis ??
     'Hoàn thành bài dịch.'
 

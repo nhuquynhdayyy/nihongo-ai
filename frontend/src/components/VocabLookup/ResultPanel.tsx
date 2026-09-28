@@ -221,6 +221,9 @@ function MiniQuizPanel({ quiz }: { quiz: MiniQuiz }) {
 
 export default function ResultPanel({ vocab }: ResultPanelProps) {
   const [activeTab, setActiveTab] = useState<TabId>('meaning')
+  const [isAddedToNotebook, setIsAddedToNotebook] = useState(false)
+  const [isAddingNotebook, setIsAddingNotebook] = useState(false)
+  const [notebookToast, setNotebookToast] = useState<string | null>(null)
 
   const aiEnrichMutation = useMutation({
     mutationFn: async (item: VocabLookupResult) => {
@@ -234,7 +237,33 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
 
   useEffect(() => {
     aiEnrichMutation.reset()
+    setIsAddedToNotebook(false)
+    setNotebookToast(null)
+
+    if (vocab?.word) {
+      const token = localStorage.getItem('access_token')
+      if (token) {
+        apiClient
+          .get<{ is_added: boolean }>('/api/notebook/check', {
+            params: { word: vocab.word },
+          })
+          .then((res) => {
+            if (res.data.is_added) {
+              setIsAddedToNotebook(true)
+            }
+          })
+          .catch(() => {})
+      }
+    }
   }, [vocab?.word])
+
+  useEffect(() => {
+    if (!notebookToast) return
+    const timer = setTimeout(() => {
+      setNotebookToast(null)
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [notebookToast])
 
   const currentAiResult = aiEnrichMutation.data && aiEnrichMutation.data.word === vocab?.word
     ? aiEnrichMutation.data.result
@@ -265,8 +294,48 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
     }
   }
 
+  const handleToggleNotebook = async () => {
+    const token = localStorage.getItem('access_token')
+    if (!token) {
+      setNotebookToast('Bạn cần đăng nhập để quản lý sổ tay.')
+      return
+    }
+
+    setIsAddingNotebook(true)
+    setNotebookToast(null)
+    try {
+      if (isAddedToNotebook) {
+        await apiClient.delete('/api/notebook/by-word', {
+          params: { word: vocab.word },
+        })
+        setIsAddedToNotebook(false)
+        setNotebookToast(`Đã xóa "${vocab.word}" khỏi sổ tay cá nhân.`)
+      } else {
+        await apiClient.post('/api/notebook/add', {
+          vocab_word: vocab.word,
+          vocab_reading: vocab.furigana || '',
+          vocab_meaning: meaning,
+          jlpt_level: vocab.jlpt_level ? normalizeJlptLevel(vocab.jlpt_level) : null,
+        })
+        setIsAddedToNotebook(true)
+        setNotebookToast(`✓ Đã lưu từ "${vocab.word}" vào sổ tay cá nhân!`)
+      }
+    } catch (err) {
+      console.error(err)
+      setNotebookToast('Thao tác thất bại. Vui lòng thử lại.')
+    } finally {
+      setIsAddingNotebook(false)
+    }
+  }
+
   return (
     <section className="border-2 border-bauhaus-foreground bg-white p-5 shadow-hard sm:p-6">
+      {notebookToast && (
+        <div className="mb-4 flex items-center justify-between border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-2 text-sm font-bold text-bauhaus-foreground shadow-hard">
+          <span>{notebookToast}</span>
+        </div>
+      )}
+
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-4xl font-bold text-bauhaus-foreground">{vocab.word}</h2>
@@ -289,10 +358,16 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
           </button>
           <button
             type="button"
-            className="bauhaus-focus rounded-none border-2 border-bauhaus-foreground bg-bauhaus-blue px-4 py-2 text-sm font-bold text-white shadow-hard transition hover:bg-blue-800"
-            onClick={() => console.log('Thêm vào Sổ tay', vocab)}
+            disabled={isAddingNotebook}
+            className={`bauhaus-focus rounded-none border-2 border-bauhaus-foreground px-4 py-2 text-sm font-bold shadow-hard transition ${
+              isAddedToNotebook
+                ? 'bg-emerald-600 text-white hover:bg-rose-700'
+                : 'bg-bauhaus-blue text-white hover:bg-blue-800'
+            }`}
+            onClick={handleToggleNotebook}
+            title={isAddedToNotebook ? 'Bấm để xóa khỏi sổ tay' : 'Thêm vào sổ tay'}
           >
-            Thêm vào Sổ tay
+            {isAddingNotebook ? 'Đang xử lý...' : isAddedToNotebook ? '✓ Đã thêm' : 'Thêm vào Sổ tay'}
           </button>
         </div>
       </div>

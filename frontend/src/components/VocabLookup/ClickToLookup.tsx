@@ -9,6 +9,8 @@ export interface ClickToLookupProps {
   children?: React.ReactNode
   /** Additional CSS class names for the container */
   className?: string
+  /** Whether click-to-lookup functionality is disabled */
+  disabled?: boolean
 }
 
 interface PopoverPosition {
@@ -87,7 +89,7 @@ function formatPartOfSpeech(pos?: string | null) {
     .join(' / ')
 }
 
-export default function ClickToLookup({ text, children, className = '' }: ClickToLookupProps) {
+export default function ClickToLookup({ text, children, className = '', disabled = false }: ClickToLookupProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
 
@@ -102,12 +104,17 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
   })
 
   const [activeIndex, setActiveIndex] = useState<number>(0)
+  const [isAddedToNotebook, setIsAddedToNotebook] = useState<boolean>(false)
+  const [isAddingNotebook, setIsAddingNotebook] = useState<boolean>(false)
+  const [notebookToast, setNotebookToast] = useState<string | null>(null)
 
   const closePopover = () => {
     setPopover((prev) => ({ ...prev, isOpen: false }))
   }
 
   const handleMouseUp = async () => {
+    if (disabled) return
+
     const selection = window.getSelection()
     if (!selection || selection.isCollapsed) {
       return
@@ -147,6 +154,8 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
       errorMessage: null,
     })
     setActiveIndex(0)
+    setIsAddedToNotebook(false)
+    setNotebookToast(null)
 
     try {
       const response = await apiClient.get<VocabLookupResult[]>('/api/vocab/lookup', {
@@ -167,6 +176,22 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
           results: response.data,
           notFound: false,
         }))
+
+        // Tự động kiểm tra xem từ đã có trong Sổ tay chưa
+        const firstWord = response.data[0]?.word || selectedStr
+        const token = localStorage.getItem('access_token')
+        if (token && firstWord) {
+          apiClient
+            .get<{ is_added: boolean }>('/api/notebook/check', {
+              params: { word: firstWord },
+            })
+            .then((res) => {
+              if (res.data.is_added) {
+                setIsAddedToNotebook(true)
+              }
+            })
+            .catch(() => {})
+        }
       }
     } catch (err: any) {
       if (err?.response?.status === 404) {
@@ -213,6 +238,14 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
     }
   }, [])
 
+  useEffect(() => {
+    if (!notebookToast) return
+    const timer = setTimeout(() => {
+      setNotebookToast(null)
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [notebookToast])
+
   const currentResult = popover.results && popover.results.length > activeIndex
     ? popover.results[activeIndex]
     : null
@@ -223,6 +256,51 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
     const utterance = new SpeechSynthesisUtterance(word)
     utterance.lang = 'ja-JP'
     window.speechSynthesis.speak(utterance)
+  }
+
+  const normalizeJlptLevel = (level?: string | null): string | null => {
+    if (!level) return null
+    const upper = level.trim().toUpperCase()
+    return /^N[1-5]$/.test(upper) ? upper : null
+  }
+
+  const handleToggleNotebook = async (vocab: VocabLookupResult) => {
+    const token = localStorage.getItem('access_token')
+    if (!token) {
+      setNotebookToast('Bạn cần đăng nhập để lưu từ vựng.')
+      return
+    }
+
+    setIsAddingNotebook(true)
+    setNotebookToast(null)
+    try {
+      if (isAddedToNotebook) {
+        await apiClient.delete('/api/notebook/by-word', {
+          params: { word: vocab.word },
+        })
+        setIsAddedToNotebook(false)
+        setNotebookToast(`Đã xóa "${vocab.word}" khỏi sổ tay.`)
+      } else {
+        await apiClient.post('/api/notebook/add', {
+          vocab_word: vocab.word,
+          vocab_reading: vocab.furigana || '',
+          vocab_meaning: vocab.meaning_vi || vocab.meaning_en || 'Chưa có nghĩa.',
+          jlpt_level: normalizeJlptLevel(vocab.jlpt_level),
+        })
+        setIsAddedToNotebook(true)
+        setNotebookToast(`✓ Đã lưu "${vocab.word}" vào sổ tay!`)
+      }
+    } catch (err: any) {
+      console.error(err)
+      if (err?.response?.status === 401) {
+        setNotebookToast('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.')
+      } else {
+        const detail = err?.response?.data?.detail
+        setNotebookToast(typeof detail === 'string' ? detail : 'Thao tác thất bại.')
+      }
+    } finally {
+      setIsAddingNotebook(false)
+    }
   }
 
   return (
@@ -260,6 +338,13 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
             </button>
           </div>
 
+          {/* Toast / Status alert */}
+          {notebookToast && (
+            <div className="mb-2 rounded bg-emerald-50 border border-emerald-200 p-2 text-xs font-semibold text-emerald-800 flex items-center justify-between">
+              <span>{notebookToast}</span>
+            </div>
+          )}
+
           {/* Loading state */}
           {popover.loading && (
             <div className="py-4 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
@@ -284,7 +369,11 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
                     <button
                       key={`${res.word}-${idx}`}
                       type="button"
-                      onClick={() => setActiveIndex(idx)}
+                      onClick={() => {
+                        setActiveIndex(idx)
+                        setIsAddedToNotebook(false)
+                        setNotebookToast(null)
+                      }}
                       className={`px-2 py-0.5 rounded whitespace-nowrap ${
                         idx === activeIndex
                           ? 'bg-emerald-100 text-emerald-800 font-medium'
@@ -319,7 +408,7 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
                 <button
                   type="button"
                   onClick={() => speak(currentResult.word)}
-                  className="p-1 text-slate-500 hover:text-emerald-600 transition rounded hover:bg-slate-50"
+                  className="p-1 text-slate-500 hover:text-emerald-600 transition rounded hover:bg-slate-50 text-base"
                   title="Nghe phát âm"
                 >
                   🔊
@@ -347,6 +436,21 @@ export default function ClickToLookup({ text, children, className = '' }: ClickT
                   <p>{currentResult.example_sentence}</p>
                 </div>
               )}
+
+              {/* Add / Remove from Notebook Button */}
+              <button
+                type="button"
+                disabled={isAddingNotebook}
+                onClick={() => handleToggleNotebook(currentResult)}
+                className={`w-full mt-3 px-3 py-1.5 text-xs font-bold rounded transition border shadow-sm ${
+                  isAddedToNotebook
+                    ? 'bg-emerald-600 text-white border-emerald-700 hover:bg-rose-700 hover:border-rose-800'
+                    : 'bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700'
+                }`}
+                title={isAddedToNotebook ? 'Bấm để xóa khỏi sổ tay' : 'Thêm vào sổ tay'}
+              >
+                {isAddingNotebook ? 'Đang xử lý...' : isAddedToNotebook ? '✓ Đã thêm vào Sổ tay' : '+ Thêm vào Sổ tay'}
+              </button>
             </div>
           )}
         </div>
