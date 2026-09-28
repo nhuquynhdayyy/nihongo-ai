@@ -10,6 +10,7 @@ from app.models.database import Exam, Question, ReadingPassage
 from app.schemas.reading import ReadingGenerateRequest, ReadingPassageOut
 from app.schemas.question import QuestionOut
 from app.services.reading_service import generate_reading_questions
+from app.services.evidence_service import resolve_question_evidence
 
 router = APIRouter(prefix="/api/reading", tags=["reading"])
 
@@ -86,7 +87,7 @@ def get_practice_exam(request: ReadingPracticeRequest, db: Session = Depends(get
             "question_text": q.question_text,
             "question_type": q.question_type,
             "explanation": q.explanation,
-            "evidence": q.evidence,
+            "evidence": resolve_question_evidence(q.question_text, q.evidence, exam.passage.clean_content),
             "correct_option": correct_opt,
             "options": [
                 {
@@ -132,7 +133,7 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
 
     questions = (
         db.query(Question)
-        .options(joinedload(Question.options))
+        .options(joinedload(Question.options), joinedload(Question.exam).joinedload(Exam.passage))
         .filter(Question.id.in_(question_ids))
         .all()
     )
@@ -155,7 +156,11 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
                 is_correct=(answer.selected_option == correct),
                 correct_option=correct,
                 explanation=question.explanation,
-                evidence=question.evidence,
+                evidence=resolve_question_evidence(
+                    question.question_text,
+                    question.evidence,
+                    question.exam.passage.clean_content if question.exam and question.exam.passage else None,
+                ),
             )
         )
 

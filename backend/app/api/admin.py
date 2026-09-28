@@ -339,6 +339,45 @@ def get_user_list(
     return result
 
 
+@router.get("/users/{user_id}")
+def get_user_detail(
+    user_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    admin: User = Depends(require_admin),
+):
+    target_user = db.query(User).filter(User.id == user_id).first()
+    if not target_user:
+        raise HTTPException(status_code=404, detail="KhÃ´ng tÃ¬m tháº¥y ngÆ°á»i dÃ¹ng")
+
+    submissions = (
+        db.query(ExamSubmission)
+        .filter(ExamSubmission.user_id == target_user.id)
+        .order_by(ExamSubmission.submitted_at.desc())
+        .all()
+    )
+
+    return {
+        "id": str(target_user.id),
+        "email": target_user.email,
+        "full_name": target_user.full_name or "ChÆ°a cáº­p nháº­t",
+        "role": target_user.role,
+        "target_level": target_user.target_level,
+        "created_at": target_user.created_at.isoformat() if target_user.created_at else None,
+        "submissions": [
+            {
+                "id": str(submission.id),
+                "exam_type": submission.exam_type,
+                "total_questions": submission.total_questions,
+                "correct_count": submission.correct_count,
+                "score": float(submission.score),
+                "duration_seconds": submission.duration_seconds,
+                "submitted_at": submission.submitted_at.isoformat() if submission.submitted_at else None,
+            }
+            for submission in submissions
+        ],
+    }
+
+
 @router.patch("/users/{user_id}/role")
 def update_user_role(
     user_id: uuid.UUID,

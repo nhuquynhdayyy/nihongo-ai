@@ -4,7 +4,7 @@ import FuriganaToggle from '../components/FuriganaToggle'
 import QuestionCard from '../components/QuestionCard'
 import QuestionNavigator from '../components/QuestionNavigator'
 import ReadingPanel from '../components/ReadingPanel'
-import ReadingResultModal from '../components/ReadingResultModal'
+import ReadingResultScreen from './ReadingResultScreen'
 import ProgressSegmented from '../components/ProgressSegmented'
 import Toast from '../components/Toast'
 import Badge from '../components/Badge'
@@ -103,13 +103,12 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
         answers: payload,
       })
 
-      const reviewWithSelections = submitted.results.map((item, index) => ({
+      const reviewWithSelections = submitted.results.map((item) => ({
         ...item,
-        question_id: activeData.questions[index]?.id ?? item.question_id,
-        selected_option: item.selected_option ?? answers[activeData.questions[index]?.id ?? item.question_id],
+        selected_option: item.selected_option ?? answers[item.question_id],
       }))
       setReview(Object.fromEntries(reviewWithSelections.map((item) => [item.question_id, item])))
-      setResult(submitted)
+      setResult({ ...submitted, results: reviewWithSelections })
     } catch {
       setSubmitError('Không thể nộp bài. Vui lòng thử lại.')
     }
@@ -193,6 +192,10 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
     )
   }
 
+  if (result) {
+    return <ReadingResultScreen exam={activeData} result={result} onNewExam={() => { setResult(null); setActiveData(undefined); resetExam() }} />
+  }
+
   const passage = activeData.passage
   return (
     <section className="space-y-4">
@@ -241,7 +244,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
         </div>
 
         {/* Cột phải: Câu hỏi và Đáp án */}
-        <aside className="grid gap-4">
+        <aside className="grid gap-4 md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:self-start md:overflow-y-auto">
           <ProgressSegmented
             total={activeData.questions.length}
             completed={answeredCount}
@@ -265,8 +268,6 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
           />
         </aside>
       </section>
-
-      <ReadingResultModal isOpen={Boolean(result)} result={result} onClose={() => setResult(null)} />
 
       {confirmOpen && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-30 grid place-items-center bg-bauhaus-foreground/70 p-4">

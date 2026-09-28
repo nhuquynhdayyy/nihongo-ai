@@ -13,6 +13,7 @@ from app.schemas.exam import (
     ExamSubmitResponse,
 )
 from app.services.exam_composer import compose_exam
+from app.services.evidence_service import resolve_question_evidence
 
 router = APIRouter(prefix="/api/exams", tags=["exams"])
 
@@ -30,7 +31,7 @@ def submit_exam(
     """Grade an exam from database truth and persist one immutable submission."""
     exam = (
         db.query(Exam)
-        .options(joinedload(Exam.questions).joinedload(Question.options))
+        .options(joinedload(Exam.passage), joinedload(Exam.questions).joinedload(Question.options))
         .filter(Exam.id == request.exam_id)
         .first()
     )
@@ -91,7 +92,11 @@ def submit_exam(
                 "correct_option": correct_option,
                 "is_correct": is_correct,
                 "explanation": question.explanation,
-                "evidence": question.evidence,
+                "evidence": resolve_question_evidence(
+                    question.question_text,
+                    question.evidence,
+                    exam.passage.clean_content if exam.passage else None,
+                ),
             }
         )
 

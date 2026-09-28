@@ -47,12 +47,12 @@ describe('ReadingExamScreen', () => {
     await user.click(screen.getByRole('button', { name: /^A / }))
     await user.click(screen.getByRole('button', { name: 'Nộp bài' }))
 
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /X.*c.*nh.n/ }))
-    expect(await screen.findByText('1/1')).toBeInTheDocument()
-    expect(screen.getByText('1/1')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Đóng' }))
-    expect(screen.getAllByText((_, element) => element?.textContent?.includes('Bạn đã chọn: A - Here') ?? false).length).toBeGreaterThan(0)
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Xác nhận' }))
+    expect(await screen.findByTestId('reading-result-screen')).toBeInTheDocument()
+    expect(screen.getByText('Đã nộp bài thành công')).toBeInTheDocument()
+    expect(screen.getByText('Đáp án đúng')).toBeInTheDocument()
+    expect(screen.getByText('Here')).toBeInTheDocument()
   })
 
   it('warns before submitting an incomplete exam', async () => {
