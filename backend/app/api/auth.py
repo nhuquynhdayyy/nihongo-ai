@@ -1,13 +1,15 @@
+import secrets  # [MỚI]
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta, timezone  # [SỬA] thêm timedelta, timezone
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status  # [SỬA] thêm BackgroundTasks
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.email import send_verification_email  # [MỚI]
 from app.core.security import (
     ALGORITHM,
     SECRET_KEY,
@@ -20,6 +22,10 @@ from app.models.database import ExamSubmission, User
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
 
+# [MỚI] Cấu hình OTP
+OTP_EXPIRE_MINUTES = 10
+OTP_RESEND_COOLDOWN_SECONDS = 60
+
 
 # --- Schemas ---
 class UserRegisterIn(BaseModel):
@@ -27,7 +33,6 @@ class UserRegisterIn(BaseModel):
     password: str
     full_name: str
     target_level: Optional[str] = "N3"
-    role: Optional[str] = "user"
 
 
 class UserOut(BaseModel):
@@ -70,6 +75,38 @@ class ProfileOut(UserOut):
     submissions: list[SubmissionHistoryOut]
 
 
+# [MỚI] Schemas cho xác thực email
+class VerifyEmailIn(BaseModel):
+    email: EmailStr
+    otp: str = Field(..., pattern=r"^\d{6}$")
+
+
+class ResendOTPIn(BaseModel):
+    email: EmailStr
+
+
+class MessageOut(BaseModel):
+    message: str
+
+
+# [MỚI] --- Helpers OTP ---
+def generate_otp() -> str:
+    """Sinh mã 6 số an toàn (giữ cả số 0 ở đầu)."""
+    return f"{secrets.randbelow(1_000_000):06d}"
+
+
+def utc_now_naive() -> datetime:
+    """Giờ UTC dạng naive, khớp với cột DateTime (không timezone) trong model."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def to_utc_naive(dt: datetime) -> datetime:
+    """Chuẩn hoá datetime lấy từ DB về UTC naive để so sánh an toàn."""
+    if dt.tzinfo is not None:
+        return dt.astimezone(timezone.utc).replace(tzinfo=None)
+    return dt
+
+
 # --- Dependency: Lấy user hiện tại ---
 def get_current_user(token: Optional[str] = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
     credentials_exception = HTTPException(
@@ -105,10 +142,18 @@ def require_admin(current_user: User = Depends(get_current_user)) -> User:
 
 # --- Endpoints ---
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
-def register(user_in: UserRegisterIn, db: Session = Depends(get_db)):
+def register(
+    user_in: UserRegisterIn,
+    background_tasks: BackgroundTasks,  # [MỚI]
+    db: Session = Depends(get_db),
+):
     existing = db.query(User).filter(User.email == user_in.email).first()
     if existing:
         raise HTTPException(status_code=400, detail="Email này đã được sử dụng.")
+
+    # [MỚI] Sinh OTP và hạn dùng
+    otp = generate_otp()
+    expires_at = utc_now_naive() + timedelta(minutes=OTP_EXPIRE_MINUTES)
 
     new_user = User(
         id=uuid.uuid4(),
@@ -116,12 +161,81 @@ def register(user_in: UserRegisterIn, db: Session = Depends(get_db)):
         hashed_password=get_password_hash(user_in.password),
         full_name=user_in.full_name,
         target_level=user_in.target_level or "N3",
-        role=user_in.role or "user",
+        role="user",
+        is_verified=False,  # [MỚI]
+        verification_token=otp,  # [MỚI]
+        token_expires_at=expires_at,  # [MỚI]
     )
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
+
+    # [MỚI] Gửi mail nền để API phản hồi ngay
+    background_tasks.add_task(send_verification_email, new_user.email, otp)
+
     return new_user
+
+
+# [MỚI] Xác minh email bằng OTP
+@router.post("/verify-email", response_model=MessageOut)
+def verify_email(data: VerifyEmailIn, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.email == data.email).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Không tìm thấy người dùng.")
+
+    if user.is_verified:
+        return {"message": "Tài khoản đã được xác thực trước đó."}
+
+    if not user.verification_token or not secrets.compare_digest(
+        user.verification_token, data.otp
+    ):
+        raise HTTPException(status_code=400, detail="Mã xác thực không chính xác.")
+
+    if not user.token_expires_at or to_utc_naive(user.token_expires_at) < utc_now_naive():
+        raise HTTPException(
+            status_code=400,
+            detail="Mã xác thực đã hết hạn. Vui lòng yêu cầu gửi lại.",
+        )
+
+    user.is_verified = True
+    user.verification_token = None
+    user.token_expires_at = None
+    db.commit()
+
+    return {"message": "Xác thực tài khoản thành công! Bạn có thể đăng nhập ngay."}
+
+
+# [MỚI] Gửi lại OTP
+@router.post("/resend-otp", response_model=MessageOut)
+def resend_otp(
+    data: ResendOTPIn,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
+    user = db.query(User).filter(User.email == data.email).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Email không tồn tại.")
+    if user.is_verified:
+        raise HTTPException(status_code=400, detail="Tài khoản này đã được xác thực.")
+
+    now = utc_now_naive()
+
+    # Chống spam: thời điểm gửi lần trước = hạn dùng - 10 phút
+    if user.token_expires_at:
+        last_sent_at = to_utc_naive(user.token_expires_at) - timedelta(minutes=OTP_EXPIRE_MINUTES)
+        if (now - last_sent_at).total_seconds() < OTP_RESEND_COOLDOWN_SECONDS:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail=f"Vui lòng đợi {OTP_RESEND_COOLDOWN_SECONDS} giây trước khi yêu cầu gửi lại mã.",
+            )
+
+    new_otp = generate_otp()
+    user.verification_token = new_otp
+    user.token_expires_at = now + timedelta(minutes=OTP_EXPIRE_MINUTES)
+    db.commit()
+
+    background_tasks.add_task(send_verification_email, user.email, new_otp)
+    return {"message": "Đã gửi lại mã xác nhận vào email của bạn."}
 
 
 @router.post("/login", response_model=TokenOut)
@@ -129,6 +243,13 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
     user = db.query(User).filter(User.email == form_data.username).first()
     if not user or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(status_code=400, detail="Email hoặc mật khẩu không chính xác.")
+
+    # [MỚI] Chặn đăng nhập nếu chưa xác thực email
+    if not user.is_verified:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Tài khoản chưa được kích hoạt. Vui lòng xác thực email trước khi đăng nhập.",
+        )
 
     access_token = create_access_token(data={"sub": str(user.id), "role": user.role})
     return {

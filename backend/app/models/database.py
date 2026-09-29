@@ -19,6 +19,10 @@ class User(Base):
 
     full_name = Column(String(255), nullable=True)
     role = Column(String(50), default="user", nullable=False)  # "user" hoặc "admin"
+    is_verified = Column(Boolean, default=False)
+    verification_token = Column(String, nullable=True)
+    token_expires_at = Column(DateTime, nullable=True)
+
     
     attempts = relationship("UserAttempt", back_populates="user", cascade="all, delete-orphan")
     submissions = relationship("ExamSubmission", back_populates="user", cascade="all, delete-orphan")
