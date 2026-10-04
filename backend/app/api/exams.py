@@ -11,6 +11,8 @@ from app.schemas.exam import (
     ExamGenerateResponse,
     ExamSubmitRequest,
     ExamSubmitResponse,
+    PracticeSubmitRequest,
+    PracticeSubmitResponse,
 )
 from app.services.exam_composer import compose_exam
 from app.services.evidence_service import resolve_question_evidence
@@ -20,6 +22,56 @@ router = APIRouter(prefix="/api/exams", tags=["exams"])
 @router.post("/generate", response_model=ExamGenerateResponse)
 async def generate_exam(request: ExamGenerateRequest, db: Session = Depends(get_db)):
     return await compose_exam(db, request)
+
+
+@router.post("/submit-practice", response_model=PracticeSubmitResponse, status_code=status.HTTP_201_CREATED)
+def submit_practice(
+    request: PracticeSubmitRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Persist a completed ad-hoc grammar or vocabulary practice session."""
+    if request.correct_count > request.total_questions:
+        raise HTTPException(status_code=422, detail="correct_count không được lớn hơn total_questions.")
+
+    calculated_score = round(request.correct_count / request.total_questions * 100, 2)
+    if abs(request.score_percentage - calculated_score) > 0.01:
+        raise HTTPException(status_code=422, detail="score_percentage không khớp với kết quả bài làm.")
+
+    # Practice questions can be assembled from several source exams (or generated on demand).
+    # Keep a lightweight parent Exam so the existing non-null foreign key on exam_submissions
+    # remains valid without changing the database schema.
+    practice_exam = Exam(
+        title=f"Luyện {request.exam_type} {request.level}",
+        skill_type=request.exam_type.upper(),
+        jlpt_level=request.level,
+        is_generated_by_ai=True,
+    )
+    db.add(practice_exam)
+    db.flush()
+
+    submission = ExamSubmission(
+        user_id=current_user.id,
+        exam_id=practice_exam.id,
+        exam_type=request.exam_type,
+        total_questions=request.total_questions,
+        correct_count=request.correct_count,
+        score=calculated_score,
+        duration_seconds=request.time_spent_seconds,
+    )
+    db.add(submission)
+    db.commit()
+    db.refresh(submission)
+
+    return {
+        "submission_id": submission.id,
+        "exam_type": submission.exam_type,
+        "total_questions": submission.total_questions,
+        "correct_count": submission.correct_count,
+        "score": float(submission.score),
+        "duration_seconds": submission.duration_seconds,
+        "submitted_at": submission.submitted_at,
+    }
 
 
 @router.post("/submit", response_model=ExamSubmitResponse, status_code=status.HTTP_200_OK)

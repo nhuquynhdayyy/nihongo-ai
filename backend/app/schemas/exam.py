@@ -45,6 +45,27 @@ class ExamSubmitRequest(BaseModel):
     started_at: Optional[datetime] = None
 
 
+class PracticeSubmitRequest(BaseModel):
+    """A persisted summary for the ad-hoc vocabulary/grammar practice flow."""
+
+    exam_type: Literal["vocab", "grammar"]
+    level: str = Field(..., pattern="^N[1-5]$")
+    total_questions: int = Field(..., ge=1)
+    correct_count: int = Field(..., ge=0)
+    score_percentage: float = Field(..., ge=0, le=100)
+    time_spent_seconds: int = Field(..., ge=0)
+
+
+class PracticeSubmitResponse(BaseModel):
+    submission_id: UUID
+    exam_type: Literal["vocab", "grammar"]
+    total_questions: int
+    correct_count: int
+    score: float
+    duration_seconds: int
+    submitted_at: datetime
+
+
 class ExamAnswerResult(BaseModel):
     question_id: UUID
     selected_option: Optional[Literal["A", "B", "C", "D"]] = None

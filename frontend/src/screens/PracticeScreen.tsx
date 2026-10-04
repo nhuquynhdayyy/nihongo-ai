@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 
 import QuestionCard from '../components/QuestionCard'
 import Button from '../components/Button'
@@ -8,6 +8,7 @@ import CountdownTimer from '../components/CountdownTimer'
 import QuestionSidebar from '../components/QuestionSidebar'
 import { useCheckGrammarAnswer } from '../hooks/useCheckGrammarAnswer'
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
+import { apiClient } from '../lib/apiClient'
 import type { AnswerableQuestion, GrammarAnswerResult } from '../types/question'
 
 type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
@@ -63,6 +64,8 @@ export default function PracticeScreen() {
   const [isTestSubmitted, setIsTestSubmitted] = useState(false)
   const [isSubmittingTest, setIsSubmittingTest] = useState(false)
   const [testError, setTestError] = useState('')
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const submissionSavedRef = useRef(false)
 
   const effectiveTimerMinutes = timerOption === 'custom' ? customTimerMinutes : Number(timerOption)
 
@@ -102,6 +105,8 @@ export default function PracticeScreen() {
     setTestResults({})
     setIsTestSubmitted(false)
     setTestError('')
+    setStartedAt(null)
+    submissionSavedRef.current = false
     setActiveQuestionIndex(0)
     mutation.reset()
     answerMutation.reset()
@@ -124,7 +129,27 @@ export default function PracticeScreen() {
 
   const startPractice = () => {
     resetPractice()
-    mutation.mutate(params)
+    mutation.mutate(params, { onSuccess: () => setStartedAt(Date.now()) })
+  }
+
+  const savePracticeSubmission = async (correct: number, total: number) => {
+    if (!localStorage.getItem('access_token') || !startedAt || submissionSavedRef.current) return
+
+    submissionSavedRef.current = true
+    const scorePercentage = total ? Number(((correct / total) * 100).toFixed(2)) : 0
+    try {
+      await apiClient.post('/api/exams/submit-practice', {
+        exam_type: practiceType,
+        level,
+        total_questions: total,
+        correct_count: correct,
+        score_percentage: scorePercentage,
+        time_spent_seconds: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
+      })
+    } catch {
+      submissionSavedRef.current = false
+      setTestError('Không thể lưu lịch sử bài làm. Vui lòng thử lại.')
+    }
   }
 
   const handleFinishTest = async () => {
@@ -172,6 +197,10 @@ export default function PracticeScreen() {
       }
       setTestResults(resultsMap)
       setIsTestSubmitted(true)
+      await savePracticeSubmission(
+        Object.values(resultsMap).filter((result) => result.is_correct).length,
+        questions.length,
+      )
     } catch {
       setTestError('Có lỗi xảy ra khi nộp bài. Vui lòng thử lại.')
     } finally {
@@ -502,7 +531,13 @@ export default function PracticeScreen() {
                 }}
                 onAnswer={(isCorrect) => {
                   if (mode === 'practice') {
-                    setAnswers((current) => [...current, isCorrect])
+                    setAnswers((current) => {
+                      const nextAnswers = [...current, isCorrect]
+                      if (nextAnswers.length === questions.length) {
+                        void savePracticeSubmission(nextAnswers.filter(Boolean).length, questions.length)
+                      }
+                      return nextAnswers
+                    })
                   }
                   setActiveQuestionIndex(index)
                 }}
