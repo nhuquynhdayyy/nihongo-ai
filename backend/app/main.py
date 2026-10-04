@@ -10,6 +10,11 @@ origins = [
     "http://127.0.0.1:5173",
     "http://localhost",
     "http://127.0.0.1",
+    "http://localhost",
+    "http://localhost:5173",
+    "http://nihongo-ai.eastasia.cloudapp.azure.com",
+    "https://nihongo-ai.eastasia.cloudapp.azure.com",
+    "*",
 ]
 
 app.add_middleware(
