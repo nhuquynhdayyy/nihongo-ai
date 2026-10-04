@@ -1,147 +1,210 @@
 import json
 import os
 import re
-from difflib import SequenceMatcher
+import zlib
+from collections import Counter
+
+# ======================= CẤU HÌNH =======================
+INPUT_FILES = [
+    "reading_n5.json",
+    "reading_n4.json",
+    "reading_n3.json",
+    "reading_n2.json",
+    "reading_n1.json",
+]
+OUT_ALL = "squad_reading_all_levels.json"
+OUT_TRAIN = "squad_train.json"
+OUT_VAL = "squad_val.json"
+
+# Đưa "正解: <đáp án>" vào câu hỏi hay không.
+# Khi chạy thật, người dùng KHÔNG có đáp án sẵn -> nên để False để BERT học
+# tìm dẫn chứng chỉ từ (bài đọc + câu hỏi).
+INCLUDE_ANSWER_IN_QUESTION = False
+
+MAX_WINDOW = 3          # cửa sổ tối đa 3 câu liên tiếp
+WINDOW_MARGIN = 0.03    # cụm nhiều câu phải hơn cụm ít câu ít nhất mức này mới được chọn
+MIN_SCORE = 0.25        # dưới ngưỡng này coi là nhãn không tin cậy
+DROP_LOW_CONFIDENCE = True   # True: bỏ mẫu không tin cậy; False: dùng câu đầu làm fallback
+MAX_SPAN_CHARS = 400    # span quá dài thì bỏ qua
+SHORT_SENT = 35         # câu chứa ký hiệu ngắn hơn mức này -> gộp thêm câu sau
+VAL_RATIO_MOD = 10      # 1/10 bài đọc vào tập validation (chia theo bài đọc, tránh rò rỉ)
+# ========================================================
+
+STOP_PHRASES = (
+    r'(筆者が最も言いたいことは何か|正しいものはどれか|どうしてか|なぜか|'
+    r'次のうち|文の内容と合っているもの|合わないもの)'
+)
+
+MARKER_PATTERNS = [
+    r'(\[\s*[0-9０-９]+\s*\])',                                   # [1], [ 2 ]
+    r'([（\(]\s*[0-9０-９ァ-ン一-龥a-zA-Zａ-ｚＡ-Ｚ\.]+\s*[）\)])',  # (ア), （１）, (1)
+    r'(_+[0-9０-９ァ-ン一-龥a-zA-Z]*_+)',                          # ___１___
+    r'(「[^」]{2,15}」\s*(?:とあるが|について|とは))',              # 「このように」とあるが
+]
 
 
 def split_sentences(text: str):
-    """Tách đoạn văn tiếng Nhật thành các câu hoàn chỉnh dựa trên dấu chấm câu và ngắt dòng."""
-    raw_sentences = re.split(r'(?<=[。\n！？])', text)
-    sentences = [s.strip() for s in raw_sentences if s.strip()]
-    return sentences
+    """Tách bài đọc thành các câu, trả về danh sách (start, end) là vị trí ký tự
+    thật trong `text` (không phụ thuộc str.find nên không bị lỗi câu trùng lặp)."""
+    spans = []
+    pattern = r'[^。！？\n]*[。！？]+[」』）\)]*|[^。！？\n]+'
+    for m in re.finditer(pattern, text):
+        raw = m.group(0)
+        left = len(raw) - len(raw.lstrip())
+        start = m.start() + left
+        end = m.start() + len(raw.rstrip())
+        if end > start:
+            spans.append((start, end))
+    return spans
 
 
-def similarity(a: str, b: str) -> float:
-    """Tính độ tương đồng chuỗi giữa câu bài đọc và (câu hỏi + đáp án đúng)."""
-    return SequenceMatcher(None, a, b).ratio()
+def bigrams(text: str):
+    t = re.sub(r'\s+', '', text)
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def overlap_score(span: str, query: str) -> float:
+    """Điểm khớp dựa trên bigram ký tự: ưu tiên span phủ nhiều ý của query
+    (coverage) và hơi phạt span dài thừa (precision)."""
+    q, s = bigrams(query), bigrams(span)
+    if not q or not s:
+        return 0.0
+    inter = len(q & s)
+    coverage = inter / len(q)
+    precision = inter / len(s)
+    return 0.7 * coverage + 0.3 * precision
+
+
+def extract_marker(question: str):
+    for p in MARKER_PATTERNS:
+        m = re.search(p, question)
+        if m:
+            kw = m.group(1).strip()
+            if kw.startswith("「"):
+                inner = re.findall(r'「([^」]+)」', kw)
+                if inner:
+                    kw = inner[0]
+            return kw
+    return None
 
 
 def find_evidence_span(passage: str, question: str, correct_opt: str):
-    """Tìm câu dẫn chứng tốt nhất và trả về: text, start_char, end_char."""
-    sentences = split_sentences(passage)
-    if not sentences:
-        return passage, 0, len(passage)
+    """Trả về (text, start, end, score, kind).
+    kind: 'marker' | 'content' | 'fallback' | 'none'."""
+    sents = split_sentences(passage)
+    if not sents:
+        return passage, 0, len(passage), 0.0, "none"
 
-    # 1. Bắt các dạng điền từ / gạch chân quy chiếu:
-    # Hỗ trợ: [1], [ 2 ], (ア), （１）, ___１___, 「このように」, v.v.
-    patterns = [
-        r'(\[\s*\d+\s*\])',                                   # [1], [ 2 ]
-        r'([（\(]\s*[0-9ァ-ン一-龥a-zA-Z\.]+\s*[）\)])',        # (ア), （１）, (1)
-        r'(_+[\dァ-ン一-龥a-zA-Z]*_+)',                         # ___１___, [_______]
-        r'(「[^」]{2,15}」\s*(?:とあるが|について|とは))'        # 「このように」とあるが
-    ]
+    # 1) Câu hỏi quy chiếu ký hiệu: [1], (ア), 「このように」...
+    kw = extract_marker(question)
+    if kw:
+        compact = re.sub(r'\s+', '', kw)
+        pattern = r'\s*'.join(re.escape(c) for c in compact)
+        for i, (s, e) in enumerate(sents):
+            if re.search(pattern, passage[s:e]):
+                if (e - s) < SHORT_SENT and i + 1 < len(sents):
+                    e = sents[i + 1][1]  # gộp thêm câu liền sau
+                return passage[s:e], s, e, 1.0, "marker"
 
-    target_keyword = None
-    for p in patterns:
-        m = re.search(p, question)
-        if m:
-            target_keyword = m.group(1).strip()
-            # Nếu là dạng trích dẫn trong ngoặc 「...」, lấy từ khóa bên trong
-            if target_keyword.startswith("「"):
-                inner = re.findall(r'「([^」]+)」', target_keyword)
-                if inner:
-                    target_keyword = inner[0]
-            break
+    # 2) Câu hỏi nội dung: cửa sổ trượt 1-3 câu
+    cleaned_q = re.sub(STOP_PHRASES, '', question)
+    query = f"{cleaned_q} {correct_opt}".strip()
 
-    if target_keyword:
-        # Làm sạch chuỗi tìm kiếm (xóa khoảng trắng thừa)
-        clean_kw = re.sub(r'\s+', r'\\s*', re.escape(target_keyword))
-        for sent in sentences:
-            if re.search(clean_kw, sent):
-                start_idx = passage.find(sent)
-                if start_idx != -1:
-                    return sent, start_idx, start_idx + len(sent)
+    best = None  # (adjusted_score, raw_score, start, end)
+    for n in range(1, MAX_WINDOW + 1):
+        for i in range(len(sents) - n + 1):
+            s, e = sents[i][0], sents[i + n - 1][1]
+            if n == 1 and (e - s) < 6:
+                continue
+            if (e - s) > MAX_SPAN_CHARS:
+                continue
+            raw = overlap_score(passage[s:e], query)
+            adjusted = raw - (n - 1) * WINDOW_MARGIN  # ưu tiên cụm ngắn hơn khi điểm gần nhau
+            if best is None or adjusted > best[0]:
+                best = (adjusted, raw, s, e)
 
-    # 2. Xử lý câu hỏi nội dung: So khớp độ tương đồng ngữ nghĩa
-    # Lược bỏ các từ ngữ dẫn dắt thông dụng trong câu hỏi tiếng Nhật để tăng độ khớp
-    cleaned_q = re.sub(
-        r'(筆者が最も言いたいことは何か|正しいものはどれか|どうしてか|なぜか|次のうち|文の内容と合っているもの|合わないもの)',
-        '',
-        question
-    )
-    query_text = f"{cleaned_q} {correct_opt}".strip()
+    if best and best[1] >= MIN_SCORE:
+        _, raw, s, e = best
+        return passage[s:e], s, e, round(raw, 4), "content"
 
-    best_sent = ""
-    best_score = -1.0
+    # 3) Không đủ tin cậy
+    s, e = sents[0]
+    return passage[s:e], s, e, round(best[1], 4) if best else 0.0, "fallback"
 
-    for sent in sentences:
-        if len(sent) < 6:
-            continue
-        score = similarity(sent, query_text)
-        if score > best_score:
-            best_score = score
-            best_sent = sent
 
-    if best_sent and best_score > 0.15:
-        start_idx = passage.find(best_sent)
-        if start_idx != -1:
-            return best_sent, start_idx, start_idx + len(best_sent)
-
-    # Fallback mặc định
-    first_sent = sentences[0]
-    start_idx = max(0, passage.find(first_sent))
-    return first_sent, start_idx, start_idx + len(first_sent)
+def is_val_passage(key: str) -> bool:
+    return zlib.crc32(key.encode("utf-8")) % VAL_RATIO_MOD == 0
 
 
 def build_unified_dataset():
-    input_files = [
-        "reading_n5.json",
-        "reading_n4.json",
-        "reading_n3.json",
-        "reading_n2.json",
-        "reading_n1.json"
-    ]
-    output_file = "squad_reading_all_levels.json"
-    unified_squad_data = []
+    all_items, train_items, val_items = [], [], []
+    stats = Counter()
 
     print("🚀 Bắt đầu quá trình chuẩn hóa bộ dữ liệu JLPT N5 -> N1...")
 
-    for file_name in input_files:
+    for file_name in INPUT_FILES:
         if not os.path.exists(file_name):
             print(f"⚠️ Bỏ qua '{file_name}' (Không tìm thấy file trong thư mục)")
             continue
 
-        with open(file_name, 'r', encoding='utf-8') as f:
+        with open(file_name, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        count = 0
+        kept = dropped = 0
         for idx, item in enumerate(data):
             level = item.get("jlpt_level", "UNKNOWN")
             p_id = item.get("passage_id", f"{level}_{idx}")
             passage = item.get("passage_text", "").strip()
             question = item.get("question_text", "").strip()
 
-            # Lấy đáp án đúng
             correct_opt = ""
             for opt in item.get("options", []):
                 if opt.get("is_correct", False):
                     correct_opt = opt.get("option_text", "").strip()
                     break
 
-            evidence_text, start_char, end_char = find_evidence_span(passage, question, correct_opt)
+            if not passage or not question:
+                dropped += 1
+                continue
 
+            text, start, end, score, kind = find_evidence_span(passage, question, correct_opt)
+
+            if kind in ("fallback", "none") and DROP_LOW_CONFIDENCE:
+                dropped += 1
+                stats["dropped_low_conf"] += 1
+                continue
+
+            # Kiểm tra offset phải khớp tuyệt đối với context
+            assert passage[start:end] == text, f"Offset sai ở {file_name} #{idx}"
+
+            q_text = f"{question} 正解: {correct_opt}" if INCLUDE_ANSWER_IN_QUESTION else question
             squad_item = {
                 "id": f"{p_id}_q{idx + 1}",
                 "level": level,
                 "context": passage,
-                "question": f"{question} 正解: {correct_opt}",
-                "answers": {
-                    "text": [evidence_text],
-                    "answer_start": [start_char],
-                    "answer_end": [end_char]
-                }
+                "question": q_text,
+                "answers": {"text": [text], "answer_start": [start]},
+                "evidence_type": kind,
+                "score": score,
             }
-            unified_squad_data.append(squad_item)
-            count += 1
 
-        print(f"✔ Đã xử lý xong cấp độ {file_name}: {count} câu hỏi.")
+            all_items.append(squad_item)
+            key = f"{level}_{p_id}"
+            (val_items if is_val_passage(key) else train_items).append(squad_item)
+            stats[kind] += 1
+            kept += 1
 
-    # Lưu thành 1 file JSON duy nhất
-    with open(output_file, 'w', encoding='utf-8') as f_out:
-        json.dump(unified_squad_data, f_out, ensure_ascii=False, indent=2)
+        print(f"✔ {file_name}: giữ {kept}, bỏ {dropped} câu hỏi.")
+
+    for path, obj in ((OUT_ALL, all_items), (OUT_TRAIN, train_items), (OUT_VAL, val_items)):
+        with open(path, "w", encoding="utf-8") as f_out:
+            json.dump(obj, f_out, ensure_ascii=False, indent=2)
 
     print("--------------------------------------------------")
-    print(f"🎉 HOÀN THÀNH: Đã xuất toàn bộ {len(unified_squad_data)} mẫu vào file '{output_file}'!")
+    print(f"🎉 HOÀN THÀNH: {len(all_items)} mẫu "
+          f"(train {len(train_items)} / val {len(val_items)}).")
+    print(f"   Thống kê loại nhãn: {dict(stats)}")
+    print(f"   Đã xuất: {OUT_ALL}, {OUT_TRAIN}, {OUT_VAL}")
 
 
 if __name__ == "__main__":
