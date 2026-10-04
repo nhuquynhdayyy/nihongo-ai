@@ -3,10 +3,6 @@ import axios from 'axios'
 import { AI_LOADING_DONE, AI_LOADING_START } from '../components/AiLoadingGameModal'
 
 const AI_ENDPOINTS = [
-  '/api/grammar/generate-questions',
-  '/api/grammar/check-answer',
-  '/api/vocab/generate-questions',
-  '/api/vocab/check-answer',
   '/api/vocab/ai-enrich',
   '/api/exams/generate',
   '/api/translation/challenge',
