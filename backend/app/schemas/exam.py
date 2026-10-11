@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict
 from uuid import UUID
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Literal, Optional, List
 from app.schemas.question import QuestionOut
 
 
@@ -66,6 +66,13 @@ class PracticeSubmitResponse(BaseModel):
     submitted_at: datetime
 
 
+class EvidenceSpan(BaseModel):
+    start: int
+    end: int
+    text: str
+    score: float
+
+
 class ExamAnswerResult(BaseModel):
     question_id: UUID
     selected_option: Optional[Literal["A", "B", "C", "D"]] = None
@@ -73,6 +80,7 @@ class ExamAnswerResult(BaseModel):
     is_correct: bool
     explanation: Optional[str] = None
     evidence: Optional[str] = None
+    evidence_spans: Optional[List[EvidenceSpan]] = Field(default_factory=list)
 
 
 class ExamSubmitResponse(BaseModel):
