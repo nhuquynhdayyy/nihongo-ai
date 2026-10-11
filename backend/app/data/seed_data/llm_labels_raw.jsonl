@@ -1,0 +1,283 @@
+{"id": "n5_reading_01_q1", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 3, "splitter_version": 2, "elapsed": 13.5, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n5_reading_02_q2", "level": "N5", "ok": true, "indices": [0, 2, 3], "n_sentences": 4, "splitter_version": 2, "elapsed": 6.7, "raw": "{\"evidence_sentence_indices\": [0, 2, 3]}"}
+{"id": "n5_reading_03_q3", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 6, "splitter_version": 2, "elapsed": 8.7, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n5_reading_03_q4", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 6, "splitter_version": 2, "elapsed": 4.4, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n5_reading_03_q5", "level": "N5", "ok": true, "indices": [1, 2, 4], "n_sentences": 6, "splitter_version": 2, "elapsed": 4.7, "raw": "{\"evidence_sentence_indices\": [1, 2, 4]}"}
+{"id": "n5_reading_04_q6", "level": "N5", "ok": true, "indices": [16, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 11.9, "raw": "{\"evidence_sentence_indices\": [16, 17]}"}
+{"id": "n5_reading_04_q7", "level": "N5", "ok": true, "indices": [12], "n_sentences": 19, "splitter_version": 2, "elapsed": 4.3, "raw": "{\"evidence_sentence_indices\": [12]}"}
+{"id": "n5_reading_04_q8", "level": "N5", "ok": true, "indices": [1, 11, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 5.2, "raw": "{\"evidence_sentence_indices\": [1, 11, 17]}"}
+{"id": "n5_reading_04_q9", "level": "N5", "ok": true, "indices": [4, 12], "n_sentences": 19, "splitter_version": 2, "elapsed": 4.8, "raw": "{\"evidence_sentence_indices\": [4, 12]}"}
+{"id": "n5_reading_05_q10", "level": "N5", "ok": true, "indices": [2], "n_sentences": 4, "splitter_version": 2, "elapsed": 6.1, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n1_reading_01_q1", "level": "N1", "ok": true, "indices": [0, 1, 2], "n_sentences": 7, "splitter_version": 2, "elapsed": 8.8, "raw": "{\"evidence_sentence_indices\": [0, 1, 2]}"}
+{"id": "n1_reading_02_q2", "level": "N1", "ok": true, "indices": [0, 6, 7], "n_sentences": 23, "splitter_version": 2, "elapsed": 23.2, "raw": "{\"evidence_sentence_indices\": [0, 6, 7]}"}
+{"id": "n1_reading_02_q3", "level": "N1", "ok": true, "indices": [5], "n_sentences": 23, "splitter_version": 2, "elapsed": 4.8, "raw": "{\"evidence_sentence_indices\": [5]}"}
+{"id": "n1_reading_02_q4", "level": "N1", "ok": true, "indices": [10, 11, 12], "n_sentences": 23, "splitter_version": 2, "elapsed": 5.6, "raw": "{\"evidence_sentence_indices\": [10, 11, 12]}"}
+{"id": "n1_reading_02_q5", "level": "N1", "ok": true, "indices": [6, 12, 21], "n_sentences": 23, "splitter_version": 2, "elapsed": 5.6, "raw": "{\"evidence_sentence_indices\": [6, 12, 21]}"}
+{"id": "n1_reading_03_q6", "level": "N1", "ok": true, "indices": [0, 4, 5], "n_sentences": 12, "splitter_version": 2, "elapsed": 14.5, "raw": "{\"evidence_sentence_indices\": [0, 4, 5]}"}
+{"id": "n1_reading_03_q7", "level": "N1", "ok": true, "indices": [5, 10, 11], "n_sentences": 12, "splitter_version": 2, "elapsed": 5.6, "raw": "{\"evidence_sentence_indices\": [5, 10, 11]}"}
+{"id": "n1_reading_03_q8", "level": "N1", "ok": true, "indices": [7, 8, 9], "n_sentences": 12, "splitter_version": 2, "elapsed": 7.9, "raw": "{\"evidence_sentence_indices\": [7, 8, 9]}"}
+{"id": "n5_reading_06_q11", "level": "N5", "ok": true, "indices": [0, 2], "n_sentences": 3, "splitter_version": 2, "elapsed": 33.7, "raw": "{\"evidence_sentence_indices\": [0, 2]}"}
+{"id": "n5_reading_07_q12", "level": "N5", "ok": true, "indices": [1, 3], "n_sentences": 4, "splitter_version": 2, "elapsed": 8.6, "raw": "{\"evidence_sentence_indices\": [1, 3]}"}
+{"id": "n5_reading_08_q13", "level": "N5", "ok": true, "indices": [1, 14], "n_sentences": 17, "splitter_version": 2, "elapsed": 15.3, "raw": "{\"evidence_sentence_indices\": [1, 14]}"}
+{"id": "n5_reading_08_q14", "level": "N5", "ok": true, "indices": [1, 2, 3, 5], "n_sentences": 17, "splitter_version": 2, "elapsed": 6.0, "raw": "{\"evidence_sentence_indices\": [1, 2, 3, 5]}"}
+{"id": "n5_reading_08_q15", "level": "N5", "ok": true, "indices": [14, 15], "n_sentences": 17, "splitter_version": 2, "elapsed": 5.4, "raw": "{\"evidence_sentence_indices\": [14, 15]}"}
+{"id": "n5_reading_09_q16", "level": "N5", "ok": true, "indices": [2, 3, 4], "n_sentences": 7, "splitter_version": 2, "elapsed": 9.6, "raw": "{\"evidence_sentence_indices\": [4, 2, 3]}"}
+{"id": "n5_reading_10_q17", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 3, "splitter_version": 2, "elapsed": 7.0, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_11_q18", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 7, "splitter_version": 2, "elapsed": 11.9, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_11_q19", "level": "N5", "ok": true, "indices": [2], "n_sentences": 7, "splitter_version": 2, "elapsed": 4.9, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n5_reading_12_q20", "level": "N5", "ok": true, "indices": [0, 2, 3], "n_sentences": 4, "splitter_version": 2, "elapsed": 10.1, "raw": "{\"evidence_sentence_indices\": [0, 2, 3]}"}
+{"id": "n5_reading_13_q21", "level": "N5", "ok": true, "indices": [7, 9, 10], "n_sentences": 11, "splitter_version": 2, "elapsed": 19.5, "raw": "{\"evidence_sentence_indices\": [7, 9, 10]}"}
+{"id": "n5_reading_13_q22", "level": "N5", "ok": true, "indices": [0, 2], "n_sentences": 11, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [0, 2]}"}
+{"id": "n5_reading_13_q23", "level": "N5", "ok": true, "indices": [4, 8, 9], "n_sentences": 11, "splitter_version": 2, "elapsed": 6.5, "raw": "{\"evidence_sentence_indices\": [4, 8, 9]}"}
+{"id": "n5_reading_14_q24", "level": "N5", "ok": true, "indices": [2, 3, 4], "n_sentences": 6, "splitter_version": 2, "elapsed": 13.5, "raw": "{\"evidence_sentence_indices\": [2, 3, 4]}"}
+{"id": "n5_reading_15_q25", "level": "N5", "ok": true, "indices": [2, 3], "n_sentences": 4, "splitter_version": 2, "elapsed": 8.7, "raw": "{\"evidence_sentence_indices\": [2, 3]}"}
+{"id": "n5_reading_16_q26", "level": "N5", "ok": true, "indices": [0, 10], "n_sentences": 11, "splitter_version": 2, "elapsed": 13.6, "raw": "{\"evidence_sentence_indices\": [0, 10]}"}
+{"id": "n5_reading_17_q27", "level": "N5", "ok": true, "indices": [2, 4, 6], "n_sentences": 9, "splitter_version": 2, "elapsed": 14.1, "raw": "{\"evidence_sentence_indices\": [2, 4, 6]}"}
+{"id": "n5_reading_17_q28", "level": "N5", "ok": true, "indices": [4, 7], "n_sentences": 9, "splitter_version": 2, "elapsed": 5.6, "raw": "{\"evidence_sentence_indices\": [4, 7]}"}
+{"id": "n5_reading_17_q29", "level": "N5", "ok": true, "indices": [7], "n_sentences": 9, "splitter_version": 2, "elapsed": 5.0, "raw": "{\"evidence_sentence_indices\": [7]}"}
+{"id": "n5_reading_17_q30", "level": "N5", "ok": true, "indices": [5, 6, 7], "n_sentences": 9, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [5, 6, 7]}"}
+{"id": "n5_reading_18_q31", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 4, "splitter_version": 2, "elapsed": 9.8, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n5_reading_19_q32", "level": "N5", "ok": true, "indices": [0, 8], "n_sentences": 10, "splitter_version": 2, "elapsed": 19.7, "raw": "{\"evidence_sentence_indices\": [0, 8]}"}
+{"id": "n5_reading_19_q33", "level": "N5", "ok": true, "indices": [4, 5], "n_sentences": 10, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [4, 5]}"}
+{"id": "n5_reading_19_q34", "level": "N5", "ok": true, "indices": [5, 6], "n_sentences": 10, "splitter_version": 2, "elapsed": 5.8, "raw": "{\"evidence_sentence_indices\": [5, 6]}"}
+{"id": "n5_reading_19_q35", "level": "N5", "ok": true, "indices": [8, 9], "n_sentences": 10, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [8, 9]}"}
+{"id": "n5_reading_20_q36", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 6, "splitter_version": 2, "elapsed": 9.5, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_21_q37", "level": "N5", "ok": true, "indices": [0, 2, 3], "n_sentences": 5, "splitter_version": 2, "elapsed": 9.9, "raw": "{\"evidence_sentence_indices\": [0, 2, 3]}"}
+{"id": "n5_reading_22_q38", "level": "N5", "ok": true, "indices": [2], "n_sentences": 15, "splitter_version": 2, "elapsed": 18.1, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n5_reading_22_q39", "level": "N5", "ok": true, "indices": [8, 9], "n_sentences": 15, "splitter_version": 2, "elapsed": 5.5, "raw": "{\"evidence_sentence_indices\": [8, 9]}"}
+{"id": "n5_reading_22_q40", "level": "N5", "ok": true, "indices": [5, 10, 11, 12], "n_sentences": 15, "splitter_version": 2, "elapsed": 6.5, "raw": "{\"evidence_sentence_indices\": [5, 10, 11, 12]}"}
+{"id": "n5_reading_23_q41", "level": "N5", "ok": true, "indices": [0, 2], "n_sentences": 5, "splitter_version": 2, "elapsed": 8.8, "raw": "{\"evidence_sentence_indices\": [0, 2]}"}
+{"id": "n5_reading_24_q42", "level": "N5", "ok": true, "indices": [2, 3], "n_sentences": 7, "splitter_version": 2, "elapsed": 11.3, "raw": "{\"evidence_sentence_indices\": [2, 3]}"}
+{"id": "n5_reading_25_q43", "level": "N5", "ok": true, "indices": [0], "n_sentences": 5, "splitter_version": 2, "elapsed": 8.9, "raw": "{\"evidence_sentence_indices\": [0]}"}
+{"id": "n5_reading_26_q44", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 5, "splitter_version": 2, "elapsed": 10.9, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_27_q45", "level": "N5", "ok": true, "indices": [2], "n_sentences": 5, "splitter_version": 2, "elapsed": 11.0, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n5_reading_28_q46", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 3, "splitter_version": 2, "elapsed": 13.2, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n5_reading_29_q47", "level": "N5", "ok": true, "indices": [3, 4], "n_sentences": 6, "splitter_version": 2, "elapsed": 11.4, "raw": "{\"evidence_sentence_indices\": [3, 4]}"}
+{"id": "n5_reading_30_q48", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 13, "splitter_version": 2, "elapsed": 16.7, "raw": "{\"evidence_sentence_indices\": [2, 1]}"}
+{"id": "n5_reading_30_q49", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 13, "splitter_version": 2, "elapsed": 5.3, "raw": "{\"evidence_sentence_indices\": [2, 1]}"}
+{"id": "n5_reading_30_q50", "level": "N5", "ok": true, "indices": [3, 4], "n_sentences": 13, "splitter_version": 2, "elapsed": 5.5, "raw": "{\"evidence_sentence_indices\": [3, 4]}"}
+{"id": "n5_reading_31_q51", "level": "N5", "ok": true, "indices": [1, 2], "n_sentences": 4, "splitter_version": 2, "elapsed": 10.7, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n5_reading_32_q52", "level": "N5", "ok": true, "indices": [2], "n_sentences": 3, "splitter_version": 2, "elapsed": 10.3, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n5_reading_33_q53", "level": "N5", "ok": true, "indices": [6, 7], "n_sentences": 9, "splitter_version": 2, "elapsed": 18.9, "raw": "{\"evidence_sentence_indices\": [6, 7]}"}
+{"id": "n5_reading_33_q54", "level": "N5", "ok": true, "indices": [6, 7], "n_sentences": 9, "splitter_version": 2, "elapsed": 5.9, "raw": "{\"evidence_sentence_indices\": [6, 7]}"}
+{"id": "n5_reading_33_q55", "level": "N5", "ok": true, "indices": [2, 6, 8], "n_sentences": 9, "splitter_version": 2, "elapsed": 7.2, "raw": "{\"evidence_sentence_indices\": [2, 6, 8]}"}
+{"id": "n5_reading_33_q56", "level": "N5", "ok": true, "indices": [5], "n_sentences": 9, "splitter_version": 2, "elapsed": 6.1, "raw": "{\"evidence_sentence_indices\": [5]}"}
+{"id": "n5_reading_34_q57", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 10, "splitter_version": 2, "elapsed": 16.2, "raw": "{\"evidence_sentence_indices\": [1, 0]}"}
+{"id": "n5_reading_34_q58", "level": "N5", "ok": true, "indices": [4, 5], "n_sentences": 10, "splitter_version": 2, "elapsed": 6.2, "raw": "{\"evidence_sentence_indices\": [4, 5]}"}
+{"id": "n5_reading_34_q59", "level": "N5", "ok": true, "indices": [6, 7], "n_sentences": 10, "splitter_version": 2, "elapsed": 6.0, "raw": "{\"evidence_sentence_indices\": [6, 7]}"}
+{"id": "n5_reading_34_q60", "level": "N5", "ok": true, "indices": [8, 9], "n_sentences": 10, "splitter_version": 2, "elapsed": 5.7, "raw": "{\"evidence_sentence_indices\": [8, 9]}"}
+{"id": "n5_reading_35_q61", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 2, "splitter_version": 2, "elapsed": 7.6, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_36_q62", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 3, "splitter_version": 2, "elapsed": 7.6, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_37_q63", "level": "N5", "ok": true, "indices": [0], "n_sentences": 1, "splitter_version": 2, "elapsed": 10.0, "raw": "{\"evidence_sentence_indices\": [0]}"}
+{"id": "n5_reading_37_q64", "level": "N5", "ok": true, "indices": [0], "n_sentences": 1, "splitter_version": 2, "elapsed": 5.3, "raw": "{\"evidence_sentence_indices\": [0]}"}
+{"id": "n5_reading_37_q65", "level": "N5", "ok": true, "indices": [0], "n_sentences": 1, "splitter_version": 2, "elapsed": 5.8, "raw": "{\"evidence_sentence_indices\": [0, 3]}"}
+{"id": "n5_reading_37_q66", "level": "N5", "ok": true, "indices": [0], "n_sentences": 1, "splitter_version": 2, "elapsed": 7.0, "raw": "{\"evidence_sentence_indices\": [0, 3, 4]}"}
+{"id": "n5_reading_38_q67", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 2, "splitter_version": 2, "elapsed": 9.3, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_39_q68", "level": "N5", "ok": true, "indices": [0, 1], "n_sentences": 2, "splitter_version": 2, "elapsed": 10.9, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n5_reading_40_q69", "level": "N5", "ok": true, "indices": [0, 4], "n_sentences": 5, "splitter_version": 2, "elapsed": 11.4, "raw": "{\"evidence_sentence_indices\": [0, 4]}"}
+{"id": "n5_reading_40_q70", "level": "N5", "ok": true, "indices": [0, 2], "n_sentences": 5, "splitter_version": 2, "elapsed": 5.5, "raw": "{\"evidence_sentence_indices\": [0, 2]}"}
+{"id": "n5_reading_40_q71", "level": "N5", "ok": true, "indices": [0, 3], "n_sentences": 5, "splitter_version": 2, "elapsed": 9.5, "raw": "{\"evidence_sentence_indices\": [0, 3]}"}
+{"id": "n5_reading_40_q72", "level": "N5", "ok": true, "indices": [0, 4], "n_sentences": 5, "splitter_version": 2, "elapsed": 9.9, "raw": "{\"evidence_sentence_indices\": [0, 4]}"}
+{"id": "n5_reading_info_01_q73", "level": "N5", "ok": true, "indices": [7, 8, 11], "n_sentences": 13, "splitter_version": 2, "elapsed": 19.7, "raw": "{\"evidence_sentence_indices\": [11, 7, 8]}"}
+{"id": "n4_reading_01_q1", "level": "N4", "ok": true, "indices": [1, 5, 6], "n_sentences": 13, "splitter_version": 2, "elapsed": 21.8, "raw": "{\"evidence_sentence_indices\": [1, 5, 6]}"}
+{"id": "n4_reading_01_q2", "level": "N4", "ok": true, "indices": [1, 2], "n_sentences": 13, "splitter_version": 2, "elapsed": 6.0, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n4_reading_01_q3", "level": "N4", "ok": true, "indices": [6, 8], "n_sentences": 13, "splitter_version": 2, "elapsed": 6.4, "raw": "{\"evidence_sentence_indices\": [6, 8]}"}
+{"id": "n4_reading_01_q4", "level": "N4", "ok": true, "indices": [10, 11], "n_sentences": 13, "splitter_version": 2, "elapsed": 6.4, "raw": "{\"evidence_sentence_indices\": [10, 11]}"}
+{"id": "n4_reading_02_q5", "level": "N4", "ok": true, "indices": [9, 10], "n_sentences": 19, "splitter_version": 2, "elapsed": 27.0, "raw": "{\"evidence_sentence_indices\": [9, 10]}"}
+{"id": "n4_reading_02_q6", "level": "N4", "ok": true, "indices": [11, 12, 13], "n_sentences": 19, "splitter_version": 2, "elapsed": 7.8, "raw": "{\"evidence_sentence_indices\": [11, 12, 13]}"}
+{"id": "n4_reading_02_q7", "level": "N4", "ok": true, "indices": [0, 5], "n_sentences": 19, "splitter_version": 2, "elapsed": 6.6, "raw": "{\"evidence_sentence_indices\": [5, 0]}"}
+{"id": "n4_reading_03_q8", "level": "N4", "ok": true, "indices": [1, 7, 9], "n_sentences": 16, "splitter_version": 2, "elapsed": 22.5, "raw": "{\"evidence_sentence_indices\": [1, 7, 9]}"}
+{"id": "n4_reading_03_q9", "level": "N4", "ok": true, "indices": [7, 13], "n_sentences": 16, "splitter_version": 2, "elapsed": 6.4, "raw": "{\"evidence_sentence_indices\": [7, 13]}"}
+{"id": "n4_reading_03_q10", "level": "N4", "ok": true, "indices": [9, 10], "n_sentences": 16, "splitter_version": 2, "elapsed": 6.5, "raw": "{\"evidence_sentence_indices\": [9, 10]}"}
+{"id": "n4_reading_03_q11", "level": "N4", "ok": true, "indices": [12, 13], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.0, "raw": "{\"evidence_sentence_indices\": [12, 13]}"}
+{"id": "n4_reading_04_q12", "level": "N4", "ok": false, "indices": null, "n_sentences": 25, "splitter_version": 2, "elapsed": 35.0, "raw": "{\"evidence_sentence_indices\": [1, 2, 10, 11, 18]}"}
+{"id": "n4_reading_04_q13", "level": "N4", "ok": true, "indices": [14, 22, 23], "n_sentences": 25, "splitter_version": 2, "elapsed": 8.0, "raw": "{\"evidence_sentence_indices\": [14, 22, 23]}"}
+{"id": "n4_reading_04_q14", "level": "N4", "ok": true, "indices": [6, 7, 24], "n_sentences": 25, "splitter_version": 2, "elapsed": 8.3, "raw": "{\"evidence_sentence_indices\": [6, 7, 24]}"}
+{"id": "n4_reading_05_q15", "level": "N4", "ok": true, "indices": [3, 7], "n_sentences": 16, "splitter_version": 2, "elapsed": 25.5, "raw": "{\"evidence_sentence_indices\": [3, 7]}"}
+{"id": "n4_reading_05_q16", "level": "N4", "ok": true, "indices": [7, 9], "n_sentences": 16, "splitter_version": 2, "elapsed": 5.9, "raw": "{\"evidence_sentence_indices\": [7, 9]}"}
+{"id": "n4_reading_05_q17", "level": "N4", "ok": true, "indices": [10, 11], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.0, "raw": "{\"evidence_sentence_indices\": [10, 11]}"}
+{"id": "n4_reading_06_q18", "level": "N4", "ok": true, "indices": [1, 2], "n_sentences": 13, "splitter_version": 2, "elapsed": 25.6, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n4_reading_06_q19", "level": "N4", "ok": true, "indices": [5, 6, 7], "n_sentences": 13, "splitter_version": 2, "elapsed": 7.8, "raw": "{\"evidence_sentence_indices\": [5, 6, 7]}"}
+{"id": "n4_reading_06_q20", "level": "N4", "ok": true, "indices": [8, 12], "n_sentences": 13, "splitter_version": 2, "elapsed": 7.4, "raw": "{\"evidence_sentence_indices\": [8, 12]}"}
+{"id": "n4_reading_07_q21", "level": "N4", "ok": true, "indices": [5, 15, 16, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 30.9, "raw": "{\"evidence_sentence_indices\": [5, 15, 16, 17]}"}
+{"id": "n4_reading_07_q22", "level": "N4", "ok": true, "indices": [8, 10, 11], "n_sentences": 19, "splitter_version": 2, "elapsed": 7.7, "raw": "{\"evidence_sentence_indices\": [8, 10, 11]}"}
+{"id": "n4_reading_07_q23", "level": "N4", "ok": true, "indices": [12, 13], "n_sentences": 19, "splitter_version": 2, "elapsed": 6.8, "raw": "{\"evidence_sentence_indices\": [12, 13]}"}
+{"id": "n4_reading_07_q24", "level": "N4", "ok": true, "indices": [5, 15, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 7.6, "raw": "{\"evidence_sentence_indices\": [5, 15, 17]}"}
+{"id": "n4_reading_08_q25", "level": "N4", "ok": true, "indices": [0], "n_sentences": 16, "splitter_version": 2, "elapsed": 22.0, "raw": "{\"evidence_sentence_indices\": [0]}"}
+{"id": "n4_reading_08_q26", "level": "N4", "ok": true, "indices": [5, 6], "n_sentences": 16, "splitter_version": 2, "elapsed": 6.5, "raw": "{\"evidence_sentence_indices\": [5, 6]}"}
+{"id": "n4_reading_08_q27", "level": "N4", "ok": false, "indices": null, "n_sentences": 16, "splitter_version": 2, "elapsed": 14.8, "raw": "{\"evidence_sentence_indices\": [0, 1, 4, 10, 14]}"}
+{"id": "n4_reading_09_q28", "level": "N4", "ok": true, "indices": [2], "n_sentences": 10, "splitter_version": 2, "elapsed": 20.5, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n4_reading_09_q29", "level": "N4", "ok": true, "indices": [4, 5], "n_sentences": 10, "splitter_version": 2, "elapsed": 6.2, "raw": "{\"evidence_sentence_indices\": [4, 5]}"}
+{"id": "n4_reading_09_q30", "level": "N4", "ok": true, "indices": [7, 8, 9], "n_sentences": 10, "splitter_version": 2, "elapsed": 6.6, "raw": "{\"evidence_sentence_indices\": [7, 8, 9]}"}
+{"id": "n4_reading_09_q31", "level": "N4", "ok": true, "indices": [8, 9], "n_sentences": 10, "splitter_version": 2, "elapsed": 5.8, "raw": "{\"evidence_sentence_indices\": [8, 9]}"}
+{"id": "n4_reading_10_q32", "level": "N4", "ok": true, "indices": [2, 3, 4], "n_sentences": 11, "splitter_version": 2, "elapsed": 21.2, "raw": "{\"evidence_sentence_indices\": [2, 3, 4]}"}
+{"id": "n4_reading_10_q33", "level": "N4", "ok": true, "indices": [9, 10], "n_sentences": 11, "splitter_version": 2, "elapsed": 6.7, "raw": "{\"evidence_sentence_indices\": [9, 10]}"}
+{"id": "n4_reading_10_q34", "level": "N4", "ok": true, "indices": [0, 1], "n_sentences": 11, "splitter_version": 2, "elapsed": 7.3, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n4_reading_11_q35", "level": "N4", "ok": true, "indices": [16, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 25.2, "raw": "{\"evidence_sentence_indices\": [16, 17]}"}
+{"id": "n4_reading_11_q36", "level": "N4", "ok": true, "indices": [16, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 6.6, "raw": "{\"evidence_sentence_indices\": [16, 17]}"}
+{"id": "n4_reading_11_q37", "level": "N4", "ok": true, "indices": [16, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 6.8, "raw": "{\"evidence_sentence_indices\": [16, 17]}"}
+{"id": "n4_reading_11_q38", "level": "N4", "ok": true, "indices": [9, 10], "n_sentences": 19, "splitter_version": 2, "elapsed": 6.5, "raw": "{\"evidence_sentence_indices\": [9, 10]}"}
+{"id": "n4_reading_12_q39", "level": "N4", "ok": true, "indices": [2], "n_sentences": 15, "splitter_version": 2, "elapsed": 18.0, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n4_reading_12_q40", "level": "N4", "ok": true, "indices": [11], "n_sentences": 15, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [11]}"}
+{"id": "n4_reading_13_q41", "level": "N4", "ok": true, "indices": [3, 5], "n_sentences": 17, "splitter_version": 2, "elapsed": 23.9, "raw": "{\"evidence_sentence_indices\": [3, 5]}"}
+{"id": "n4_reading_13_q42", "level": "N4", "ok": true, "indices": [3, 9], "n_sentences": 17, "splitter_version": 2, "elapsed": 6.5, "raw": "{\"evidence_sentence_indices\": [3, 9]}"}
+{"id": "n4_reading_13_q43", "level": "N4", "ok": true, "indices": [9, 12], "n_sentences": 17, "splitter_version": 2, "elapsed": 7.1, "raw": "{\"evidence_sentence_indices\": [9, 12]}"}
+{"id": "n4_reading_13_q44", "level": "N4", "ok": true, "indices": [9, 11, 12, 14], "n_sentences": 17, "splitter_version": 2, "elapsed": 10.0, "raw": "{\"evidence_sentence_indices\": [9, 11, 12, 14]}"}
+{"id": "n4_reading_14_q45", "level": "N4", "ok": true, "indices": [0, 1], "n_sentences": 14, "splitter_version": 2, "elapsed": 23.5, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n4_reading_14_q46", "level": "N4", "ok": true, "indices": [6, 7], "n_sentences": 14, "splitter_version": 2, "elapsed": 6.7, "raw": "{\"evidence_sentence_indices\": [6, 7]}"}
+{"id": "n4_reading_14_q47", "level": "N4", "ok": true, "indices": [9, 11], "n_sentences": 14, "splitter_version": 2, "elapsed": 6.6, "raw": "{\"evidence_sentence_indices\": [9, 11]}"}
+{"id": "n4_reading_15_q48", "level": "N4", "ok": true, "indices": [6, 7], "n_sentences": 8, "splitter_version": 2, "elapsed": 11.8, "raw": "{\"evidence_sentence_indices\": [6, 7]}"}
+{"id": "n4_reading_16_q49", "level": "N4", "ok": true, "indices": [0, 2, 3], "n_sentences": 16, "splitter_version": 2, "elapsed": 25.5, "raw": "{\"evidence_sentence_indices\": [0, 3, 2]}"}
+{"id": "n4_reading_16_q50", "level": "N4", "ok": true, "indices": [0, 1, 2], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.8, "raw": "{\"evidence_sentence_indices\": [0, 1, 2]}"}
+{"id": "n4_reading_16_q51", "level": "N4", "ok": true, "indices": [9, 10, 11], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.6, "raw": "{\"evidence_sentence_indices\": [9, 10, 11]}"}
+{"id": "n4_reading_16_q52", "level": "N4", "ok": true, "indices": [12, 13], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.0, "raw": "{\"evidence_sentence_indices\": [13, 12]}"}
+{"id": "n4_reading_17_q53", "level": "N4", "ok": true, "indices": [11], "n_sentences": 20, "splitter_version": 2, "elapsed": 29.8, "raw": "{\"evidence_sentence_indices\": [11]}"}
+{"id": "n4_reading_17_q54", "level": "N4", "ok": true, "indices": [9, 10, 16], "n_sentences": 20, "splitter_version": 2, "elapsed": 8.6, "raw": "{\"evidence_sentence_indices\": [9, 10, 16]}"}
+{"id": "n4_reading_18_q55", "level": "N4", "ok": true, "indices": [0, 2, 11], "n_sentences": 17, "splitter_version": 2, "elapsed": 27.9, "raw": "{\"evidence_sentence_indices\": [0, 2, 11]}"}
+{"id": "n4_reading_18_q56", "level": "N4", "ok": true, "indices": [13, 14], "n_sentences": 17, "splitter_version": 2, "elapsed": 6.9, "raw": "{\"evidence_sentence_indices\": [13, 14]}"}
+{"id": "n4_reading_18_q57", "level": "N4", "ok": true, "indices": [12, 13, 14], "n_sentences": 17, "splitter_version": 2, "elapsed": 8.4, "raw": "{\"evidence_sentence_indices\": [12, 13, 14]}"}
+{"id": "n3_reading_01_q1", "level": "N3", "ok": true, "indices": [12], "n_sentences": 14, "splitter_version": 2, "elapsed": 19.7, "raw": "{\"evidence_sentence_indices\": [12]}"}
+{"id": "n3_reading_02_q2", "level": "N3", "ok": true, "indices": [0, 1, 2, 3], "n_sentences": 7, "splitter_version": 2, "elapsed": 19.0, "raw": "{\"evidence_sentence_indices\": [0, 1, 2, 3]}"}
+{"id": "n3_reading_03_q3", "level": "N3", "ok": true, "indices": [8, 13], "n_sentences": 15, "splitter_version": 2, "elapsed": 22.7, "raw": "{\"evidence_sentence_indices\": [8, 13]}"}
+{"id": "n3_reading_04_q4", "level": "N3", "ok": true, "indices": [1, 5, 6], "n_sentences": 13, "splitter_version": 2, "elapsed": 17.8, "raw": "{\"evidence_sentence_indices\": [1, 5, 6]}"}
+{"id": "n3_reading_05_q5", "level": "N3", "ok": true, "indices": [4, 7, 17], "n_sentences": 18, "splitter_version": 2, "elapsed": 27.3, "raw": "{\"evidence_sentence_indices\": [4, 7, 17]}"}
+{"id": "n3_reading_06_q6", "level": "N3", "ok": true, "indices": [4, 5], "n_sentences": 16, "splitter_version": 2, "elapsed": 22.1, "raw": "{\"evidence_sentence_indices\": [4, 5]}"}
+{"id": "n3_reading_06_q7", "level": "N3", "ok": true, "indices": [5, 6, 8, 9], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.3, "raw": "{\"evidence_sentence_indices\": [5, 6, 8, 9]}"}
+{"id": "n3_reading_06_q8", "level": "N3", "ok": true, "indices": [5, 6, 8, 13], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.4, "raw": "{\"evidence_sentence_indices\": [5, 6, 8, 13]}"}
+{"id": "n3_reading_07_q9", "level": "N3", "ok": true, "indices": [0, 1, 2, 3], "n_sentences": 8, "splitter_version": 2, "elapsed": 15.6, "raw": "{\"evidence_sentence_indices\": [0, 1, 2, 3]}"}
+{"id": "n3_reading_08_q10", "level": "N3", "ok": true, "indices": [7, 8], "n_sentences": 28, "splitter_version": 2, "elapsed": 41.7, "raw": "{\"evidence_sentence_indices\": [7, 8]}"}
+{"id": "n3_reading_09_q11", "level": "N3", "ok": true, "indices": [5, 7], "n_sentences": 11, "splitter_version": 2, "elapsed": 20.0, "raw": "{\"evidence_sentence_indices\": [5, 7]}"}
+{"id": "n3_reading_09_q12", "level": "N3", "ok": true, "indices": [7, 8, 9], "n_sentences": 11, "splitter_version": 2, "elapsed": 6.9, "raw": "{\"evidence_sentence_indices\": [7, 8, 9]}"}
+{"id": "n3_reading_09_q13", "level": "N3", "ok": true, "indices": [7, 8, 9], "n_sentences": 11, "splitter_version": 2, "elapsed": 7.0, "raw": "{\"evidence_sentence_indices\": [7, 8, 9]}"}
+{"id": "n3_reading_10_q14", "level": "N3", "ok": true, "indices": [0, 1, 8], "n_sentences": 18, "splitter_version": 2, "elapsed": 27.6, "raw": "{\"evidence_sentence_indices\": [0, 1, 8]}"}
+{"id": "n3_reading_10_q15", "level": "N3", "ok": true, "indices": [7, 8, 10, 11], "n_sentences": 18, "splitter_version": 2, "elapsed": 7.9, "raw": "{\"evidence_sentence_indices\": [7, 8, 10, 11]}"}
+{"id": "n3_reading_11_q16", "level": "N3", "ok": true, "indices": [3], "n_sentences": 9, "splitter_version": 2, "elapsed": 22.0, "raw": "{\"evidence_sentence_indices\": [3]}"}
+{"id": "n3_reading_11_q17", "level": "N3", "ok": true, "indices": [4, 6], "n_sentences": 9, "splitter_version": 2, "elapsed": 12.6, "raw": "{\"evidence_sentence_indices\": [6, 4]}"}
+{"id": "n3_reading_11_q18", "level": "N3", "ok": true, "indices": [2, 3, 4, 6], "n_sentences": 9, "splitter_version": 2, "elapsed": 7.4, "raw": "{\"evidence_sentence_indices\": [2, 3, 4, 6]}"}
+{"id": "n3_reading_12_q19", "level": "N3", "ok": true, "indices": [1], "n_sentences": 9, "splitter_version": 2, "elapsed": 20.6, "raw": "{\"evidence_sentence_indices\": [1]}"}
+{"id": "n3_reading_12_q20", "level": "N3", "ok": true, "indices": [0, 2], "n_sentences": 9, "splitter_version": 2, "elapsed": 6.4, "raw": "{\"evidence_sentence_indices\": [0, 2]}"}
+{"id": "n3_reading_13_q21", "level": "N3", "ok": true, "indices": [0, 1], "n_sentences": 26, "splitter_version": 2, "elapsed": 33.1, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n3_reading_13_q22", "level": "N3", "ok": true, "indices": [9, 10, 11], "n_sentences": 26, "splitter_version": 2, "elapsed": 6.6, "raw": "{\"evidence_sentence_indices\": [9, 10, 11]}"}
+{"id": "n3_reading_13_q23", "level": "N3", "ok": false, "indices": null, "n_sentences": 26, "splitter_version": 2, "elapsed": 17.9, "raw": "{\"evidence_sentence_indices\": [3, 7, 17, 19, 20, 21, 22]}"}
+{"id": "n3_reading_13_q24", "level": "N3", "ok": false, "indices": null, "n_sentences": 26, "splitter_version": 2, "elapsed": 15.7, "raw": "{\"evidence_sentence_indices\": [3, 4, 7, 17, 19, 23]}"}
+{"id": "n3_reading_14_q25", "level": "N3", "ok": true, "indices": [5, 7, 8], "n_sentences": 12, "splitter_version": 2, "elapsed": 20.1, "raw": "{\"evidence_sentence_indices\": [5, 7, 8]}"}
+{"id": "n3_reading_15_q26", "level": "N3", "ok": true, "indices": [13, 14], "n_sentences": 26, "splitter_version": 2, "elapsed": 37.6, "raw": "{\"evidence_sentence_indices\": [13, 14]}"}
+{"id": "n3_reading_15_q27", "level": "N3", "ok": true, "indices": [16, 17, 18], "n_sentences": 26, "splitter_version": 2, "elapsed": 7.5, "raw": "{\"evidence_sentence_indices\": [16, 17, 18]}"}
+{"id": "n3_reading_16_q28", "level": "N3", "ok": true, "indices": [16, 17], "n_sentences": 19, "splitter_version": 2, "elapsed": 25.0, "raw": "{\"evidence_sentence_indices\": [16, 17]}"}
+{"id": "n3_reading_17_q29", "level": "N3", "ok": true, "indices": [5, 9], "n_sentences": 11, "splitter_version": 2, "elapsed": 18.1, "raw": "{\"evidence_sentence_indices\": [5, 9]}"}
+{"id": "n3_reading_18_q30", "level": "N3", "ok": true, "indices": [3, 4, 5], "n_sentences": 14, "splitter_version": 2, "elapsed": 21.7, "raw": "{\"evidence_sentence_indices\": [3, 4, 5]}"}
+{"id": "n3_reading_18_q31", "level": "N3", "ok": true, "indices": [9, 10], "n_sentences": 14, "splitter_version": 2, "elapsed": 6.8, "raw": "{\"evidence_sentence_indices\": [9, 10]}"}
+{"id": "n3_reading_18_q32", "level": "N3", "ok": true, "indices": [9, 10, 11, 12], "n_sentences": 14, "splitter_version": 2, "elapsed": 7.8, "raw": "{\"evidence_sentence_indices\": [9, 10, 11, 12]}"}
+{"id": "n3_reading_19_q33", "level": "N3", "ok": true, "indices": [4, 5], "n_sentences": 6, "splitter_version": 2, "elapsed": 13.3, "raw": "{\"evidence_sentence_indices\": [4, 5]}"}
+{"id": "n3_reading_20_q34", "level": "N3", "ok": true, "indices": [2], "n_sentences": 3, "splitter_version": 2, "elapsed": 12.5, "raw": "{\"evidence_sentence_indices\": [2, 3]}"}
+{"id": "n3_reading_21_q35", "level": "N3", "ok": true, "indices": [1, 2], "n_sentences": 19, "splitter_version": 2, "elapsed": 29.0, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n3_reading_21_q36", "level": "N3", "ok": true, "indices": [3, 4, 5, 6], "n_sentences": 19, "splitter_version": 2, "elapsed": 6.8, "raw": "{\"evidence_sentence_indices\": [3, 4, 5, 6]}"}
+{"id": "n3_reading_21_q37", "level": "N3", "ok": false, "indices": null, "n_sentences": 19, "splitter_version": 2, "elapsed": 17.8, "raw": "{\"evidence_sentence_indices\": [8, 9, 10, 13, 15]}"}
+{"id": "n3_reading_21_q38", "level": "N3", "ok": true, "indices": [0, 3, 6, 18], "n_sentences": 19, "splitter_version": 2, "elapsed": 6.9, "raw": "{\"evidence_sentence_indices\": [0, 3, 6, 18]}"}
+{"id": "n3_reading_22_q39", "level": "N3", "ok": true, "indices": [3], "n_sentences": 10, "splitter_version": 2, "elapsed": 16.3, "raw": "{\"evidence_sentence_indices\": [3]}"}
+{"id": "n3_reading_23_q40", "level": "N3", "ok": true, "indices": [0, 1], "n_sentences": 12, "splitter_version": 2, "elapsed": 28.9, "raw": "{\"evidence_sentence_indices\": [0, 1]}"}
+{"id": "n3_reading_23_q41", "level": "N3", "ok": true, "indices": [4], "n_sentences": 12, "splitter_version": 2, "elapsed": 6.2, "raw": "{\"evidence_sentence_indices\": [4]}"}
+{"id": "n3_reading_23_q42", "level": "N3", "ok": true, "indices": [7, 9], "n_sentences": 12, "splitter_version": 2, "elapsed": 6.7, "raw": "{\"evidence_sentence_indices\": [7, 9]}"}
+{"id": "n3_reading_23_q43", "level": "N3", "ok": true, "indices": [4, 5, 9, 10], "n_sentences": 12, "splitter_version": 2, "elapsed": 8.1, "raw": "{\"evidence_sentence_indices\": [4, 5, 9, 10]}"}
+{"id": "n3_reading_24_q44", "level": "N3", "ok": true, "indices": [4, 7], "n_sentences": 10, "splitter_version": 2, "elapsed": 16.9, "raw": "{\"evidence_sentence_indices\": [4, 7]}"}
+{"id": "n3_reading_25_q45", "level": "N3", "ok": true, "indices": [3, 4], "n_sentences": 12, "splitter_version": 2, "elapsed": 20.4, "raw": "{\"evidence_sentence_indices\": [3, 4]}"}
+{"id": "n3_reading_25_q46", "level": "N3", "ok": true, "indices": [7, 8, 9], "n_sentences": 12, "splitter_version": 2, "elapsed": 9.5, "raw": "{\"evidence_sentence_indices\": [7, 8, 9]}"}
+{"id": "n3_reading_25_q47", "level": "N3", "ok": true, "indices": [2, 3, 5], "n_sentences": 12, "splitter_version": 2, "elapsed": 7.2, "raw": "{\"evidence_sentence_indices\": [2, 3, 5]}"}
+{"id": "n3_reading_26_q48", "level": "N3", "ok": true, "indices": [3, 4], "n_sentences": 9, "splitter_version": 2, "elapsed": 13.6, "raw": "{\"evidence_sentence_indices\": [3, 4]}"}
+{"id": "n3_reading_27_q49", "level": "N3", "ok": true, "indices": [1, 2], "n_sentences": 5, "splitter_version": 2, "elapsed": 15.1, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n2_reading_01_q1", "level": "N2", "ok": true, "indices": [0, 1, 2], "n_sentences": 17, "splitter_version": 2, "elapsed": 28.4, "raw": "{\"evidence_sentence_indices\": [0, 1, 2]}"}
+{"id": "n2_reading_01_q2", "level": "N2", "ok": true, "indices": [5, 6, 7], "n_sentences": 17, "splitter_version": 2, "elapsed": 7.3, "raw": "{\"evidence_sentence_indices\": [5, 6, 7]}"}
+{"id": "n2_reading_01_q3", "level": "N2", "ok": true, "indices": [11, 12], "n_sentences": 17, "splitter_version": 2, "elapsed": 6.8, "raw": "{\"evidence_sentence_indices\": [12, 11]}"}
+{"id": "n2_reading_02_q4", "level": "N2", "ok": true, "indices": [3, 4], "n_sentences": 5, "splitter_version": 2, "elapsed": 12.3, "raw": "{\"evidence_sentence_indices\": [3, 4]}"}
+{"id": "n2_reading_03_q5", "level": "N2", "ok": true, "indices": [0, 1, 2], "n_sentences": 6, "splitter_version": 2, "elapsed": 14.3, "raw": "{\"evidence_sentence_indices\": [0, 1, 2]}"}
+{"id": "n2_reading_04_q6", "level": "N2", "ok": true, "indices": [5, 13], "n_sentences": 25, "splitter_version": 2, "elapsed": 36.4, "raw": "{\"evidence_sentence_indices\": [5, 13]}"}
+{"id": "n2_reading_04_q7", "level": "N2", "ok": true, "indices": [8, 12], "n_sentences": 25, "splitter_version": 2, "elapsed": 6.8, "raw": "{\"evidence_sentence_indices\": [8, 12]}"}
+{"id": "n2_reading_04_q8", "level": "N2", "ok": true, "indices": [14, 15, 17, 18], "n_sentences": 25, "splitter_version": 2, "elapsed": 8.7, "raw": "{\"evidence_sentence_indices\": [14, 15, 17, 18]}"}
+{"id": "n2_reading_05_q9", "level": "N2", "ok": true, "indices": [0, 3], "n_sentences": 5, "splitter_version": 2, "elapsed": 15.6, "raw": "{\"evidence_sentence_indices\": [0, 3]}"}
+{"id": "n2_reading_06_q10", "level": "N2", "ok": true, "indices": [0, 2, 3], "n_sentences": 5, "splitter_version": 2, "elapsed": 17.7, "raw": "{\"evidence_sentence_indices\": [0, 2, 3]}"}
+{"id": "n2_reading_07_q11", "level": "N2", "ok": true, "indices": [5, 6], "n_sentences": 20, "splitter_version": 2, "elapsed": 29.9, "raw": "{\"evidence_sentence_indices\": [5, 6]}"}
+{"id": "n2_reading_07_q12", "level": "N2", "ok": true, "indices": [10, 11, 16, 17], "n_sentences": 20, "splitter_version": 2, "elapsed": 7.4, "raw": "{\"evidence_sentence_indices\": [10, 11, 16, 17]}"}
+{"id": "n2_reading_07_q13", "level": "N2", "ok": true, "indices": [12, 13, 14, 15], "n_sentences": 20, "splitter_version": 2, "elapsed": 7.4, "raw": "{\"evidence_sentence_indices\": [12, 13, 14, 15]}"}
+{"id": "n2_reading_07_q14", "level": "N2", "ok": false, "indices": null, "n_sentences": 20, "splitter_version": 2, "elapsed": 14.4, "raw": "{\"evidence_sentence_indices\": [13, 14, 15, 16, 17]}"}
+{"id": "n2_reading_07_q15", "level": "N2", "ok": true, "indices": [19], "n_sentences": 20, "splitter_version": 2, "elapsed": 5.4, "raw": "{\"evidence_sentence_indices\": [19]}"}
+{"id": "n2_reading_08_q16", "level": "N2", "ok": true, "indices": [2, 3], "n_sentences": 15, "splitter_version": 2, "elapsed": 31.7, "raw": "{\"evidence_sentence_indices\": [2, 3]}"}
+{"id": "n2_reading_08_q17", "level": "N2", "ok": true, "indices": [0, 4], "n_sentences": 15, "splitter_version": 2, "elapsed": 6.5, "raw": "{\"evidence_sentence_indices\": [4, 0]}"}
+{"id": "n2_reading_08_q18", "level": "N2", "ok": true, "indices": [8, 9], "n_sentences": 15, "splitter_version": 2, "elapsed": 7.3, "raw": "{\"evidence_sentence_indices\": [8, 9]}"}
+{"id": "n2_reading_09_q19", "level": "N2", "ok": false, "indices": null, "n_sentences": 17, "splitter_version": 2, "elapsed": 48.1, "raw": "{\"evidence_sentence_indices\": [4, 5, 6, 7, 8, 9, 11, 12, 13, 14]}"}
+{"id": "n2_reading_09_q20", "level": "N2", "ok": true, "indices": [6, 7, 13, 14], "n_sentences": 17, "splitter_version": 2, "elapsed": 8.7, "raw": "{\"evidence_sentence_indices\": [6, 7, 13, 14]}"}
+{"id": "n2_reading_10_q21", "level": "N2", "ok": true, "indices": [3, 4], "n_sentences": 12, "splitter_version": 2, "elapsed": 32.2, "raw": "{\"evidence_sentence_indices\": [3, 4]}"}
+{"id": "n2_reading_10_q22", "level": "N2", "ok": true, "indices": [7, 8], "n_sentences": 12, "splitter_version": 2, "elapsed": 6.6, "raw": "{\"evidence_sentence_indices\": [7, 8]}"}
+{"id": "n2_reading_10_q23", "level": "N2", "ok": false, "indices": null, "n_sentences": 12, "splitter_version": 2, "elapsed": 15.9, "raw": "{\"evidence_sentence_indices\": [3, 4, 5, 6, 8, 9, 10]}"}
+{"id": "n2_reading_11_q24", "level": "N2", "ok": true, "indices": [0, 1, 2], "n_sentences": 7, "splitter_version": 2, "elapsed": 17.3, "raw": "{\"evidence_sentence_indices\": [0, 1, 2]}"}
+{"id": "n2_reading_12_q25", "level": "N2", "ok": true, "indices": [2, 3, 4], "n_sentences": 9, "splitter_version": 2, "elapsed": 19.5, "raw": "{\"evidence_sentence_indices\": [2, 3, 4]}"}
+{"id": "n2_reading_13_q26", "level": "N2", "ok": true, "indices": [4, 5, 7, 8], "n_sentences": 20, "splitter_version": 2, "elapsed": 29.4, "raw": "{\"evidence_sentence_indices\": [4, 5, 7, 8]}"}
+{"id": "n2_reading_13_q27", "level": "N2", "ok": true, "indices": [13, 14, 15, 16], "n_sentences": 20, "splitter_version": 2, "elapsed": 9.0, "raw": "{\"evidence_sentence_indices\": [13, 14, 15, 16]}"}
+{"id": "n2_reading_13_q28", "level": "N2", "ok": true, "indices": [7, 8, 18, 19], "n_sentences": 20, "splitter_version": 2, "elapsed": 8.0, "raw": "{\"evidence_sentence_indices\": [7, 8, 18, 19]}"}
+{"id": "n2_reading_14_q29", "level": "N2", "ok": true, "indices": [3, 4], "n_sentences": 6, "splitter_version": 2, "elapsed": 15.1, "raw": "{\"evidence_sentence_indices\": [3, 4]}"}
+{"id": "n2_reading_15_q30", "level": "N2", "ok": true, "indices": [1, 2, 3], "n_sentences": 6, "splitter_version": 2, "elapsed": 14.9, "raw": "{\"evidence_sentence_indices\": [1, 2, 3]}"}
+{"id": "n2_reading_16_q31", "level": "N2", "ok": true, "indices": [9, 16], "n_sentences": 28, "splitter_version": 2, "elapsed": 40.3, "raw": "{\"evidence_sentence_indices\": [9, 16]}"}
+{"id": "n2_reading_16_q32", "level": "N2", "ok": false, "indices": null, "n_sentences": 28, "splitter_version": 2, "elapsed": 18.7, "raw": "{\"evidence_sentence_indices\": [19, 20, 21, 22, 23, 24, 25]}"}
+{"id": "n2_reading_16_q33", "level": "N2", "ok": true, "indices": [25, 26, 27], "n_sentences": 28, "splitter_version": 2, "elapsed": 7.8, "raw": "{\"evidence_sentence_indices\": [25, 26, 27]}"}
+{"id": "n2_reading_17_q34", "level": "N2", "ok": true, "indices": [0, 2], "n_sentences": 5, "splitter_version": 2, "elapsed": 12.5, "raw": "{\"evidence_sentence_indices\": [0, 2]}"}
+{"id": "n2_reading_18_q35", "level": "N2", "ok": true, "indices": [2, 3], "n_sentences": 4, "splitter_version": 2, "elapsed": 13.3, "raw": "{\"evidence_sentence_indices\": [2, 3]}"}
+{"id": "n2_reading_19_q36", "level": "N2", "ok": true, "indices": [0, 3, 15], "n_sentences": 17, "splitter_version": 2, "elapsed": 29.1, "raw": "{\"evidence_sentence_indices\": [0, 3, 15]}"}
+{"id": "n2_reading_19_q37", "level": "N2", "ok": true, "indices": [10, 11], "n_sentences": 17, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [10, 11]}"}
+{"id": "n2_reading_19_q38", "level": "N2", "ok": true, "indices": [4, 15, 16], "n_sentences": 17, "splitter_version": 2, "elapsed": 7.5, "raw": "{\"evidence_sentence_indices\": [4, 15, 16]}"}
+{"id": "n2_reading_20_q39", "level": "N2", "ok": true, "indices": [1, 2, 5], "n_sentences": 6, "splitter_version": 2, "elapsed": 14.5, "raw": "{\"evidence_sentence_indices\": [1, 2, 5]}"}
+{"id": "n2_reading_21_q40", "level": "N2", "ok": true, "indices": [0, 5], "n_sentences": 7, "splitter_version": 2, "elapsed": 14.0, "raw": "{\"evidence_sentence_indices\": [0, 5]}"}
+{"id": "n2_reading_22_q41", "level": "N2", "ok": true, "indices": [4, 13], "n_sentences": 16, "splitter_version": 2, "elapsed": 27.8, "raw": "{\"evidence_sentence_indices\": [4, 13]}"}
+{"id": "n2_reading_22_q42", "level": "N2", "ok": false, "indices": null, "n_sentences": 16, "splitter_version": 2, "elapsed": 15.2, "raw": "{\"evidence_sentence_indices\": [3, 4, 6, 7, 14, 15]}"}
+{"id": "n2_reading_23_q43", "level": "N2", "ok": true, "indices": [5, 6, 7], "n_sentences": 18, "splitter_version": 2, "elapsed": 35.1, "raw": "{\"evidence_sentence_indices\": [5, 6, 7]}"}
+{"id": "n2_reading_23_q44", "level": "N2", "ok": true, "indices": [15, 16], "n_sentences": 18, "splitter_version": 2, "elapsed": 6.6, "raw": "{\"evidence_sentence_indices\": [15, 16]}"}
+{"id": "n2_reading_23_q45", "level": "N2", "ok": true, "indices": [3, 14, 16, 17], "n_sentences": 18, "splitter_version": 2, "elapsed": 7.8, "raw": "{\"evidence_sentence_indices\": [3, 14, 16, 17]}"}
+{"id": "n2_reading_24_q46", "level": "N2", "ok": false, "indices": null, "n_sentences": 24, "splitter_version": 2, "elapsed": 47.8, "raw": "{\"evidence_sentence_indices\": [1, 0, 2, 3, 4]}"}
+{"id": "n2_reading_24_q47", "level": "N2", "ok": true, "indices": [13, 14], "n_sentences": 24, "splitter_version": 2, "elapsed": 7.1, "raw": "{\"evidence_sentence_indices\": [13, 14]}"}
+{"id": "n2_reading_24_q48", "level": "N2", "ok": true, "indices": [21, 22], "n_sentences": 24, "splitter_version": 2, "elapsed": 7.2, "raw": "{\"evidence_sentence_indices\": [21, 22]}"}
+{"id": "n2_reading_25_q49", "level": "N2", "ok": true, "indices": [0, 1, 4], "n_sentences": 6, "splitter_version": 2, "elapsed": 13.3, "raw": "{\"evidence_sentence_indices\": [0, 1, 4]}"}
+{"id": "n2_reading_26_q50", "level": "N2", "ok": true, "indices": [3], "n_sentences": 7, "splitter_version": 2, "elapsed": 14.3, "raw": "{\"evidence_sentence_indices\": [3]}"}
+{"id": "n1_reading_04_q9", "level": "N1", "ok": true, "indices": [2], "n_sentences": 5, "splitter_version": 2, "elapsed": 12.1, "raw": "{\"evidence_sentence_indices\": [2]}"}
+{"id": "n1_reading_05_q10", "level": "N1", "ok": true, "indices": [2, 3], "n_sentences": 4, "splitter_version": 2, "elapsed": 11.7, "raw": "{\"evidence_sentence_indices\": [2, 3]}"}
+{"id": "n1_reading_06_q11", "level": "N1", "ok": true, "indices": [4, 7], "n_sentences": 14, "splitter_version": 2, "elapsed": 29.1, "raw": "{\"evidence_sentence_indices\": [4, 7]}"}
+{"id": "n1_reading_06_q12", "level": "N1", "ok": false, "indices": null, "n_sentences": 14, "splitter_version": 2, "elapsed": 16.1, "raw": "{\"evidence_sentence_indices\": [4, 7, 8, 12, 13]}"}
+{"id": "n1_reading_07_q13", "level": "N1", "ok": true, "indices": [6], "n_sentences": 22, "splitter_version": 2, "elapsed": 33.2, "raw": "{\"evidence_sentence_indices\": [6]}"}
+{"id": "n1_reading_07_q14", "level": "N1", "ok": true, "indices": [12, 14, 19], "n_sentences": 22, "splitter_version": 2, "elapsed": 14.8, "raw": "{\"evidence_sentence_indices\": [12, 14, 19]}"}
+{"id": "n1_reading_07_q15", "level": "N1", "ok": true, "indices": [19, 20, 21], "n_sentences": 22, "splitter_version": 2, "elapsed": 7.2, "raw": "{\"evidence_sentence_indices\": [19, 20, 21]}"}
+{"id": "n1_reading_08_q16", "level": "N1", "ok": true, "indices": [0, 14], "n_sentences": 20, "splitter_version": 2, "elapsed": 44.8, "raw": "{\"evidence_sentence_indices\": [0, 14]}"}
+{"id": "n1_reading_08_q17", "level": "N1", "ok": true, "indices": [9, 13], "n_sentences": 20, "splitter_version": 2, "elapsed": 6.7, "raw": "{\"evidence_sentence_indices\": [9, 13]}"}
+{"id": "n1_reading_08_q18", "level": "N1", "ok": true, "indices": [11, 12], "n_sentences": 20, "splitter_version": 2, "elapsed": 7.4, "raw": "{\"evidence_sentence_indices\": [11, 12]}"}
+{"id": "n1_reading_08_q19", "level": "N1", "ok": true, "indices": [0, 14], "n_sentences": 20, "splitter_version": 2, "elapsed": 7.0, "raw": "{\"evidence_sentence_indices\": [0, 14]}"}
+{"id": "n1_reading_09_q20", "level": "N1", "ok": true, "indices": [4, 5], "n_sentences": 6, "splitter_version": 2, "elapsed": 15.9, "raw": "{\"evidence_sentence_indices\": [4, 5]}"}
+{"id": "n1_reading_10_q21", "level": "N1", "ok": false, "indices": null, "n_sentences": 29, "splitter_version": 2, "elapsed": 61.7, "raw": "{\"evidence_sentence_indices\": [6, 15, 16, 17, 18, 19, 20, 25, 26]}"}
+{"id": "n1_reading_10_q22", "level": "N1", "ok": true, "indices": [7, 8, 13, 14], "n_sentences": 29, "splitter_version": 2, "elapsed": 15.2, "raw": "{\"evidence_sentence_indices\": [14, 7, 8, 13]}"}
+{"id": "n1_reading_10_q23", "level": "N1", "ok": true, "indices": [27, 28], "n_sentences": 29, "splitter_version": 2, "elapsed": 8.0, "raw": "{\"evidence_sentence_indices\": [27, 28]}"}
+{"id": "n1_reading_10_q24", "level": "N1", "ok": true, "indices": [6, 13, 20, 26], "n_sentences": 29, "splitter_version": 2, "elapsed": 8.2, "raw": "{\"evidence_sentence_indices\": [6, 13, 20, 26]}"}
+{"id": "n1_reading_11_q25", "level": "N1", "ok": true, "indices": [4, 5], "n_sentences": 6, "splitter_version": 2, "elapsed": 14.0, "raw": "{\"evidence_sentence_indices\": [4, 5]}"}
+{"id": "n1_reading_12_q26", "level": "N1", "ok": true, "indices": [6, 7], "n_sentences": 10, "splitter_version": 2, "elapsed": 21.6, "raw": "{\"evidence_sentence_indices\": [6, 7]}"}
+{"id": "n1_reading_12_q27", "level": "N1", "ok": true, "indices": [7, 8, 9], "n_sentences": 10, "splitter_version": 2, "elapsed": 5.9, "raw": "{\"evidence_sentence_indices\": [7, 8, 9]}"}
+{"id": "n1_reading_12_q28", "level": "N1", "ok": true, "indices": [7, 8, 9], "n_sentences": 10, "splitter_version": 2, "elapsed": 7.4, "raw": "{\"evidence_sentence_indices\": [7, 8, 9]}"}
+{"id": "n1_reading_13_q29", "level": "N1", "ok": true, "indices": [5, 6, 7, 11], "n_sentences": 13, "splitter_version": 2, "elapsed": 26.0, "raw": "{\"evidence_sentence_indices\": [5, 6, 7, 11]}"}
+{"id": "n1_reading_13_q30", "level": "N1", "ok": true, "indices": [7, 11], "n_sentences": 13, "splitter_version": 2, "elapsed": 6.2, "raw": "{\"evidence_sentence_indices\": [7, 11]}"}
+{"id": "n1_reading_13_q31", "level": "N1", "ok": true, "indices": [11, 12], "n_sentences": 13, "splitter_version": 2, "elapsed": 7.6, "raw": "{\"evidence_sentence_indices\": [11, 12]}"}
+{"id": "n1_reading_14_q32", "level": "N1", "ok": true, "indices": [3, 4, 5], "n_sentences": 14, "splitter_version": 2, "elapsed": 25.0, "raw": "{\"evidence_sentence_indices\": [3, 4, 5]}"}
+{"id": "n1_reading_14_q33", "level": "N1", "ok": true, "indices": [7], "n_sentences": 14, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [7]}"}
+{"id": "n1_reading_14_q34", "level": "N1", "ok": true, "indices": [9, 10, 13], "n_sentences": 14, "splitter_version": 2, "elapsed": 7.1, "raw": "{\"evidence_sentence_indices\": [9, 10, 13]}"}
+{"id": "n1_reading_15_q35", "level": "N1", "ok": true, "indices": [0, 2], "n_sentences": 3, "splitter_version": 2, "elapsed": 13.9, "raw": "{\"evidence_sentence_indices\": [0, 2]}"}
+{"id": "n1_reading_16_q36", "level": "N1", "ok": true, "indices": [2, 3, 4], "n_sentences": 5, "splitter_version": 2, "elapsed": 12.8, "raw": "{\"evidence_sentence_indices\": [2, 3, 4]}"}
+{"id": "n1_reading_17_q37", "level": "N1", "ok": true, "indices": [5, 7], "n_sentences": 8, "splitter_version": 2, "elapsed": 13.9, "raw": "{\"evidence_sentence_indices\": [5, 7]}"}
+{"id": "n1_reading_18_q38", "level": "N1", "ok": true, "indices": [0, 1, 2], "n_sentences": 6, "splitter_version": 2, "elapsed": 12.6, "raw": "{\"evidence_sentence_indices\": [0, 1, 2]}"}
+{"id": "n1_reading_19_q39", "level": "N1", "ok": true, "indices": [3], "n_sentences": 11, "splitter_version": 2, "elapsed": 21.2, "raw": "{\"evidence_sentence_indices\": [3]}"}
+{"id": "n1_reading_19_q40", "level": "N1", "ok": true, "indices": [6], "n_sentences": 11, "splitter_version": 2, "elapsed": 5.9, "raw": "{\"evidence_sentence_indices\": [6]}"}
+{"id": "n1_reading_19_q41", "level": "N1", "ok": true, "indices": [9], "n_sentences": 11, "splitter_version": 2, "elapsed": 5.7, "raw": "{\"evidence_sentence_indices\": [9]}"}
+{"id": "n1_reading_20_q42", "level": "N1", "ok": true, "indices": [0, 2, 3], "n_sentences": 14, "splitter_version": 2, "elapsed": 30.4, "raw": "{\"evidence_sentence_indices\": [0, 2, 3]}"}
+{"id": "n1_reading_20_q43", "level": "N1", "ok": true, "indices": [8, 9], "n_sentences": 14, "splitter_version": 2, "elapsed": 6.4, "raw": "{\"evidence_sentence_indices\": [8, 9]}"}
+{"id": "n1_reading_20_q44", "level": "N1", "ok": true, "indices": [8, 9], "n_sentences": 14, "splitter_version": 2, "elapsed": 6.3, "raw": "{\"evidence_sentence_indices\": [8, 9]}"}
+{"id": "n1_reading_21_q45", "level": "N1", "ok": false, "indices": null, "n_sentences": 16, "splitter_version": 2, "elapsed": 29.6, "raw": "{\"evidence_sentence_indices\": [0, 1, 2, 3, 4]}"}
+{"id": "n1_reading_21_q46", "level": "N1", "ok": false, "indices": null, "n_sentences": 16, "splitter_version": 2, "elapsed": 14.4, "raw": "{\"evidence_sentence_indices\": [8, 9, 10, 11, 15]}"}
+{"id": "n1_reading_21_q47", "level": "N1", "ok": true, "indices": [12, 13], "n_sentences": 16, "splitter_version": 2, "elapsed": 7.1, "raw": "{\"evidence_sentence_indices\": [12, 13]}"}
+{"id": "n1_reading_22_q48", "level": "N1", "ok": true, "indices": [9, 16, 17, 18], "n_sentences": 34, "splitter_version": 2, "elapsed": 55.3, "raw": "{\"evidence_sentence_indices\": [9, 16, 17, 18]}"}
+{"id": "n1_reading_22_q49", "level": "N1", "ok": true, "indices": [14, 15, 16], "n_sentences": 34, "splitter_version": 2, "elapsed": 8.3, "raw": "{\"evidence_sentence_indices\": [14, 15, 16]}"}
+{"id": "n1_reading_22_q50", "level": "N1", "ok": true, "indices": [21, 23], "n_sentences": 34, "splitter_version": 2, "elapsed": 7.3, "raw": "{\"evidence_sentence_indices\": [21, 23]}"}
+{"id": "n1_reading_22_q51", "level": "N1", "ok": true, "indices": [27, 28, 31, 32], "n_sentences": 34, "splitter_version": 2, "elapsed": 9.1, "raw": "{\"evidence_sentence_indices\": [27, 28, 31, 32]}"}
+{"id": "n1_reading_23_q52", "level": "N1", "ok": true, "indices": [1, 2], "n_sentences": 4, "splitter_version": 2, "elapsed": 13.3, "raw": "{\"evidence_sentence_indices\": [1, 2]}"}
+{"id": "n1_reading_24_q53", "level": "N1", "ok": true, "indices": [3, 4, 5], "n_sentences": 7, "splitter_version": 2, "elapsed": 19.1, "raw": "{\"evidence_sentence_indices\": [3, 4, 5]}"}
+{"id": "n1_reading_info_01_q54", "level": "N1", "ok": true, "indices": [9, 10, 11], "n_sentences": 15, "splitter_version": 2, "elapsed": 35.2, "raw": "{\"evidence_sentence_indices\": [9, 10, 11]}"}

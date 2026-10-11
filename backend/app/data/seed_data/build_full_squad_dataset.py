@@ -43,18 +43,67 @@ MARKER_PATTERNS = [
 ]
 
 
+SPLITTER_VERSION = 2  # tăng số này khi đổi cách tách câu (để nhãn LLM cũ tự bị coi là hết hạn)
+
+_OPEN = "「『｢"
+_CLOSE = "」』｣"
+_END = "。！？"
+_TRAIL = "」』｣）)"
+# Sau 。」 nếu tiếp theo là các cụm này thì câu vẫn chưa kết thúc (vd: 「…。」と言いました。)
+_CONT = ("と", "って", "など", "も", "を", "は", "が", "の", "か", "、")
+
+
 def split_sentences(text: str):
-    """Tách bài đọc thành các câu, trả về danh sách (start, end) là vị trí ký tự
-    thật trong `text` (không phụ thuộc str.find nên không bị lỗi câu trùng lặp)."""
+    """Tách bài đọc thành các câu, trả về danh sách (start, end) là vị trí ký tự thật
+    trong `text`. Không cắt tại 。！？ nằm bên trong 「」『』; luôn cắt tại xuống dòng
+    (và reset trạng thái ngoặc để ngoặc thiếu đóng không nuốt cả bài)."""
     spans = []
-    pattern = r'[^。！？\n]*[。！？]+[」』）\)]*|[^。！？\n]+'
-    for m in re.finditer(pattern, text):
-        raw = m.group(0)
+    n = len(text)
+
+    def flush(a, b):
+        raw = text[a:b]
         left = len(raw) - len(raw.lstrip())
-        start = m.start() + left
-        end = m.start() + len(raw.rstrip())
-        if end > start:
-            spans.append((start, end))
+        right = len(raw.rstrip())
+        if right > left:
+            spans.append((a + left, a + right))
+
+    i, start, depth = 0, 0, 0
+    while i < n:
+        ch = text[i]
+        if ch == "\n":
+            flush(start, i)
+            start, depth = i + 1, 0
+            i += 1
+            continue
+
+        before = depth
+        if ch in _OPEN:
+            depth += 1
+        elif ch in _CLOSE:
+            depth = max(0, depth - 1)
+
+        # Kết thúc câu thông thường (ngoài ngoặc)
+        if ch in _END and depth == 0:
+            j = i + 1
+            while j < n and (text[j] in _END or text[j] in _TRAIL):
+                j += 1
+            flush(start, j)
+            start, i = j, j
+            continue
+
+        # Đóng ngoặc ngay sau dấu kết câu: 「…。」
+        if ch in _CLOSE and depth == 0 and before > 0 and i > 0 and text[i - 1] in _END:
+            j = i + 1
+            while j < n and text[j] in _TRAIL:
+                j += 1
+            if not text[j:j + 2].startswith(_CONT):
+                flush(start, j)
+                start, i = j, j
+                continue
+
+        i += 1
+
+    flush(start, n)
     return spans
 
 

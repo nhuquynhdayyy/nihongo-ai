@@ -38,6 +38,10 @@ export default function ReadingResultScreen({ exam, result, onNewExam }: Reading
     [result.results],
   )
 
+  const currentEvidenceText =
+    selectedResult?.evidence ||
+    selectedResult?.evidence_spans?.map((s) => s.text).join(' ／ ')
+
   return (
     <section className="space-y-5" data-testid="reading-result-screen">
       <div className="flex flex-wrap items-center justify-between gap-4 border-4 border-bauhaus-foreground bg-white p-5 shadow-hard-lg">
@@ -77,22 +81,26 @@ export default function ReadingResultScreen({ exam, result, onNewExam }: Reading
             rawHtml={exam.passage?.raw_html ?? ''}
             furiganaOn={false}
             evidence={selectedResult?.evidence}
+            evidenceSpans={selectedResult?.evidence_spans}
           />
-          {selectedResult?.evidence && (
+          {currentEvidenceText && (
             <div className="mt-3 border-2 border-amber-500 bg-amber-50 p-3 text-sm">
-              <p className="font-black text-amber-900">Dẫn chứng cho câu {resultQuestionNumbers.get(selectedResult.question_id)}</p>
-              <p className="mt-1 text-amber-950">{selectedResult.evidence}</p>
+              <p className="font-black text-amber-900">
+                Dẫn chứng cho câu {resultQuestionNumbers.get(selectedResult.question_id)}
+              </p>
+              <p className="mt-1 text-amber-950">{currentEvidenceText}</p>
             </div>
           )}
         </div>
 
         <div className="space-y-3">
           {result.results.map((item, index) => {
-            // The production API returns matching IDs. The index fallback keeps old/mock responses reviewable.
             const question = exam.questions.find((candidate) => candidate.id === item.question_id) ?? exam.questions[index]
             const isActive = item.question_id === selectedResult?.question_id
             const selectedText = answerText(question, item.selected_option)
             const correctText = answerText(question, item.correct_option)
+            const itemEvidence = item.evidence || item.evidence_spans?.map((s) => s.text).join(' ／ ')
+
             return (
               <article key={item.question_id} className={`border-2 p-4 shadow-hard ${statusClass(item)} ${isActive ? 'ring-4 ring-amber-300' : ''}`}>
                 <button type="button" className="w-full text-left" onClick={() => setSelectedQuestionId(item.question_id)}>
@@ -124,7 +132,11 @@ export default function ReadingResultScreen({ exam, result, onNewExam }: Reading
                   })}
                   {!item.selected_option && <p className="text-sm font-bold text-gray-600">Bạn chưa chọn đáp án câu này.</p>}
                   {item.explanation && <p className="text-sm"><strong>Giải thích:</strong> {item.explanation}</p>}
-                  {item.evidence && <p className="text-sm font-bold text-amber-800">Dẫn chứng được highlight bên trái: {item.evidence}</p>}
+                  {itemEvidence && (
+                    <p className="text-sm font-bold text-amber-800">
+                      Dẫn chứng: {itemEvidence}
+                    </p>
+                  )}
                 </div>
               </article>
             )

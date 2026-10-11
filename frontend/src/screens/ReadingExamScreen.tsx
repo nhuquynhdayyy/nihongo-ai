@@ -386,7 +386,8 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
             rawHtml={passage?.raw_html ?? ''}
             furiganaOn={showFurigana}
             evidence={review[question.id]?.evidence}
-            disabledLookup={mode === 'test' && !isSubmitted} // Khóa tra từ nhanh khi chưa nộp bài ở Chế độ thi
+            evidenceSpans={review[question.id]?.evidence_spans}
+            disabledLookup={mode === 'test' && !isSubmitted}
           />
         </div>
 
@@ -408,7 +409,7 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
             question={question}
             questionIndex={currentIndex}
             hideCheck
-            disabledLookup={mode === 'test' && !isSubmitted} // Khóa tra từ nhanh khi chưa nộp bài ở Chế độ thi
+            disabledLookup={mode === 'test' && !isSubmitted}
             selectedOption={answers[question.id]}
             onSelect={(selected) => setAnswers((curr) => ({ ...curr, [question.id]: selected }))}
             answerResult={review[question.id] ?? null}

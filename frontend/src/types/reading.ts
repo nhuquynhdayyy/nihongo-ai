@@ -33,9 +33,17 @@ export interface ReadingSubmitRequest {
   answers: Array<{ question_id: string; selected_option: 'A' | 'B' | 'C' | 'D' | null }>
 }
 
+export interface EvidenceSpan {
+  start: number
+  end: number
+  text: string
+  score: number
+}
+
 export interface ReadingReviewResult extends GrammarAnswerResult {
   question_id: string
   selected_option?: 'A' | 'B' | 'C' | 'D' | null
+  evidence_spans?: EvidenceSpan[]
 }
 
 export interface ReadingSubmitResponse {
