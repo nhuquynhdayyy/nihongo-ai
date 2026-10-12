@@ -19,3 +19,10 @@ frontend/build/
 .DS_Store
 
 .env.production
+
+# Model weights
+*.safetensors
+*.pt
+*.bin
+backend/app/ml/ranker_model/*.safetensors
+backend/app/ml/ranker_model/*.bin

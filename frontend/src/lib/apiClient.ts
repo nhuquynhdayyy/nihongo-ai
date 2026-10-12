@@ -18,8 +18,10 @@ const dispatchAiEvent = (eventName: string) => {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(eventName))
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+
 export const apiClient = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: API_BASE_URL,
   timeout: 180000, // Chờ tối đa 180 giây (3 phút) để Ollama hoàn thành sinh JSON
   headers: {
     'Content-Type': 'application/json',

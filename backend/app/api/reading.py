@@ -11,6 +11,7 @@ from app.schemas.reading import ReadingGenerateRequest, ReadingPassageOut
 from app.schemas.question import QuestionOut
 from app.services.reading_service import generate_reading_questions
 from app.services.evidence_service import resolve_question_evidence
+from app.ml.rank_evidence import ranker_instance
 
 router = APIRouter(prefix="/api/reading", tags=["reading"])
 
@@ -25,12 +26,20 @@ class ReadingSubmitIn(BaseModel):
     answers: list[ReadingAnswerIn] = Field(..., min_length=1)
 
 
+class EvidenceSpan(BaseModel):
+    start: int
+    end: int
+    text: str
+    score: float
+
+
 class ReadingReviewOut(BaseModel):
     question_id: UUID
     is_correct: bool
     correct_option: str
     explanation: str | None = None
     evidence: str | None = None
+    evidence_spans: list[EvidenceSpan] = []
 
 
 class ReadingSubmitOut(BaseModel):
@@ -43,6 +52,18 @@ class ReadingSubmitOut(BaseModel):
 class ReadingPracticeRequest(BaseModel):
     level: str = Field(default="N3", description="Cấp độ JLPT: N1, N2, N3, N4, N5")
     question_type: Optional[str] = Field(default="ALL", description="Dạng bài đọc hiểu")
+
+
+class DirectEvidenceRequest(BaseModel):
+    passage_text: str
+    question_text: str
+    correct_option: str
+    top_k: Optional[int] = 3
+
+
+class DirectEvidenceResponse(BaseModel):
+    evidence_spans: list[EvidenceSpan]
+    ranked_sentences: list[dict]
 
 
 @router.post("/practice-exam")
@@ -146,21 +167,59 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
     results = []
     for answer in request.answers:
         question = questions_by_id[answer.question_id]
-        correct = next((option.option_key for option in question.options if option.is_correct), None)
-        if correct is None:
+        
+        # Lấy option_key (A, B, C, D) và nội dung chữ của đáp án đúng
+        correct_key = next((option.option_key for option in question.options if option.is_correct), None)
+        correct_text = next((option.option_text for option in question.options if option.is_correct), "")
+
+        if correct_key is None:
             raise HTTPException(status_code=500, detail=f"Câu hỏi {question.id} chưa có đáp án đúng trong DB.")
+
+        passage_content = (
+            question.exam.passage.clean_content
+            if question.exam and question.exam.passage
+            else ""
+        )
+
+        # Trích xuất dẫn chứng bằng mô hình BERT vừa train
+        evidence_spans_data = []
+        if passage_content:
+            try:
+                bert_res = ranker_instance.rank_evidence(
+                    context=passage_content,
+                    question=question.question_text,
+                    correct_answer=correct_text,
+                    top_k=3,
+                )
+                evidence_spans_data = [
+                    EvidenceSpan(
+                        start=item["start"],
+                        end=item["end"],
+                        text=item["text"],
+                        score=item["score"],
+                    )
+                    for item in bert_res.get("evidence_spans", [])
+                ]
+            except Exception:
+                evidence_spans_data = []
+
+        # Ghép dẫn chứng text trả về
+        evidence_str = resolve_question_evidence(
+            question.question_text,
+            question.evidence,
+            passage_content if passage_content else None,
+        )
+        if not evidence_str and evidence_spans_data:
+            evidence_str = " ／ ".join(sp.text for sp in evidence_spans_data)
 
         results.append(
             ReadingReviewOut(
                 question_id=question.id,
-                is_correct=(answer.selected_option == correct),
-                correct_option=correct,
+                is_correct=(answer.selected_option == correct_key),
+                correct_option=correct_key,
                 explanation=question.explanation,
-                evidence=resolve_question_evidence(
-                    question.question_text,
-                    question.evidence,
-                    question.exam.passage.clean_content if question.exam and question.exam.passage else None,
-                ),
+                evidence=evidence_str,
+                evidence_spans=evidence_spans_data,
             )
         )
 
@@ -171,3 +230,18 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
         percentage=round(correct_count / len(results) * 100),
         results=results,
     )
+
+
+@router.post("/extract-evidence", response_model=DirectEvidenceResponse)
+def extract_evidence_direct(payload: DirectEvidenceRequest):
+    """Endpoint trực tiếp cho phép truyền đoạn văn, câu hỏi và đáp án để BERT trích xuất dẫn chứng tức thì."""
+    if not payload.passage_text or not payload.question_text:
+        raise HTTPException(status_code=400, detail="passage_text và question_text không được để trống.")
+
+    result = ranker_instance.rank_evidence(
+        context=payload.passage_text,
+        question=payload.question_text,
+        correct_answer=payload.correct_option,
+        top_k=payload.top_k or 3,
+    )
+    return result

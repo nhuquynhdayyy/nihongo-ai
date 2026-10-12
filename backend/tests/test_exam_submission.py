@@ -126,6 +126,37 @@ def test_submit_exam_requires_authentication(submission_fixture):
     assert response.status_code == 401
 
 
+def test_submit_practice_persists_vocab_submission(submission_fixture):
+    db, user, _, _, headers = submission_fixture
+    response = client.post(
+        "/api/exams/submit-practice",
+        headers=headers,
+        json={
+            "exam_type": "vocab",
+            "level": "N3",
+            "total_questions": 5,
+            "correct_count": 4,
+            "score_percentage": 80,
+            "time_spent_seconds": 63,
+        },
+    )
+
+    assert response.status_code == 201
+    data = response.json()
+    assert data["exam_type"] == "vocab"
+    assert data["score"] == 80
+    assert data["duration_seconds"] == 63
+
+    saved = db.query(ExamSubmission).filter(ExamSubmission.id == data["submission_id"]).one()
+    assert saved.user_id == user.id
+    assert saved.correct_count == 4
+    assert saved.total_questions == 5
+    generated_exam = db.query(Exam).filter(Exam.id == saved.exam_id).one()
+    db.delete(saved)
+    db.delete(generated_exam)
+    db.commit()
+
+
 def test_submission_constraints_reject_invalid_exam_type(submission_fixture):
     db, user, exam, _, _ = submission_fixture
     db.add(

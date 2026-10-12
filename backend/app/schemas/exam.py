@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict
 from uuid import UUID
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Literal, Optional, List
 from app.schemas.question import QuestionOut
 
 
@@ -45,6 +45,34 @@ class ExamSubmitRequest(BaseModel):
     started_at: Optional[datetime] = None
 
 
+class PracticeSubmitRequest(BaseModel):
+    """A persisted summary for the ad-hoc vocabulary/grammar practice flow."""
+
+    exam_type: Literal["vocab", "grammar"]
+    level: str = Field(..., pattern="^N[1-5]$")
+    total_questions: int = Field(..., ge=1)
+    correct_count: int = Field(..., ge=0)
+    score_percentage: float = Field(..., ge=0, le=100)
+    time_spent_seconds: int = Field(..., ge=0)
+
+
+class PracticeSubmitResponse(BaseModel):
+    submission_id: UUID
+    exam_type: Literal["vocab", "grammar"]
+    total_questions: int
+    correct_count: int
+    score: float
+    duration_seconds: int
+    submitted_at: datetime
+
+
+class EvidenceSpan(BaseModel):
+    start: int
+    end: int
+    text: str
+    score: float
+
+
 class ExamAnswerResult(BaseModel):
     question_id: UUID
     selected_option: Optional[Literal["A", "B", "C", "D"]] = None
@@ -52,6 +80,7 @@ class ExamAnswerResult(BaseModel):
     is_correct: bool
     explanation: Optional[str] = None
     evidence: Optional[str] = None
+    evidence_spans: Optional[List[EvidenceSpan]] = Field(default_factory=list)
 
 
 class ExamSubmitResponse(BaseModel):

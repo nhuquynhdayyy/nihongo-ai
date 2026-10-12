@@ -1,0 +1,7 @@
+{
+ "threshold": 0.6713089942932129,
+ "input_mode": "question_answer",
+ "max_len": 256,
+ "base_model": "tohoku-nlp/bert-base-japanese-v3",
+ "seed": 44
+}

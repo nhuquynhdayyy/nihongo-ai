@@ -11,15 +11,67 @@ from app.schemas.exam import (
     ExamGenerateResponse,
     ExamSubmitRequest,
     ExamSubmitResponse,
+    PracticeSubmitRequest,
+    PracticeSubmitResponse,
+    EvidenceSpan,
 )
 from app.services.exam_composer import compose_exam
 from app.services.evidence_service import resolve_question_evidence
+from app.ml.rank_evidence import ranker_instance
 
 router = APIRouter(prefix="/api/exams", tags=["exams"])
+
 
 @router.post("/generate", response_model=ExamGenerateResponse)
 async def generate_exam(request: ExamGenerateRequest, db: Session = Depends(get_db)):
     return await compose_exam(db, request)
+
+
+@router.post("/submit-practice", response_model=PracticeSubmitResponse, status_code=status.HTTP_201_CREATED)
+def submit_practice(
+    request: PracticeSubmitRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Persist a completed ad-hoc grammar or vocabulary practice session."""
+    if request.correct_count > request.total_questions:
+        raise HTTPException(status_code=422, detail="correct_count không được lớn hơn total_questions.")
+
+    calculated_score = round(request.correct_count / request.total_questions * 100, 2)
+    if abs(request.score_percentage - calculated_score) > 0.01:
+        raise HTTPException(status_code=422, detail="score_percentage không khớp với kết quả bài làm.")
+
+    practice_exam = Exam(
+        title=f"Luyện {request.exam_type} {request.level}",
+        skill_type=request.exam_type.upper(),
+        jlpt_level=request.level,
+        is_generated_by_ai=True,
+    )
+    db.add(practice_exam)
+    db.flush()
+
+    submission = ExamSubmission(
+        user_id=current_user.id,
+        exam_id=practice_exam.id,
+        exam_type=request.exam_type,
+        total_questions=request.total_questions,
+        correct_count=request.correct_count,
+        score=calculated_score,
+        duration_seconds=request.time_spent_seconds,
+    )
+    db.add(submission)
+    db.commit()
+    db.refresh(submission)
+
+    return {
+        "submission_id": submission.id,
+        "exam_type": submission.exam_type,
+        "total_questions": submission.total_questions,
+        "correct_count": submission.correct_count,
+        "score": float(submission.score),
+        "duration_seconds": submission.duration_seconds,
+        "submitted_at": submission.submitted_at,
+    }
 
 
 @router.post("/submit", response_model=ExamSubmitResponse, status_code=status.HTTP_200_OK)
@@ -68,23 +120,61 @@ def submit_exam(
             raise HTTPException(status_code=400, detail="started_at không được ở tương lai.")
         duration_seconds = max(0, int((submitted_at - started_at).total_seconds()))
 
+    passage_content = ""
+    if exam.passage:
+        passage_content = exam.passage.clean_content or exam.passage.clean_text or ""
+
     results = []
     correct_count = 0
     for question in sorted(exam.questions, key=lambda item: str(item.id)):
-        correct_option = next(
-            (option.option_key for option in question.options if option.is_correct),
+        correct_option_obj = next(
+            (option for option in question.options if option.is_correct),
             None,
         )
-        if correct_option is None:
+        if correct_option_obj is None:
             raise HTTPException(
                 status_code=500,
                 detail=f"Câu hỏi {question.id} chưa có đáp án đúng trong DB.",
             )
 
+        correct_option = correct_option_obj.option_key
+        correct_option_text = correct_option_obj.option_text or ""
+
         selected_option = answers_by_id.get(question.id)
         is_correct = selected_option is not None and selected_option == correct_option
         if is_correct:
             correct_count += 1
+
+        evidence_str = resolve_question_evidence(
+            question.question_text,
+            question.evidence,
+            passage_content if passage_content else None,
+        )
+
+        evidence_spans_list = []
+        # Chạy trích xuất dẫn chứng bằng mô hình BERT nếu là bài đọc hiểu
+        if request.exam_type == "reading" and passage_content:
+            try:
+                bert_res = ranker_instance.rank_evidence(
+                    context=passage_content,
+                    question=question.question_text,
+                    correct_answer=correct_option_text,
+                    top_k=3,
+                )
+                evidence_spans_list = [
+                    EvidenceSpan(
+                        start=item["start"],
+                        end=item["end"],
+                        text=item["text"],
+                        score=item["score"],
+                    )
+                    for item in bert_res.get("evidence_spans", [])
+                ]
+                if not evidence_str and evidence_spans_list:
+                    evidence_str = " ／ ".join(sp.text for sp in evidence_spans_list)
+            except Exception as e:
+                print(f"[BERT Evidence Error] {e}")
+
         results.append(
             {
                 "question_id": question.id,
@@ -92,11 +182,8 @@ def submit_exam(
                 "correct_option": correct_option,
                 "is_correct": is_correct,
                 "explanation": question.explanation,
-                "evidence": resolve_question_evidence(
-                    question.question_text,
-                    question.evidence,
-                    exam.passage.clean_content if exam.passage else None,
-                ),
+                "evidence": evidence_str,
+                "evidence_spans": evidence_spans_list,
             }
         )
 
