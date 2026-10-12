@@ -9,8 +9,9 @@ import AdminPage from './screens/AdminPage'
 import ProfileScreen from './screens/ProfileScreen'
 import AuthModal, { UserProfile } from './components/AuthModal'
 import AiLoadingGameModal from './components/AiLoadingGameModal'
+import ResetPasswordScreen from './screens/ResetPasswordScreen'
 
-
+// Menu chỉ hiển thị các tính năng học tập
 const studyTabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
   { id: 'notebook', path: '/notebook', label: 'Sổ tay' },
@@ -20,11 +21,12 @@ const studyTabs = [
 ] as const
 
 type TabId = (typeof studyTabs)[number]['id'] | 'admin'
-type AppTabId = TabId | 'profile'
+type AppTabId = TabId | 'profile' | 'reset-password'
 
 const getTabFromPath = (): AppTabId => {
   if (window.location.pathname === '/admin') return 'admin'
   if (window.location.pathname === '/profile') return 'profile'
+  if (window.location.pathname === '/reset-password') return 'reset-password'
   const tab = studyTabs.find((item) => item.path === window.location.pathname)
   return tab?.id ?? 'practice'
 }
@@ -40,6 +42,7 @@ function App() {
   useEffect(() => {
     const isAvailable =
       studyTabs.some((t) => t.id === activeTab) ||
+      activeTab === 'reset-password' ||
       (activeTab === 'admin' && currentUser?.role === 'admin') ||
       (activeTab === 'profile' && Boolean(currentUser))
 
@@ -49,12 +52,16 @@ function App() {
       return
     }
 
-    const currentPath = activeTab === 'admin'
-      ? '/admin'
-      : activeTab === 'profile'
+    const currentPath =
+      activeTab === 'admin'
+        ? '/admin'
+        : activeTab === 'profile'
         ? '/profile'
+        : activeTab === 'reset-password'
+        ? window.location.pathname + window.location.search // Giữ nguyên query param ?token=...
         : studyTabs.find((t) => t.id === activeTab)?.path
-    if (currentPath && currentPath !== window.location.pathname) {
+
+    if (currentPath && currentPath !== (window.location.pathname + window.location.search)) {
       window.history.replaceState({}, '', currentPath)
     }
 
@@ -83,7 +90,6 @@ function App() {
     <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
       <AiLoadingGameModal />
       <header className="border-b-4 border-bauhaus-foreground bg-white">
-
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold">NihonGo AI</h1>
@@ -170,6 +176,7 @@ function App() {
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <ReadingExamScreen />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
+        {activeTab === 'reset-password' && <ResetPasswordScreen />}
         {activeTab === 'profile' && currentUser && (
           <ProfileScreen
             currentUser={currentUser}
