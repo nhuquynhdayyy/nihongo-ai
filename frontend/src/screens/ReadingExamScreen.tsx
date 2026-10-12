@@ -29,9 +29,11 @@ const READING_TYPES = [
 
 interface ReadingExamScreenProps {
   data?: ReadingExamData
+  embedded?: boolean
+  onBack?: () => void
 }
 
-export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
+export default function ReadingExamScreen({ data, embedded = false, onBack }: ReadingExamScreenProps) {
   const [mode, setMode] = useState<StudyMode>('practice')
   const [level, setLevel] = useState<Level>('N3')
   const [readingType, setReadingType] = useState<string>('ALL')
@@ -170,6 +172,15 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
         </div>
 
         <div className="border-4 border-bauhaus-foreground bg-white p-6 shadow-hard-lg space-y-6">
+          {embedded && onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="border-2 border-bauhaus-foreground bg-gray-100 px-3 py-2 text-xs font-bold text-bauhaus-foreground shadow-hard hover:bg-white"
+            >
+              ← Quay lại các dạng luyện
+            </button>
+          )}
           <div>
             <h2 className="text-xl font-black uppercase text-bauhaus-foreground">
               {mode === 'test' ? '⏱️ Thi Thử Đọc Hiểu JLPT' : '🏋️ Luyện Tập Đọc Hiểu JLPT'}
@@ -346,7 +357,10 @@ export default function ReadingExamScreen({ data }: ReadingExamScreenProps) {
 
           <button
             type="button"
-            onClick={() => setActiveData(undefined)}
+            onClick={() => {
+              setActiveData(undefined)
+              if (embedded && onBack) onBack()
+            }}
             className="border-2 border-bauhaus-foreground bg-gray-100 px-3 py-2 text-xs font-bold text-bauhaus-foreground shadow-hard hover:bg-white active:translate-x-[1px] active:translate-y-[1px]"
             title="Quay lại chọn đề đọc hiểu khác"
           >

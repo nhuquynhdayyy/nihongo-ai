@@ -6,6 +6,7 @@ import Card from '../components/Card'
 import Toast from '../components/Toast'
 import { apiClient } from '../lib/apiClient'
 import type { UserProfile } from '../components/AuthModal'
+import ProgressOverview from '../components/ProgressOverview'
 
 type Level = 'N1' | 'N2' | 'N3' | 'N4' | 'N5'
 
@@ -24,6 +25,7 @@ interface ProfileData extends UserProfile {
 }
 
 interface ProfileScreenProps {
+  view?: 'progress' | 'account'
   currentUser: UserProfile
   onProfileUpdated: (user: UserProfile) => void
 }
@@ -47,7 +49,7 @@ function formatDuration(seconds: number) {
   return `${Math.floor(seconds / 60)}p ${seconds % 60}s`
 }
 
-export default function ProfileScreen({ currentUser, onProfileUpdated }: ProfileScreenProps) {
+export default function ProfileScreen({ view = 'account', currentUser, onProfileUpdated }: ProfileScreenProps) {
   const [profile, setProfile] = useState<ProfileData | null>(null)
   const [targetLevel, setTargetLevel] = useState<Level>((currentUser.target_level as Level) || 'N3')
   const [oldPassword, setOldPassword] = useState('')
@@ -133,6 +135,19 @@ export default function ProfileScreen({ currentUser, onProfileUpdated }: Profile
 
   if (loading) {
     return <div role="status" className="border-4 border-bauhaus-foreground bg-white p-8 text-center font-bold shadow-hard-lg">Đang tải hồ sơ...</div>
+  }
+
+  if (view === 'progress') {
+    return (
+      <section className="space-y-5">
+        <div className="progress-page-heading">
+          <p className="progress-kicker">Tiến độ học tập</p>
+          <h2>Đang ở đâu so với ngày thi?</h2>
+          <p>Theo dõi năng lực, hoạt động và các mốc ôn thi của bạn.</p>
+        </div>
+        <ProgressOverview />
+      </section>
+    )
   }
 
   return (

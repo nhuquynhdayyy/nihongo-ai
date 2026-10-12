@@ -4,10 +4,13 @@ import { useMutation } from '@tanstack/react-query'
 import { apiClient } from '../../lib/apiClient'
 import FuriganaText from './FuriganaText'
 import KanjiStroke from './KanjiStroke'
+import SenseiLoadingPopup from '../SenseiLoadingPopup'
 
 interface VocabLookupResult {
+  id?: string
   word: string
   furigana?: string | null
+  romaji?: string | null
   kanji?: string[] | null
   pos?: string | null
   meaning_vi?: string | null
@@ -15,6 +18,9 @@ interface VocabLookupResult {
   jlpt_level?: string | null
   hanviet?: string | null
   example_sentence?: string | null
+  meaning?: string | null
+  tips?: string | null
+  examples?: Array<{ jp: string; vi: string }> | null
   kanji_details?: Record<string, KanjiDetail> | null
 }
 
@@ -37,6 +43,11 @@ interface MiniQuiz {
   option_d: string
   correct_option: 'A' | 'B' | 'C' | 'D'
   explanation: string
+}
+
+interface SenseiExample {
+  jp: string
+  vi: string
 }
 
 interface VocabAiEnrichResult {
@@ -235,8 +246,20 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
     },
   })
 
+  const senseiMutation = useMutation({
+    mutationFn: async (item: VocabLookupResult) => {
+      const { data } = await apiClient.post<SenseiExample>('/api/ai/ask-sensei', {
+        word: item.word,
+        furigana: item.furigana || '',
+        meaning: item.meaning_vi || item.meaning || '',
+      })
+      return data
+    },
+  })
+
   useEffect(() => {
     aiEnrichMutation.reset()
+    senseiMutation.reset()
     setIsAddedToNotebook(false)
     setNotebookToast(null)
 
@@ -328,18 +351,32 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
     }
   }
 
+  const examples = [
+    ...(vocab.examples ?? []),
+    ...(vocab.example_sentence ? [{ jp: vocab.example_sentence, vi: '' }] : []),
+    ...(senseiMutation.data ? [senseiMutation.data] : []),
+  ].filter((item, index, items) => items.findIndex((candidate) => candidate.jp === item.jp) === index)
+
   return (
     <section className="border-2 border-bauhaus-foreground bg-white p-5 shadow-hard sm:p-6">
+      <SenseiLoadingPopup open={senseiMutation.isPending} />
       {notebookToast && (
         <div className="mb-4 flex items-center justify-between border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-2 text-sm font-bold text-bauhaus-foreground shadow-hard">
           <span>{notebookToast}</span>
         </div>
       )}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)_auto] lg:items-start">
+        <div className="flex min-h-[10rem] items-center justify-center border-4 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-5 text-center shadow-hard">
+          <span className="whitespace-nowrap text-6xl font-black leading-none text-bauhaus-foreground sm:text-7xl lg:text-8xl">{vocab.word}</span>
+        </div>
         <div>
-          <h2 className="text-4xl font-bold text-bauhaus-foreground">{vocab.word}</h2>
-          {vocab.furigana && <p className="mt-1 text-base text-bauhaus-foreground">{vocab.furigana}</p>}
+          <div className="flex flex-wrap items-end gap-3">
+            <h2 className="text-5xl font-black tracking-tight text-bauhaus-foreground">{vocab.word}</h2>
+            {vocab.jlpt_level && <span className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-2 py-1 text-sm font-black">{vocab.jlpt_level}</span>}
+          </div>
+          {vocab.furigana && <p className="mt-1 text-lg text-bauhaus-foreground">{vocab.furigana}</p>}
+          {vocab.romaji && <p className="text-sm font-medium text-slate-500">{vocab.romaji}</p>}
           {partOfSpeech && (
             <span className="mt-2 inline-flex border-2 border-bauhaus-foreground bg-bauhaus-red px-2.5 py-1 text-sm font-bold text-white">
               {partOfSpeech}
@@ -398,12 +435,18 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
           <div className="space-y-4">
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Nghĩa</h3>
-                <p className="mt-2 text-base leading-7 text-bauhaus-foreground">{meaning}</p>
+                <p className="mt-2 text-xl font-semibold leading-8 text-bauhaus-foreground">{vocab.meaning || meaning}</p>
             </div>
             {partOfSpeech && (
               <div>
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Loại từ</h3>
                 <p className="mt-2 text-base text-slate-900">{partOfSpeech}</p>
+              </div>
+            )}
+            {vocab.tips && (
+              <div className="border-l-8 border-bauhaus-red bg-rose-50 px-4 py-3">
+                <h3 className="text-sm font-black uppercase tracking-wide text-bauhaus-red">Mẹo ghi nhớ</h3>
+                <p className="mt-1 leading-7 text-slate-800">{vocab.tips}</p>
               </div>
             )}
             {vocab.example_sentence && (
@@ -412,6 +455,28 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
                 <p className="mt-2 rounded-md bg-slate-50 px-4 py-3 text-base leading-[2.2rem] text-slate-800">
                   <FuriganaText text={vocab.example_sentence} />
                 </p>
+              </div>
+            )}
+            {examples.filter((example) => example.jp !== vocab.example_sentence).map((example) => (
+              <div key={example.jp} className="border-l-4 border-bauhaus-blue bg-slate-50 px-4 py-3">
+                <p className="text-base leading-8 text-slate-800"><FuriganaText text={example.jp} /></p>
+                {example.vi && <p className="mt-1 text-sm text-slate-600">{example.vi}</p>}
+              </div>
+            ))}
+            <div className="flex justify-end">
+              <button
+                type="button"
+                disabled={senseiMutation.isPending}
+                className="border-2 border-bauhaus-foreground bg-white px-4 py-2 text-sm font-bold shadow-hard hover:bg-bauhaus-yellow disabled:opacity-60"
+                onClick={() => senseiMutation.mutate(vocab)}
+              >
+                {senseiMutation.isPending ? 'Sensei đang nghĩ...' : 'Hỏi Sensei ví dụ khác'}
+              </button>
+            </div>
+            {senseiMutation.data && (
+              <div className="border-l-4 border-bauhaus-blue bg-slate-50 px-4 py-3">
+                <p className="text-base leading-8 text-slate-800"><FuriganaText text={senseiMutation.data.jp} /></p>
+                <p className="mt-1 text-sm text-slate-600">{senseiMutation.data.vi}</p>
               </div>
             )}
           </div>

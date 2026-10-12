@@ -6,13 +6,14 @@ import Badge from '../components/Badge'
 import Toast from '../components/Toast'
 import CountdownTimer from '../components/CountdownTimer'
 import QuestionSidebar from '../components/QuestionSidebar'
+import ReadingExamScreen from './ReadingExamScreen'
 import { useCheckGrammarAnswer } from '../hooks/useCheckGrammarAnswer'
 import { useGenerateQuestions } from '../hooks/useGenerateQuestions'
 import { apiClient } from '../lib/apiClient'
 import type { AnswerableQuestion, GrammarAnswerResult } from '../types/question'
 
 type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
-type PracticeType = 'grammar' | 'vocab'
+type PracticeType = 'grammar' | 'vocab' | 'reading'
 type StudyMode = 'practice' | 'test'
 
 type GrammarQuestionType =
@@ -24,6 +25,7 @@ type GrammarQuestionType =
 const endpoints: Record<PracticeType, string> = {
   grammar: '/api/grammar/generate-questions',
   vocab: '/api/vocab/generate-questions',
+  reading: '/api/reading/practice-exam',
 }
 
 const GRAMMAR_TYPES = [
@@ -43,10 +45,14 @@ const VOCAB_TYPES = [
   { value: 'VOCAB_USAGE', label: 'Cách dùng từ (用法)' },
 ]
 
-export default function PracticeScreen() {
+interface PracticeScreenProps {
+  initialPracticeType?: PracticeType
+}
+
+export default function PracticeScreen({ initialPracticeType = 'grammar' }: PracticeScreenProps) {
   const [mode, setMode] = useState<StudyMode>('practice')
   const [level, setLevel] = useState<Level>('N3')
-  const [practiceType, setPracticeType] = useState<PracticeType>('grammar')
+  const [practiceType, setPracticeType] = useState<PracticeType>(initialPracticeType)
   const [grammarQuestionType, setGrammarQuestionType] = useState<GrammarQuestionType>('ALL')
   const [vocabQuestionType, setVocabQuestionType] = useState<string>('ALL')
   const [questionCount, setQuestionCount] = useState<number>(5)
@@ -125,6 +131,15 @@ export default function PracticeScreen() {
   const handlePracticeTypeChange = (nextType: PracticeType) => {
     setPracticeType(nextType)
     resetPractice()
+  }
+
+  if (practiceType === 'reading') {
+    return (
+      <ReadingExamScreen
+        embedded
+        onBack={() => setPracticeType('grammar')}
+      />
+    )
   }
 
   const startPractice = () => {
@@ -214,7 +229,7 @@ export default function PracticeScreen() {
       {!hasQuestions && !mutation.isPending && (
         <>
           {/* CỤM SUB-TABS TÁCH BIỆT RÕ RÀNG: LUYỆN TẬP VS KIỂM TRA */}
-          <div className="flex border-4 border-bauhaus-foreground bg-white shadow-hard">
+          <div className="practice-mode-tabs">
             <button
               type="button"
               onClick={() => handleModeChange('practice')}
@@ -240,7 +255,7 @@ export default function PracticeScreen() {
           </div>
 
           {/* Control Panel Cấu hình bài làm */}
-          <div className="grid gap-5 border-2 border-bauhaus-foreground bg-white p-4 shadow-hard md:border-4 md:p-6 md:shadow-hard-lg">
+          <div className="practice-config-card">
             <div className="flex items-center justify-between border-b border-gray-200 pb-3">
               <div>
                 <h2 className="text-xl font-black uppercase text-bauhaus-foreground">
@@ -255,10 +270,15 @@ export default function PracticeScreen() {
               <Badge>{level}</Badge>
             </div>
 
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:items-end">
+            <div className="practice-config-grid grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:items-end">
               {/* Cấp độ */}
               <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
                 Cấp độ JLPT
+                <div className="practice-level-options">
+                  {(['N5', 'N4', 'N3', 'N2', 'N1'] as Level[]).map((option) => (
+                    <button key={option} type="button" aria-pressed={level === option} onClick={() => handleLevelChange(option)}>{option}</button>
+                  ))}
+                </div>
                 <select
                   aria-label="Cấp độ"
                   className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
@@ -298,6 +318,13 @@ export default function PracticeScreen() {
                     onClick={() => handlePracticeTypeChange('vocab')}
                   >
                     Từ vựng
+                  </button>
+                  <button
+                    type="button"
+                    className="bauhaus-focus flex-1 px-3 text-sm font-bold text-bauhaus-foreground transition duration-200 hover:bg-white"
+                    onClick={() => handlePracticeTypeChange('reading')}
+                  >
+                    Đọc hiểu
                   </button>
                 </div>
               </fieldset>
@@ -408,7 +435,11 @@ export default function PracticeScreen() {
               )}
             </div>
 
-            <div className="flex justify-end pt-2">
+            <div className="practice-start-bar">
+              <div>
+                <strong>{level} · {practiceType === 'grammar' ? 'Ngữ pháp' : practiceType === 'vocab' ? 'Từ vựng' : 'Đọc hiểu'} · {questionCount} câu</strong>
+                <small>Khoảng {Math.max(2, Math.round(questionCount * 0.8))} phút</small>
+              </div>
               <Button
                 type="button"
                 variant={mode === 'test' ? 'danger' : practiceType === 'grammar' ? 'yellow' : 'primary'}
