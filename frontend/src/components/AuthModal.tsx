@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react' // [SỬA] thêm useEffect
+import React, { useEffect, useState } from 'react'
 import { apiClient } from '../lib/apiClient'
 
 export interface UserProfile {
@@ -15,9 +15,8 @@ interface AuthModalProps {
   onAuthSuccess: (user: UserProfile) => void
 }
 
-const OTP_RESEND_COOLDOWN = 60 // [MỚI] khớp với cooldown 60s ở backend
+const OTP_RESEND_COOLDOWN = 60
 
-// [MỚI] Lấy thông báo lỗi từ FastAPI (detail có thể là string hoặc mảng lỗi 422)
 const getErrorMessage = (err: any, fallback: string): string => {
   const detail = err?.response?.data?.detail
   if (typeof detail === 'string') return detail
@@ -32,15 +31,15 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
   const [fullName, setFullName] = useState('')
   const [targetLevel, setTargetLevel] = useState('N3')
   const [errorMsg, setErrorMsg] = useState('')
+  const [successMsg, setSuccessMsg] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // [MỚI] State cho bước xác thực OTP
-  const [step, setStep] = useState<'auth' | 'verify'>('auth')
+  // Trạng thái modal: 'auth' (Đăng nhập/Đăng ký), 'verify' (Nhập OTP), 'forgot' (Quên mật khẩu)
+  const [step, setStep] = useState<'auth' | 'verify' | 'forgot'>('auth')
   const [otp, setOtp] = useState('')
   const [cooldown, setCooldown] = useState(0)
   const [resending, setResending] = useState(false)
 
-  // [MỚI] Đếm ngược thời gian chờ gửi lại mã
   useEffect(() => {
     if (cooldown <= 0) return
     const timer = setTimeout(() => setCooldown((c) => c - 1), 1000)
@@ -49,23 +48,23 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
 
   if (!isOpen) return null
 
-  // [MỚI] Đóng modal và reset về trạng thái ban đầu
   const handleClose = () => {
     setStep('auth')
     setOtp('')
     setCooldown(0)
     setErrorMsg('')
+    setSuccessMsg('')
     onClose()
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorMsg('')
+    setSuccessMsg('')
     setLoading(true)
 
     try {
       if (isLogin) {
-        // FastAPI OAuth2PasswordRequestForm yêu cầu định dạng form-urlencoded
         const formData = new URLSearchParams()
         formData.append('username', email)
         formData.append('password', password)
@@ -79,9 +78,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         localStorage.setItem('access_token', res.data.access_token)
         localStorage.setItem('user_profile', JSON.stringify(res.data.user))
         onAuthSuccess(res.data.user)
-        handleClose() // [SỬA] dùng handleClose thay onClose để reset state
+        handleClose()
       } else {
-        // Đăng ký tài khoản
         await apiClient.post('/api/auth/register', {
           email,
           password,
@@ -89,18 +87,16 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
           target_level: targetLevel,
         })
 
-        // [SỬA] Đăng ký xong -> chuyển sang bước nhập OTP (thay vì về form đăng nhập)
         setOtp('')
-        setCooldown(OTP_RESEND_COOLDOWN) // OTP vừa được gửi lúc đăng ký
+        setCooldown(OTP_RESEND_COOLDOWN)
         setStep('verify')
       }
     } catch (err: any) {
-      // [MỚI] Đăng nhập bị chặn vì chưa xác thực email -> gửi OTP mới và mở bước nhập mã
       if (isLogin && err?.response?.status === 403) {
         try {
           await apiClient.post('/api/auth/resend-otp', { email })
         } catch {
-          // Nếu bị cooldown (429) thì mã cũ vẫn còn hiệu lực, bỏ qua
+          // Bỏ qua nếu dính cooldown
         }
         setOtp('')
         setCooldown(OTP_RESEND_COOLDOWN)
@@ -114,10 +110,10 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     }
   }
 
-  // [MỚI] Gửi mã OTP để xác thực email
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorMsg('')
+    setSuccessMsg('')
 
     if (otp.length !== 6) {
       setErrorMsg('Vui lòng nhập đủ 6 chữ số mã xác thực.')
@@ -127,13 +123,11 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     setLoading(true)
     try {
       await apiClient.post('/api/auth/verify-email', { email, otp })
-
-      // Xác thực xong -> quay về form Đăng nhập (email và mật khẩu vẫn còn sẵn)
       setStep('auth')
       setIsLogin(true)
       setOtp('')
       setCooldown(0)
-      setErrorMsg('Xác thực thành công! Vui lòng bấm Đăng Nhập.')
+      setSuccessMsg('Xác thực thành công! Vui lòng đăng nhập.')
     } catch (err: any) {
       setErrorMsg(getErrorMessage(err, 'Mã xác thực không hợp lệ hoặc đã hết hạn.'))
     } finally {
@@ -141,18 +135,40 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     }
   }
 
-  // [MỚI] Gửi lại mã OTP
   const handleResend = async () => {
     setErrorMsg('')
+    setSuccessMsg('')
     setResending(true)
     try {
       await apiClient.post('/api/auth/resend-otp', { email })
       setCooldown(OTP_RESEND_COOLDOWN)
-      setErrorMsg('Đã gửi lại mã OTP mới vào hộp thư của bạn.')
+      setSuccessMsg('Đã gửi lại mã OTP mới vào hộp thư của bạn.')
     } catch (err: any) {
       setErrorMsg(getErrorMessage(err, 'Không thể gửi lại mã lúc này.'))
     } finally {
       setResending(false)
+    }
+  }
+
+  // Gửi yêu cầu quên mật khẩu
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setErrorMsg('')
+    setSuccessMsg('')
+
+    if (!email) {
+      setErrorMsg('Vui lòng nhập địa chỉ email.')
+      return
+    }
+
+    setLoading(true)
+    try {
+      const res = await apiClient.post<{ message: string }>('/api/auth/forgot-password', { email })
+      setSuccessMsg(res.data.message || 'Đã gửi hướng dẫn đặt lại mật khẩu vào email của bạn.')
+    } catch (err: any) {
+      setErrorMsg(getErrorMessage(err, 'Không thể gửi yêu cầu đặt lại mật khẩu.'))
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -162,7 +178,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         <div className="flex items-center justify-between border-b-2 border-bauhaus-foreground pb-3">
           <h2 className="text-xl font-bold text-bauhaus-foreground">
             {step === 'verify'
-              ? 'Xác Thực Email' // [SỬA]
+              ? 'Xác Thực Email'
+              : step === 'forgot'
+              ? 'Quên Mật Khẩu'
               : isLogin
               ? 'Đăng Nhập Tài Khoản'
               : 'Đăng Ký Học Viên'}
@@ -177,13 +195,19 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         </div>
 
         {errorMsg && (
-          <div className="mt-3 border-2 border-bauhaus-foreground bg-yellow-100 p-2 text-xs font-bold text-bauhaus-foreground">
+          <div className="mt-3 border-2 border-bauhaus-foreground bg-red-100 p-2 text-xs font-bold text-bauhaus-foreground">
             {errorMsg}
           </div>
         )}
 
-        {/* [MỚI] ===== BƯỚC NHẬP OTP ===== */}
-        {step === 'verify' ? (
+        {successMsg && (
+          <div className="mt-3 border-2 border-bauhaus-foreground bg-green-100 p-2 text-xs font-bold text-green-800">
+            {successMsg}
+          </div>
+        )}
+
+        {/* ===== 1. BƯỚC NHẬP OTP ===== */}
+        {step === 'verify' && (
           <>
             <form onSubmit={handleVerify} className="mt-4 space-y-3">
               <p className="text-xs text-bauhaus-foreground">
@@ -238,6 +262,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                     setStep('auth')
                     setOtp('')
                     setErrorMsg('')
+                    setSuccessMsg('')
                   }}
                   className="font-bold underline"
                 >
@@ -246,9 +271,58 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               </div>
             </div>
           </>
-        ) : (
+        )}
+
+        {/* ===== 2. BƯỚC QUÊN MẬT KHẨU ===== */}
+        {step === 'forgot' && (
           <>
-            {/* ===== BƯỚC ĐĂNG NHẬP / ĐĂNG KÝ (giữ nguyên như cũ) ===== */}
+            <form onSubmit={handleForgotPassword} className="mt-4 space-y-3">
+              <p className="text-xs text-bauhaus-foreground">
+                Nhập địa chỉ email đăng ký tài khoản của bạn. Hệ thống sẽ gửi một liên kết an toàn để đặt lại mật khẩu mới.
+              </p>
+
+              <div>
+                <label className="block text-xs font-bold text-bauhaus-foreground">Email</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="user@example.com"
+                  autoFocus
+                  className="mt-1 w-full border-2 border-bauhaus-foreground p-2 text-sm focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-4 w-full border-2 border-bauhaus-foreground bg-bauhaus-blue py-2.5 font-bold text-white shadow-hard transition duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50"
+              >
+                {loading ? 'Đang gửi email...' : 'Gửi Liên Kết Xác Nhận'}
+              </button>
+            </form>
+
+            <div className="mt-4 text-center text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setStep('auth')
+                  setIsLogin(true)
+                  setErrorMsg('')
+                  setSuccessMsg('')
+                }}
+                className="font-bold underline"
+              >
+                ← Quay lại Đăng nhập
+              </button>
+            </div>
+          </>
+        )}
+
+        {/* ===== 3. BƯỚC ĐĂNG NHẬP / ĐĂNG KÝ ===== */}
+        {step === 'auth' && (
+          <>
             <form onSubmit={handleSubmit} className="mt-4 space-y-3">
               {!isLogin && (
                 <>
@@ -292,7 +366,22 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-bauhaus-foreground">Mật khẩu</label>
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-bauhaus-foreground">Mật khẩu</label>
+                  {isLogin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStep('forgot')
+                        setErrorMsg('')
+                        setSuccessMsg('')
+                      }}
+                      className="text-xs font-bold text-bauhaus-blue underline hover:text-blue-800"
+                    >
+                      Quên mật khẩu?
+                    </button>
+                  )}
+                </div>
                 <input
                   type="password"
                   required
@@ -321,6 +410,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                     onClick={() => {
                       setIsLogin(false)
                       setErrorMsg('')
+                      setSuccessMsg('')
                     }}
                     className="font-bold underline"
                   >
@@ -335,6 +425,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                     onClick={() => {
                       setIsLogin(true)
                       setErrorMsg('')
+                      setSuccessMsg('')
                     }}
                     className="font-bold underline"
                   >
