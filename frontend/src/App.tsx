@@ -10,6 +10,7 @@ import AuthModal, { UserProfile } from './components/AuthModal'
 import AiLoadingGameModal from './components/AiLoadingGameModal'
 import DailyDashboardScreen from './screens/DailyDashboardScreen'
 import SenseiChatWidget from './components/SenseiChatWidget'
+import ResetPasswordScreen from './screens/ResetPasswordScreen'
 
 const studyTabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
@@ -28,13 +29,14 @@ const shellTabs = [
 ] as const
 
 type TabId = (typeof studyTabs)[number]['id'] | 'admin' | 'today'
-type AppTabId = TabId | 'profile' | 'account'
+type AppTabId = TabId | 'profile' | 'account' | 'reset-password'
 
 const getTabFromPath = (): AppTabId => {
   if (window.location.pathname === '/admin') return 'admin'
   if (window.location.pathname === '/today') return 'today'
   if (window.location.pathname === '/profile') return 'profile'
   if (window.location.pathname === '/account') return 'account'
+  if (window.location.pathname === '/reset-password') return 'reset-password'
   const tab = studyTabs.find((item) => item.path === window.location.pathname)
   return tab?.id ?? 'practice'
 }
@@ -44,6 +46,7 @@ const getTabFromPathForPath = (path: string): AppTabId => {
   if (path === '/today') return 'today'
   if (path === '/profile') return 'profile'
   if (path === '/account') return 'account'
+  if (path === '/reset-password') return 'reset-password'
   const tab = studyTabs.find((item) => item.path === path)
   return tab?.id ?? 'practice'
 }
@@ -60,6 +63,7 @@ function App() {
     const isAvailable =
       studyTabs.some((tab) => tab.id === activeTab) ||
       activeTab === 'today' ||
+      activeTab === 'reset-password' ||
       (activeTab === 'admin' && currentUser?.role === 'admin') ||
       ((activeTab === 'profile' || activeTab === 'account') && Boolean(currentUser))
 
@@ -69,16 +73,20 @@ function App() {
       return
     }
 
-    const currentPath = activeTab === 'today'
-      ? '/today'
-      : activeTab === 'admin'
-      ? '/admin'
-      : activeTab === 'profile'
+    const currentPath =
+      activeTab === 'today'
+        ? '/today'
+        : activeTab === 'admin'
+        ? '/admin'
+        : activeTab === 'profile'
         ? '/profile'
         : activeTab === 'account'
-          ? '/account'
+        ? '/account'
+        : activeTab === 'reset-password'
+        ? window.location.pathname + window.location.search
         : studyTabs.find((tab) => tab.id === activeTab)?.path
-    if (currentPath && currentPath !== window.location.pathname) {
+
+    if (currentPath && currentPath !== (window.location.pathname + window.location.search)) {
       window.history.replaceState({}, '', currentPath)
     }
 
@@ -110,7 +118,9 @@ function App() {
       <header className="border-b-4 border-bauhaus-foreground bg-[#e9eefb]">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3">
-            <div className="grid h-12 w-12 rotate-[-4deg] place-items-center border-4 border-bauhaus-foreground bg-bauhaus-red text-2xl font-black shadow-hard">日</div>
+            <div className="grid h-12 w-12 rotate-[-4deg] place-items-center border-4 border-bauhaus-foreground bg-bauhaus-red text-2xl font-black shadow-hard">
+              日
+            </div>
             <div>
               <h1 className="text-2xl font-black tracking-tight">NihonGo AI</h1>
               <p className="text-xs font-medium text-slate-500">Luyện JLPT cùng gia sư AI</p>
@@ -120,21 +130,32 @@ function App() {
           <nav className="flex flex-wrap gap-2" aria-label="Điều hướng chính">
             {shellTabs.map((tab, index) => {
               const targetId: AppTabId = tab.id === 'profile' && !currentUser ? 'practice' : tab.id
-              const targetPath = targetId === 'profile'
-                ? '/profile'
-                : targetId === 'today'
+              const targetPath =
+                targetId === 'profile'
+                  ? '/profile'
+                  : targetId === 'today'
                   ? '/today'
-                : studyTabs.find((item) => item.id === targetId)?.path ?? '/practice'
+                  : studyTabs.find((item) => item.id === targetId)?.path ?? '/practice'
               return (
                 <button
                   key={`${tab.id}-${tab.label}`}
                   type="button"
-                  className={`bauhaus-focus flex items-center gap-2 border-4 border-bauhaus-foreground bg-white px-3 py-2 text-sm font-black shadow-hard transition hover:-translate-y-0.5 ${activeTab === tab.id ? 'ring-2 ring-bauhaus-blue ring-offset-2' : ''}`}
+                  className={`bauhaus-focus flex items-center gap-2 border-4 border-bauhaus-foreground bg-white px-3 py-2 text-sm font-black shadow-hard transition hover:-translate-y-0.5 ${
+                    activeTab === tab.id ? 'ring-2 ring-bauhaus-blue ring-offset-2' : ''
+                  }`}
                   onClick={() => navigateTo(targetId, targetPath)}
                 >
-                  <span className={`grid h-7 w-7 place-items-center border-2 border-bauhaus-foreground text-lg ${tab.color}`}>{tab.glyph}</span>
+                  <span
+                    className={`grid h-7 w-7 place-items-center border-2 border-bauhaus-foreground text-lg ${tab.color}`}
+                  >
+                    {tab.glyph}
+                  </span>
                   <span>{tab.label}</span>
-                  {index === 3 && <span className="-ml-1 -mt-5 grid h-5 w-5 place-items-center border-2 border-bauhaus-foreground bg-pink-400 text-[11px]">3</span>}
+                  {index === 3 && (
+                    <span className="-ml-1 -mt-5 grid h-5 w-5 place-items-center border-2 border-bauhaus-foreground bg-pink-400 text-[11px]">
+                      3
+                    </span>
+                  )}
                 </button>
               )
             })}
@@ -142,32 +163,71 @@ function App() {
         </div>
 
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 pb-4">
-          <span className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">5 ngày liền</span>
-          <span className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">N2</span>
-          <span className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">◐</span>
+          <span className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">
+            5 ngày liền
+          </span>
+          <span className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
+            N2
+          </span>
+          <span className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
+            ◐
+          </span>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             {currentUser ? (
               <>
-                <button type="button" onClick={() => navigateTo('account', '/account')} className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard">{currentUser.full_name || currentUser.email}</button>
-                <button type="button" onClick={handleLogout} className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard hover:bg-bauhaus-red hover:text-white">Đăng xuất</button>
+                <button
+                  type="button"
+                  onClick={() => navigateTo('account', '/account')}
+                  className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard"
+                >
+                  {currentUser.full_name || currentUser.email}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard hover:bg-bauhaus-red hover:text-white"
+                >
+                  Đăng xuất
+                </button>
               </>
             ) : (
-              <button type="button" onClick={() => setIsAuthOpen(true)} className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-1.5 text-sm font-black shadow-hard">Đăng nhập</button>
+              <button
+                type="button"
+                onClick={() => setIsAuthOpen(true)}
+                className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-1.5 text-sm font-black shadow-hard"
+              >
+                Đăng nhập
+              </button>
             )}
-            {currentUser?.role === 'admin' && <button type="button" onClick={() => navigateTo('admin', '/admin')} className="border-2 border-bauhaus-foreground bg-bauhaus-red px-3 py-1.5 text-sm font-black text-white shadow-hard">Admin</button>}
+            {currentUser?.role === 'admin' && (
+              <button
+                type="button"
+                onClick={() => navigateTo('admin', '/admin')}
+                className="border-2 border-bauhaus-foreground bg-bauhaus-red px-3 py-1.5 text-sm font-black text-white shadow-hard"
+              >
+                Admin
+              </button>
+            )}
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6">
-        {activeTab === 'today' && <DailyDashboardScreen onNavigate={(path) => navigateTo(getTabFromPathForPath(path), path)} />}
+        {activeTab === 'today' && (
+          <DailyDashboardScreen onNavigate={(path) => navigateTo(getTabFromPathForPath(path), path)} />
+        )}
         {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <PracticeScreen initialPracticeType="reading" />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
-        {activeTab === 'profile' && currentUser && <ProfileScreen view="progress" currentUser={currentUser} onProfileUpdated={setCurrentUser} />}
-        {activeTab === 'account' && currentUser && <ProfileScreen view="account" currentUser={currentUser} onProfileUpdated={setCurrentUser} />}
+        {activeTab === 'reset-password' && <ResetPasswordScreen />}
+        {activeTab === 'profile' && currentUser && (
+          <ProfileScreen view="progress" currentUser={currentUser} onProfileUpdated={setCurrentUser} />
+        )}
+        {activeTab === 'account' && currentUser && (
+          <ProfileScreen view="account" currentUser={currentUser} onProfileUpdated={setCurrentUser} />
+        )}
         {activeTab === 'admin' && currentUser?.role === 'admin' && <AdminPage />}
       </main>
 

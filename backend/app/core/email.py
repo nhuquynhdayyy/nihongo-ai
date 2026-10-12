@@ -45,3 +45,35 @@ async def send_verification_email(email_to: EmailStr, otp_code: str):
     )
 
     await fast_mail.send_message(message)
+
+
+# [MỚI] Hàm gửi email đặt lại mật khẩu
+async def send_reset_password_email(email_to: EmailStr, token: str):
+    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+    reset_link = f"{frontend_url}/reset-password?token={token}"
+
+    html_content = f"""
+    <div style="font-family: Arial, sans-serif; max-width: 520px; margin: auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <h2 style="color: #1e3a8a;">NihonGo AI - Đặt lại mật khẩu</h2>
+        <p>Xin chào,</p>
+        <p>Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản <b>{email_to}</b>.</p>
+        <p>Vui lòng bấm vào nút bên dưới để tiến hành thiết lập mật khẩu mới (liên kết có hiệu lực trong <b>15 phút</b>):</p>
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{reset_link}" style="background-color: #2563eb; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">
+                Đặt lại mật khẩu
+            </a>
+        </div>
+        <p style="color: #64748b; font-size: 13px;">Nếu không thể bấm vào nút trên, bạn hãy sao chép liên kết này vào trình duyệt:<br>{reset_link}</p>
+        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
+        <p style="color: #94a3b8; font-size: 12px;">Nếu bạn không yêu cầu thay đổi mật khẩu, vui lòng bỏ qua email này.</p>
+    </div>
+    """
+
+    message = MessageSchema(
+        subject="[NihonGo AI] Yêu cầu đặt lại mật khẩu",
+        recipients=[email_to],
+        body=html_content,
+        subtype=MessageType.html,
+    )
+
+    await fast_mail.send_message(message)
