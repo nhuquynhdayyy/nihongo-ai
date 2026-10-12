@@ -37,8 +37,8 @@ describe('PracticeScreen', () => {
   it('renders controls and mode sub-tabs', () => {
     render(<PracticeScreen />)
     expect(screen.getByLabelText('Cấp độ')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Chế độ Luyện tập/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Chế độ Kiểm tra/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Luyện tập \(Xem đáp án/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Kiểm tra \/ Thi thử/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Bắt đầu luyện tập/i })).toBeInTheDocument()
   })
 
@@ -48,23 +48,22 @@ describe('PracticeScreen', () => {
     await userEvent.click(render(<PracticeScreen />).getByRole('button', { name: /Bắt đầu luyện tập/i }))
     expect(mockedUseGenerateQuestions).toHaveBeenCalledWith('/api/grammar/generate-questions')
     expect(mockedUseCheckGrammarAnswer).toHaveBeenCalledWith('/api/grammar/check-answer')
-    expect(mutation.mutate).toHaveBeenCalledWith({ level: 'N3', count: 5, question_type: 'ALL' })
+    expect(mutation.mutate).toHaveBeenCalledWith(
+      { level: 'N3', count: 5, question_type: 'ALL' },
+      expect.any(Object),
+    )
   })
 
   it('switches to Test Mode and supports custom timer input', async () => {
     const user = userEvent.setup()
     render(<PracticeScreen />)
-    await user.click(screen.getByRole('button', { name: /Chế độ Kiểm tra/i }))
+    await user.click(screen.getByRole('button', { name: /Kiểm tra \/ Thi thử/i }))
 
-    expect(screen.getByText('Thời gian làm bài')).toBeInTheDocument()
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Thời gian thi' }), 'custom')
-
-    const input = screen.getByLabelText('Số phút tự chọn')
-    expect(input).toBeInTheDocument()
-    await user.click(input)
-    await user.keyboard('{Control>}a{/Control}12')
-
-    expect(screen.getByRole('button', { name: /Bắt đầu thi \(12 phút\)/i })).toBeInTheDocument()
+    expect(screen.getByText('Thi thử tính giờ')).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'Vào thi' })).toHaveLength(3)
+    await user.click(screen.getAllByRole('button', { name: 'Vào thi' })[0])
+    expect(mockedUseGenerateQuestions).toHaveBeenCalledWith('/api/exams/generate')
+    expect(screen.queryByText('Thi thử tính giờ')).not.toBeInTheDocument()
   })
 
   it('shows loading and error states', () => {
@@ -92,7 +91,10 @@ describe('PracticeScreen', () => {
     await userEvent.selectOptions(view.getByRole('combobox', { name: 'Dạng từ vựng' }), 'KANJI_IDENTIFY')
     await userEvent.click(view.getByRole('button', { name: /Bắt đầu luyện tập/i }))
 
-    expect(mutation.mutate).toHaveBeenCalledWith({ level: 'N3', count: 5, question_type: 'KANJI_IDENTIFY' })
+    expect(mutation.mutate).toHaveBeenCalledWith(
+      { level: 'N3', count: 5, question_type: 'KANJI_IDENTIFY' },
+      expect.any(Object),
+    )
     expect(mockedUseCheckGrammarAnswer).toHaveBeenCalledWith('/api/vocab/check-answer')
   })
 })

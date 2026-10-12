@@ -16,6 +16,25 @@ type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 type PracticeType = 'grammar' | 'vocab' | 'reading'
 type StudyMode = 'practice' | 'test'
 
+type MockExamPreset = {
+  id: 'mini' | 'half' | 'full'
+  title: string
+  durationMinutes: number
+  detail: string
+  questionCount: number
+}
+
+type ExamGenerateResponse = {
+  id: string
+  questions: AnswerableQuestion[]
+}
+
+const MOCK_EXAM_PRESETS: MockExamPreset[] = [
+  { id: 'mini', title: 'Mini 20 câu', durationMinutes: 25, detail: 'Ngữ pháp + Từ vựng', questionCount: 20 },
+  { id: 'half', title: 'Nửa đề N2', durationMinutes: 60, detail: '3 phần đầu', questionCount: 20 },
+  { id: 'full', title: 'Đề đầy đủ N2', durationMinutes: 105, detail: 'như đề thật', questionCount: 20 },
+]
+
 type GrammarQuestionType =
   | 'ALL'
   | 'GRAMMAR_SELECTION'
@@ -60,6 +79,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
   // Quản lý thời gian thi (có hỗ trợ Tự chọn / Custom)
   const [timerOption, setTimerOption] = useState<string>('5')
   const [customTimerMinutes, setCustomTimerMinutes] = useState<number>(10)
+  const [selectedMockExam, setSelectedMockExam] = useState<MockExamPreset | null>(null)
   
   const [answers, setAnswers] = useState<boolean[]>([])
   const [activeQuestionIndex, setActiveQuestionIndex] = useState<number>(0)
@@ -71,24 +91,33 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
   const [isSubmittingTest, setIsSubmittingTest] = useState(false)
   const [testError, setTestError] = useState('')
   const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [generatedExamId, setGeneratedExamId] = useState<string | null>(null)
   const submissionSavedRef = useRef(false)
 
-  const effectiveTimerMinutes = timerOption === 'custom' ? customTimerMinutes : Number(timerOption)
+  const effectiveTimerMinutes = selectedMockExam
+    ? selectedMockExam.durationMinutes
+    : timerOption === 'custom'
+      ? customTimerMinutes
+      : Number(timerOption)
 
-  const endpoint = endpoints[practiceType]
+  const endpoint = mode === 'test' ? '/api/exams/generate' : endpoints[practiceType]
   const params = useMemo(
     () =>
-      practiceType === 'grammar'
+      mode === 'test'
+        ? { jlpt_level: level, skill_type: 'MIXED', num_questions: selectedMockExam?.questionCount ?? 20 }
+        : practiceType === 'grammar'
         ? { level, count: questionCount, question_type: grammarQuestionType }
         : { level, count: questionCount, question_type: vocabQuestionType },
-    [grammarQuestionType, level, practiceType, questionCount, vocabQuestionType],
+    [grammarQuestionType, level, mode, practiceType, questionCount, selectedMockExam, vocabQuestionType],
   )
 
-  const mutation = useGenerateQuestions(endpoint)
+  const mutation = useGenerateQuestions<AnswerableQuestion[] | ExamGenerateResponse>(endpoint)
   const answerMutation = useCheckGrammarAnswer(
     practiceType === 'grammar' ? '/api/grammar/check-answer' : '/api/vocab/check-answer',
   )
-  const questions = (mutation.data ?? []) as AnswerableQuestion[]
+  const questions = (mode === 'test' && mutation.data && !Array.isArray(mutation.data)
+    ? mutation.data.questions
+    : mutation.data ?? []) as AnswerableQuestion[]
   const hasQuestions = questions.length > 0
   const answeredCount = mode === 'test' ? Object.keys(testSelections).length : answers.length
   const correctCount = mode === 'test'
@@ -112,6 +141,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
     setIsTestSubmitted(false)
     setTestError('')
     setStartedAt(null)
+    setGeneratedExamId(null)
     submissionSavedRef.current = false
     setActiveQuestionIndex(0)
     mutation.reset()
@@ -120,11 +150,13 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
   const handleModeChange = (newMode: StudyMode) => {
     setMode(newMode)
+    setSelectedMockExam(null)
     resetPractice()
   }
 
   const handleLevelChange = (nextLevel: Level) => {
     setLevel(nextLevel)
+    if (mode === 'test') setSelectedMockExam(null)
     resetPractice()
   }
 
@@ -144,7 +176,26 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
   const startPractice = () => {
     resetPractice()
-    mutation.mutate(params, { onSuccess: () => setStartedAt(Date.now()) })
+    mutation.mutate(params, {
+      onSuccess: (data) => {
+        setStartedAt(Date.now())
+        if (mode === 'test' && !Array.isArray(data)) setGeneratedExamId(data.id)
+      },
+    })
+  }
+
+  const startMockExam = (preset: MockExamPreset) => {
+    setSelectedMockExam(preset)
+    resetPractice()
+    mutation.mutate(
+      { jlpt_level: level, skill_type: 'MIXED', num_questions: preset.questionCount },
+      {
+        onSuccess: (data) => {
+          setStartedAt(Date.now())
+          if (!Array.isArray(data)) setGeneratedExamId(data.id)
+        },
+      },
+    )
   }
 
   const savePracticeSubmission = async (correct: number, total: number) => {
@@ -173,6 +224,23 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
     setTestError('')
 
     try {
+      if (generatedExamId) {
+        const response = await apiClient.post('/api/exams/submit', {
+          exam_id: generatedExamId,
+          exam_type: 'mixed',
+          started_at: startedAt ? new Date(startedAt).toISOString() : undefined,
+          answers: questions
+            .filter((question) => testSelections[question.id])
+            .map((question) => ({ question_id: question.id, selected_option: testSelections[question.id] })),
+        })
+        const resultsMap = Object.fromEntries(
+          (response.data.results ?? []).map((result: GrammarAnswerResult & { question_id: string }) => [result.question_id, result]),
+        ) as Record<string, GrammarAnswerResult>
+        setTestResults(resultsMap)
+        setIsTestSubmitted(true)
+        return
+      }
+
       const resultsMap: Record<string, GrammarAnswerResult> = {}
       for (const q of questions) {
         const selected = testSelections[q.id]
@@ -255,7 +323,45 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
           </div>
 
           {/* Control Panel Cấu hình bài làm */}
-          <div className="practice-config-card">
+          {mode === 'test' && !selectedMockExam ? (
+            <div className="mock-exam-picker">
+              <div className="mock-exam-picker-header">
+                <div>
+                  <h2>Thi thử tính giờ</h2>
+                  <p>Chọn một mẫu đề, vào thi là khóa menu để không bấm nhầm.</p>
+                </div>
+                <Badge>{level}</Badge>
+              </div>
+
+              <label className="mock-exam-level-label">
+                Cấp độ JLPT
+                <div className="practice-level-options">
+                  {(['N5', 'N4', 'N3', 'N2', 'N1'] as Level[]).map((option) => (
+                    <button key={option} type="button" aria-pressed={level === option} onClick={() => handleLevelChange(option)}>{option}</button>
+                  ))}
+                </div>
+                <select aria-label="Cấp độ" value={level} onChange={(event) => handleLevelChange(event.target.value as Level)}>
+                  <option value="N5">N5</option>
+                  <option value="N4">N4</option>
+                  <option value="N3">N3</option>
+                  <option value="N2">N2</option>
+                  <option value="N1">N1</option>
+                </select>
+              </label>
+
+              <div className="mock-exam-grid">
+                {MOCK_EXAM_PRESETS.map((preset) => (
+                  <article key={preset.id} className="mock-exam-card">
+                    <h3>{preset.title.replace('N2', level)}</h3>
+                    <p>{preset.durationMinutes} phút · {preset.detail}</p>
+                    <button type="button" onClick={() => startMockExam(preset)} disabled={mutation.isPending}>Vào thi</button>
+                  </article>
+                ))}
+              </div>
+
+              <p className="mock-exam-note">Thi thử không hiện đáp án cho đến khi nộp bài.</p>
+            </div>
+          ) : <div className="practice-config-card">
             <div className="flex items-center justify-between border-b border-gray-200 pb-3">
               <div>
                 <h2 className="text-xl font-black uppercase text-bauhaus-foreground">
@@ -272,7 +378,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
             <div className="practice-config-grid grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:items-end">
               {/* Cấp độ */}
-              <label className="grid gap-2 text-sm font-bold text-bauhaus-foreground">
+              <label className="practice-level-field grid gap-2 text-sm font-bold text-bauhaus-foreground">
                 Cấp độ JLPT
                 <div className="practice-level-options">
                   {(['N5', 'N4', 'N3', 'N2', 'N1'] as Level[]).map((option) => (
@@ -454,7 +560,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 )}
               </Button>
             </div>
-          </div>
+          </div>}
         </>
       )}
 
