@@ -40,7 +40,7 @@ class ExamAnswerIn(BaseModel):
 
 class ExamSubmitRequest(BaseModel):
     exam_id: UUID
-    exam_type: Literal["vocab", "grammar", "reading"]
+    exam_type: Literal["vocab", "grammar", "reading", "mixed"]
     answers: list[ExamAnswerIn] = Field(default_factory=list)
     started_at: Optional[datetime] = None
 
@@ -86,7 +86,7 @@ class ExamAnswerResult(BaseModel):
 class ExamSubmitResponse(BaseModel):
     submission_id: UUID
     exam_id: UUID
-    exam_type: Literal["vocab", "grammar", "reading"]
+    exam_type: Literal["vocab", "grammar", "reading", "mixed"]
     total_questions: int
     correct_count: int
     score: float

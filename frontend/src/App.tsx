@@ -141,10 +141,10 @@ function App() {
           </nav>
         </div>
 
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 pb-4">
-          <span className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">5 ngày liền</span>
-          <span className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">N2</span>
-          <span className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">◐</span>
+        <div className="app-header-status mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 pb-4">
+          <span className="app-status-badge app-status-streak border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">5 ngày liền</span>
+          <span className="app-status-badge app-status-level border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">N2</span>
+          <span className="app-status-badge app-status-theme border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">◐</span>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             {currentUser ? (
               <>
