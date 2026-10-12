@@ -1,0 +1,144 @@
+import { useMemo } from 'react'
+import { useQuery } from '@tanstack/react-query'
+
+import { apiClient } from '../lib/apiClient'
+
+interface DashboardData {
+  display_name: string
+  exam_label: string
+  exam_date: string
+  days_remaining: number
+  streak_count: number
+  mission_total: number
+  mission_completed: number
+  recent_days: boolean[]
+}
+
+interface DailyTask {
+  task_id: string
+  name: string
+  target: number
+  current: number
+  is_done: boolean
+  route: string
+}
+
+interface WeakPoint {
+  item_id: string
+  item_type: string
+  label: string
+  incorrect_count: number
+}
+
+export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path: string) => void }) {
+  const dashboard = useQuery({
+    queryKey: ['daily-dashboard'],
+    queryFn: async () => (await apiClient.get<DashboardData>('/api/user/daily-dashboard')).data,
+    retry: false,
+  })
+  const tasks = useQuery({
+    queryKey: ['daily-tasks'],
+    queryFn: async () => (await apiClient.get<DailyTask[]>('/api/user/daily-tasks')).data,
+    retry: false,
+  })
+  const weakPoints = useQuery({
+    queryKey: ['weak-points'],
+    queryFn: async () => (await apiClient.get<WeakPoint[]>('/api/user/weak-points')).data,
+    retry: false,
+  })
+
+  const progress = useMemo(() => {
+    const items = tasks.data ?? []
+    return items.length ? Math.round((items.filter((item) => item.is_done).length / items.length) * 100) : 0
+  }, [tasks.data])
+
+  const todayLabel = useMemo(
+    () => new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' }).format(new Date()),
+    [],
+  )
+  const recentDayLabels = useMemo(() => {
+    const weekdayLabels = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
+    return Array.from({ length: 7 }, (_, index) => {
+      const day = new Date()
+      day.setDate(day.getDate() - (6 - index))
+      return index === 6 ? 'Nay' : weekdayLabels[day.getDay()]
+    })
+  }, [])
+
+  if (dashboard.isError) {
+    return (
+      <section className="nihongo-dashboard-login border-4 border-bauhaus-foreground bg-white p-8 text-center shadow-hard">
+        <p className="text-xl font-black">Đăng nhập để xem kế hoạch học hôm nay</p>
+        <p className="mt-2 text-slate-500">Dashboard sẽ lưu streak, nhiệm vụ và điểm yếu riêng cho bạn.</p>
+      </section>
+    )
+  }
+
+  const data = dashboard.data
+  const taskItems = tasks.data ?? []
+  const isComplete = Boolean(data && data.mission_total > 0 && data.mission_completed === data.mission_total)
+
+  return (
+    <section className="nihongo-dashboard space-y-5">
+      <div className="nihongo-dashboard-hero">
+        <div>
+          <p className="text-xs font-black uppercase tracking-[.18em] text-white/80">{todayLabel}</p>
+          <h2 className="mt-2 max-w-2xl text-4xl font-black leading-[1.05] text-white sm:text-6xl">{isComplete ? `Xong rồi, ${data?.display_name || 'bạn'} ơi!` : `Chào ${data?.display_name || 'bạn'}, hôm nay chỉ cần 15 phút.`}</h2>
+          <p className="mt-4 max-w-xl text-sm font-medium leading-6 text-white/85">{isComplete ? 'Bạn đã hoàn thành cả ba việc. Muốn học thêm thì ôn điểm yếu, còn không thì nghỉ ngơi và mai gặp lại.' : 'AI đã chọn sẵn ba việc vừa sức dựa trên những câu bạn hay sai. Bấm bắt đầu là vào học, không cần cấu hình gì.'}</p>
+          <div className="nihongo-week" aria-label="7 ngày gần nhất">
+            {(data?.recent_days ?? []).map((done, index) => <div key={index} className={`nihongo-week-day ${done ? 'done' : ''} ${index === 6 ? 'today' : ''}`}><span>{recentDayLabels[index]}</span><i /></div>)}
+          </div>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <button type="button" className="nihongo-dashboard-primary" onClick={() => onNavigate(isComplete ? '/practice' : taskItems[0]?.route || '/practice')}>{isComplete ? 'Ôn điểm yếu' : 'Bắt đầu nhiệm vụ đầu tiên'}</button>
+            <button type="button" className="nihongo-dashboard-secondary" onClick={() => onNavigate('/practice')}>{isComplete ? 'Luyện thêm một bài' : 'Tự chọn bài luyện'}</button>
+          </div>
+        </div>
+        <div className="nihongo-countdown-card">
+          <span>{data?.exam_label || 'JLPT 12/2026'}</span>
+          <strong>{data?.days_remaining ?? '--'}</strong>
+          <small>ngày nữa<br /></small>
+        </div>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <section className="nihongo-dashboard-card">
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <p className="nihongo-card-kicker">Nhiệm vụ hôm nay</p>
+              <h3 className="text-2xl font-black">Ba việc, khoảng 15 phút</h3>
+            </div>
+            <strong className="text-2xl font-black">{data?.mission_completed ?? 0}/{data?.mission_total ?? 3}</strong>
+          </div>
+          <div className="nihongo-progress mt-4"><span style={{ width: `${progress}%` }} /></div>
+          <div className="mt-4 space-y-3">
+            {taskItems.map((task) => (
+              <button key={task.task_id} type="button" onClick={() => onNavigate(task.route)} className="flex w-full items-center gap-3 border-2 border-bauhaus-foreground bg-white px-3 py-3 text-left shadow-hard hover:bg-bauhaus-muted">
+                <span className={`grid h-7 w-7 shrink-0 place-items-center border-2 border-bauhaus-foreground text-sm font-black ${task.is_done ? 'bg-emerald-400' : 'bg-bauhaus-yellow'}`}>{task.is_done ? '✓' : '→'}</span>
+                <span className="flex-1 text-sm font-bold">{task.name}</span>
+                <span className="text-xs font-black text-slate-500">{task.current}/{task.target}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="nihongo-dashboard-card nihongo-weak-card">
+          <p className="nihongo-card-kicker">Điểm yếu của bạn</p>
+          <h3 className="text-2xl font-black">AI thấy bạn hay nhầm</h3>
+          {(weakPoints.data ?? []).length === 0 && !weakPoints.isLoading && <div className="nihongo-weak-ghost" aria-hidden="true">{[40, 75, 55, 90, 30].map((height) => <i key={height} style={{ height: `${height}%` }} />)}</div>}
+          <div className="mt-5 flex flex-wrap gap-2">
+            {(weakPoints.data ?? []).map((point) => (
+              <span key={point.item_id} className="nihongo-weak-badge">{point.label}</span>
+            ))}
+            {!weakPoints.isLoading && (weakPoints.data ?? []).length === 0 && <p className="text-sm text-slate-600">Chưa đủ dữ liệu. Hãy làm thêm một bài để AI tìm điểm yếu.</p>}
+          </div>
+          <button type="button" className="nihongo-dashboard-secondary mt-6" onClick={() => onNavigate('/practice')}>Ôn điểm yếu</button>
+        </section>
+      </div>
+
+      <div className="nihongo-streak-row">
+        <span>🔥 {data?.streak_count ?? 0} ngày liền</span>
+        <span>Tiếp tục hôm nay để không mất chuỗi nhé.</span>
+      </div>
+    </section>
+  )
+}

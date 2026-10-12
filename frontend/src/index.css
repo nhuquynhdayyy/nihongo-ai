@@ -23,6 +23,573 @@ body {
   }
 }
 
+.nihongo-vocab-page {
+  min-height: 42rem;
+}
+
+.nihongo-lesson-strip,
+.nihongo-search-panel {
+  border: 3px solid #111;
+  background: #fffefa;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.nihongo-lesson-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.nihongo-lesson-label {
+  color: #667085;
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.nihongo-word-chip {
+  min-width: 3.2rem;
+  padding: .35rem .65rem;
+  border: 3px solid #111;
+  background: #fff;
+  color: #111;
+  font-size: .9rem;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 #111;
+  transition: transform .15s ease, background-color .15s ease;
+}
+
+.nihongo-word-chip:hover,
+.nihongo-word-chip-active {
+  background: #f2c21f;
+  transform: translateY(-1px);
+}
+
+.nihongo-search-panel {
+  padding: .85rem 1.25rem;
+}
+
+.nihongo-search-panel input {
+  border: 2px solid #111;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #111;
+}
+
+.nihongo-dashboard-hero {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 17rem;
+  padding: 2rem;
+  border: 4px solid #111;
+  background: #3048f5;
+  box-shadow: 6px 6px 0 #111;
+}
+
+.nihongo-countdown-card {
+  align-self: center;
+  min-width: 9rem;
+  padding: 1rem;
+  border: 3px solid #111;
+  background: #f2c21f;
+  box-shadow: 4px 4px 0 #111;
+  text-align: center;
+}
+
+.nihongo-countdown-card span,
+.nihongo-countdown-card small {
+  display: block;
+  font-weight: 900;
+}
+
+.nihongo-countdown-card strong {
+  display: block;
+  margin: .25rem 0;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.nihongo-dashboard-primary,
+.nihongo-dashboard-secondary {
+  border: 3px solid #111;
+  padding: .75rem 1rem;
+  font-weight: 900;
+  box-shadow: 4px 4px 0 #111;
+}
+
+.nihongo-dashboard-primary {
+  background: #f2c21f;
+}
+
+.nihongo-week {
+  display: flex;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.nihongo-week-day {
+  width: 2.65rem;
+  color: rgba(255, 255, 255, .8);
+  font-size: .72rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.nihongo-week-day i {
+  display: block;
+  height: 2.15rem;
+  margin-top: .25rem;
+  border: 3px solid #111;
+  background: rgba(255, 255, 255, .18);
+}
+
+.nihongo-week-day.done i { background: #f2c21f; }
+.nihongo-week-day.today i { background: #18bf78; }
+
+.nihongo-dashboard-secondary {
+  background: #fffefa;
+}
+
+.nihongo-dashboard-card {
+  padding: 1.25rem;
+  border: 3px solid #111;
+  background: #fffefa;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.nihongo-weak-card {
+  background: #ffd6e3;
+}
+
+.nihongo-weak-ghost {
+  display: flex;
+  align-items: flex-end;
+  gap: .5rem;
+  height: 5.5rem;
+  margin: .5rem 0 1rem;
+  opacity: .5;
+}
+
+.nihongo-weak-ghost i {
+  flex: 1;
+  border: 3px dashed #111;
+  background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(0, 0, 0, .08) 6px 12px);
+}
+
+.nihongo-card-kicker {
+  color: #667085;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.nihongo-progress {
+  height: .85rem;
+  overflow: hidden;
+  border: 3px solid #111;
+  background: #e5e7eb;
+}
+
+.nihongo-progress span {
+  display: block;
+  height: 100%;
+  background: #18bf78;
+  transition: width .25s ease;
+}
+
+.nihongo-weak-badge {
+  padding: .5rem .75rem;
+  border: 3px solid #111;
+  background: #fffefa;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 #111;
+}
+
+.nihongo-streak-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  border: 3px solid #111;
+  background: #e8effb;
+  font-weight: 900;
+}
+
+.sensei-chat-widget { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; }
+.sensei-avatar-button {
+  display: grid;
+  width: 4.75rem;
+  height: 4.75rem;
+  place-items: center;
+  padding: .1rem;
+  border: 3px solid #111;
+  border-radius: 50%;
+  background: #ff6f9f;
+  box-shadow: 5px 5px 0 #111;
+  transition: transform .1s ease;
+}
+.sensei-avatar-button:hover { transform: translateY(-3px) rotate(-3deg); }
+.sensei-avatar-button svg { width: 100%; height: 100%; }
+.sensei-chatbox {
+  position: absolute;
+  right: 0;
+  bottom: 5.5rem;
+  display: grid;
+  width: min(22rem, calc(100vw - 2rem));
+  overflow: hidden;
+  border: 3px solid #111;
+  background: #fffefa;
+  box-shadow: 4px 4px 0 #111;
+}
+.sensei-chat-header { display: flex; justify-content: space-between; align-items: center; padding: .7rem .85rem; background: #ff6f9f; border-bottom: 3px solid #111; }
+.sensei-chat-header button { border: 0; background: transparent; font-size: 1.5rem; font-weight: 900; line-height: 1; }
+.sensei-chat-messages { display: grid; max-height: 16rem; gap: .5rem; overflow-y: auto; padding: .75rem; }
+.sensei-chat-message { max-width: 88%; padding: .55rem .7rem; border: 2px solid #111; font-size: .85rem; font-weight: 600; }
+.sensei-chat-message.user { justify-self: end; background: #e8effb; }
+.sensei-chat-message.assistant { justify-self: start; background: #fff; }
+.sensei-chat-form { display: flex; gap: .5rem; padding: .65rem; border-top: 3px solid #111; }
+.sensei-chat-form input { min-width: 0; flex: 1; border: 2px solid #111; padding: .55rem; outline: none; }
+.sensei-chat-form button { border: 2px solid #111; background: #f2c21f; padding: .5rem .7rem; font-weight: 900; box-shadow: 2px 2px 0 #111; }
+.sensei-chat-form button:disabled { cursor: not-allowed; opacity: .5; }
+
+/* Legacy Sensei styles are intentionally kept out of the shared widget. */
+.nihongo-sensei-bubble {
+}
+
+.nihongo-dashboard-login {
+  margin-top: 2rem;
+}
+
+.practice-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 3px solid #111;
+  background: #fffefa;
+  box-shadow: 6px 6px 0 #111;
+}
+
+.practice-mode-tabs button {
+  padding: 1rem;
+  border: 0;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.practice-mode-tabs button + button { border-left: 3px solid #111; }
+
+.practice-config-card {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 3px solid #111;
+  background: #fffefa;
+  box-shadow: 6px 6px 0 #111;
+}
+
+.practice-config-card select {
+  border-radius: 0;
+  border: 3px solid #111;
+  background: #fffefa;
+  font-weight: 800;
+}
+
+.practice-level-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .5rem 0;
+}
+
+.practice-level-options button {
+  padding: .45rem .85rem;
+  border: 3px solid #111;
+  background: #fffefa;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #111;
+}
+
+.practice-level-options button[aria-pressed="true"] {
+  background: #f2c21f;
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.practice-start-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: .9rem 1.1rem;
+  border: 3px solid #111;
+  background: #f6f1df;
+}
+
+.practice-start-bar strong,
+.practice-start-bar small { display: block; }
+.practice-start-bar small { color: #667085; font-weight: 700; }
+
+@media (max-width: 640px) {
+  .practice-mode-tabs { grid-template-columns: 1fr; }
+  .practice-mode-tabs button + button { border-top: 3px solid #111; border-left: 0; }
+  .practice-config-card { padding: 1rem; }
+}
+
+.progress-panel {
+  padding: 1.25rem;
+  border: 3px solid #111;
+  background: #fffefa;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.progress-page-heading {
+  padding: 1.25rem 1.5rem;
+  border: 3px solid #111;
+  background: #e8effb;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.progress-page-heading h2 {
+  margin-top: .2rem;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 900;
+}
+
+.progress-page-heading p:last-child {
+  margin-top: .35rem;
+  color: #667085;
+  font-weight: 600;
+}
+
+.progress-kicker {
+  color: #1f3fd1;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.progress-title {
+  margin-top: .25rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.progress-skill-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: .75rem;
+  font-weight: 800;
+}
+
+.progress-skill-row small {
+  grid-column: 2 / span 2;
+  color: #667085;
+  font-weight: 700;
+}
+
+.progress-skill-track {
+  height: .75rem;
+  overflow: hidden;
+  border: 2px solid #111;
+  background: #eef0f3;
+}
+
+.progress-skill-track span {
+  display: block;
+  height: 100%;
+}
+
+.progress-timeline {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.progress-timeline::before {
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  width: 3px;
+  content: '';
+  background: #111;
+}
+
+.progress-timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.progress-timeline-marker {
+  z-index: 1;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  place-items: center;
+  border: 3px solid #111;
+  background: #fffefa;
+  font-weight: 900;
+}
+
+.progress-timeline-item.completed .progress-timeline-marker { background: #18bf78; }
+.progress-timeline-item.current .progress-timeline-marker { background: #f2c21f; }
+
+.progress-heatmap {
+  display: grid;
+  grid-template-columns: repeat(15, 1.05rem);
+  grid-template-rows: repeat(7, 1.05rem);
+  grid-auto-flow: column;
+  gap: .38rem 1.8rem;
+  justify-content: space-between;
+  overflow-x: auto;
+  padding: .5rem;
+  border: 2px solid #111;
+  background: #f7f7f7;
+}
+
+.progress-heatmap span {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1px solid rgba(17, 17, 17, .25);
+}
+
+.heatmap-level-0 { background: #f1f3f4; }
+.heatmap-level-1 { background: #c5ead9; }
+.heatmap-level-2 { background: #72d3a8; }
+.heatmap-level-3 { background: #21b979; }
+.heatmap-level-4 { background: #07844f; }
+
+@media (max-width: 700px) {
+  .progress-heatmap {
+    grid-template-columns: repeat(15, 1rem);
+    grid-template-rows: repeat(7, 1rem);
+    gap: .3rem 1rem;
+    justify-content: start;
+  }
+
+  .progress-heatmap span {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.progress-badge {
+  display: grid;
+  min-height: 7rem;
+  place-items: center;
+  align-content: center;
+  gap: .35rem;
+  padding: .75rem;
+  border: 3px solid #111;
+  text-align: center;
+}
+
+.progress-badge strong { font-family: 'Noto Serif JP', serif; font-size: 2.25rem; line-height: 1; }
+.progress-badge span { font-size: .8rem; font-weight: 800; }
+.progress-badge.locked { border-style: dashed; border-color: #a4a8af; color: #a4a8af; }
+
+.sensei-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 17, 17, .55);
+}
+
+.sensei-box {
+  width: min(360px, 90vw);
+  padding: 1.25rem 1.25rem 1.375rem;
+  border: 3px solid #111;
+  background: #fff;
+  box-shadow: 8px 8px 0 #111;
+  text-align: center;
+}
+
+.sensei-stage {
+  height: 240px;
+  overflow: hidden;
+  border: 3px solid #111;
+  background: #f0c020;
+}
+
+.sensei-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sensei-text {
+  margin: 1rem 0 0;
+  color: #111;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.sensei-sub {
+  min-height: 1.3em;
+  margin: .25rem 0 0;
+  color: #556;
+  font-size: .875rem;
+}
+
+.sensei-arm { transform-origin: 146px 184px; animation: sensei-search 2s ease-in-out infinite; }
+.sensei-head { transform-origin: 100px 140px; animation: sensei-nod 2s ease-in-out infinite; }
+.sensei-eyes { animation: sensei-look 2s ease-in-out infinite; }
+.sensei-body { animation: sensei-breathe 2s ease-in-out infinite; }
+.sensei-spark { transform-box: fill-box; transform-origin: center; animation: sensei-twinkle 1s ease-in-out infinite; }
+.sensei-float { animation: sensei-bob 3s ease-in-out infinite; }
+
+@keyframes sensei-search { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(2deg); } }
+@keyframes sensei-nod { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes sensei-look { 0%, 100% { transform: translateX(-2.5px); } 50% { transform: translateX(2.5px); } }
+@keyframes sensei-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
+@keyframes sensei-twinkle { 0%, 100% { transform: scale(.4); opacity: .4; } 50% { transform: scale(1.1); opacity: 1; } }
+@keyframes sensei-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sensei-arm,
+  .sensei-head,
+  .sensei-eyes,
+  .sensei-body,
+  .sensei-spark,
+  .sensei-float { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .nihongo-lesson-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .55rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .nihongo-dashboard-hero {
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+
+  .nihongo-countdown-card {
+    align-self: flex-start;
+    min-width: 8rem;
+  }
+
+  .nihongo-streak-row {
+    flex-direction: column;
+  }
+}
+
 button,
 select,
 textarea {
