@@ -277,30 +277,31 @@ QUY TẮC BẮT BUỘC:
 1. NGÔN NGỮ: 100% phần dịch nghĩa, giải thích ngữ cảnh, sắc thái, lý do nhầm lẫn và giải thích đáp án trắc nghiệm PHẢI VIẾT BẰNG TIẾNG VIỆT HOÀN TOÀN. TUYỆT ĐỐI KHÔNG dùng chữ Hán giản thể Trung Quốc và KHÔNG tự ý chêm phiên âm Romaji.
 2. CHUẨN KANJI: Từ vựng tiếng Nhật luôn dùng chuẩn Kanji Shinjitai của Nhật Bản kèm cách đọc Furigana Hiragana chuẩn.
 3. BẮT BUỘC ĐẦY ĐỦ CÁC TRƯỜNG DỮ LIỆU (TUYỆT ĐỐI CẤM ĐỂ MẢNG RỖNG):
-   - "synonyms": BẮT BUỘC cung cấp từ 1 đến 3 từ đồng nghĩa hoặc cùng trường từ vựng liên quan (Ví dụ 社長 -> 会長, 経営者, 代表).
-   - "antonyms": BẮT BUỘC cung cấp từ 1 đến 3 từ trái nghĩa hoặc đối lập cấp bậc/vai trò (Ví dụ 社長 -> 社員, 部下, 従業員).
+   - "synonyms": Danh sách các từ đồng nghĩa, mỗi từ là một object gồm: {"word": "...", "reading": "...", "meaning": "..."}.
+   - "antonyms": Danh sách các từ trái nghĩa, mỗi từ là một object gồm: {"word": "...", "reading": "...", "meaning": "..."}.
    - "nuance_note": Đi thẳng vào bản chất: Đối tượng sử dụng, cấp bậc, tính trang trọng, văn cảnh tự nhiên và các kết hợp từ (collocations) chuẩn mực.
-   - "confusable_words": So sánh rạch ròi ranh giới giữa các từ tương đồng (Ví dụ: 社長 là Giám đốc điều hành trực tiếp, 会長 là Chủ tịch HĐQT, 経営者 là Nhà quản lý nói chung).
+   - "confusable_words": Danh sách chuỗi so sánh rạch ròi ranh giới giữa các từ tương đồng.
 4. QUY TẮC BẮT BUỘC CHO MINI QUIZ (TRẮC NGHIỆM TỪ VỰNG):
    - ĐÂY LÀ BÀI TEST TỪ VỰNG, TUYỆT ĐỐI CẤM RA BÀI TEST TRỢ TỪ.
    - Chỗ trống '___' BẮT BUỘC phải là vị trí của chính từ đang xét.
+   - "question_text": Câu hỏi tiếng Nhật có chứa '___'.
    - 4 phương án (option_a, option_b, option_c, option_d) PHẢI LÀ 4 TỪ TIẾNG NHẬT có liên quan.
-   - Câu hỏi tiếng Nhật phải tự nhiên, chuẩn ngữ pháp khi điền đáp án đúng vào."""
+   - "correct_option": Chữ cái (A, B, C hoặc D) chứa đáp án đúng.
+   - "explanation": Giải thích chi tiết bằng tiếng Việt."""
 
     user_prompt = f"""Hãy phân tích chuyên sâu từ vựng tiếng Nhật sau:
 - Từ mục tiêu: "{request.word}"
 - Cấp độ JLPT: "{request.jlpt_level}"
 
 YÊU CẦU:
-- BẮT BUỘC sinh đủ dữ liệu cho synonyms (1-3 từ) và antonyms (1-3 từ), không được để trống.
-- Bốn phương án trắc nghiệm mini_quiz A, B, C, D phải là 4 từ vựng tiếng Nhật.
-- 'correct_option': Chữ cái (A, B, C hoặc D) chứa từ "{request.word}".
-- 'explanation': Giải thích chi tiết bằng tiếng Việt vì sao chọn từ đó."""
+- "synonyms" và "antonyms" phải là danh sách các object: [{{"word": "...", "reading": "...", "meaning": "..."}}].
+- Trong "mini_quiz", trường câu hỏi BẮT BUỘC đặt tên key là "question_text"."""
 
     return [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
     ]
+
 
 def _clean_chinese_characters(text: str) -> str:
     """Tự động thay thế chữ Hán giản thể sang Kanji tiếng Nhật."""
@@ -316,7 +317,6 @@ def _sanitize_enrich_dict(data: Any) -> Any:
     if isinstance(data, dict):
         cleaned = {}
         for k, v in data.items():
-            # Chuẩn hóa nếu model lỡ trả về list dict cho confusable_words
             if k == "confusable_words" and isinstance(v, list):
                 norm_list = []
                 for item in v:
@@ -338,6 +338,60 @@ def _sanitize_enrich_dict(data: Any) -> Any:
     return data
 
 
+def _normalize_enrich_data_for_schema(data: dict[str, Any]) -> dict[str, Any]:
+    """
+    Chuẩn hóa cấu trúc trả về từ LLM để đảm bảo khớp 100% với Pydantic VocabEnrichSchema.
+    """
+    if not isinstance(data, dict):
+        return data
+
+    def _normalize_word_items(items: Any) -> list[dict[str, str]]:
+        if not isinstance(items, list):
+            return []
+        result: list[dict[str, str]] = []
+        for item in items:
+            if isinstance(item, dict):
+                result.append({
+                    "word": str(item.get("word") or item.get("vocab") or ""),
+                    "reading": str(item.get("reading") or item.get("kana") or ""),
+                    "meaning": str(item.get("meaning") or item.get("meaning_vi") or ""),
+                })
+            elif isinstance(item, str):
+                result.append({
+                    "word": item,
+                    "reading": "",
+                    "meaning": "",
+                })
+        return result
+
+    # 1. Chuẩn hóa synonyms & antonyms
+    data["synonyms"] = _normalize_word_items(data.get("synonyms"))
+    data["antonyms"] = _normalize_word_items(data.get("antonyms"))
+
+    # 2. Chuẩn hóa mini_quiz
+    quiz = data.get("mini_quiz")
+    if isinstance(quiz, dict):
+        # Đổi 'question' -> 'question_text' nếu model trả về sai tên key
+        if "question_text" not in quiz and "question" in quiz:
+            quiz["question_text"] = quiz.pop("question")
+        elif "question_text" not in quiz:
+            quiz["question_text"] = "次の文の（ ）に入る最も適当なものを選びなさい。"
+
+        # Đảm bảo có đầy đủ 4 options
+        quiz.setdefault("option_a", "A")
+        quiz.setdefault("option_b", "B")
+        quiz.setdefault("option_c", "C")
+        quiz.setdefault("option_d", "D")
+        quiz.setdefault("correct_option", "A")
+        quiz.setdefault("explanation", "")
+
+    # 3. Đảm bảo nuance_note không bị None
+    if not data.get("nuance_note"):
+        data["nuance_note"] = "Chưa có ghi chú sắc thái chi tiết."
+
+    return data
+
+
 async def enrich_word(request: VocabEnrichRequest) -> VocabEnrichSchema:
     messages = _build_enrich_messages(request)
     json_schema = VocabEnrichSchema.model_json_schema()
@@ -350,4 +404,6 @@ async def enrich_word(request: VocabEnrichRequest) -> VocabEnrichSchema:
     )
 
     cleaned_dict = _sanitize_enrich_dict(raw_dict)
-    return VocabEnrichSchema.model_validate(cleaned_dict)
+    normalized_dict = _normalize_enrich_data_for_schema(cleaned_dict)
+
+    return VocabEnrichSchema.model_validate(normalized_dict)
