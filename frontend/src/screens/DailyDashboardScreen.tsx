@@ -24,11 +24,25 @@ interface DailyTask {
   route: string
 }
 
+interface Skill {
+  id: string
+  label: string
+  value: number
+  color: string
+}
+
+interface SkillAnalysis {
+  skills: Skill[]
+  summary: string
+  focus_skill: string
+  advice: string
+  ai_available: boolean
+  total_submissions: number
+}
+
 interface WeakPoint {
   item_id: string
-  item_type: string
   label: string
-  incorrect_count: number
 }
 
 export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path: string) => void }) {
@@ -42,10 +56,16 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
     queryFn: async () => (await apiClient.get<DailyTask[]>('/api/user/daily-tasks')).data,
     retry: false,
   })
-  const weakPoints = useQuery({
-    queryKey: ['weak-points'],
-    queryFn: async () => (await apiClient.get<WeakPoint[]>('/api/user/weak-points')).data,
+  const skillAnalysis = useQuery({
+    queryKey: ['skill-analysis'],
+    queryFn: async () => (await apiClient.get<SkillAnalysis>('/api/progress/skill-analysis')).data,
     retry: false,
+  })
+  // Kept disabled for compatibility with the legacy hidden markup below.
+  const weakPoints = useQuery({
+    queryKey: ['weak-points-legacy'],
+    queryFn: async () => (await apiClient.get<WeakPoint[]>('/api/user/weak-points')).data,
+    enabled: false,
   })
 
   const progress = useMemo(() => {
@@ -146,6 +166,29 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
         </section>
 
         <section className="nihongo-dashboard-card nihongo-weak-card">
+          <p className="nihongo-card-kicker">Phân tích của bạn</p>
+          <h3 className="text-2xl font-black">Năng lực theo kỹ năng</h3>
+          {skillAnalysis.isLoading && <div className="mt-5 h-44 animate-pulse rounded bg-rose-100" aria-label="Đang phân tích kỹ năng" />}
+          {skillAnalysis.isError && <div className="mt-5 border-2 border-bauhaus-red bg-white p-3 text-sm" role="alert">Không tải được phân tích. <button type="button" className="font-bold underline" onClick={() => void skillAnalysis.refetch()}>Thử lại</button></div>}
+          {!skillAnalysis.isLoading && !skillAnalysis.isError && skillAnalysis.data && (
+            <>
+              <div className="mt-5 space-y-3" aria-label="Biểu đồ kỹ năng">
+                {skillAnalysis.data.skills.map((skill) => (
+                  <div key={skill.id} className="space-y-1">
+                    <div className="flex items-center justify-between text-sm font-bold"><span>{skill.label}</span><strong>{skill.id === 'listening' ? 'Sắp có' : `${skill.value}%`}</strong></div>
+                    <div className="h-5 border-2 border-bauhaus-foreground bg-white"><span className={`block h-full ${skill.id === 'vocab' ? 'bg-emerald-500' : skill.id === 'grammar' ? 'bg-pink-400' : skill.id === 'reading' ? 'bg-bauhaus-blue' : skill.id === 'kanji' ? 'bg-bauhaus-yellow' : 'bg-gray-300'}`} style={{ width: `${skill.id === 'listening' ? 0 : skill.value}%` }} /></div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-5 text-sm font-bold">{skillAnalysis.data.summary}</p>
+              <p className="mt-2 text-xs text-slate-600">{skillAnalysis.data.advice}</p>
+              {!skillAnalysis.data.ai_available && skillAnalysis.data.total_submissions > 0 && <p className="mt-2 text-xs font-bold text-slate-500">Đang dùng phân tích dự phòng vì Ollama chưa phản hồi.</p>}
+            </>
+          )}
+          <button type="button" className="nihongo-dashboard-secondary mt-6" onClick={() => onNavigate('/practice')}>Ôn điểm yếu</button>
+        </section>
+
+        <section className="hidden">
           <p className="nihongo-card-kicker">Điểm yếu của bạn</p>
           <h3 className="text-2xl font-black">AI thấy bạn hay nhầm</h3>
           {weakPoints.isLoading && <div className="h-20 animate-pulse rounded bg-rose-100" aria-label="Đang tải điểm yếu" />}

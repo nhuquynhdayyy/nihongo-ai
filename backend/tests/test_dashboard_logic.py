@@ -2,7 +2,7 @@ from datetime import date, timedelta
 from types import SimpleNamespace
 from uuid import uuid4
 
-from app.api.user import _streak, _tasks, weak_points
+from app.api.user import _activity_bounds, _activity_dates, _streak, _tasks, weak_points
 from app.models.database import DailyTaskProgress
 from app.services.daily_activity import record_daily_task
 
@@ -45,6 +45,29 @@ def test_streak_allows_today_or_previous_day_but_stops_at_gap():
     today = date(2026, 10, 13)
     assert _streak({today, today - timedelta(days=1)}, today) == 2
     assert _streak({today - timedelta(days=1), today - timedelta(days=2), today - timedelta(days=4)}, today) == 2
+
+
+def test_activity_bounds_cover_today_and_previous_400_days():
+    today = date(2026, 10, 13)
+    start, end = _activity_bounds(today)
+    assert start < end
+    assert start.date() == date(2025, 9, 7)
+    assert end.date() == date(2026, 10, 13)
+
+
+def test_streak_activity_requires_all_daily_tasks():
+    user_id = uuid4()
+    complete_day = date(2026, 10, 13)
+    incomplete_day = date(2026, 10, 12)
+    rows = [
+        SimpleNamespace(user_id=user_id, task_date=complete_day, task_id="practice", current=1),
+        SimpleNamespace(user_id=user_id, task_date=complete_day, task_id="review", current=5),
+        SimpleNamespace(user_id=user_id, task_date=complete_day, task_id="reading", current=1),
+        SimpleNamespace(user_id=user_id, task_date=incomplete_day, task_id="practice", current=1),
+        SimpleNamespace(user_id=user_id, task_date=incomplete_day, task_id="review", current=5),
+    ]
+    assert _activity_dates(FakeDb(rows), user_id) == {complete_day}
+    assert _streak(_activity_dates(FakeDb(rows), user_id), complete_day) == 1
 
 
 def test_daily_tasks_are_independent_and_use_progress_rows():

@@ -59,24 +59,11 @@ def _local_date(value: datetime) -> date:
     return value.astimezone(LOCAL_TZ).date()
 
 
-def _activity_dates(db: Session, user_id) -> set[date]:
-    today = _today()
-    start, end = _utc_naive_bounds(today - timedelta(days=400))
-    dates = {
-        _local_date(item.submitted_at)
-        for item in db.query(ExamSubmission)
-        .filter(ExamSubmission.user_id == user_id, ExamSubmission.submitted_at >= start, ExamSubmission.submitted_at < end)
-        .all()
-        if item.submitted_at
-    }
-    dates.update(
-        _local_date(item.submitted_at)
-        for item in db.query(UserAttempt)
-        .filter(UserAttempt.user_id == user_id, UserAttempt.submitted_at >= start, UserAttempt.submitted_at < end)
-        .all()
-        if item.submitted_at
-    )
-    return dates
+def _activity_bounds(today: date | None = None) -> tuple[datetime, datetime]:
+    current_day = today or _today()
+    start, _ = _utc_naive_bounds(current_day - timedelta(days=400))
+    _, end = _utc_naive_bounds(current_day)
+    return start, end
 
 
 def _streak(activity_dates: set[date], today: date | None = None) -> int:
@@ -95,6 +82,32 @@ TASK_META = {
     "review": ("Ôn lại từ trong sổ tay", 5, "/notebook"),
     "reading": ("Đọc một đoạn tiếng Nhật", 1, "/reading"),
 }
+
+
+def _completed_task_dates(db: Session, user_id) -> set[date]:
+    today = _today()
+    first_day = today - timedelta(days=400)
+    rows = (
+        db.query(DailyTaskProgress)
+        .filter(
+            DailyTaskProgress.user_id == user_id,
+            DailyTaskProgress.task_date >= first_day,
+            DailyTaskProgress.task_date <= today,
+        )
+        .all()
+    )
+    progress_by_date: dict[date, dict[str, int]] = {}
+    for row in rows:
+        progress_by_date.setdefault(row.task_date, {})[row.task_id] = row.current
+    return {
+        task_date
+        for task_date, progress in progress_by_date.items()
+        if all(progress.get(task_id, 0) >= target for task_id, (_, target, _) in TASK_META.items())
+    }
+
+
+def _activity_dates(db: Session, user_id) -> set[date]:
+    return _completed_task_dates(db, user_id)
 
 
 def _tasks(db: Session, user_id) -> list[DailyTaskOut]:
