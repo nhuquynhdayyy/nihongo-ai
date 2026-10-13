@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from sqlalchemy import (
-    CheckConstraint, Column, String, Text, Boolean, Integer, Numeric,
+    CheckConstraint, Column, String, Text, Boolean, Integer, Numeric, Date,
     ForeignKey, DateTime, UniqueConstraint
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
@@ -172,11 +172,31 @@ class UserWeaknessTracking(Base):
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     item_type = Column(String(20), nullable=False)  # 'VOCAB', 'KANJI', 'GRAMMAR'
     item_id = Column(UUID(as_uuid=True), nullable=False)
+    item_label = Column(Text, nullable=True)
+    attempt_count = Column(Integer, default=0, nullable=False)
+    correct_count = Column(Integer, default=0, nullable=False)
     incorrect_count = Column(Integer, default=1)
     last_reviewed_at = Column(DateTime, default=datetime.utcnow)
     next_review_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User", back_populates="weaknesses")
+
+
+class DailyTaskProgress(Base):
+    __tablename__ = "daily_task_progress"
+    __table_args__ = (
+        UniqueConstraint("user_id", "task_date", "task_id", name="uq_daily_task_progress"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    task_date = Column(Date, nullable=False, index=True)
+    task_id = Column(String(30), nullable=False)
+    current = Column(Integer, default=0, nullable=False)
+    target = Column(Integer, default=1, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+    user = relationship("User")
 
 
 class UserNotebook(Base):

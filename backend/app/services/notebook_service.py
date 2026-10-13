@@ -4,6 +4,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from app.models.database import UserNotebook, Vocabulary
 from app.schemas.notebook import NotebookAddRequest, NotebookEntryOut, NotebookListResponse
+from app.services.daily_activity import record_daily_task
 
 
 def add_to_notebook(
@@ -134,5 +135,20 @@ def check_in_notebook(db: Session, user_id: uuid.UUID, word: str) -> bool:
         .first()
     )
     return entry is not None
+
+
+def record_review(
+    db: Session,
+    user_id: uuid.UUID,
+    entry_id: uuid.UUID,
+    task_date,
+) -> Optional[NotebookEntryOut]:
+    entry = db.query(UserNotebook).filter_by(id=entry_id, user_id=user_id).first()
+    if not entry:
+        return None
+    record_daily_task(db, user_id, "review", amount=1, target=5, task_date=task_date)
+    db.commit()
+    db.refresh(entry)
+    return NotebookEntryOut.model_validate(entry)
 
 

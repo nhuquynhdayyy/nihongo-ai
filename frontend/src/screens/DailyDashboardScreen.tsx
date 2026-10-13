@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import axios from 'axios'
 
 import { apiClient } from '../lib/apiClient'
 
@@ -65,7 +66,17 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
     })
   }, [])
 
-  if (dashboard.isError) {
+  if (dashboard.isLoading) {
+    return (
+      <section className="nihongo-dashboard space-y-5" aria-label="Đang tải dashboard">
+        <div className="nihongo-dashboard-hero animate-pulse"><div className="h-8 w-2/3 rounded bg-white/30" /><div className="mt-4 h-4 w-1/2 rounded bg-white/20" /></div>
+        <div className="grid gap-5 lg:grid-cols-2"><div className="nihongo-dashboard-card h-64 animate-pulse bg-slate-100" /><div className="nihongo-dashboard-card h-64 animate-pulse bg-slate-100" /></div>
+      </section>
+    )
+  }
+
+  const isUnauthorized = axios.isAxiosError(dashboard.error) && dashboard.error.response?.status === 401
+  if (dashboard.isError && isUnauthorized) {
     return (
       <section className="nihongo-dashboard-login border-4 border-bauhaus-foreground bg-white p-8 text-center shadow-hard">
         <p className="text-xl font-black">Đăng nhập để xem kế hoạch học hôm nay</p>
@@ -74,8 +85,19 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
     )
   }
 
+  if (dashboard.isError) {
+    return (
+      <section className="border-4 border-bauhaus-foreground bg-white p-8 text-center shadow-hard" role="alert">
+        <p className="text-xl font-black">Không tải được dashboard</p>
+        <p className="mt-2 text-slate-500">Vui lòng kiểm tra kết nối hoặc thử lại.</p>
+        <button type="button" className="nihongo-dashboard-primary mt-5" onClick={() => void dashboard.refetch()}>Thử lại</button>
+      </section>
+    )
+  }
+
   const data = dashboard.data
   const taskItems = tasks.data ?? []
+  const nextTask = taskItems.find((task) => !task.is_done)
   const isComplete = Boolean(data && data.mission_total > 0 && data.mission_completed === data.mission_total)
 
   return (
@@ -89,7 +111,7 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
             {(data?.recent_days ?? []).map((done, index) => <div key={index} className={`nihongo-week-day ${done ? 'done' : ''} ${index === 6 ? 'today' : ''}`}><span>{recentDayLabels[index]}</span><i /></div>)}
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
-            <button type="button" className="nihongo-dashboard-primary" onClick={() => onNavigate(isComplete ? '/practice' : taskItems[0]?.route || '/practice')}>{isComplete ? 'Ôn điểm yếu' : 'Bắt đầu nhiệm vụ đầu tiên'}</button>
+            <button type="button" className="nihongo-dashboard-primary" onClick={() => onNavigate(isComplete ? '/practice' : nextTask?.route || '/practice')}>{isComplete ? 'Ôn điểm yếu' : 'Bắt đầu nhiệm vụ đầu tiên'}</button>
             <button type="button" className="nihongo-dashboard-secondary" onClick={() => onNavigate('/practice')}>{isComplete ? 'Luyện thêm một bài' : 'Tự chọn bài luyện'}</button>
           </div>
         </div>
@@ -107,11 +129,13 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
               <p className="nihongo-card-kicker">Nhiệm vụ hôm nay</p>
               <h3 className="text-2xl font-black">Ba việc, khoảng 15 phút</h3>
             </div>
-            <strong className="text-2xl font-black">{data?.mission_completed ?? 0}/{data?.mission_total ?? 3}</strong>
+            <strong className="text-2xl font-black">{tasks.isLoading ? '—/3' : `${data?.mission_completed ?? 0}/${data?.mission_total ?? 3}`}</strong>
           </div>
           <div className="nihongo-progress mt-4"><span style={{ width: `${progress}%` }} /></div>
           <div className="mt-4 space-y-3">
-            {taskItems.map((task) => (
+            {tasks.isLoading && <div className="h-28 animate-pulse border-2 border-slate-200 bg-slate-100" aria-label="Đang tải nhiệm vụ" />}
+            {tasks.isError && <div className="border-2 border-bauhaus-red bg-rose-50 p-3 text-sm" role="alert">Không tải được nhiệm vụ. <button type="button" className="font-bold underline" onClick={() => void tasks.refetch()}>Thử lại</button></div>}
+            {!tasks.isLoading && !tasks.isError && taskItems.map((task) => (
               <button key={task.task_id} type="button" onClick={() => onNavigate(task.route)} className="flex w-full items-center gap-3 border-2 border-bauhaus-foreground bg-white px-3 py-3 text-left shadow-hard hover:bg-bauhaus-muted">
                 <span className={`grid h-7 w-7 shrink-0 place-items-center border-2 border-bauhaus-foreground text-sm font-black ${task.is_done ? 'bg-emerald-400' : 'bg-bauhaus-yellow'}`}>{task.is_done ? '✓' : '→'}</span>
                 <span className="flex-1 text-sm font-bold">{task.name}</span>
@@ -124,12 +148,13 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
         <section className="nihongo-dashboard-card nihongo-weak-card">
           <p className="nihongo-card-kicker">Điểm yếu của bạn</p>
           <h3 className="text-2xl font-black">AI thấy bạn hay nhầm</h3>
-          {(weakPoints.data ?? []).length === 0 && !weakPoints.isLoading && <div className="nihongo-weak-ghost" aria-hidden="true">{[40, 75, 55, 90, 30].map((height) => <i key={height} style={{ height: `${height}%` }} />)}</div>}
+          {weakPoints.isLoading && <div className="h-20 animate-pulse rounded bg-rose-100" aria-label="Đang tải điểm yếu" />}
+          {weakPoints.isError && <div className="border-2 border-bauhaus-red bg-white p-3 text-sm" role="alert">Không tải được điểm yếu. <button type="button" className="font-bold underline" onClick={() => void weakPoints.refetch()}>Thử lại</button></div>}
           <div className="mt-5 flex flex-wrap gap-2">
             {(weakPoints.data ?? []).map((point) => (
               <span key={point.item_id} className="nihongo-weak-badge">{point.label}</span>
             ))}
-            {!weakPoints.isLoading && (weakPoints.data ?? []).length === 0 && <p className="text-sm text-slate-600">Chưa đủ dữ liệu. Hãy làm thêm một bài để AI tìm điểm yếu.</p>}
+            {!weakPoints.isLoading && !weakPoints.isError && (weakPoints.data ?? []).length === 0 && <p className="text-sm text-slate-600">Chưa đủ dữ liệu. Hãy làm thêm một bài để AI tìm điểm yếu.</p>}
           </div>
           <button type="button" className="nihongo-dashboard-secondary mt-6" onClick={() => onNavigate('/practice')}>Ôn điểm yếu</button>
         </section>
