@@ -34,3 +34,20 @@ async def api_evaluate_custom_quiz(request: CustomReadingEvaluateRequest):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Lỗi khi đánh giá và trích xuất dẫn chứng: {str(e)}",
         )
+    
+from fastapi import APIRouter, HTTPException, UploadFile, File, status
+from app.services.reading_custom_service import extract_passage_from_file
+
+# Thêm endpoint này vào router:
+@router.post("/extract-file")
+async def api_extract_file(file: UploadFile = File(...)):
+    try:
+        text = await extract_passage_from_file(file)
+        if not text:
+            raise ValueError("Không thể trích xuất được văn bản từ file đã tải lên.")
+        return {"passage": text}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Lỗi trích xuất file: {str(e)}",
+        )

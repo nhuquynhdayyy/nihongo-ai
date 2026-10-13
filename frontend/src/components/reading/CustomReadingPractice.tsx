@@ -2,25 +2,46 @@ import React, { useState } from "react";
 import {
   generateCustomQuiz,
   evaluateCustomQuiz,
+  extractPassageFromFile,
   CustomReadingQuizResponse,
   CustomReadingEvaluateResponse,
 } from "../../services/readingApi";
 
 export const CustomReadingPractice: React.FC = () => {
-  const [passageInput, setPassageInput] = useState<string>("");
+  const [passageInput, setPassageInput] = useState<string>("" );
   const [jlptLevel, setJlptLevel] = useState<string>("N2");
   const [loading, setLoading] = useState<boolean>(false);
   const [evaluating, setEvaluating] = useState<boolean>(false);
+  const [uploading, setUploading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const [quiz, setQuiz] = useState<CustomReadingQuizResponse | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [result, setResult] = useState<CustomReadingEvaluateResponse | null>(null);
 
-  // 1. Xử lý tạo câu hỏi
+  // Xử lý tải và trích xuất file (Ảnh / PDF / Word)
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    setError(null);
+
+    try {
+      const extractedText = await extractPassageFromFile(file);
+      setPassageInput(extractedText);
+    } catch (err: any) {
+      setError(err.message || "Không thể đọc văn bản từ tệp này.");
+    } finally {
+      setUploading(false);
+      e.target.value = ""; // Reset input để có thể chọn lại cùng một file nếu cần
+    }
+  };
+
+  // 1. Xử lý tạo câu hỏi trắc nghiệm
   const handleGenerate = async () => {
     if (!passageInput.trim()) {
-      setError("Vui lòng dán một đoạn văn bản tiếng Nhật vào ô trước.");
+      setError("Vui lòng dán một đoạn văn bản tiếng Nhật hoặc tải tệp lên trước.");
       return;
     }
     setError(null);
@@ -99,11 +120,39 @@ export const CustomReadingPractice: React.FC = () => {
         Luyện Đọc Hiểu Tương Tác & Trích Xuất Dẫn Chứng AI
       </h2>
 
-      {/* Khung dán bài đọc */}
+      {/* Khung dán bài đọc & Tải file */}
       <div style={{ marginBottom: "24px", background: "#f8fafc", padding: "16px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
-        <label style={{ display: "block", fontWeight: "bold", marginBottom: "8px", color: "#334155" }}>
-          Dán đoạn văn tiếng Nhật cần luyện tập:
-        </label>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+          <label style={{ fontWeight: "bold", color: "#334155" }}>
+            Dán đoạn văn tiếng Nhật hoặc tải tệp tài liệu:
+          </label>
+          <div>
+            <label
+              style={{
+                display: "inline-block",
+                padding: "6px 14px",
+                backgroundColor: uploading ? "#e2e8f0" : "#ffffff",
+                border: "1.5px dashed #3b82f6",
+                borderRadius: "6px",
+                cursor: uploading ? "not-allowed" : "pointer",
+                fontSize: "13px",
+                fontWeight: "bold",
+                color: "#1d4ed8",
+                transition: "all 0.2s",
+              }}
+            >
+              {uploading ? "⏳ Đang trích xuất chữ..." : "📁 Tải ảnh / PDF / Word"}
+              <input
+                type="file"
+                accept="image/*,.pdf,.docx"
+                style={{ display: "none" }}
+                disabled={uploading}
+                onChange={handleFileUpload}
+              />
+            </label>
+          </div>
+        </div>
+
         <textarea
           rows={6}
           style={{
@@ -115,7 +164,7 @@ export const CustomReadingPractice: React.FC = () => {
             lineHeight: "1.6",
             boxSizing: "border-box",
           }}
-          placeholder="Dán đoạn tin tức, email, bài đọc sách báo tiếng Nhật vào đây..."
+          placeholder="Dán đoạn tin tức, email, bài đọc sách báo tiếng Nhật vào đây hoặc bấm 'Tải ảnh / PDF / Word'..."
           value={passageInput}
           onChange={(e) => setPassageInput(e.target.value)}
         />
@@ -134,14 +183,14 @@ export const CustomReadingPractice: React.FC = () => {
 
           <button
             onClick={handleGenerate}
-            disabled={loading}
+            disabled={loading || uploading}
             style={{
               padding: "8px 24px",
               backgroundColor: "#2563eb",
               color: "#fff",
               border: "none",
               borderRadius: "6px",
-              cursor: loading ? "not-allowed" : "pointer",
+              cursor: loading || uploading ? "not-allowed" : "pointer",
               fontWeight: "bold",
               fontSize: "14px",
             }}

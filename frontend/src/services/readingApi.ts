@@ -59,3 +59,22 @@ export async function evaluateCustomQuiz(payload: {
   }
   return response.json();
 }
+
+// Gọi API upload file để trích xuất văn bản tiếng Nhật
+export async function extractPassageFromFile(file: File): Promise<string> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await fetch("/api/reading/custom/extract-file", {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.detail || "Không thể trích xuất văn bản từ tệp tin.");
+  }
+
+  const data = await response.json();
+  return data.passage;
+}

@@ -147,3 +147,91 @@ async def evaluate_custom_quiz(req: CustomReadingEvaluateRequest) -> CustomReadi
     valid_dict["correct_option"] = req.correct_option
 
     return CustomReadingEvaluateResponse.model_validate(valid_dict)
+
+import io
+import base64
+from fastapi import UploadFile
+from pypdf import PdfReader
+from docx import Document
+
+
+from pydantic import BaseModel, Field
+
+class ExtractedPassageSchema(BaseModel):
+    passage: str = Field(..., description="Toàn bộ đoạn văn bản tiếng Nhật trích xuất được từ ảnh")
+
+async def extract_text_from_image(file_bytes: bytes, mime_type: str) -> str:
+    """Sử dụng Gemini Vision để nhận diện chữ tiếng Nhật từ ảnh."""
+    base64_img = base64.b64encode(file_bytes).decode("utf-8")
+    
+    messages = [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": (
+                        "Hãy đọc và trích xuất chính xác toàn bộ đoạn văn bản tiếng Nhật có trong bức ảnh này. "
+                        "Chỉ lấy nội dung bài đọc, giữ nguyên ngắt câu tự nhiên. "
+                        "Trả về theo định dạng JSON chứa trường 'passage'."
+                    ),
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {"url": f"data:{mime_type};base64,{base64_img}"},
+                },
+            ],
+        }
+    ]
+
+    # Truyền đầy đủ ollama_schema theo yêu cầu của chat_json
+    result = await ai_client.chat_json(
+        messages=messages,
+        temperature=0.1,
+        ollama_schema=ExtractedPassageSchema.model_json_schema(),
+    )
+
+    if isinstance(result, dict) and "passage" in result:
+        return str(result["passage"]).strip()
+    elif isinstance(result, list) and len(result) > 0 and isinstance(result[0], dict):
+        return str(result[0].get("passage", "")).strip()
+    return str(result).strip()
+
+
+def extract_text_from_pdf(file_bytes: bytes) -> str:
+    """Trích xuất text từ file PDF kỹ thuật số."""
+    reader = PdfReader(io.BytesIO(file_bytes))
+    extracted = []
+    for page in reader.pages:
+        text = page.extract_text()
+        if text:
+            extracted.append(text)
+    return "\n".join(extracted).strip()
+
+
+def extract_text_from_docx(file_bytes: bytes) -> str:
+    """Trích xuất text từ file Word (.docx)."""
+    doc = Document(io.BytesIO(file_bytes))
+    return "\n".join([p.text for p in doc.paragraphs if p.text.strip()]).strip()
+
+
+async def extract_passage_from_file(file: UploadFile) -> str:
+    """Điều hướng xử lý theo từng định dạng file."""
+    content = await file.read()
+    filename = (file.filename or "").lower()
+    content_type = file.content_type or ""
+
+    if content_type.startswith("image/") or any(filename.endswith(ext) for ext in [".png", ".jpg", ".jpeg", ".webp"]):
+        mime = content_type if content_type.startswith("image/") else "image/jpeg"
+        return await extract_text_from_image(content, mime)
+
+    if filename.endswith(".pdf") or "pdf" in content_type:
+        text = extract_text_from_pdf(content)
+        if not text:
+            raise ValueError("Không tìm thấy văn bản trong PDF. Nếu đây là file PDF scan (dạng ảnh), vui lòng xuất trang thành file ảnh để nhận diện.")
+        return text
+
+    if filename.endswith(".docx") or "officedocument.wordprocessingml" in content_type:
+        return extract_text_from_docx(content)
+
+    raise ValueError("Định dạng file không được hỗ trợ. Vui lòng tải file Ảnh (.png, .jpg), PDF (.pdf), hoặc Word (.docx).")
