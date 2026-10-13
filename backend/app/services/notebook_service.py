@@ -2,8 +2,9 @@ import uuid
 from datetime import datetime
 from typing import Optional
 from sqlalchemy.orm import Session
-from app.models.database import UserNotebook
+from app.models.database import UserNotebook, Vocabulary
 from app.schemas.notebook import NotebookAddRequest, NotebookEntryOut, NotebookListResponse
+from app.services.daily_activity import record_daily_task
 
 
 def add_to_notebook(
@@ -15,21 +16,27 @@ def add_to_notebook(
     Thêm từ vựng vào sổ tay cá nhân.
     Nếu từ đã tồn tại đối với user_id này, trả về entry đã có và created=False (không raise lỗi).
     """
-    existing_entry = (
-        db.query(UserNotebook)
-        .filter_by(user_id=user_id, vocab_word=request.vocab_word)
-        .first()
-    )
+    vocabulary = db.get(Vocabulary, request.word_id) if request.word_id else None
+    if request.word_id and not vocabulary:
+        raise ValueError("Không tìm thấy từ vựng")
+    word = vocabulary.word if vocabulary else request.vocab_word
+    existing_query = db.query(UserNotebook).filter(UserNotebook.user_id == user_id)
+    if vocabulary:
+        existing_query = existing_query.filter(UserNotebook.vocabulary_id == vocabulary.id)
+    else:
+        existing_query = existing_query.filter(UserNotebook.vocab_word == word)
+    existing_entry = existing_query.first()
     if existing_entry:
         return NotebookEntryOut.model_validate(existing_entry), False
 
     new_entry = UserNotebook(
         id=uuid.uuid4(),
         user_id=user_id,
-        vocab_word=request.vocab_word,
-        vocab_reading=request.vocab_reading or "",
-        vocab_meaning=request.vocab_meaning or "",
-        jlpt_level=request.jlpt_level,
+        vocabulary_id=vocabulary.id if vocabulary else None,
+        vocab_word=word or "",
+        vocab_reading=request.vocab_reading or (vocabulary.furigana if vocabulary else ""),
+        vocab_meaning=request.vocab_meaning or (vocabulary.meaning_vi if vocabulary else ""),
+        jlpt_level=request.jlpt_level or (vocabulary.jlpt_level if vocabulary else None),
         is_memorized=False,
         created_at=datetime.utcnow()
     )
@@ -128,5 +135,20 @@ def check_in_notebook(db: Session, user_id: uuid.UUID, word: str) -> bool:
         .first()
     )
     return entry is not None
+
+
+def record_review(
+    db: Session,
+    user_id: uuid.UUID,
+    entry_id: uuid.UUID,
+    task_date,
+) -> Optional[NotebookEntryOut]:
+    entry = db.query(UserNotebook).filter_by(id=entry_id, user_id=user_id).first()
+    if not entry:
+        return None
+    record_daily_task(db, user_id, "review", amount=1, target=5, task_date=task_date)
+    db.commit()
+    db.refresh(entry)
+    return NotebookEntryOut.model_validate(entry)
 
 

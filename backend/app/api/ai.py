@@ -1,7 +1,8 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.core.ai import ai_client
+from app.core.ai_exceptions import AIConnectionError, AIInvalidResponseError
 from app.core.config import settings
 
 
@@ -47,28 +48,34 @@ async def ask_sensei(request: SenseiRequest):
             ),
         },
     ]
-    result = await ai_client.chat_json(
-        messages=messages,
-        temperature=0.4,
-        ollama_schema=schema,
-        num_predict=120,
-    )
+    try:
+        result = await ai_client.chat_json(
+            messages=messages,
+            temperature=0.4,
+            ollama_schema=schema,
+            num_predict=120,
+        )
+    except (AIConnectionError, AIInvalidResponseError) as exc:
+        raise HTTPException(status_code=503, detail="Sensei hiện không khả dụng. Vui lòng thử lại.") from exc
     return SenseiResponse.model_validate(result)
 
 
 @router.post("/chat-sensei", response_model=SenseiChatResponse)
 async def chat_sensei(request: SenseiChatRequest):
     schema = SenseiChatResponse.model_json_schema()
-    result = await ai_client.chat_json(
-        messages=[
+    try:
+        result = await ai_client.chat_json(
+            messages=[
             {
                 "role": "system",
                 "content": "Bạn là Sensei tiếng Nhật thân thiện. Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt; đưa ví dụ tiếng Nhật khi phù hợp. Chỉ trả về JSON với trường answer.",
             },
             {"role": "user", "content": request.message},
         ],
-        temperature=0.4,
-        ollama_schema=schema,
-        num_predict=180,
-    )
+            temperature=0.4,
+            ollama_schema=schema,
+            num_predict=180,
+        )
+    except (AIConnectionError, AIInvalidResponseError) as exc:
+        raise HTTPException(status_code=503, detail="Sensei hiện không khả dụng. Vui lòng thử lại.") from exc
     return SenseiChatResponse.model_validate(result)

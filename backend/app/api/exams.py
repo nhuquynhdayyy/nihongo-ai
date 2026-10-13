@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session, joinedload
@@ -6,6 +6,8 @@ from sqlalchemy.orm import Session, joinedload
 from app.core.database import get_db
 from app.api.auth import get_current_user
 from app.models.database import Exam, ExamSubmission, Question, User
+from app.services.daily_activity import record_daily_task
+from app.services.weakness_service import record_item_result
 from app.schemas.exam import (
     ExamGenerateRequest,
     ExamGenerateResponse,
@@ -20,6 +22,11 @@ from app.services.evidence_service import resolve_question_evidence
 from app.ml.rank_evidence import ranker_instance
 
 router = APIRouter(prefix="/api/exams", tags=["exams"])
+LOCAL_TZ = timezone(timedelta(hours=7))
+
+
+def _local_date(utc_naive: datetime):
+    return utc_naive.replace(tzinfo=timezone.utc).astimezone(LOCAL_TZ).date()
 
 
 @router.post("/generate", response_model=ExamGenerateResponse)
@@ -60,6 +67,7 @@ def submit_practice(
         duration_seconds=request.time_spent_seconds,
     )
     db.add(submission)
+    record_daily_task(db, current_user.id, "practice", target=1, task_date=_local_date(submission.submitted_at))
     db.commit()
     db.refresh(submission)
 
@@ -186,6 +194,19 @@ def submit_exam(
                 "evidence_spans": evidence_spans_list,
             }
         )
+        weakness_type = {
+            "reading": "READING",
+            "grammar": "GRAMMAR",
+            "vocab": "VOCAB",
+        }.get(request.exam_type, "VOCAB")
+        record_item_result(
+            db=db,
+            user_id=current_user.id,
+            item_type=weakness_type,
+            item_id=question.id,
+            item_label=question.question_text,
+            is_correct=is_correct,
+        )
 
     total_questions = len(results)
     score = round(correct_count / total_questions * 100, 2) if total_questions else 0.0
@@ -200,6 +221,10 @@ def submit_exam(
         submitted_at=submitted_at,
     )
     db.add(submission)
+    if request.exam_type == "reading":
+        record_daily_task(db, current_user.id, "reading", target=1, task_date=_local_date(submitted_at))
+    elif request.exam_type in {"grammar", "vocab"}:
+        record_daily_task(db, current_user.id, "practice", target=1, task_date=_local_date(submitted_at))
     db.commit()
     db.refresh(submission)
 

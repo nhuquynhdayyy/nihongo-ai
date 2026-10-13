@@ -5,8 +5,10 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.api.auth import get_current_user
+from app.api.user import _completed_task_dates
 from app.core.database import get_db
 from app.models.database import ExamSubmission, User, UserAttempt, UserNotebook, UserWeaknessTracking
+from app.services.skill_analysis_service import analyze_skill_scores
 
 
 router = APIRouter(tags=["progress"])
@@ -18,6 +20,15 @@ class SkillBreakdownItem(BaseModel):
     label: str
     value: int
     color: str
+
+
+class SkillAnalysisOut(BaseModel):
+    skills: list[SkillBreakdownItem]
+    summary: str
+    focus_skill: str
+    advice: str
+    ai_available: bool
+    total_submissions: int
 
 
 class RoadmapItem(BaseModel):
@@ -50,18 +61,30 @@ def _score(values: list[float]) -> int:
     return round(sum(values) / len(values)) if values else 0
 
 
-def _activity_dates(db: Session, user_id) -> set[date]:
-    dates = {
-        item.submitted_at.date()
-        for item in db.query(ExamSubmission).filter(ExamSubmission.user_id == user_id).all()
-        if item.submitted_at
+def _skill_items(db: Session, user_id) -> tuple[list[SkillBreakdownItem], int]:
+    submissions = db.query(ExamSubmission).filter(ExamSubmission.user_id == user_id).all()
+    by_type = {
+        exam_type: _score([float(item.score) for item in submissions if item.exam_type == exam_type])
+        for exam_type in ("vocab", "grammar", "reading")
     }
-    dates.update(
-        item.submitted_at.date()
-        for item in db.query(UserAttempt).filter(UserAttempt.user_id == user_id).all()
-        if item.submitted_at
+    kanji_errors = sum(
+        item.incorrect_count or 0
+        for item in db.query(UserWeaknessTracking)
+        .filter(UserWeaknessTracking.user_id == user_id, UserWeaknessTracking.item_type == "KANJI")
+        .all()
     )
-    return dates
+    kanji_score = max(0, 100 - min(100, kanji_errors * 10)) if kanji_errors else 0
+    return [
+        SkillBreakdownItem(id="vocab", label="Từ vựng", value=by_type["vocab"], color="green"),
+        SkillBreakdownItem(id="kanji", label="Hán tự", value=kanji_score, color="yellow"),
+        SkillBreakdownItem(id="grammar", label="Ngữ pháp", value=by_type["grammar"], color="pink"),
+        SkillBreakdownItem(id="reading", label="Đọc hiểu", value=by_type["reading"], color="blue"),
+        SkillBreakdownItem(id="listening", label="Nghe", value=0, color="gray"),
+    ], len(submissions)
+
+
+def _activity_dates(db: Session, user_id) -> set[date]:
+    return _completed_task_dates(db, user_id)
 
 
 def _streak(activity_dates: set[date]) -> int:
@@ -77,6 +100,10 @@ def _streak(activity_dates: set[date]) -> int:
 
 @router.get("/api/progress/skill-breakdown", response_model=list[SkillBreakdownItem])
 def skill_breakdown(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    skills, _ = _skill_items(db, current_user.id)
+    return skills
+
+    # Legacy implementation kept below for reference during migration.
     submissions = db.query(ExamSubmission).filter(ExamSubmission.user_id == current_user.id).all()
     by_type = {
         exam_type: _score([float(item.score) for item in submissions if item.exam_type == exam_type])
@@ -96,6 +123,16 @@ def skill_breakdown(db: Session = Depends(get_db), current_user: User = Depends(
         SkillBreakdownItem(id="reading", label="Đọc hiểu", value=by_type["reading"], color="blue"),
         SkillBreakdownItem(id="listening", label="Nghe", value=0, color="gray"),
     ]
+
+
+@router.get("/api/progress/skill-analysis", response_model=SkillAnalysisOut)
+async def skill_analysis(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    skills, total_submissions = _skill_items(db, current_user.id)
+    analysis = await analyze_skill_scores(
+        [skill.model_dump() for skill in skills],
+        total_submissions,
+    )
+    return SkillAnalysisOut(skills=skills, total_submissions=total_submissions, **analysis)
 
 
 @router.get("/api/progress/roadmap", response_model=list[RoadmapItem])

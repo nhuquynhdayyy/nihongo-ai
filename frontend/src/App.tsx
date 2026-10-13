@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 
 import PracticeScreen from './screens/PracticeScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
@@ -11,6 +12,11 @@ import AiLoadingGameModal from './components/AiLoadingGameModal'
 import DailyDashboardScreen from './screens/DailyDashboardScreen'
 import SenseiChatWidget from './components/SenseiChatWidget'
 import ResetPasswordScreen from './screens/ResetPasswordScreen'
+import { apiClient } from './lib/apiClient'
+
+interface DashboardHeaderData {
+  streak_count: number
+}
 
 const studyTabs = [
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
@@ -58,6 +64,12 @@ function App() {
     return saved ? JSON.parse(saved) : null
   })
   const [isAuthOpen, setIsAuthOpen] = useState(false)
+  const dashboardHeader = useQuery({
+    queryKey: ['daily-dashboard'],
+    queryFn: async () => (await apiClient.get<DashboardHeaderData>('/api/user/daily-dashboard')).data,
+    enabled: Boolean(currentUser),
+    retry: false,
+  })
 
   useEffect(() => {
     const isAvailable =
@@ -128,7 +140,7 @@ function App() {
           </div>
 
           <nav className="flex flex-wrap gap-2" aria-label="Điều hướng chính">
-            {shellTabs.map((tab, index) => {
+            {shellTabs.map((tab) => {
               const targetId: AppTabId = tab.id === 'profile' && !currentUser ? 'practice' : tab.id
               const targetPath =
                 targetId === 'profile'
@@ -151,11 +163,6 @@ function App() {
                     {tab.glyph}
                   </span>
                   <span>{tab.label}</span>
-                  {index === 3 && (
-                    <span className="-ml-1 -mt-5 grid h-5 w-5 place-items-center border-2 border-bauhaus-foreground bg-pink-400 text-[11px]">
-                      3
-                    </span>
-                  )}
                 </button>
               )
             })}
@@ -164,10 +171,10 @@ function App() {
 
         <div className="app-header-status mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 pb-4">
           <span className="app-status-badge app-status-streak border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">
-            5 ngày liền
+            {currentUser ? `${dashboardHeader.data?.streak_count ?? 0} ngày liền` : '— ngày liền'}
           </span>
           <span className="app-status-badge app-status-level border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
-            N2
+            {currentUser?.target_level ?? '—'}
           </span>
           <span className="app-status-badge app-status-theme border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
             ◐

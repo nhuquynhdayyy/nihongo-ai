@@ -1,26 +1,35 @@
 from datetime import datetime
 from typing import Optional
 from uuid import UUID
-from pydantic import BaseModel, Field, ConfigDict, field_validator
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class NotebookAddRequest(BaseModel):
-    vocab_word: str = Field(..., min_length=1, description="Từ vựng (dictionary_form)")
-    vocab_reading: Optional[str] = Field(default=None, description="Cách đọc (furigana/kana)")
-    vocab_meaning: Optional[str] = Field(default=None, description="Ý nghĩa")
-    jlpt_level: Optional[str] = Field(default=None, description="Cấp độ JLPT (N1-N5)")
+    word_id: Optional[UUID] = None
+    vocab_word: Optional[str] = Field(default=None, min_length=1)
+    vocab_reading: Optional[str] = None
+    vocab_meaning: Optional[str] = None
+    jlpt_level: Optional[str] = None
 
     @field_validator("jlpt_level", mode="before")
     @classmethod
-    def normalize_jlpt(cls, v):
-        if not v or not isinstance(v, str):
+    def normalize_jlpt(cls, value):
+        if not value or not isinstance(value, str):
             return None
-        upper = v.strip().upper()
+        upper = value.strip().upper()
         return upper if upper in {"N1", "N2", "N3", "N4", "N5"} else None
+
+    @model_validator(mode="after")
+    def require_word_or_id(self):
+        if not self.vocab_word and not self.word_id:
+            raise ValueError("Cần word_id hoặc vocab_word")
+        return self
 
 
 class NotebookEntryOut(BaseModel):
     id: UUID
+    vocabulary_id: Optional[UUID] = None
     vocab_word: str
     vocab_reading: Optional[str] = None
     vocab_meaning: Optional[str] = None

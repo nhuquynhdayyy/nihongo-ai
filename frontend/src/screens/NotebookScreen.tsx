@@ -127,6 +127,13 @@ export default function NotebookScreen() {
   }
 
   const handleReviewAnswer = async (item: NotebookEntry, known: boolean) => {
+    try {
+      await apiClient.post(`/api/notebook/${item.id}/review`)
+    } catch (err) {
+      console.error(err)
+      setToastMessage('Không ghi nhận được lượt ôn. Vui lòng thử lại.')
+      return
+    }
     if (known && !item.is_memorized) await handleToggleMemorized(item.id)
     setFlashScore((score) => ({ ...score, [known ? 'known' : 'learning']: score[known ? 'known' : 'learning'] + 1 }))
     setFlashIndex((index) => index + 1)

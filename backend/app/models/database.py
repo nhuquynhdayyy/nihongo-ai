@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from sqlalchemy import (
-    CheckConstraint, Column, String, Text, Boolean, Integer, Numeric,
+    CheckConstraint, Column, String, Text, Boolean, Integer, Numeric, Date,
     ForeignKey, DateTime, UniqueConstraint
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
@@ -51,6 +51,11 @@ class Vocabulary(Base):
     meaning_vi = Column(Text, nullable=False)
     jlpt_level = Column(String(10), nullable=False, index=True)
     kanji_list = Column(String(50), nullable=True)
+    lesson_id = Column(String(100), nullable=True, index=True)
+    romaji = Column(String(100), nullable=True)
+    part_of_speech = Column(String(100), nullable=True)
+    tips = Column(Text, nullable=True)
+    examples = Column(JSONB, nullable=True)
 
 
 class Grammar(Base):
@@ -167,6 +172,9 @@ class UserWeaknessTracking(Base):
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     item_type = Column(String(20), nullable=False)  # 'VOCAB', 'KANJI', 'GRAMMAR'
     item_id = Column(UUID(as_uuid=True), nullable=False)
+    item_label = Column(Text, nullable=True)
+    attempt_count = Column(Integer, default=0, nullable=False)
+    correct_count = Column(Integer, default=0, nullable=False)
     incorrect_count = Column(Integer, default=1)
     last_reviewed_at = Column(DateTime, default=datetime.utcnow)
     next_review_at = Column(DateTime, default=datetime.utcnow)
@@ -174,14 +182,32 @@ class UserWeaknessTracking(Base):
     user = relationship("User", back_populates="weaknesses")
 
 
-class UserNotebook(Base):
-    __tablename__ = "user_notebooks"
+class DailyTaskProgress(Base):
+    __tablename__ = "daily_task_progress"
     __table_args__ = (
-        UniqueConstraint("user_id", "vocab_word", name="uq_user_vocab_word"),
+        UniqueConstraint("user_id", "task_date", "task_id", name="uq_daily_task_progress"),
     )
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    task_date = Column(Date, nullable=False, index=True)
+    task_id = Column(String(30), nullable=False)
+    current = Column(Integer, default=0, nullable=False)
+    target = Column(Integer, default=1, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+    user = relationship("User")
+
+
+class UserNotebook(Base):
+    __tablename__ = "user_notebooks"
+    __table_args__ = (
+        UniqueConstraint("user_id", "vocabulary_id", name="uq_user_vocabulary"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    vocabulary_id = Column(UUID(as_uuid=True), ForeignKey("vocabularies.id", ondelete="SET NULL"), nullable=True, index=True)
     vocab_word = Column(String(255), nullable=False)
     vocab_reading = Column(String(255), nullable=False)
     vocab_meaning = Column(Text, nullable=False)
@@ -190,3 +216,4 @@ class UserNotebook(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User")
+    vocabulary = relationship("Vocabulary")

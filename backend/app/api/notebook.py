@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
@@ -13,9 +14,11 @@ from app.services.notebook_service import (
     delete_from_notebook,
     get_notebook,
     toggle_memorized,
+    record_review,
 )
 
 router = APIRouter(prefix="/api/notebook", tags=["notebook"])
+LOCAL_TZ = timezone(timedelta(hours=7))
 
 
 @router.post("/add", response_model=NotebookEntryOut)
@@ -25,7 +28,10 @@ def add_vocab(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    entry, created = add_to_notebook(db, current_user.id, request)
+    try:
+        entry, created = add_to_notebook(db, current_user.id, request)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     if created:
         response.status_code = status.HTTP_201_CREATED
     else:
@@ -90,6 +96,19 @@ def toggle_memorized_status(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Không tìm thấy mục trong sổ tay hoặc không có quyền sửa.",
         )
+    return updated
+
+
+@router.post("/{entry_id}/review", response_model=NotebookEntryOut)
+def review_vocab(
+    entry_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    reviewed_at = datetime.now(timezone.utc).astimezone(LOCAL_TZ).date()
+    updated = record_review(db, current_user.id, entry_id, reviewed_at)
+    if not updated:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Không tìm thấy từ để ôn.")
     return updated
 
 

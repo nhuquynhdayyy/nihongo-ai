@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
@@ -6,11 +6,12 @@ from sqlalchemy.orm import Session
 
 from app.api.auth import get_current_user
 from app.core.database import get_db
-from app.models.database import ExamSubmission, User, UserAttempt, UserWeaknessTracking
+from app.models.database import DailyTaskProgress, ExamSubmission, User, UserAttempt, UserWeaknessTracking
 
 
 router = APIRouter(prefix="/api/user", tags=["user dashboard"])
 JLPT_TARGET_DATE = date(2026, 12, 6)
+LOCAL_TZ = timezone(timedelta(hours=7))
 
 
 class DailyDashboardOut(BaseModel):
@@ -38,20 +39,35 @@ class WeakPointOut(BaseModel):
     item_type: str
     label: str
     incorrect_count: int
+    attempt_count: int
+    correct_count: int
 
 
 def _today() -> date:
-    return datetime.now().date()
+    return datetime.now(LOCAL_TZ).date()
 
 
-def _activity_dates(db: Session, user_id) -> set[date]:
-    dates = {item.submitted_at.date() for item in db.query(ExamSubmission).filter(ExamSubmission.user_id == user_id).all() if item.submitted_at}
-    dates.update(item.submitted_at.date() for item in db.query(UserAttempt).filter(UserAttempt.user_id == user_id).all() if item.submitted_at)
-    return dates
+def _utc_naive_bounds(day: date) -> tuple[datetime, datetime]:
+    start = datetime.combine(day, time.min, tzinfo=LOCAL_TZ).astimezone(timezone.utc).replace(tzinfo=None)
+    end = datetime.combine(day + timedelta(days=1), time.min, tzinfo=LOCAL_TZ).astimezone(timezone.utc).replace(tzinfo=None)
+    return start, end
 
 
-def _streak(activity_dates: set[date]) -> int:
-    cursor = _today()
+def _local_date(value: datetime) -> date:
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(LOCAL_TZ).date()
+
+
+def _activity_bounds(today: date | None = None) -> tuple[datetime, datetime]:
+    current_day = today or _today()
+    start, _ = _utc_naive_bounds(current_day - timedelta(days=400))
+    _, end = _utc_naive_bounds(current_day)
+    return start, end
+
+
+def _streak(activity_dates: set[date], today: date | None = None) -> int:
+    cursor = today or _today()
     if cursor not in activity_dates:
         cursor -= timedelta(days=1)
     count = 0
@@ -61,21 +77,56 @@ def _streak(activity_dates: set[date]) -> int:
     return count
 
 
-def _tasks(db: Session, user_id) -> list[DailyTaskOut]:
+TASK_META = {
+    "practice": ("Làm một bài luyện ngắn", 1, "/practice"),
+    "review": ("Ôn lại từ trong sổ tay", 5, "/notebook"),
+    "reading": ("Đọc một đoạn tiếng Nhật", 1, "/reading"),
+}
+
+
+def _completed_task_dates(db: Session, user_id) -> set[date]:
     today = _today()
-    submissions_today = db.query(ExamSubmission).filter(ExamSubmission.user_id == user_id).all()
-    attempts = sum(
-        1
-        for item in submissions_today
-        if item.submitted_at
-        and item.submitted_at.date() == today
-        and item.exam_type in {"grammar", "vocab"}
+    first_day = today - timedelta(days=400)
+    rows = (
+        db.query(DailyTaskProgress)
+        .filter(
+            DailyTaskProgress.user_id == user_id,
+            DailyTaskProgress.task_date >= first_day,
+            DailyTaskProgress.task_date <= today,
+        )
+        .all()
     )
-    submissions = sum(1 for item in submissions_today if item.submitted_at and item.submitted_at.date() == today)
+    progress_by_date: dict[date, dict[str, int]] = {}
+    for row in rows:
+        progress_by_date.setdefault(row.task_date, {})[row.task_id] = row.current
+    return {
+        task_date
+        for task_date, progress in progress_by_date.items()
+        if all(progress.get(task_id, 0) >= target for task_id, (_, target, _) in TASK_META.items())
+    }
+
+
+def _activity_dates(db: Session, user_id) -> set[date]:
+    return _completed_task_dates(db, user_id)
+
+
+def _tasks(db: Session, user_id) -> list[DailyTaskOut]:
+    rows = {
+        row.task_id: row
+        for row in db.query(DailyTaskProgress)
+        .filter(DailyTaskProgress.user_id == user_id, DailyTaskProgress.task_date == _today())
+        .all()
+    }
     return [
-        DailyTaskOut(task_id="practice", name="Làm một bài luyện ngắn", target=1, current=min(attempts, 1), is_done=attempts >= 1, route="/practice"),
-        DailyTaskOut(task_id="review", name="Ôn lại từ trong sổ tay", target=5, current=min(submissions * 5, 5), is_done=submissions >= 1, route="/notebook"),
-        DailyTaskOut(task_id="reading", name="Đọc một đoạn tiếng Nhật", target=1, current=min(submissions, 1), is_done=submissions >= 1, route="/reading"),
+        DailyTaskOut(
+            task_id=task_id,
+            name=name,
+            target=target,
+            current=min(rows[task_id].current, target) if task_id in rows else 0,
+            is_done=task_id in rows and rows[task_id].current >= target,
+            route=route,
+        )
+        for task_id, (name, target, route) in TASK_META.items()
     ]
 
 
@@ -88,8 +139,8 @@ def daily_dashboard(db: Session = Depends(get_db), current_user: User = Depends(
         display_name=current_user.full_name or current_user.email.split("@")[0],
         exam_label="JLPT 12/2026",
         exam_date=JLPT_TARGET_DATE.isoformat(),
-        days_remaining=max((JLPT_TARGET_DATE - _today()).days, 0),
-        streak_count=_streak(_activity_dates(db, current_user.id)),
+        days_remaining=max((JLPT_TARGET_DATE - today).days, 0),
+        streak_count=_streak(activity_dates, today),
         mission_total=len(tasks),
         mission_completed=sum(task.is_done for task in tasks),
         recent_days=[today - timedelta(days=offset) in activity_dates for offset in range(6, -1, -1)],
@@ -105,18 +156,24 @@ def daily_tasks(db: Session = Depends(get_db), current_user: User = Depends(get_
 def weak_points(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     rows = (
         db.query(UserWeaknessTracking)
-        .filter(UserWeaknessTracking.user_id == current_user.id)
+        .filter(
+            UserWeaknessTracking.user_id == current_user.id,
+            UserWeaknessTracking.attempt_count > 0,
+            UserWeaknessTracking.correct_count * 2 < UserWeaknessTracking.attempt_count,
+        )
         .order_by(UserWeaknessTracking.incorrect_count.desc())
         .limit(6)
         .all()
     )
-    labels = {"GRAMMAR": "Mẫu ngữ pháp", "VOCAB": "Từ vựng", "KANJI": "Hán tự"}
+    labels = {"GRAMMAR": "Mẫu ngữ pháp", "VOCAB": "Từ vựng", "KANJI": "Hán tự", "READING": "Đọc hiểu"}
     return [
         WeakPointOut(
             item_id=str(row.item_id),
             item_type=row.item_type,
-            label=f"{labels.get(row.item_type, row.item_type)} cần ôn",
+            label=row.item_label or f"{labels.get(row.item_type, row.item_type)} cần ôn",
             incorrect_count=row.incorrect_count or 0,
+            attempt_count=row.attempt_count or 0,
+            correct_count=row.correct_count or 0,
         )
         for row in rows
     ]

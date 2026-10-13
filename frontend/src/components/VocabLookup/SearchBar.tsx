@@ -9,6 +9,7 @@ export interface KanjiDetail {
 }
 
 export interface VocabLookupResult {
+  id?: string
   word: string
   furigana?: string | null
   kanji?: string[] | null
@@ -19,6 +20,10 @@ export interface VocabLookupResult {
   hanviet?: string | null
   example_sentence?: string | null
   kanji_details?: Record<string, KanjiDetail> | null
+  romaji?: string | null
+  meaning?: string | null
+  tips?: string | null
+  examples?: Array<{ jp: string; vi: string }> | null
 }
 
 const posLabels: Record<string, string> = {
