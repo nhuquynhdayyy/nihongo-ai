@@ -50,6 +50,11 @@ class Vocabulary(Base):
     meaning_vi = Column(Text, nullable=False)
     jlpt_level = Column(String(10), nullable=False, index=True)
     kanji_list = Column(String(50), nullable=True)
+    lesson_id = Column(String(100), nullable=True, index=True)
+    romaji = Column(String(100), nullable=True)
+    part_of_speech = Column(String(100), nullable=True)
+    tips = Column(Text, nullable=True)
+    examples = Column(JSONB, nullable=True)
 
 
 class Grammar(Base):
@@ -176,11 +181,12 @@ class UserWeaknessTracking(Base):
 class UserNotebook(Base):
     __tablename__ = "user_notebooks"
     __table_args__ = (
-        UniqueConstraint("user_id", "vocab_word", name="uq_user_vocab_word"),
+        UniqueConstraint("user_id", "vocabulary_id", name="uq_user_vocabulary"),
     )
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    vocabulary_id = Column(UUID(as_uuid=True), ForeignKey("vocabularies.id", ondelete="SET NULL"), nullable=True, index=True)
     vocab_word = Column(String(255), nullable=False)
     vocab_reading = Column(String(255), nullable=False)
     vocab_meaning = Column(Text, nullable=False)
@@ -189,3 +195,4 @@ class UserNotebook(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User")
+    vocabulary = relationship("Vocabulary")

@@ -335,6 +335,7 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
         setNotebookToast(`Đã xóa "${vocab.word}" khỏi sổ tay cá nhân.`)
       } else {
         await apiClient.post('/api/notebook/add', {
+          ...(vocab.id ? { word_id: vocab.id } : {}),
           vocab_word: vocab.word,
           vocab_reading: vocab.furigana || '',
           vocab_meaning: meaning,
@@ -473,10 +474,12 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
                 {senseiMutation.isPending ? 'Sensei đang nghĩ...' : 'Hỏi Sensei ví dụ khác'}
               </button>
             </div>
-            {senseiMutation.data && (
-              <div className="border-l-4 border-bauhaus-blue bg-slate-50 px-4 py-3">
-                <p className="text-base leading-8 text-slate-800"><FuriganaText text={senseiMutation.data.jp} /></p>
-                <p className="mt-1 text-sm text-slate-600">{senseiMutation.data.vi}</p>
+            {senseiMutation.isError && (
+              <div className="flex items-center justify-between gap-3 border-2 border-bauhaus-red bg-rose-50 px-3 py-2 text-sm text-bauhaus-red" role="alert">
+                <span>Không thể lấy ví dụ từ Sensei. Vui lòng thử lại.</span>
+                <button type="button" className="font-bold underline" onClick={() => senseiMutation.mutate(vocab)}>
+                  Thử lại
+                </button>
               </div>
             )}
           </div>

@@ -44,22 +44,26 @@ def _romaji(reading: str) -> str:
 def _to_study_item(item: Vocabulary) -> StudyVocabItem:
     matches = lookup_word(item.word)
     match = matches[0] if matches else {}
-    example_sentence = match.get("example_sentence")
-    examples = []
-    if example_sentence:
-        examples.append(StudyExample(jp=example_sentence, vi=""))
+    examples = [
+        StudyExample(jp=str(example.get("jp", "")), vi=str(example.get("vi", "")))
+        for example in (item.examples or [])
+        if isinstance(example, dict) and example.get("jp")
+    ]
+    if not examples and match.get("example_sentence"):
+        examples.append(StudyExample(jp=match["example_sentence"], vi=""))
 
     return StudyVocabItem(
         id=str(item.id),
         word=item.word,
         furigana=item.furigana,
-        romaji=_romaji(item.furigana),
+        romaji=item.romaji or _romaji(item.furigana),
         meaning=item.meaning_vi,
         meaning_vi=item.meaning_vi,
+        tips=item.tips,
         examples=examples,
         jlpt_level=item.jlpt_level,
         kanji=match.get("kanji") or [],
-        pos=match.get("pos"),
+        pos=item.part_of_speech or match.get("pos"),
         hanviet=match.get("hanviet"),
         kanji_details=match.get("kanji_details"),
     )
@@ -73,7 +77,6 @@ def get_study_vocab(
     db: Session = Depends(get_db),
 ):
     query = db.query(Vocabulary).filter(Vocabulary.jlpt_level == level.upper())
-    # Vocabulary currently has no lesson_id column; keep the parameter for the
-    # lesson UI and apply it when lesson metadata is added later.
-    _ = lesson_id
+    if lesson_id:
+        query = query.filter(Vocabulary.lesson_id == lesson_id)
     return [_to_study_item(item) for item in query.order_by(Vocabulary.word).limit(limit).all()]
