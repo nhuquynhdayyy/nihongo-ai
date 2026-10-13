@@ -12,6 +12,7 @@ import AiLoadingGameModal from './components/AiLoadingGameModal'
 import DailyDashboardScreen from './screens/DailyDashboardScreen'
 import SenseiChatWidget from './components/SenseiChatWidget'
 import ResetPasswordScreen from './screens/ResetPasswordScreen'
+import { CustomReadingPractice } from './components/reading/CustomReadingPractice'
 import { apiClient } from './lib/apiClient'
 
 interface DashboardHeaderData {
@@ -30,6 +31,7 @@ const shellTabs = [
   { id: 'today', label: 'Hôm nay', glyph: '今', color: 'bg-bauhaus-red' },
   { id: 'lookup', label: 'Học', glyph: '学', color: 'bg-bauhaus-blue' },
   { id: 'practice', label: 'Luyện', glyph: '練', color: 'bg-bauhaus-yellow' },
+  { id: 'reading', label: 'Đọc hiểu', glyph: '読', color: 'bg-orange-400' },
   { id: 'notebook', label: 'Ôn', glyph: '復', color: 'bg-bauhaus-red' },
   { id: 'profile', label: 'Tiến độ', glyph: '進', color: 'bg-emerald-400' },
 ] as const
@@ -226,7 +228,7 @@ function App() {
         {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
-        {activeTab === 'reading' && <PracticeScreen initialPracticeType="reading" />}
+        {activeTab === 'reading' && <CustomReadingPractice />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
         {activeTab === 'reset-password' && <ResetPasswordScreen />}
         {activeTab === 'profile' && currentUser && (

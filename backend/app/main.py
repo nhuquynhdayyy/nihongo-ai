@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api import exams, translation, reading, grammar, vocab, admin, auth, notebook, study, ai, user, progress
+from app.api.reading_custom import router as reading_custom_router
 
 app = FastAPI(title="NihonGo AI API")
 
@@ -38,6 +39,7 @@ app.include_router(study.router)
 app.include_router(ai.router)
 app.include_router(user.router)
 app.include_router(progress.router)
+app.include_router(reading_custom_router, prefix="/api")
 
 @app.get("/health")
 def health_check():
