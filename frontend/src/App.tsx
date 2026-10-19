@@ -32,6 +32,7 @@ const shellTabs = [
   { id: 'lookup', label: 'Học', glyph: '学', color: 'bg-bauhaus-blue' },
   { id: 'practice', label: 'Luyện', glyph: '練', color: 'bg-bauhaus-yellow' },
   { id: 'reading', label: 'Đọc hiểu', glyph: '読', color: 'bg-orange-400' },
+  { id: 'translation', label: 'Dịch câu', glyph: '訳', color: 'bg-bauhaus-blue' },
   { id: 'notebook', label: 'Ôn', glyph: '復', color: 'bg-bauhaus-red' },
   { id: 'profile', label: 'Tiến độ', glyph: '進', color: 'bg-emerald-400' },
 ] as const

@@ -44,7 +44,12 @@ RUBRIC_JSON_SCHEMA = {
                     "correction": {"type": "string"},
                     "explanation": {"type": "string"},
                 },
-                "required": ["error_type", "original_part", "correction", "explanation"],
+                "required": [
+                    "error_type",
+                    "original_part",
+                    "correction",
+                    "explanation",
+                ],
             },
         },
         "native_suggestion": {"type": "string"},
@@ -157,8 +162,8 @@ def build_prompt_messages(request: TranslationGradeRequest) -> list[dict]:
         )
         user_task = (
             f"CHẤM BÀI DỊCH VIỆT → NHẬT (JLPT {request.jlpt_level}):\n"
-            f"- Câu gốc (Tiếng Việt): \"{request.original_sentence}\"\n"
-            f"- Bài dịch của học viên (Tiếng Nhật): \"{request.user_translation}\"\n"
+            f'- Câu gốc (Tiếng Việt): "{request.original_sentence}"\n'
+            f'- Bài dịch của học viên (Tiếng Nhật): "{request.user_translation}"\n'
             f"{grammar_context}\n"
             "QUY TẮC ĐÁNH GIÁ CHUYÊN MÔN:\n"
             "1. NHẬN ĐỊNH CHÍNH XÁC VỀ THÌ (TENSE) VÀ THỂ ĐỘNG TỪ:\n"
@@ -180,8 +185,8 @@ def build_prompt_messages(request: TranslationGradeRequest) -> list[dict]:
     else:
         user_task = (
             f"CHẤM BÀI DỊCH NHẬT → VIỆT (JLPT {request.jlpt_level}):\n"
-            f"- Câu gốc (Tiếng Nhật): \"{request.original_sentence}\"\n"
-            f"- Bài dịch của học viên (Tiếng Việt): \"{request.user_translation}\"\n\n"
+            f'- Câu gốc (Tiếng Nhật): "{request.original_sentence}"\n'
+            f'- Bài dịch của học viên (Tiếng Việt): "{request.user_translation}"\n\n'
             "Yêu cầu:\n"
             "- Đánh giá bài dịch tiếng Việt của học viên so với câu gốc tiếng Nhật.\n"
             "- 'native_suggestion': BẮT BUỘC là 1 câu TIẾNG VIỆT tự nhiên, trau chuốt của người bản xứ.\n"
@@ -197,33 +202,81 @@ def build_prompt_messages(request: TranslationGradeRequest) -> list[dict]:
 def _has_chinese_simplified(text: str) -> bool:
     """Kiểm tra xem text có chứa các từ/ký tự tiếng Trung giản thể phổ biến hay không."""
     simplified_indicators = [
-        "现在", "怎么样", "这里", "应该", "使用", "代替",
-        "因为", "更符合", "日常对话", "更加自然", "表达了", "的时候", "新的",
+        "现在",
+        "怎么样",
+        "这里",
+        "应该",
+        "使用",
+        "代替",
+        "因为",
+        "更符合",
+        "日常对话",
+        "更加自然",
+        "表达了",
+        "的时候",
+        "新的",
     ]
     return any(ind in text for ind in simplified_indicators)
 
 
-async def grade_translation(request: TranslationGradeRequest) -> TranslationGradeResponse:
+async def grade_translation(
+    request: TranslationGradeRequest,
+) -> TranslationGradeResponse:
     messages = build_prompt_messages(request)
 
-    raw_dict = await ai_client.chat_json(
+    raw_data = await ai_client.chat_json(
         messages=messages,
         temperature=0.1,  # Nhiệt độ thấp đảm bảo AI bám sát quy tắc khảo thí
         ollama_schema=RUBRIC_JSON_SCHEMA,
         num_predict=600,
     )
 
+    # Unwrap nếu AI trả về dạng list [ {...} ]
+    if (
+        isinstance(raw_data, list)
+        and len(raw_data) > 0
+        and isinstance(raw_data[0], dict)
+    ):
+        raw_dict = raw_data[0]
+    elif isinstance(raw_data, dict):
+        raw_dict = raw_data
+    else:
+        raw_dict = {}
+
     user_trans = request.user_translation.strip()
+
+    # Chuẩn hóa & gán giá trị mặc định cho các trường bắt buộc của RubricScoreSchema
+    if "meaning_score" not in raw_dict or raw_dict["meaning_score"] is None:
+        raw_dict["meaning_score"] = (
+            raw_dict.get("accuracy_score")
+            or raw_dict.get("meaning")
+            or raw_dict.get("grammar_score")
+            or 5.0
+        )
+
+    if "detailed_feedback" not in raw_dict or not raw_dict["detailed_feedback"]:
+        raw_dict["detailed_feedback"] = (
+            raw_dict.get("feedback")
+            or raw_dict.get("explanation")
+            or raw_dict.get("comment")
+            or "Bản dịch tương đối chính xác, bám sát cấu trúc câu."
+        )
 
     # 1. Quét và làm sạch danh sách lỗi do AI sinh ra
     cleaned_errors = []
-    for err in raw_dict.get("detected_errors", []):
+    for err in raw_dict.get("detected_errors", []) or []:
+        if not isinstance(err, dict):
+            continue
         exp = err.get("explanation", "")
         orig = err.get("original_part", "")
         corr = err.get("correction", "")
 
         # Bỏ qua nếu dính chữ Hán giản thể / tiếng Trung
-        if _has_chinese_simplified(exp) or _has_chinese_simplified(corr) or _has_chinese_simplified(orig):
+        if (
+            _has_chinese_simplified(exp)
+            or _has_chinese_simplified(corr)
+            or _has_chinese_simplified(orig)
+        ):
             continue
 
         # Bỏ qua nếu AI bắt lỗi "thiếu trợ từ" nhưng thực tế học viên đã viết trợ từ đó
@@ -246,9 +299,12 @@ async def grade_translation(request: TranslationGradeRequest) -> TranslationGrad
     raw_dict["detected_errors"] = cleaned_errors
 
     # 2. Xử lý làm sạch câu gợi ý native_suggestion (chặn tiếng Anh / Romaji)
-    native_sugg = raw_dict.get("native_suggestion", "").strip()
+    native_sugg = str(raw_dict.get("native_suggestion", "") or "").strip()
     native_sugg = native_sugg.replace("snacks", "お菓子").replace("snack", "お菓子")
-    if request.direction == "ja_to_vi" and (re.search(r"[\u3040-\u309F\u30A0-\u30FF]", native_sugg) or _has_chinese_simplified(native_sugg)):
+    if request.direction == "ja_to_vi" and (
+        re.search(r"[\u3040-\u309F\u30A0-\u30FF]", native_sugg)
+        or _has_chinese_simplified(native_sugg)
+    ):
         native_sugg = request.user_translation
     raw_dict["native_suggestion"] = native_sugg
 
@@ -273,11 +329,15 @@ async def grade_translation(request: TranslationGradeRequest) -> TranslationGrad
     for field in ["grammar_score", "vocab_score", "meaning_score", "naturalness_score"]:
         if field in raw_dict and isinstance(raw_dict[field], (int, float)):
             raw_dict[field] = min(max(float(raw_dict[field]), 0.0), 5.0)
+        else:
+            raw_dict[field] = 5.0
 
     rubric = RubricScoreSchema.model_validate(raw_dict)
 
     # Tính điểm tổng thang 10
-    raw_total = sum(getattr(rubric, field) * weight for field, weight in RUBRIC_WEIGHTS.items())
+    raw_total = sum(
+        getattr(rubric, field) * weight for field, weight in RUBRIC_WEIGHTS.items()
+    )
     total_score_10 = round((raw_total / 5.0) * 10.0, 1)
 
     return TranslationGradeResponse(**rubric.model_dump(), total_score=total_score_10)
