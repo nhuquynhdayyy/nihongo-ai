@@ -95,14 +95,7 @@ export const CustomReadingPractice: React.FC = () => {
             {part}
             {index < parts.length - 1 && (
               <mark
-                style={{
-                  backgroundColor: "#fef08a",
-                  color: "#854d0e",
-                  fontWeight: "bold",
-                  padding: "2px 6px",
-                  borderRadius: "4px",
-                  borderBottom: "2px solid #eab308",
-                }}
+                className="mx-0.5 border-b-4 border-bauhaus-foreground bg-bauhaus-yellow px-1.5 py-0.5 font-black text-bauhaus-foreground"
                 title="Dẫn chứng AI trích xuất"
               >
                 {quote}
@@ -115,37 +108,26 @@ export const CustomReadingPractice: React.FC = () => {
   };
 
   return (
-    <div style={{ maxWidth: "1100px", margin: "20px auto", padding: "20px", fontFamily: "sans-serif" }}>
-      <h2 style={{ borderBottom: "2px solid #2563eb", paddingBottom: "10px", color: "#1e293b" }}>
+    <div className="mx-auto my-5 max-w-6xl p-5 font-sans text-bauhaus-foreground">
+      <h2 className="border-b-4 border-bauhaus-foreground pb-3 text-2xl font-black uppercase tracking-tight">
         Luyện Đọc Hiểu Tương Tác & Trích Xuất Dẫn Chứng AI
       </h2>
 
       {/* Khung dán bài đọc & Tải file */}
-      <div style={{ marginBottom: "24px", background: "#f8fafc", padding: "16px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-          <label style={{ fontWeight: "bold", color: "#334155" }}>
+      <div className="mb-6 border-4 border-bauhaus-foreground bg-white p-4 shadow-hard">
+        <div className="mb-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <label className="font-black uppercase">
             Dán đoạn văn tiếng Nhật hoặc tải tệp tài liệu:
           </label>
           <div>
             <label
-              style={{
-                display: "inline-block",
-                padding: "6px 14px",
-                backgroundColor: uploading ? "#e2e8f0" : "#ffffff",
-                border: "1.5px dashed #3b82f6",
-                borderRadius: "6px",
-                cursor: uploading ? "not-allowed" : "pointer",
-                fontSize: "13px",
-                fontWeight: "bold",
-                color: "#1d4ed8",
-                transition: "all 0.2s",
-              }}
+              className={`inline-block border-4 border-dashed border-bauhaus-foreground px-4 py-2 text-sm font-black transition ${uploading ? "cursor-not-allowed bg-gray-200" : "cursor-pointer bg-bauhaus-yellow hover:-translate-y-0.5 active:translate-y-0"}`}
             >
               {uploading ? "⏳ Đang trích xuất chữ..." : "📁 Tải ảnh / PDF / Word"}
               <input
                 type="file"
                 accept="image/*,.pdf,.docx"
-                style={{ display: "none" }}
+                className="hidden"
                 disabled={uploading}
                 onChange={handleFileUpload}
               />
@@ -155,26 +137,18 @@ export const CustomReadingPractice: React.FC = () => {
 
         <textarea
           rows={6}
-          style={{
-            width: "100%",
-            padding: "12px",
-            borderRadius: "6px",
-            border: "1px solid #cbd5e1",
-            fontSize: "15px",
-            lineHeight: "1.6",
-            boxSizing: "border-box",
-          }}
+          className="w-full border-4 border-bauhaus-foreground p-3 text-[15px] leading-relaxed focus:ring-2 focus:ring-bauhaus-blue"
           placeholder="Dán đoạn tin tức, email, bài đọc sách báo tiếng Nhật vào đây hoặc bấm 'Tải ảnh / PDF / Word'..."
           value={passageInput}
           onChange={(e) => setPassageInput(e.target.value)}
         />
 
-        <div style={{ display: "flex", gap: "12px", marginTop: "12px", alignItems: "center" }}>
-          <label style={{ fontWeight: "bold", color: "#475569" }}>Cấp độ mục tiêu:</label>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <label className="font-black">Cấp độ mục tiêu:</label>
           <select
             value={jlptLevel}
             onChange={(e) => setJlptLevel(e.target.value)}
-            style={{ padding: "8px 14px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "14px" }}
+            className="border-4 border-bauhaus-foreground bg-white px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-bauhaus-blue"
           >
             <option value="N1">JLPT N1</option>
             <option value="N2">JLPT N2</option>
@@ -184,16 +158,7 @@ export const CustomReadingPractice: React.FC = () => {
           <button
             onClick={handleGenerate}
             disabled={loading || uploading}
-            style={{
-              padding: "8px 24px",
-              backgroundColor: "#2563eb",
-              color: "#fff",
-              border: "none",
-              borderRadius: "6px",
-              cursor: loading || uploading ? "not-allowed" : "pointer",
-              fontWeight: "bold",
-              fontSize: "14px",
-            }}
+            className="border-4 border-bauhaus-foreground bg-bauhaus-blue px-6 py-2 text-sm font-black text-white shadow-hard transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:shadow-none"
           >
             {loading ? "AI đang tạo câu hỏi..." : "Tạo câu hỏi trắc nghiệm"}
           </button>
@@ -202,65 +167,57 @@ export const CustomReadingPractice: React.FC = () => {
 
       {/* Hiển thị lỗi nếu có */}
       {error && (
-        <div style={{ padding: "12px", backgroundColor: "#fee2e2", color: "#b91c1c", borderRadius: "6px", marginBottom: "20px" }}>
+        <div className="mb-5 border-4 border-bauhaus-foreground bg-bauhaus-red p-3 font-bold text-white shadow-hard">
           {error}
         </div>
       )}
 
       {/* Khu vực làm bài trắc nghiệm (hiển thị khi đã có quiz) */}
       {quiz && (
-        <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: "24px" }}>
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
           
           {/* CỘT TRÁI: ĐOẠN VĂN GỐC & HIGHLIGHT */}
-          <div style={{ padding: "20px", backgroundColor: "#ffffff", borderRadius: "8px", border: "1px solid #e2e8f0", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
-            <h3 style={{ marginTop: 0, color: "#0f172a", fontSize: "17px" }}>Bài đọc tiếng Nhật</h3>
-            <div style={{ lineHeight: "1.9", fontSize: "16px", color: "#1e293b", whiteSpace: "pre-wrap" }}>
+          <div className="border-4 border-bauhaus-foreground bg-white p-5 shadow-hard">
+            <h3 className="mb-4 text-lg font-black uppercase">Bài đọc tiếng Nhật</h3>
+            <div className="whitespace-pre-wrap text-base leading-loose">
               {renderPassageWithHighlight(quiz.passage, result?.evidence_quote)}
             </div>
 
             {quiz.hint && !result && (
-              <div style={{ marginTop: "20px", padding: "12px", backgroundColor: "#ecfdf5", color: "#065f46", borderRadius: "6px", fontSize: "14px" }}>
+              <div className="mt-5 border-4 border-bauhaus-foreground bg-bauhaus-yellow p-3 text-sm font-medium">
                 <strong>Gợi ý từ AI:</strong> {quiz.hint}
               </div>
             )}
           </div>
 
           {/* CỘT PHẢI: CÂU HỎI, CÁC LỰA CHỌN VÀ GIẢI THÍCH */}
-          <div style={{ padding: "20px", backgroundColor: "#ffffff", borderRadius: "8px", border: "1px solid #e2e8f0", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-              <span style={{ fontSize: "13px", fontWeight: "bold", color: "#2563eb", background: "#dbeafe", padding: "2px 8px", borderRadius: "4px" }}>
+          <div className="border-4 border-bauhaus-foreground bg-white p-5 shadow-hard">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-2 py-1 text-sm font-black text-white">
                 Đề bài cấp độ {quiz.jlpt_level}
               </span>
             </div>
 
-            <p style={{ fontWeight: "bold", fontSize: "16px", color: "#0f172a", marginBottom: "16px" }}>
+            <p className="mb-4 text-base font-black">
               {quiz.question_text}
             </p>
 
             {/* Danh sách 4 lựa chọn */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="flex flex-col gap-3">
               {quiz.options.map((opt) => {
-                let btnBg = "#f8fafc";
-                let btnBorder = "#cbd5e1";
-                let textColor = "#1e293b";
+                let optionClass = "border-bauhaus-foreground bg-white text-bauhaus-foreground hover:bg-bauhaus-yellow";
 
                 // Đã click chọn trước khi nộp
                 if (selectedOption === opt.key) {
-                  btnBg = "#eff6ff";
-                  btnBorder = "#2563eb";
-                  textColor = "#1d4ed8";
+                  optionClass = "border-bauhaus-foreground bg-bauhaus-blue text-white";
                 }
 
                 // Trạng thái sau khi có kết quả
                 if (result) {
                   if (opt.key === result.correct_option) {
-                    btnBg = "#dcfce7";
-                    btnBorder = "#16a34a";
-                    textColor = "#15803d";
+                    optionClass = "border-bauhaus-foreground bg-bauhaus-yellow text-bauhaus-foreground";
                   } else if (selectedOption === opt.key && !result.is_correct) {
-                    btnBg = "#fee2e2";
-                    btnBorder = "#dc2626";
-                    textColor = "#b91c1c";
+                    optionClass = "border-bauhaus-foreground bg-bauhaus-red text-white";
                   }
                 }
 
@@ -269,18 +226,7 @@ export const CustomReadingPractice: React.FC = () => {
                     key={opt.key}
                     disabled={!!result}
                     onClick={() => setSelectedOption(opt.key)}
-                    style={{
-                      textAlign: "left",
-                      padding: "12px 16px",
-                      borderRadius: "8px",
-                      border: `2px solid ${btnBorder}`,
-                      backgroundColor: btnBg,
-                      color: textColor,
-                      cursor: result ? "default" : "pointer",
-                      fontSize: "15px",
-                      lineHeight: "1.5",
-                      transition: "all 0.2s",
-                    }}
+                    className={`border-4 px-4 py-3 text-left text-[15px] font-black leading-normal shadow-hard transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-default disabled:shadow-none ${optionClass}`}
                   >
                     <strong>{opt.key}.</strong> {opt.content}
                   </button>
@@ -293,41 +239,30 @@ export const CustomReadingPractice: React.FC = () => {
               <button
                 onClick={handleSubmitAnswer}
                 disabled={!selectedOption || evaluating}
-                style={{
-                  marginTop: "20px",
-                  width: "100%",
-                  padding: "12px",
-                  backgroundColor: selectedOption ? "#16a34a" : "#94a3b8",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: "6px",
-                  fontWeight: "bold",
-                  fontSize: "15px",
-                  cursor: selectedOption && !evaluating ? "pointer" : "not-allowed",
-                }}
+                className="mt-5 w-full border-4 border-bauhaus-foreground bg-bauhaus-red p-3 text-[15px] font-black text-white shadow-hard transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:shadow-none"
               >
                 {evaluating ? "AI đang chấm và tìm dẫn chứng..." : "Nộp bài kiểm tra"}
               </button>
             ) : (
               /* Khối kết quả phân tích & Dẫn chứng */
-              <div style={{ marginTop: "20px", padding: "16px", backgroundColor: "#f8fafc", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
-                <h4 style={{ margin: "0 0 12px 0", fontSize: "16px", color: result.is_correct ? "#16a34a" : "#dc2626" }}>
+              <div className="mt-5 border-4 border-bauhaus-foreground bg-white p-4 shadow-hard">
+                <h4 className={`mb-3 text-base font-black ${result.is_correct ? "text-green-700" : "text-red-700"}`}>
                   {result.is_correct ? "✓ Chính xác! Bạn đã chọn đúng đáp án." : `✗ Chưa chính xác. Đáp án đúng là ${result.correct_option}.`}
                 </h4>
 
-                <div style={{ marginBottom: "12px", fontSize: "14px" }}>
-                  <strong style={{ color: "#334155" }}>Dẫn chứng trong bài:</strong>
-                  <div style={{ padding: "10px", backgroundColor: "#fef9c3", borderRadius: "6px", marginTop: "6px", color: "#854d0e", fontWeight: 500 }}>
+                <div className="mb-3 text-sm">
+                  <strong>Dẫn chứng trong bài:</strong>
+                  <div className="mt-2 border-4 border-bauhaus-foreground bg-bauhaus-yellow p-3 font-bold text-bauhaus-foreground">
                     "{result.evidence_quote}"
                   </div>
-                  <div style={{ color: "#64748b", marginTop: "6px", fontStyle: "italic" }}>
+                  <div className="mt-2 italic text-gray-600">
                     Dịch nghĩa: {result.evidence_vi}
                   </div>
                 </div>
 
-                <div style={{ fontSize: "14px", lineHeight: "1.6", color: "#334155" }}>
+                <div className="text-sm leading-relaxed">
                   <strong>Phân tích chi tiết:</strong>
-                  <p style={{ margin: "6px 0 0 0", whiteSpace: "pre-line" }}>{result.explanation}</p>
+                  <p className="mt-2 whitespace-pre-line">{result.explanation}</p>
                 </div>
               </div>
             )}
