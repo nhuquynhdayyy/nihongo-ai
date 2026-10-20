@@ -14,6 +14,7 @@ import SenseiChatWidget from './components/SenseiChatWidget'
 import ResetPasswordScreen from './screens/ResetPasswordScreen'
 import { CustomReadingPractice } from './components/reading/CustomReadingPractice'
 import { apiClient } from './lib/apiClient'
+import { InstantTranslator } from "./components/translation/InstantTranslator";
 
 interface DashboardHeaderData {
   streak_count: number
@@ -25,6 +26,7 @@ const studyTabs = [
   { id: 'practice', path: '/practice', label: 'Luyện tập' },
   { id: 'reading', path: '/reading', label: 'Đọc hiểu' },
   { id: 'translation', path: '/translation', label: 'Dịch câu' },
+  { id: 'instant-translate', path: '/instant-translate', label: 'Dịch nhanh' },
 ] as const
 
 const shellTabs = [
@@ -32,12 +34,18 @@ const shellTabs = [
   { id: 'lookup', label: 'Học', glyph: '学', color: 'bg-bauhaus-blue' },
   { id: 'practice', label: 'Luyện', glyph: '練', color: 'bg-bauhaus-yellow' },
   { id: 'reading', label: 'Đọc hiểu', glyph: '読', color: 'bg-orange-400' },
-  { id: 'translation', label: 'Dịch câu', glyph: '訳', color: 'bg-bauhaus-blue' },
+  { id: 'translation', label: 'Luyện dịch', glyph: '訳', color: 'bg-bauhaus-blue' },
+  { id: 'instant-translate', label: 'Dịch nhanh', glyph: '速', color: 'bg-bauhaus-yellow', path: '/instant-translate' },
   { id: 'notebook', label: 'Ôn', glyph: '復', color: 'bg-bauhaus-red' },
   { id: 'profile', label: 'Tiến độ', glyph: '進', color: 'bg-emerald-400' },
 ] as const
 
-type TabId = (typeof studyTabs)[number]['id'] | 'admin' | 'today'
+type TabId =
+  | (typeof studyTabs)[number]['id']
+  | 'admin'
+  | 'today'
+  | 'instant-translate'
+
 type AppTabId = TabId | 'profile' | 'account' | 'reset-password'
 
 const getTabFromPath = (): AppTabId => {
@@ -78,6 +86,7 @@ function App() {
     const isAvailable =
       studyTabs.some((tab) => tab.id === activeTab) ||
       activeTab === 'today' ||
+      activeTab === 'instant-translate' || // 👈 THÊM DÒNG NÀY
       activeTab === 'reset-password' ||
       (activeTab === 'admin' && currentUser?.role === 'admin') ||
       ((activeTab === 'profile' || activeTab === 'account') && Boolean(currentUser))
@@ -231,6 +240,7 @@ function App() {
         {activeTab === 'practice' && <PracticeScreen />}
         {activeTab === 'reading' && <CustomReadingPractice />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
+        {activeTab === 'instant-translate' && <InstantTranslator />}
         {activeTab === 'reset-password' && <ResetPasswordScreen />}
         {activeTab === 'profile' && currentUser && (
           <ProfileScreen view="progress" currentUser={currentUser} onProfileUpdated={setCurrentUser} />
