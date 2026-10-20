@@ -1,7 +1,8 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
+from sqlalchemy import Date as SQLDate, case, cast, exists, func, text
 from sqlalchemy.orm import Session
 
 from app.api.auth import get_current_user
@@ -13,12 +14,13 @@ from app.services.skill_analysis_service import analyze_skill_scores
 
 router = APIRouter(tags=["progress"])
 JLPT_TARGET_DATE = date(2026, 12, 6)
+LOCAL_TZ = timezone(timedelta(hours=7))
 
 
 class SkillBreakdownItem(BaseModel):
     id: str
     label: str
-    value: int
+    value: int | None
     color: str
 
 
@@ -54,33 +56,48 @@ class BadgeOut(BaseModel):
 
 
 def _today() -> date:
-    return datetime.now().date()
+    return datetime.now(LOCAL_TZ).date()
 
 
-def _score(values: list[float]) -> int:
-    return round(sum(values) / len(values)) if values else 0
+def _local_date(value: datetime) -> date:
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(LOCAL_TZ).date()
 
 
 def _skill_items(db: Session, user_id) -> tuple[list[SkillBreakdownItem], int]:
-    submissions = db.query(ExamSubmission).filter(ExamSubmission.user_id == user_id).all()
-    by_type = {
-        exam_type: _score([float(item.score) for item in submissions if item.exam_type == exam_type])
-        for exam_type in ("vocab", "grammar", "reading")
-    }
-    kanji_errors = sum(
-        item.incorrect_count or 0
-        for item in db.query(UserWeaknessTracking)
-        .filter(UserWeaknessTracking.user_id == user_id, UserWeaknessTracking.item_type == "KANJI")
+    score_rows = (
+        db.query(ExamSubmission.exam_type, func.avg(ExamSubmission.score))
+        .filter(ExamSubmission.user_id == user_id)
+        .group_by(ExamSubmission.exam_type)
         .all()
     )
-    kanji_score = max(0, 100 - min(100, kanji_errors * 10)) if kanji_errors else 0
+    scores = {exam_type: round(float(average)) for exam_type, average in score_rows}
+    total_submissions = int(
+        db.query(func.count(ExamSubmission.id))
+        .filter(ExamSubmission.user_id == user_id)
+        .scalar()
+        or 0
+    )
+    correct_count, attempt_count = (
+        db.query(
+            func.coalesce(func.sum(UserWeaknessTracking.correct_count), 0),
+            func.coalesce(func.sum(UserWeaknessTracking.attempt_count), 0),
+        )
+        .filter(
+            UserWeaknessTracking.user_id == user_id,
+            UserWeaknessTracking.item_type == "KANJI",
+        )
+        .one()
+    )
+    kanji_score = round(int(correct_count) * 100 / int(attempt_count)) if attempt_count else None
     return [
-        SkillBreakdownItem(id="vocab", label="Từ vựng", value=by_type["vocab"], color="green"),
+        SkillBreakdownItem(id="vocab", label="Từ vựng", value=scores.get("vocab"), color="green"),
         SkillBreakdownItem(id="kanji", label="Hán tự", value=kanji_score, color="yellow"),
-        SkillBreakdownItem(id="grammar", label="Ngữ pháp", value=by_type["grammar"], color="pink"),
-        SkillBreakdownItem(id="reading", label="Đọc hiểu", value=by_type["reading"], color="blue"),
-        SkillBreakdownItem(id="listening", label="Nghe", value=0, color="gray"),
-    ], len(submissions)
+        SkillBreakdownItem(id="grammar", label="Ngữ pháp", value=scores.get("grammar"), color="pink"),
+        SkillBreakdownItem(id="reading", label="Đọc hiểu", value=scores.get("reading"), color="blue"),
+        SkillBreakdownItem(id="listening", label="Nghe", value=None, color="gray"),
+    ], total_submissions
 
 
 def _activity_dates(db: Session, user_id) -> set[date]:
@@ -103,27 +120,6 @@ def skill_breakdown(db: Session = Depends(get_db), current_user: User = Depends(
     skills, _ = _skill_items(db, current_user.id)
     return skills
 
-    # Legacy implementation kept below for reference during migration.
-    submissions = db.query(ExamSubmission).filter(ExamSubmission.user_id == current_user.id).all()
-    by_type = {
-        exam_type: _score([float(item.score) for item in submissions if item.exam_type == exam_type])
-        for exam_type in ("vocab", "grammar", "reading")
-    }
-    kanji_errors = sum(
-        item.incorrect_count or 0
-        for item in db.query(UserWeaknessTracking)
-        .filter(UserWeaknessTracking.user_id == current_user.id, UserWeaknessTracking.item_type == "KANJI")
-        .all()
-    )
-    kanji_score = max(0, 100 - min(100, kanji_errors * 10)) if kanji_errors else 0
-    return [
-        SkillBreakdownItem(id="vocab", label="Từ vựng", value=by_type["vocab"], color="green"),
-        SkillBreakdownItem(id="kanji", label="Hán tự", value=kanji_score, color="yellow"),
-        SkillBreakdownItem(id="grammar", label="Ngữ pháp", value=by_type["grammar"], color="pink"),
-        SkillBreakdownItem(id="reading", label="Đọc hiểu", value=by_type["reading"], color="blue"),
-        SkillBreakdownItem(id="listening", label="Nghe", value=0, color="gray"),
-    ]
-
 
 @router.get("/api/progress/skill-analysis", response_model=SkillAnalysisOut)
 async def skill_analysis(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
@@ -138,10 +134,14 @@ async def skill_analysis(db: Session = Depends(get_db), current_user: User = Dep
 @router.get("/api/progress/roadmap", response_model=list[RoadmapItem])
 def roadmap(current_user: User = Depends(get_current_user)):
     today = _today()
-    start = (current_user.created_at or datetime.now()).date()
-    current_week = max(1, min(10, ((today - start).days // 7) + 1))
+    start = current_user.study_plan_started_at or (current_user.created_at or datetime.now()).date()
+    target_level = current_user.target_level or "N3"
+    target_exam_date = current_user.target_exam_date or JLPT_TARGET_DATE
+    remaining_days = (target_exam_date - today).days
+    elapsed_days = max((today - start).days, 0)
+    current_week = elapsed_days // 7 + 1
     milestones = [
-        ("foundation", "Tuần 1 - 3 · Nền tảng", "300 từ và 40 Hán tự N2", 1, 3),
+        ("foundation", "Tuần 1 - 3 · Nền tảng", f"300 từ và 40 Hán tự {target_level}", 1, 3),
         ("grammar", "Tuần 4 - 6 · Ngữ pháp trọng tâm", "30 mẫu câu hay nhầm", 4, 6),
         ("reading", "Tuần 7 - 9 · Đọc hiểu", "Bài dài, tốc độ và tìm ý chính", 7, 9),
         ("mock-test", "Tuần 10 · Thi thử toàn phần", "Bấm giờ như thi thật", 10, 10),
@@ -151,7 +151,12 @@ def roadmap(current_user: User = Depends(get_current_user)):
             id=item_id,
             title=title,
             description=description,
-            status="completed" if current_week > week_end else "current" if current_week >= week_start else "upcoming",
+            status=(
+                "expired" if remaining_days < 0
+                else "completed" if current_week > week_end
+                else "current" if current_week >= week_start
+                else "upcoming"
+            ),
             week_start=week_start,
             week_end=week_end,
         )
@@ -166,21 +171,58 @@ def activity_matrix(
     current_user: User = Depends(get_current_user),
 ):
     today = _today()
-    first_day = today - timedelta(days=weeks * 7 - 1)
-    counts: dict[date, int] = {}
-    for item in db.query(ExamSubmission).filter(ExamSubmission.user_id == current_user.id).all():
-        if item.submitted_at:
-            day = item.submitted_at.date()
-            if first_day <= day <= today:
-                counts[day] = counts.get(day, 0) + max(item.total_questions, 1)
-    for item in db.query(UserAttempt).filter(UserAttempt.user_id == current_user.id).all():
-        if item.submitted_at:
-            day = item.submitted_at.date()
-            if first_day <= day <= today:
-                counts[day] = counts.get(day, 0) + 1
+    first_day = today - timedelta(days=today.weekday(), weeks=weeks - 1)
+    utc_start = datetime.combine(first_day, time.min) - timedelta(hours=7)
+    utc_end = datetime.combine(today + timedelta(days=1), time.min) - timedelta(hours=7)
+    local_day_submission = cast(
+        ExamSubmission.submitted_at + text("interval '7 hours'"),
+        SQLDate,
+    ).label("day")
+    submission_rows = (
+        db.query(
+            local_day_submission,
+            func.sum(case((ExamSubmission.total_questions > 0, ExamSubmission.total_questions), else_=1)),
+        )
+        .filter(
+            ExamSubmission.user_id == current_user.id,
+            ExamSubmission.submitted_at >= utc_start,
+            ExamSubmission.submitted_at < utc_end,
+        )
+        .group_by(local_day_submission)
+        .all()
+    )
+    counts = {day: int(total or 0) for day, total in submission_rows}
+
+    submitted_exam = exists().where(
+        ExamSubmission.user_id == current_user.id,
+        ExamSubmission.exam_id == UserAttempt.exam_id,
+    )
+    local_day_attempt = cast(
+        UserAttempt.submitted_at + text("interval '7 hours'"),
+        SQLDate,
+    ).label("day")
+    attempt_rows = (
+        db.query(local_day_attempt, func.count(UserAttempt.id))
+        .filter(
+            UserAttempt.user_id == current_user.id,
+            UserAttempt.submitted_at >= utc_start,
+            UserAttempt.submitted_at < utc_end,
+            ~submitted_exam,
+        )
+        .group_by(local_day_attempt)
+        .all()
+    )
+    for day, total in attempt_rows:
+        counts[day] = counts.get(day, 0) + int(total or 0)
+
+    total_days = weeks * 7
     return [
-        ActivityDay(date=(first_day + timedelta(days=offset)).isoformat(), count=counts.get(first_day + timedelta(days=offset), 0), level=min(4, (counts.get(first_day + timedelta(days=offset), 0) + 2) // 3))
-        for offset in range(weeks * 7)
+        ActivityDay(
+            date=(first_day + timedelta(days=offset)).isoformat(),
+            count=counts.get(first_day + timedelta(days=offset), 0),
+            level=min(4, (counts.get(first_day + timedelta(days=offset), 0) + 2) // 3),
+        )
+        for offset in range(total_days)
     ]
 
 
