@@ -267,6 +267,11 @@ async def grade_translation(
     for err in raw_dict.get("detected_errors", []) or []:
         if not isinstance(err, dict):
             continue
+
+        # --- THÊM BẢO VỆ NÀY: Gán error_type nếu AI quên không trả về ---
+        if "error_type" not in err or not err["error_type"]:
+            err["error_type"] = err.get("type") or err.get("category") or "grammar"
+
         exp = err.get("explanation", "")
         orig = err.get("original_part", "")
         corr = err.get("correction", "")
