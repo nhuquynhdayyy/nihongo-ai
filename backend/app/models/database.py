@@ -16,6 +16,8 @@ class User(Base):
     hashed_password = Column(String(255), nullable=False)
     target_level = Column(String(10), default="N3")
     created_at = Column(DateTime, default=datetime.utcnow)
+    study_plan_started_at = Column(Date, nullable=True)
+    target_exam_date = Column(Date, nullable=True)
 
     full_name = Column(String(255), nullable=True)
     role = Column(String(50), default="user", nullable=False)  # "user" hoặc "admin"

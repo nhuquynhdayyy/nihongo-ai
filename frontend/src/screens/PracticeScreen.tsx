@@ -340,13 +340,6 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                     <button key={option} type="button" aria-pressed={level === option} onClick={() => handleLevelChange(option)}>{option}</button>
                   ))}
                 </div>
-                <select aria-label="Cấp độ" value={level} onChange={(event) => handleLevelChange(event.target.value as Level)}>
-                  <option value="N5">N5</option>
-                  <option value="N4">N4</option>
-                  <option value="N3">N3</option>
-                  <option value="N2">N2</option>
-                  <option value="N1">N1</option>
-                </select>
               </label>
 
               <div className="mock-exam-grid">
@@ -385,18 +378,6 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                     <button key={option} type="button" aria-pressed={level === option} onClick={() => handleLevelChange(option)}>{option}</button>
                   ))}
                 </div>
-                <select
-                  aria-label="Cấp độ"
-                  className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
-                  value={level}
-                  onChange={(event) => handleLevelChange(event.target.value as Level)}
-                >
-                  <option value="N5">N5</option>
-                  <option value="N4">N4</option>
-                  <option value="N3">N3</option>
-                  <option value="N2">N2</option>
-                  <option value="N1">N1</option>
-                </select>
               </label>
 
               {/* Loại bài */}

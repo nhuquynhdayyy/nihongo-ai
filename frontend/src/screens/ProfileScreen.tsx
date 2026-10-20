@@ -140,6 +140,7 @@ export default function ProfileScreen({ view = 'account', currentUser, onProfile
   if (view === 'progress') {
     return (
       <section className="space-y-5">
+        {error && <Toast message={error} onClose={() => setError('')} />}
         <div className="progress-page-heading">
           <p className="progress-kicker">Tiến độ học tập</p>
           <h2>Đang ở đâu so với ngày thi?</h2>

@@ -16,7 +16,7 @@ SKILL_ANALYSIS_SCHEMA = {
 
 
 def _fallback(skills: list[dict], total_submissions: int) -> dict:
-    available = [skill for skill in skills if skill["id"] != "listening"]
+    available = [skill for skill in skills if skill["id"] != "listening" and skill["value"] is not None]
     focus = min(available, key=lambda skill: skill["value"]) if available else None
     if not total_submissions:
         return {
@@ -36,7 +36,10 @@ async def analyze_skill_scores(skills: list[dict], total_submissions: int) -> di
     if not total_submissions:
         return {**fallback, "ai_available": False}
 
-    score_lines = "\n".join(f"- {skill['label']}: {skill['value']}%" for skill in skills)
+    score_lines = "\n".join(
+        f"- {skill['label']}: {skill['value']}%" if skill["value"] is not None else f"- {skill['label']}: chưa có dữ liệu"
+        for skill in skills
+    )
     messages = [
         {
             "role": "system",

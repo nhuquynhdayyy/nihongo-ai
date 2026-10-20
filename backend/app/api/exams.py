@@ -65,6 +65,7 @@ def submit_practice(
         correct_count=request.correct_count,
         score=calculated_score,
         duration_seconds=request.time_spent_seconds,
+        submitted_at=datetime.utcnow(),
     )
     db.add(submission)
     record_daily_task(db, current_user.id, "practice", target=1, task_date=_local_date(submission.submitted_at))
@@ -194,7 +195,8 @@ def submit_exam(
                 "evidence_spans": evidence_spans_list,
             }
         )
-        weakness_type = {
+        question_type = (question.question_type or "").upper()
+        weakness_type = "KANJI" if "KANJI" in question_type else {
             "reading": "READING",
             "grammar": "GRAMMAR",
             "vocab": "VOCAB",
