@@ -62,7 +62,9 @@ class AIUnifiedClient:
                 f"You MUST reply with a valid JSON object strictly matching this schema: "
                 f"{json.dumps(ollama_schema, ensure_ascii=False)}. Do not include any explanations."
             )
-            prepared_messages.insert(0, {"role": "system", "content": schema_instruction})
+            prepared_messages.insert(
+                0, {"role": "system", "content": schema_instruction}
+            )
 
         payload = {
             "model": self.gemini_model,
@@ -72,7 +74,7 @@ class AIUnifiedClient:
             "response_format": {"type": "json_object"},
         }
 
-        custom_timeout = httpx.Timeout(timeout=30.0, connect=10.0, read=30.0)
+        custom_timeout = httpx.Timeout(30.0)
 
         async with httpx.AsyncClient(timeout=custom_timeout) as client:
             resp = await client.post(
@@ -113,13 +115,7 @@ class AIUnifiedClient:
             "stream": False,
         }
 
-        custom_timeout = httpx.Timeout(
-            timeout=self.ollama_timeout,
-            connect=15.0,
-            read=self.ollama_timeout,
-            write=30.0,
-            pool=self.ollama_timeout,
-        )
+        custom_timeout = httpx.Timeout(float(self.ollama_timeout))
 
         last_error: Exception | None = None
         for attempt in range(1, settings.MAX_CONNECTION_RETRIES + 2):
