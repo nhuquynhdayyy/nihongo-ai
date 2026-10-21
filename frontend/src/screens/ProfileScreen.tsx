@@ -141,11 +141,6 @@ export default function ProfileScreen({ view = 'account', currentUser, onProfile
     return (
       <section className="nihongo-dashboard space-y-5">
         {error && <Toast message={error} onClose={() => setError('')} />}
-        <div className="nihongo-dashboard-hero progress-page-heading">
-          <p className="progress-kicker">Tiến độ học tập</p>
-          <h2>Đang ở đâu so với ngày thi?</h2>
-          <p>Theo dõi năng lực, hoạt động và các mốc ôn thi của bạn.</p>
-        </div>
         <ProgressOverview />
       </section>
     )

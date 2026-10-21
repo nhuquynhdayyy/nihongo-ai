@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 
 import duckDino from '../assets/japandino/DUCK.svg'
 import jumpDino from '../assets/japandino/JUMP.svg'
@@ -8,14 +9,14 @@ import kanjiGo from '../assets/japandino/KANJI____-2.svg'
 import kanjiHon from '../assets/japandino/KANJI____.svg'
 import runDinoOne from '../assets/japandino/RUN_01.svg'
 import runDinoTwo from '../assets/japandino/RUN_02.svg'
-
-export const AI_LOADING_START = 'nihongo-ai:loading-start'
-export const AI_LOADING_DONE = 'nihongo-ai:loading-done'
+import { apiClient } from '../lib/apiClient'
+import { AI_LOADING_DONE, AI_LOADING_START } from './aiLoadingEvents'
 
 const obstacles = [kanjiHi, kanjiHon, kanjiGo]
 type GameObstacle = { id: number; x: number; altitude: number; kind: number }
 
 export default function AiLoadingGameModal() {
+  const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
   const [complete, setComplete] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -27,6 +28,7 @@ export default function AiLoadingGameModal() {
   const [ducking, setDucking] = useState(false)
   const [frame, setFrame] = useState(0)
   const dismissedRef = useRef(false)
+  const submittedScoreRef = useRef(0)
   const gameRef = useRef({ obstacles: [] as GameObstacle[], nextId: 0, spawnIn: 0.8, lastTime: 0, score: 0 })
   const arenaRef = useRef<HTMLDivElement>(null)
   const jumpingRef = useRef(false)
@@ -40,6 +42,7 @@ export default function AiLoadingGameModal() {
       dismissedRef.current = false
       setProgress(0)
       setScore(0)
+      submittedScoreRef.current = 0
       setGameOver(false)
       setGameObstacles([])
       gameRef.current = { obstacles: [], nextId: 0, spawnIn: 0.8, lastTime: performance.now(), score: 0 }
@@ -124,6 +127,14 @@ export default function AiLoadingGameModal() {
   }, [complete, gameOver, open])
 
   useEffect(() => {
+    if (!gameOver || score <= submittedScoreRef.current) return
+    submittedScoreRef.current = score
+    void apiClient.post('/api/user/game-scores/reaction', { score })
+      .then(() => queryClient.invalidateQueries({ queryKey: ['progress-badges'] }))
+      .catch(() => undefined)
+  }, [gameOver, score])
+
+  useEffect(() => {
     jumpingRef.current = jumping
     duckingRef.current = ducking
   }, [ducking, jumping])
@@ -173,12 +184,19 @@ export default function AiLoadingGameModal() {
   if (!open) return null
 
   const close = () => {
+    if (score > submittedScoreRef.current) {
+      submittedScoreRef.current = score
+      void apiClient.post('/api/user/game-scores/reaction', { score })
+        .then(() => queryClient.invalidateQueries({ queryKey: ['progress-badges'] }))
+        .catch(() => undefined)
+    }
     dismissedRef.current = true
     setOpen(false)
   }
   const restartGame = () => {
     setGameOver(false)
     setScore(0)
+    submittedScoreRef.current = 0
     setJumping(false)
     setJumpOffset(0)
     setDucking(false)

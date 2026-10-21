@@ -1,6 +1,6 @@
 from datetime import date, datetime, time, timedelta, timezone
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import Date as SQLDate, case, cast, exists, func, text
 from sqlalchemy.orm import Session
@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.api.auth import get_current_user
 from app.api.user import _completed_task_dates
 from app.core.database import get_db
-from app.models.database import ExamSubmission, User, UserAttempt, UserNotebook, UserWeaknessTracking
+from app.models.database import ExamSubmission, User, UserAttempt, UserGameScore, UserNotebook, UserWeaknessTracking
 from app.services.skill_analysis_service import analyze_skill_scores
 
 
@@ -53,6 +53,19 @@ class BadgeOut(BaseModel):
     name: str
     kanji: str
     unlocked: bool
+    description: str
+    current: int
+    target: int
+    unit: str
+
+
+class GameScoreIn(BaseModel):
+    score: int
+
+
+class GameScoreOut(BaseModel):
+    game_id: str
+    best_score: int
 
 
 def _today() -> date:
@@ -231,10 +244,71 @@ def badges(db: Session = Depends(get_db), current_user: User = Depends(get_curre
     submissions = db.query(ExamSubmission).filter(ExamSubmission.user_id == current_user.id).all()
     streak = _streak(_activity_dates(db, current_user.id))
     notebook_count = db.query(UserNotebook).filter(UserNotebook.user_id == current_user.id).count()
+    best_reaction_score = int(
+        db.query(func.max(UserGameScore.best_score))
+        .filter(UserGameScore.user_id == current_user.id, UserGameScore.game_id == "reaction")
+        .scalar()
+        or 0
+    )
+    perfect_score = max((float(item.score) for item in submissions), default=0)
+
+    def badge(
+        badge_id: str,
+        name: str,
+        kanji: str,
+        description: str,
+        current: int,
+        target: int,
+        unit: str,
+    ) -> BadgeOut:
+        current = max(0, min(current, target))
+        return BadgeOut(
+            id=badge_id,
+            name=name,
+            kanji=kanji,
+            unlocked=current >= target,
+            description=description,
+            current=current,
+            target=target,
+            unit=unit,
+        )
+
     return [
-        BadgeOut(id="streak_5", name="Chuỗi 5 ngày", kanji="火", unlocked=streak >= 5),
-        BadgeOut(id="saved_100", name="100 từ đã lưu", kanji="百", unlocked=notebook_count >= 100),
-        BadgeOut(id="first_test", name="Thi thử đầu tiên", kanji="試", unlocked=bool(submissions)),
-        BadgeOut(id="streak_7", name="Chuỗi 7 ngày", kanji="週", unlocked=streak >= 7),
-        BadgeOut(id="perfect_score", name="Điểm tuyệt đối", kanji="満", unlocked=any(float(item.score) >= 100 for item in submissions)),
+        badge("streak_5", "Chuỗi 5 ngày", "火", "Học 5 ngày liên tiếp", streak, 5, "ngày"),
+        badge("saved_100", "100 từ đã lưu", "百", "Lưu 100 từ vào sổ", notebook_count, 100, "từ"),
+        badge("first_test", "Thi thử đầu tiên", "試", "Hoàn thành 1 bài thi thử", int(bool(submissions)), 1, "bài"),
+        badge("streak_7", "Chuỗi 7 ngày", "週", "Học 7 ngày liên tiếp", streak, 7, "ngày"),
+        badge("perfect_score", "Điểm tuyệt đối", "満", "Đạt điểm tuyệt đối", int(perfect_score), 100, "điểm"),
+        badge("seed_first", "Hạt giống đầu tiên", "種", "Lưu 10 từ vào sổ", notebook_count, 10, "từ"),
+        badge("fuji_peak", "Đỉnh Phú Sĩ", "山", "Học 30 ngày liên tiếp", streak, 30, "ngày"),
+        badge("torii_gate", "Cổng torii", "鳥", "Lưu 500 từ vào sổ", notebook_count, 500, "từ"),
+        badge("quick_reaction", "Phản xạ nhanh", "速", "Đạt 100 điểm ở game phản xạ", best_reaction_score, 100, "điểm"),
     ]
+
+
+@router.post("/api/user/game-scores/{game_id}", response_model=GameScoreOut)
+def save_game_score(
+    game_id: str,
+    payload: GameScoreIn,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if game_id != "reaction":
+        raise HTTPException(status_code=404, detail="Không tìm thấy game.")
+    if payload.score < 0:
+        raise HTTPException(status_code=422, detail="Điểm không hợp lệ.")
+
+    row = (
+        db.query(UserGameScore)
+        .filter(UserGameScore.user_id == current_user.id, UserGameScore.game_id == game_id)
+        .first()
+    )
+    if row is None:
+        row = UserGameScore(user_id=current_user.id, game_id=game_id, best_score=payload.score)
+        db.add(row)
+    elif payload.score > row.best_score:
+        row.best_score = payload.score
+
+    db.commit()
+    db.refresh(row)
+    return GameScoreOut(game_id=row.game_id, best_score=row.best_score)
