@@ -140,7 +140,7 @@ function App() {
     <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
       <AiLoadingGameModal />
       <SenseiChatWidget />
-      <header className={`app-sidebar ${isSidebarOpen ? 'is-open' : 'is-collapsed'} border-b-4 border-bauhaus-foreground bg-[#e9eefb] lg:border-b-0 lg:border-r-4`}>
+      <header className={`app-sidebar ${isSidebarOpen ? 'is-open' : 'is-collapsed'} border-b-4 border-bauhaus-foreground bg-bauhaus-background lg:border-b-0 lg:border-r-4`}>
         <div className="app-sidebar-inner mx-auto flex max-w-7xl flex-col gap-5 px-4 py-4 lg:h-screen lg:max-w-none lg:px-3">
           <div className="app-sidebar-brand flex items-center gap-3">
             <button
@@ -187,7 +187,7 @@ function App() {
 
       </header>
 
-      <div className="app-topbar border-b-4 border-bauhaus-foreground bg-[#e9eefb]">
+      <div className="app-topbar border-b-4 border-bauhaus-foreground bg-bauhaus-background">
         <div className={`app-topbar-inner ${isSidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'} mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3`}>
           <div className="app-topbar-brand mr-auto flex items-center gap-3">
             <div className="grid h-12 w-12 rotate-[-4deg] place-items-center border-4 border-bauhaus-foreground bg-bauhaus-red text-2xl font-black shadow-hard">
@@ -240,6 +240,7 @@ function App() {
         {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
+        {/* Đọc hiểu cá nhân: dán/tải bài đọc và tạo câu hỏi riêng. */}
         {activeTab === 'reading' && <CustomReadingPractice />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
         {activeTab === 'instant-translate' && <InstantTranslator />}

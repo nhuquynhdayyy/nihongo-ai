@@ -108,20 +108,28 @@ export const CustomReadingPractice: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto my-5 max-w-6xl p-5 font-sans text-bauhaus-foreground">
-      <h2 className="border-b-4 border-bauhaus-foreground pb-3 text-2xl font-black uppercase tracking-tight">
+    <div className="mx-auto max-w-7xl font-sans text-bauhaus-foreground">
+      <h2 className="hidden">
         Luyện Đọc Hiểu Tương Tác & Trích Xuất Dẫn Chứng AI
       </h2>
 
+      <div className="mb-4 flex items-center gap-3 text-xl font-black">
+        <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-bauhaus-foreground bg-bauhaus-yellow text-base">1</span>
+        <span>Bạn có bài đọc nào?</span>
+      </div>
+
       {/* Khung dán bài đọc & Tải file */}
-      <div className="mb-6 border-4 border-bauhaus-foreground bg-white p-4 shadow-hard">
+      {!quiz && (
+        <>
+      <div className="mb-6 grid gap-5 rounded-[22px] border-4 border-bauhaus-foreground bg-white p-4 shadow-hard lg:grid-cols-[minmax(0,1fr)_380px] lg:p-5">
+        <div className="rounded-[20px] border-4 border-dashed border-bauhaus-foreground p-4">
         <div className="mb-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <label className="font-black uppercase">
             Dán đoạn văn tiếng Nhật hoặc tải tệp tài liệu:
           </label>
           <div>
             <label
-              className={`inline-block border-4 border-dashed border-bauhaus-foreground px-4 py-2 text-sm font-black transition ${uploading ? "cursor-not-allowed bg-gray-200" : "cursor-pointer bg-bauhaus-yellow hover:-translate-y-0.5 active:translate-y-0"}`}
+              className={`inline-block rounded-2xl border-4 border-dashed border-bauhaus-foreground px-4 py-2 text-sm font-black transition ${uploading ? "cursor-not-allowed bg-gray-200" : "cursor-pointer bg-bauhaus-yellow hover:-translate-y-0.5 active:translate-y-0"}`}
             >
               {uploading ? "⏳ Đang trích xuất chữ..." : "📁 Tải ảnh / PDF / Word"}
               <input
@@ -137,11 +145,12 @@ export const CustomReadingPractice: React.FC = () => {
 
         <textarea
           rows={6}
-          className="w-full border-4 border-bauhaus-foreground p-3 text-[15px] leading-relaxed focus:ring-2 focus:ring-bauhaus-blue"
+          className="w-full resize-y border-4 border-bauhaus-foreground p-3 text-[15px] leading-relaxed focus:ring-2 focus:ring-bauhaus-blue"
           placeholder="Dán đoạn tin tức, email, bài đọc sách báo tiếng Nhật vào đây hoặc bấm 'Tải ảnh / PDF / Word'..."
           value={passageInput}
           onChange={(e) => setPassageInput(e.target.value)}
         />
+        <div className="mt-1 text-right text-sm font-bold text-gray-500">{passageInput.length} ký tự</div>
 
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <label className="font-black">Cấp độ mục tiêu:</label>
@@ -158,12 +167,30 @@ export const CustomReadingPractice: React.FC = () => {
           <button
             onClick={handleGenerate}
             disabled={loading || uploading}
-            className="border-4 border-bauhaus-foreground bg-bauhaus-blue px-6 py-2 text-sm font-black text-white shadow-hard transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:shadow-none"
+            className="hidden"
           >
             {loading ? "AI đang tạo câu hỏi..." : "Tạo câu hỏi trắc nghiệm"}
           </button>
         </div>
+        </div>
+
+        <aside className="border-4 border-bauhaus-foreground bg-[#f4f1e9] p-5 shadow-hard">
+          <h3 className="mb-4 text-xl font-black">Phiếu đọc hiểu</h3>
+          <div className="border-t-2 border-dashed border-gray-400">
+            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Độ dài</span><strong>{passageInput.length} ký tự</strong></div>
+            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Đọc khoảng</span><strong>~{Math.max(1, Math.ceil(passageInput.length / 180))} phút</strong></div>
+            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Cấp độ</span><strong>JLPT {jlptLevel}</strong></div>
+            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Kiểu câu hỏi</span><strong>Ý chính</strong></div>
+            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Số câu</span><strong>1 câu</strong></div>
+          </div>
+          <button onClick={handleGenerate} disabled={loading || uploading || !passageInput.trim()} className="mt-5 w-full border-4 border-bauhaus-foreground bg-bauhaus-blue px-4 py-4 text-base font-black text-bauhaus-foreground shadow-hard disabled:cursor-not-allowed disabled:opacity-50">
+            {loading ? "AI đang tạo câu hỏi..." : "Tạo câu hỏi trắc nghiệm"}
+          </button>
+          <p className="mt-3 text-sm text-gray-600">Cần có bài đọc (dán chữ hoặc tải tệp) thì nút mới bật.</p>
+        </aside>
       </div>
+        </>
+      )}
 
       {/* Hiển thị lỗi nếu có */}
       {error && (

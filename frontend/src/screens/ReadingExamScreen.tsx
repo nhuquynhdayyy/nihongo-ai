@@ -31,11 +31,13 @@ interface ReadingExamScreenProps {
   data?: ReadingExamData
   embedded?: boolean
   onBack?: () => void
+  initialLevel?: Level
+  initialMode?: StudyMode
 }
 
-export default function ReadingExamScreen({ data, embedded = false, onBack }: ReadingExamScreenProps) {
-  const [mode, setMode] = useState<StudyMode>('practice')
-  const [level, setLevel] = useState<Level>('N3')
+export default function ReadingExamScreen({ data, embedded = false, onBack, initialLevel = 'N3', initialMode = 'practice' }: ReadingExamScreenProps) {
+  const [mode, setMode] = useState<StudyMode>(initialMode)
+  const [level, setLevel] = useState<Level>(initialLevel)
   const [readingType, setReadingType] = useState<string>('ALL')
 
   // Quản lý thời gian làm bài Đọc hiểu (có Tự chọn / Custom)
@@ -215,14 +217,27 @@ export default function ReadingExamScreen({ data, embedded = false, onBack }: Re
             </div>
 
             {/* Bộ lọc Dạng bài đọc */}
-            <div>
-              <label className="text-sm font-bold uppercase text-bauhaus-foreground">
-                Dạng bài đọc
-              </label>
+            <fieldset className="reading-type-picker">
+              <legend className="text-sm font-bold text-bauhaus-foreground">
+                Muốn gặp dạng bài nào?
+              </legend>
+              <div className="practice-type-chips mt-2">
+                {READING_TYPES.map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    aria-pressed={readingType === item.value}
+                    onClick={() => setReadingType(item.value)}
+                  >
+                    {item.value === 'ALL' ? 'Ngẫu nhiên' : item.label.split(' (')[0]}
+                  </button>
+                ))}
+              </div>
               <select
+                aria-label="Dạng bài đọc"
+                hidden
                 value={readingType}
                 onChange={(e) => setReadingType(e.target.value)}
-                className="mt-2 h-12 w-full border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground focus:outline-none"
               >
                 {READING_TYPES.map((t) => (
                   <option key={t.value} value={t.value}>
@@ -230,7 +245,7 @@ export default function ReadingExamScreen({ data, embedded = false, onBack }: Re
                   </option>
                 ))}
               </select>
-            </div>
+            </fieldset>
 
             {/* Cấu hình Thời gian làm bài cho Chế độ Kiểm tra (Có hỗ trợ Tự chọn Custom) */}
             {mode === 'test' && (
@@ -368,17 +383,6 @@ export default function ReadingExamScreen({ data, embedded = false, onBack }: Re
           </button>
         </div>
       </div>
-
-      {mode === 'test' && isSubmitted && result && (
-        <div className="border-4 border-emerald-600 bg-emerald-50 p-5 shadow-hard-lg text-emerald-900">
-          <h3 className="text-lg font-black uppercase tracking-wide">
-            🏆 Kết Quả Bài Thi Đọc Hiểu {level}
-          </h3>
-          <p className="mt-1 text-sm font-bold">
-            Bạn trả lời đúng <strong>{result.correct} / {result.total}</strong> câu hỏi ({result.percentage}%).
-          </p>
-        </div>
-      )}
 
       {submitError && <Toast message={submitError} onClose={() => setSubmitError('')} />}
 
