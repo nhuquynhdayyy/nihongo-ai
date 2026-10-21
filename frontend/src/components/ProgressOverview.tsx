@@ -24,7 +24,7 @@ export default function ProgressOverview() {
   return (
     <section className="space-y-5">
       <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
-        <section className="progress-panel">
+        <section className="nihongo-dashboard-card progress-panel">
           <p className="progress-kicker">Skill breakdown</p>
           <h3 className="progress-title">Năng lực theo mảng</h3>
           {skills.isLoading && <div className="mt-5 space-y-4" aria-label="Đang tải kỹ năng">{[1, 2, 3, 4].map((item) => <div key={item} className="h-8 animate-pulse bg-slate-200" />)}</div>}
@@ -36,7 +36,7 @@ export default function ProgressOverview() {
           <p className="mt-5 text-xs font-medium text-gray-500">Số liệu được tính từ kết quả thật của các bài luyện và thi thử.</p>
         </section>
 
-        <section className="progress-panel">
+        <section className="nihongo-dashboard-card progress-panel">
           <p className="progress-kicker">Exam roadmap</p>
           <h3 className="progress-title">Lộ trình đến ngày thi</h3>
           {roadmap.isLoading && <div className="mt-5 h-56 animate-pulse bg-slate-200" aria-label="Đang tải lộ trình" />}
@@ -46,7 +46,7 @@ export default function ProgressOverview() {
         </section>
       </div>
 
-      <section className="progress-panel">
+      <section className="nihongo-dashboard-card progress-panel">
         <p className="progress-kicker">Activity</p>
         <h3 className="progress-title">Hoạt động 15 tuần gần nhất</h3>
         {activity.isLoading && <div className="progress-heatmap mt-5" aria-label="Đang tải hoạt động">{Array.from({ length: 105 }, (_, index) => <span key={index} className="animate-pulse bg-slate-200" />)}</div>}
@@ -55,7 +55,7 @@ export default function ProgressOverview() {
         {!activity.isLoading && !activity.isError && activity.data && activity.data.length > 0 && <div className="progress-heatmap mt-5" aria-label="Ma trận hoạt động">{activity.data.map((day) => <span key={day.date} title={`${day.date}: ${day.count} câu`} className={`heatmap-level-${day.level}`} />)}</div>}
       </section>
 
-      <section className="progress-panel">
+      <section className="nihongo-dashboard-card progress-panel">
         <p className="progress-kicker">Achievements</p>
         <h3 className="progress-title">Huy hiệu</h3>
         {badges.isLoading && <div className="mt-5 h-28 animate-pulse bg-slate-200" aria-label="Đang tải huy hiệu" />}

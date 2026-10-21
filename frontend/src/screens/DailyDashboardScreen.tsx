@@ -140,6 +140,9 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
           <strong>{data?.days_remaining ?? '--'}</strong>
           <small>ngày nữa<br /></small>
         </div>
+        <div className="nihongo-hero-decoration" aria-hidden="true">
+          <span className="nihongo-hero-japanese">今<br />日<br />も<br />が<br />ん<br />ば<br />ろ<br />う</span>
+        </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">

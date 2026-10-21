@@ -296,7 +296,7 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
 
   if (!vocab) {
     return (
-      <section className="border-2 border-dashed border-bauhaus-foreground bg-white p-8 text-center text-bauhaus-foreground shadow-hard">
+      <section className="nihongo-vocab-empty border-2 border-dashed border-bauhaus-foreground bg-white p-8 text-center text-bauhaus-foreground shadow-hard">
         Chọn một từ từ gợi ý để xem chi tiết.
       </section>
     )
@@ -359,7 +359,7 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
   ].filter((item, index, items) => items.findIndex((candidate) => candidate.jp === item.jp) === index)
 
   return (
-    <section className="border-2 border-bauhaus-foreground bg-white p-5 shadow-hard sm:p-6">
+    <section className="nihongo-vocab-result border-2 border-bauhaus-foreground bg-white p-5 shadow-hard sm:p-6">
       <SenseiLoadingPopup open={senseiMutation.isPending} />
       {notebookToast && (
         <div className="mb-4 flex items-center justify-between border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-2 text-sm font-bold text-bauhaus-foreground shadow-hard">

@@ -192,16 +192,21 @@ export default function NotebookScreen() {
   return (
     <section className="notebook-page">
       <div className="notebook-heading">
-        <div><span className="notebook-eyebrow">VOCABULARY NOTEBOOK</span><h1>Sổ tay từ vựng</h1><p>Ôn đúng lúc, nhớ lâu hơn với những từ bạn đã lưu.</p></div>
-        <div className="notebook-level-filter"><span>Cấp độ</span><select value={jlptLevel} onChange={(event) => { setJlptLevel(event.target.value); setPage(1) }}><option value="ALL">Tất cả</option><option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option></select></div>
-      </div>
-
-      <div className="notebook-stats">
-        <div><strong>{total}</strong><span>Tổng số từ</span></div><div><strong>{dueItems.length}</strong><span>Cần ôn</span></div><div><strong>{masteredItems.length}</strong><span>Đã thuộc</span></div><div><strong>{total ? Math.round((masteredItems.length / total) * 100) : 0}%</strong><span>Tiến độ</span><i style={{ width: `${total ? (masteredItems.length / total) * 100 : 0}%` }} /></div>
+        <div>
+          <span className="notebook-eyebrow">Sổ tay từ vựng</span>
+          <h1>Hôm nay ôn {dueItems.length} từ nhé</h1>
+          <p>Ôn đúng lúc, nhớ lâu hơn với những từ bạn đã lưu.</p>
+          <div className="notebook-hero-pills"><span>{total} tổng số từ</span><span>{dueItems.length} cần ôn</span><span>{masteredItems.length} đã thuộc</span></div>
+        </div>
+        <div className="notebook-progress-ring"><strong>{total ? Math.round((masteredItems.length / total) * 100) : 0}%</strong><span>đã thuộc</span></div>
       </div>
 
       <div className="notebook-tabs" role="tablist">
-        {REVIEW_TABS.map((tab) => <button key={tab.id} type="button" role="tab" aria-selected={mode === tab.id} onClick={() => resetReview(tab.id)}><b>{tab.glyph}</b>{tab.label}</button>)}
+        {REVIEW_TABS.map((tab) => <button key={tab.id} type="button" role="tab" aria-selected={mode === tab.id} onClick={() => resetReview(tab.id)}><b>{tab.glyph}</b><span><strong>{tab.label}</strong><small>{tab.id === 'list' ? 'Xem và đánh dấu' : tab.id === 'flash' ? 'Lật thẻ ghi nhớ' : tab.id === 'match' ? 'Nối từ và nghĩa' : tab.id === 'quiz' ? 'Chọn đáp án' : 'Gõ lại hiragana'}</small></span></button>)}
+      </div>
+
+      <div className="notebook-level-chips" aria-label="Lọc theo cấp độ">
+        {['ALL', 'N5', 'N4', 'N3', 'N2', 'N1'].map((level) => <button key={level} type="button" aria-pressed={jlptLevel === level} onClick={() => { setJlptLevel(level); setPage(1) }}>{level === 'ALL' ? 'Tất cả' : level}</button>)}
       </div>
 
       {toastMessage && <div className="notebook-toast" role="status">{toastMessage}</div>}
