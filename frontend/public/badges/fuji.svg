@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Huy hiệu núi Phú Sĩ">
+<circle cx="40" cy="40" r="36" fill="#BFE3F5" stroke="#3D4A42" stroke-width="3"/>
+<circle cx="40" cy="40" r="30" fill="none" stroke="#3D4A42" stroke-width="1.5" stroke-dasharray="3 4" opacity=".4"/>
+<g stroke="#3D4A42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M15 58L35 25H45L65 58Z" fill="#7FB0C9"/><path d="M30 35L35 25H45L50 35L45 32L40 36L35 32Z" fill="#FDFBF7"/><circle cx="58" cy="24" r="6" fill="#E2725B"/></g>
+</svg>

@@ -219,3 +219,18 @@ class UserNotebook(Base):
 
     user = relationship("User")
     vocabulary = relationship("Vocabulary")
+
+
+class UserGameScore(Base):
+    __tablename__ = "user_game_scores"
+    __table_args__ = (
+        UniqueConstraint("user_id", "game_id", name="uq_user_game_score"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    game_id = Column(String(50), nullable=False)
+    best_score = Column(Integer, default=0, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+    user = relationship("User")

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Huy hiệu trăm từ">
+<circle cx="40" cy="40" r="36" fill="#FFC4B3" stroke="#3D4A42" stroke-width="3"/>
+<circle cx="40" cy="40" r="30" fill="none" stroke="#3D4A42" stroke-width="1.5" stroke-dasharray="3 4" opacity=".4"/>
+<g stroke="#3D4A42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="22" width="36" height="36" rx="8" fill="#FDFBF7"/><text x="40" y="51" text-anchor="middle" font-size="28" font-weight="900" font-family="sans-serif" fill="#3D4A42" stroke="none">百</text></g>
+</svg>

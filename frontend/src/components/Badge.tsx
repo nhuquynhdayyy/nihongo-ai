@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react'
+
 interface BadgeProps {
-  children: string
+  children: ReactNode
   color?: 'red' | 'blue' | 'yellow' | 'muted'
 }
 

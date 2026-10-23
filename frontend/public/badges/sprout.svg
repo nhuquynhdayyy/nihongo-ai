@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Huy hiệu hạt giống">
+<circle cx="40" cy="40" r="36" fill="#A8D5BA" stroke="#3D4A42" stroke-width="3"/>
+<circle cx="40" cy="40" r="30" fill="none" stroke="#3D4A42" stroke-width="1.5" stroke-dasharray="3 4" opacity=".4"/>
+<g stroke="#3D4A42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M40 62V40M29 62H51" fill="none"/><path d="M40 42C30 42 24 36 24 27C33 27 40 32 40 42Z" fill="#FDFBF7"/><path d="M40 48C50 48 56 42 56 33C47 33 40 38 40 48Z" fill="#FFE29A"/></g>
+</svg>

@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-import { AI_LOADING_DONE, AI_LOADING_START } from '../components/AiLoadingGameModal'
+import { AI_LOADING_DONE, AI_LOADING_START } from '../components/aiLoadingEvents'
 
 const AI_ENDPOINTS = [
   '/api/grammar/generate-questions',
