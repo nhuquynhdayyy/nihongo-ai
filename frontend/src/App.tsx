@@ -70,6 +70,7 @@ const getTabFromPathForPath = (path: string): AppTabId => {
 
 function App() {
   const [activeTab, setActiveTab] = useState<AppTabId>(getTabFromPath)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
     const saved = localStorage.getItem('user_profile')
     return saved ? JSON.parse(saved) : null
@@ -139,19 +140,21 @@ function App() {
     <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
       <AiLoadingGameModal />
       <SenseiChatWidget />
-      <header className="border-b-4 border-bauhaus-foreground bg-[#e9eefb]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="grid h-12 w-12 rotate-[-4deg] place-items-center border-4 border-bauhaus-foreground bg-bauhaus-red text-2xl font-black shadow-hard">
-              日
-            </div>
-            <div>
-              <h1 className="text-2xl font-black tracking-tight">NihonGo AI</h1>
-              <p className="text-xs font-medium text-slate-500">Luyện JLPT cùng gia sư AI</p>
-            </div>
+      <header className={`app-sidebar ${isSidebarOpen ? 'is-open' : 'is-collapsed'} border-b-4 border-bauhaus-foreground bg-bauhaus-background lg:border-b-0 lg:border-r-4`}>
+        <div className="app-sidebar-inner mx-auto flex max-w-7xl flex-col gap-5 px-4 py-4 lg:h-screen lg:max-w-none lg:px-3">
+          <div className="app-sidebar-brand flex items-center gap-3">
+            <button
+              type="button"
+              className="app-sidebar-toggle bauhaus-focus grid h-11 w-11 shrink-0 place-items-center border-2 border-bauhaus-foreground bg-white text-2xl font-black shadow-hard"
+              aria-label={isSidebarOpen ? 'Thu gọn menu' : 'Mở rộng menu'}
+              aria-expanded={isSidebarOpen}
+              onClick={() => setIsSidebarOpen((open) => !open)}
+            >
+              ☰
+            </button>
           </div>
 
-          <nav className="flex flex-wrap gap-2" aria-label="Điều hướng chính">
+          <nav className="app-main-nav flex flex-col gap-2" aria-label="Điều hướng chính">
             {shellTabs.map((tab) => {
               const targetId: AppTabId = tab.id === 'profile' && !currentUser ? 'practice' : tab.id
               const targetPath =
@@ -164,7 +167,8 @@ function App() {
                 <button
                   key={`${tab.id}-${tab.label}`}
                   type="button"
-                  className={`bauhaus-focus flex items-center gap-2 border-4 border-bauhaus-foreground bg-white px-3 py-2 text-sm font-black shadow-hard transition hover:-translate-y-0.5 ${
+                  aria-current={activeTab === tab.id ? 'page' : undefined}
+                  className={`app-nav-item bauhaus-focus flex w-full items-center gap-3 px-3 py-2 text-sm font-black transition ${
                     activeTab === tab.id ? 'ring-2 ring-bauhaus-blue ring-offset-2' : ''
                   }`}
                   onClick={() => navigateTo(targetId, targetPath)}
@@ -174,70 +178,69 @@ function App() {
                   >
                     {tab.glyph}
                   </span>
-                  <span>{tab.label}</span>
+                  <span className="app-nav-label">{tab.label}</span>
                 </button>
               )
             })}
           </nav>
         </div>
 
-        <div className="app-header-status mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 pb-4">
-          <span className="app-status-badge app-status-streak border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">
-            {currentUser ? `${dashboardHeader.data?.streak_count ?? 0} ngày liền` : '— ngày liền'}
-          </span>
-          <span className="app-status-badge app-status-level border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
-            {currentUser?.target_level ?? '—'}
-          </span>
-          <span className="app-status-badge app-status-theme border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
-            ◐
-          </span>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            {currentUser ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => navigateTo('account', '/account')}
-                  className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard"
-                >
-                  {currentUser.full_name || currentUser.email}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard hover:bg-bauhaus-red hover:text-white"
-                >
-                  Đăng xuất
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setIsAuthOpen(true)}
-                className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-1.5 text-sm font-black shadow-hard"
-              >
-                Đăng nhập
-              </button>
-            )}
-            {currentUser?.role === 'admin' && (
-              <button
-                type="button"
-                onClick={() => navigateTo('admin', '/admin')}
-                className="border-2 border-bauhaus-foreground bg-bauhaus-red px-3 py-1.5 text-sm font-black text-white shadow-hard"
-              >
-                Admin
-              </button>
-            )}
-          </div>
-        </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6">
+      <div className="app-topbar border-b-4 border-bauhaus-foreground bg-bauhaus-background">
+        <div className={`app-topbar-inner ${isSidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'} mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3`}>
+          <div className="app-topbar-brand mr-auto flex items-center gap-3">
+            <div className="grid h-12 w-12 rotate-[-4deg] place-items-center border-4 border-bauhaus-foreground bg-bauhaus-red text-2xl font-black shadow-hard">
+              日
+            </div>
+            <div>
+              <h1 className="text-2xl font-black tracking-tight">NihonGo AI</h1>
+              <p className="text-xs font-medium text-slate-500">Luyện JLPT cùng gia sư AI</p>
+            </div>
+          </div>
+          <div className="app-header-status flex flex-wrap items-center gap-2">
+            <span className="app-status-badge app-status-streak border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">
+              {currentUser ? `${dashboardHeader.data?.streak_count ?? 0} ngày liền` : '— ngày liền'}
+            </span>
+            <span className="app-status-badge app-status-level border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
+              {currentUser?.target_level ?? '—'}
+            </span>
+            <span className="app-status-badge app-status-theme border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
+              ◐
+            </span>
+            <div className="app-account-actions flex flex-wrap items-center gap-2">
+              {currentUser ? (
+                <>
+                  <button type="button" onClick={() => navigateTo('account', '/account')} className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard">
+                    {currentUser.full_name || currentUser.email}
+                  </button>
+                  <button type="button" onClick={handleLogout} className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard hover:bg-bauhaus-red hover:text-white">
+                    Đăng xuất
+                  </button>
+                </>
+              ) : (
+                <button type="button" onClick={() => setIsAuthOpen(true)} className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-1.5 text-sm font-black shadow-hard">
+                  Đăng nhập
+                </button>
+              )}
+              {currentUser?.role === 'admin' && (
+                <button type="button" onClick={() => navigateTo('admin', '/admin')} className="border-2 border-bauhaus-foreground bg-bauhaus-red px-3 py-1.5 text-sm font-black text-white shadow-hard">
+                  Admin
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main className={`app-main-content ${isSidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'} mx-auto max-w-7xl px-4 py-6`}>
         {activeTab === 'today' && (
           <DailyDashboardScreen onNavigate={(path) => navigateTo(getTabFromPathForPath(path), path)} />
         )}
         {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
+        {/* Đọc hiểu cá nhân: dán/tải bài đọc và tạo câu hỏi riêng. */}
         {activeTab === 'reading' && <CustomReadingPractice />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
         {activeTab === 'instant-translate' && <InstantTranslator />}
