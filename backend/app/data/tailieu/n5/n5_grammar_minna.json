@@ -1,0 +1,2636 @@
+[
+  {
+    "level": "N5",
+    "lesson": "Bài 1",
+    "type": "grammar",
+    "grammar_point": "N1 は N2 です",
+    "meaning_vi": "N1 là N2",
+    "structure": "[Danh từ 1] は [Danh từ 2] です",
+    "examples": [
+      {
+        "jp": "わたしはマイク・ミラーです。",
+        "vi": "Tôi là Mike Miller."
+      },
+      {
+        "jp": "わたしは会社員です。",
+        "vi": "Tôi là nhân viên công ty."
+      }
+    ],
+    "tips": "は là trợ từ đánh dấu chủ đề, đọc là 「わ」. です thể hiện sự lịch sự và biến đổi ở phủ định/quá khứ. Bẫy hay gặp: viết nhầm は thành わ trong câu."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 1",
+    "type": "grammar",
+    "grammar_point": "N1 は N2 じゃ(では)ありません",
+    "meaning_vi": "N1 không phải là N2",
+    "structure": "[Danh từ 1] は [Danh từ 2] じゃ(では) ありません",
+    "examples": [
+      {
+        "jp": "サントスさんは学生じゃありません。",
+        "vi": "Anh Santos không phải là sinh viên."
+      }
+    ],
+    "tips": "じゃ dùng trong hội thoại, では dùng trong phát biểu trang trọng hoặc văn viết. Trong では thì は đọc là 「わ」."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 1",
+    "type": "grammar",
+    "grammar_point": "N1 は N2 ですか (câu nghi vấn)",
+    "meaning_vi": "N1 có phải là N2 không?",
+    "structure": "[Câu] + か (đọc lên giọng); nghi vấn từ thay vào vị trí cần hỏi + か",
+    "examples": [
+      {
+        "jp": "ミラーさんはアメリカ人ですか。……はい、アメリカ人です。",
+        "vi": "Anh Miller có phải là người Mỹ không? ...Vâng, anh ấy là người Mỹ."
+      },
+      {
+        "jp": "あの方はどなたですか。",
+        "vi": "Người kia là ai?"
+      }
+    ],
+    "tips": "Câu hỏi đúng/sai thì trả lời はい/いいえ. Câu hỏi có nghi vấn từ thì không đổi trật tự từ, chỉ thay nghi vấn từ vào chỗ cần hỏi. どなた là cách nói lịch sự của だれ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 1",
+    "type": "grammar",
+    "grammar_point": "N も",
+    "meaning_vi": "N cũng ...",
+    "structure": "[Danh từ] も",
+    "examples": [
+      {
+        "jp": "ミラーさんは会社員です。グプタさんも会社員です。",
+        "vi": "Anh Miller là nhân viên công ty. Anh Gupta cũng là nhân viên công ty."
+      }
+    ],
+    "tips": "も thay thế は khi nội dung giống câu trước. Không đặt は và も cùng sau một danh từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 1",
+    "type": "grammar",
+    "grammar_point": "N1 の N2",
+    "meaning_vi": "N2 của N1 (sở thuộc)",
+    "structure": "[Danh từ 1] の [Danh từ 2]",
+    "examples": [
+      {
+        "jp": "ミラーさんはIMCの社員です。",
+        "vi": "Anh Miller là nhân viên công ty IMC."
+      }
+    ],
+    "tips": "の nối hai danh từ, N1 bổ nghĩa cho N2. Ở Bài 1 N1 biểu thị nơi sở thuộc của N2."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 1",
+    "type": "grammar",
+    "grammar_point": "～さん",
+    "meaning_vi": "Anh/chị/ông/bà ... (hậu tố lịch sự)",
+    "structure": "[Họ/Tên] + さん",
+    "examples": [
+      {
+        "jp": "あの方はミラーさんです。",
+        "vi": "Người kia là anh Miller."
+      }
+    ],
+    "tips": "Không gắn さん vào tên của chính mình. Khi gọi người nghe mà đã biết tên thì gọi tên + さん, không dùng あなた (chỉ dùng với quan hệ rất thân như vợ chồng). Với trẻ em dùng ちゃん."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 2",
+    "type": "grammar",
+    "grammar_point": "これ / それ / あれ",
+    "meaning_vi": "Cái này / cái đó / cái kia",
+    "structure": "これ (gần người nói) / それ (gần người nghe) / あれ (xa cả hai)",
+    "examples": [
+      {
+        "jp": "それは辞書ですか。",
+        "vi": "Đó có phải là quyển từ điển không?"
+      },
+      {
+        "jp": "これはだれの傘ですか。",
+        "vi": "Đây là cái ô của ai?"
+      }
+    ],
+    "tips": "Là đại từ, tự đứng làm chủ ngữ, không đi trực tiếp với danh từ. Hệ thống こ/そ/あ/ど: こ gần người nói, そ gần người nghe, あ xa cả hai, ど là nghi vấn."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 2",
+    "type": "grammar",
+    "grammar_point": "この / その / あの + N",
+    "meaning_vi": "N này / N đó / N kia",
+    "structure": "この・その・あの + [Danh từ]",
+    "examples": [
+      {
+        "jp": "この本はわたしのです。",
+        "vi": "Quyển sách này là của tôi."
+      },
+      {
+        "jp": "あの方はどなたですか。",
+        "vi": "Vị kia là ai?"
+      }
+    ],
+    "tips": "Phân biệt với これ/それ/あれ: この/その/あの bắt buộc đi kèm danh từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 2",
+    "type": "grammar",
+    "grammar_point": "そうです / ちがいます",
+    "meaning_vi": "Vâng, đúng vậy / Không, không phải",
+    "structure": "はい、そうです / いいえ、ちがいます",
+    "examples": [
+      {
+        "jp": "それは辞書ですか。……はい、そうです。",
+        "vi": "Đó có phải là quyển từ điển không? ...Vâng, phải."
+      },
+      {
+        "jp": "それはミラーさんのですか。……いいえ、違います。",
+        "vi": "Cái đó có phải của anh Miller không? ...Không, không phải."
+      }
+    ],
+    "tips": "Trả lời phủ định bằng いいえ、そうじゃありません thì không tự nhiên, nên dùng 違います hoặc nêu kết quả đúng."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 2",
+    "type": "grammar",
+    "grammar_point": "S1 か、S2 か",
+    "meaning_vi": "~ hay là ~? (câu hỏi lựa chọn)",
+    "structure": "[Câu 1] か、[Câu 2] か",
+    "examples": [
+      {
+        "jp": "これは「9」ですか、「7」ですか。……「9」です。",
+        "vi": "Đây là “9” hay “7”? ...Là “9”."
+      }
+    ],
+    "tips": "Trả lời bằng cách nhắc lại phương án được chọn, không dùng はい/いいえ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 2",
+    "type": "grammar",
+    "grammar_point": "N1 の N2 (nội dung/sở hữu) và の thay thế danh từ",
+    "meaning_vi": "N2 về N1 / N2 của N1; cái của ~",
+    "structure": "[N1] の [N2]; [N] の (thay danh từ đã nhắc)",
+    "examples": [
+      {
+        "jp": "これはコンピューターの本です。",
+        "vi": "Đây là quyển sách về máy vi tính."
+      },
+      {
+        "jp": "あれはだれのかばんですか。……佐藤さんのです。",
+        "vi": "Kia là cái cặp của ai? ...Của anh/chị Sato."
+      }
+    ],
+    "tips": "の thay thế chỉ dùng cho đồ vật, không dùng cho người. Sai: はい、IMCの社員のです → đúng: IMCの社員です."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 2",
+    "type": "grammar",
+    "grammar_point": "そうですか",
+    "meaning_vi": "Thế à / ra vậy",
+    "structure": "そうですか (đọc hạ giọng)",
+    "examples": [
+      {
+        "jp": "この傘はあなたのですか。……いいえ、違います。シュミットさんのです。そうですか。",
+        "vi": "Cái ô này có phải của anh/chị không? ...Không, của anh Schmidt. Thế à."
+      }
+    ],
+    "tips": "Dùng khi tiếp nhận thông tin mới. Phân biệt với そうですね (đồng ý, Bài 5): そうですか đọc hạ giọng, báo hiệu đã hiểu thông tin mới."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 3",
+    "type": "grammar",
+    "grammar_point": "ここ / そこ / あそこ / こちら / そちら / あちら",
+    "meaning_vi": "Chỗ này / chỗ đó / chỗ kia; phía này / phía đó / phía kia (lịch sự)",
+    "structure": "ここ・そこ・あそこ (địa điểm); こちら・そちら・あちら (phương hướng, lịch sự)",
+    "examples": [
+      {
+        "jp": "お手洗いはあそこです。",
+        "vi": "Nhà vệ sinh ở đằng kia."
+      }
+    ],
+    "tips": "こちら/そちら/あちら vừa chỉ phương hướng vừa là cách nói lịch sự của ここ/そこ/あそこ. Nhóm đại từ chỉ thị: こ (gần người nói), そ (gần người nghe), あ (xa cả hai), ど (nghi vấn)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 3",
+    "type": "grammar",
+    "grammar_point": "N は địa điểm です",
+    "meaning_vi": "N ở (địa điểm)",
+    "structure": "[Danh từ] は [Địa điểm] です",
+    "examples": [
+      {
+        "jp": "電話は2階です。",
+        "vi": "Điện thoại ở tầng hai."
+      },
+      {
+        "jp": "山田さんは事務所です。",
+        "vi": "Anh Yamada ở văn phòng."
+      }
+    ],
+    "tips": "Mẫu này cho người, vật, địa điểm chưa dùng います/あります (học ở Bài 10)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 3",
+    "type": "grammar",
+    "grammar_point": "どこ / どちら",
+    "meaning_vi": "Ở đâu / phía nào (lịch sự)",
+    "structure": "[N] は どこ/どちら ですか",
+    "examples": [
+      {
+        "jp": "お手洗いはどこですか。……あそこです。",
+        "vi": "Nhà vệ sinh ở đâu? ...Ở đằng kia."
+      },
+      {
+        "jp": "会社はどちらですか。",
+        "vi": "Chị làm việc ở công ty nào ạ?"
+      }
+    ],
+    "tips": "Hỏi quốc gia/công ty/trường học thì dùng どこ hoặc どちら (どちら lịch sự hơn), không dùng なん."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 3",
+    "type": "grammar",
+    "grammar_point": "N1 の N2 (xuất xứ)",
+    "meaning_vi": "N2 của nước/công ty N1",
+    "structure": "[Quốc gia/Công ty] の [Sản phẩm]",
+    "examples": [
+      {
+        "jp": "これはどこのコンピューターですか。……日本のコンピューターです。",
+        "vi": "Đây là máy vi tính của nước nào/hãng nào? ...Là máy vi tính của Nhật Bản."
+      }
+    ],
+    "tips": "Dùng どこの để hỏi xuất xứ, kể cả hãng sản xuất."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 3",
+    "type": "grammar",
+    "grammar_point": "お～",
+    "meaning_vi": "Tiền tố kính ngữ",
+    "structure": "お + [Danh từ liên quan đến người nghe/người thứ ba]",
+    "examples": [
+      {
+        "jp": "[お]国はどちらですか。",
+        "vi": "Anh/Chị là người nước nào?"
+      }
+    ],
+    "tips": "お/ご thể hiện sự kính trọng, không dùng cho đồ vật hay hành động của chính mình."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 4",
+    "type": "grammar",
+    "grammar_point": "今―時―分です",
+    "meaning_vi": "Bây giờ là ~ giờ ~ phút",
+    "structure": "[Số] 時 [Số] 分 です; hỏi: 何時/何分",
+    "examples": [
+      {
+        "jp": "今何時ですか。……7時10分です。",
+        "vi": "Bây giờ là mấy giờ? ...7 giờ 10 phút."
+      }
+    ],
+    "tips": "分 đọc là ふん sau 2, 5, 7, 9 và ぷん sau 1, 3, 4, 6, 8, 10 (1, 6, 8, 10 còn biến âm っ)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 4",
+    "type": "grammar",
+    "grammar_point": "V ます / V ません / V ました / V ませんでした",
+    "meaning_vi": "Thì hiện tại/tương lai và quá khứ, khẳng định/phủ định của động từ",
+    "structure": "V ます (hiện tại/tương lai); V ません (phủ định); V ました (quá khứ); V ませんでした (quá khứ phủ định)",
+    "examples": [
+      {
+        "jp": "毎朝6時に起きます。",
+        "vi": "Mỗi sáng tôi dậy vào lúc 6 giờ."
+      },
+      {
+        "jp": "きのう勉強しましたか。……いいえ、勉強しませんでした。",
+        "vi": "Hôm qua anh/chị có học không? ...Không, hôm qua tôi không học."
+      }
+    ],
+    "tips": "Hiện tại và tương lai dùng chung một dạng, phân biệt bằng từ chỉ thời gian. Câu hỏi động từ trả lời bằng cách nhắc lại động từ, không dùng そうです/ちがいます."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 4",
+    "type": "grammar",
+    "grammar_point": "N (thời gian) に V",
+    "meaning_vi": "Làm gì vào lúc ~",
+    "structure": "[Danh từ chỉ thời điểm] に [Động từ]",
+    "examples": [
+      {
+        "jp": "6時半に起きます。",
+        "vi": "Tôi dậy vào lúc 6 giờ rưỡi."
+      },
+      {
+        "jp": "7月2日に日本へ来ました。",
+        "vi": "Tôi (đã) đến Nhật Bản vào ngày mồng 2 tháng 7."
+      }
+    ],
+    "tips": "Không dùng に với きょう, あした, きのう, 今, 毎日, 今週, 来週... (Bẫy: 「きのうに勉強しました」là sai). Với thứ trong tuần thì có thể dùng hoặc không dùng に."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 4",
+    "type": "grammar",
+    "grammar_point": "N1 から N2 まで",
+    "meaning_vi": "Từ N1 đến N2",
+    "structure": "[N1] から [N2] まで",
+    "examples": [
+      {
+        "jp": "9時から5時まで勉強します。",
+        "vi": "Tôi học từ 9 giờ đến 5 giờ."
+      },
+      {
+        "jp": "銀行は9時から3時までです。",
+        "vi": "Ngân hàng mở cửa từ 9 giờ đến 3 giờ."
+      }
+    ],
+    "tips": "から và まで có thể dùng riêng. Phân biệt まで (kéo dài đến) với までに (hạn chót, Bài 17)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 4",
+    "type": "grammar",
+    "grammar_point": "N1 と N2",
+    "meaning_vi": "N1 và N2",
+    "structure": "[N1] と [N2]",
+    "examples": [
+      {
+        "jp": "銀行の休みは土曜日と日曜日です。",
+        "vi": "Ngân hàng đóng cửa vào thứ bảy và chủ nhật."
+      }
+    ],
+    "tips": "と liệt kê đầy đủ các đối tượng. Phân biệt với や (liệt kê một vài ví dụ tiêu biểu, Bài 10)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 4",
+    "type": "grammar",
+    "grammar_point": "～ね",
+    "meaning_vi": "~ nhỉ / ~ nhé (xác nhận, đồng cảm)",
+    "structure": "[Câu] ね",
+    "examples": [
+      {
+        "jp": "毎日10時まで勉強します。……大変ですね。",
+        "vi": "Hàng ngày tôi học đến 10 giờ. ...Vất vả quá nhỉ!"
+      },
+      {
+        "jp": "山田さんの電話番号は871の6813です。……871の6813ですね。",
+        "vi": "Số điện thoại của ông Yamada là 871-6813. ...871-6813 đúng không ạ."
+      }
+    ],
+    "tips": "ね kỳ vọng người nghe đồng ý hoặc để xác nhận. Phân biệt với よ (nhấn mạnh thông tin người nghe chưa biết, Bài 5)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 5",
+    "type": "grammar",
+    "grammar_point": "N (địa điểm) へ 行きます / 来ます / 帰ります",
+    "meaning_vi": "Đi/đến/về (địa điểm)",
+    "structure": "[Địa điểm] へ {行きます/来ます/帰ります}",
+    "examples": [
+      {
+        "jp": "京都へ行きます。",
+        "vi": "Tôi đi Kyoto."
+      },
+      {
+        "jp": "うちへ帰ります。",
+        "vi": "Tôi về nhà."
+      }
+    ],
+    "tips": "へ chỉ hướng di chuyển và đọc là 「え」. Có thể thay bằng に (JLPT hay hỏi chọn へ/に, cả hai đều đúng)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 5",
+    "type": "grammar",
+    "grammar_point": "どこ[へ]も 行きません / 何も V ません / だれも V ません",
+    "meaning_vi": "Không đi đâu cả / không ... gì cả / không ai ...",
+    "structure": "[Nghi vấn từ] も + V (phủ định)",
+    "examples": [
+      {
+        "jp": "どこ[へ]も行きません。",
+        "vi": "Tôi không đi đâu cả."
+      },
+      {
+        "jp": "だれも来ませんでした。",
+        "vi": "(Đã) không có ai đến cả."
+      }
+    ],
+    "tips": "Nghi vấn từ + も luôn đi với động từ phủ định. Với どこ thì chỉ lược へ, không lược に trong các mẫu khác."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 5",
+    "type": "grammar",
+    "grammar_point": "N (phương tiện) で 行きます / 来ます / 帰ります",
+    "meaning_vi": "Đi/đến/về bằng (phương tiện)",
+    "structure": "[Phương tiện giao thông] で + động từ di chuyển",
+    "examples": [
+      {
+        "jp": "電車で行きます。",
+        "vi": "Tôi đi bằng tàu điện."
+      },
+      {
+        "jp": "駅から歩いて帰りました。",
+        "vi": "Tôi đã đi bộ từ ga về nhà."
+      }
+    ],
+    "tips": "Đi bộ dùng 歩いて, không có で. Bẫy: 「歩いてで」là sai."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 5",
+    "type": "grammar",
+    "grammar_point": "N (người/động vật) と V",
+    "meaning_vi": "Cùng với (người) làm gì",
+    "structure": "[Người] と + [Động từ]; 一人で + [Động từ]",
+    "examples": [
+      {
+        "jp": "家族と日本へ来ました。",
+        "vi": "Tôi đã đến Nhật Bản cùng với gia đình."
+      },
+      {
+        "jp": "一人で東京へ行きます。",
+        "vi": "Tôi đi Tokyo một mình."
+      }
+    ],
+    "tips": "Đi một mình dùng 一人で, không dùng と."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 5",
+    "type": "grammar",
+    "grammar_point": "いつ",
+    "meaning_vi": "Khi nào",
+    "structure": "いつ + V",
+    "examples": [
+      {
+        "jp": "いつ日本へ来ましたか。……3月25日に来ました。",
+        "vi": "Bạn đến Nhật bao giờ? ...Tôi đến Nhật vào ngày 25 tháng 3."
+      }
+    ],
+    "tips": "Sau いつ không dùng に. Khác với 何時/何曜日 thì đi với に."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 5",
+    "type": "grammar",
+    "grammar_point": "～よ",
+    "meaning_vi": "~ đấy / ~ cơ (nhấn mạnh thông tin)",
+    "structure": "[Câu] よ",
+    "examples": [
+      {
+        "jp": "この電車は甲子園へ行きますか。……いいえ、行きません。次の「普通」ですよ。",
+        "vi": "Tàu điện này có đi đến Koshien không? ...Không, không đi. Chuyến tàu thường tiếp theo mới đi cơ."
+      }
+    ],
+    "tips": "よ nhấn mạnh thông tin người nghe chưa biết hoặc truyền đạt ý kiến của mình."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 5",
+    "type": "grammar",
+    "grammar_point": "そうですね",
+    "meaning_vi": "Ừ nhỉ / đúng vậy nhỉ (đồng ý)",
+    "structure": "そうですね",
+    "examples": [
+      {
+        "jp": "あしたは日曜日ですね。……あ、そうですね。",
+        "vi": "Ngày mai là chủ nhật nhỉ? ...À, ừ nhỉ."
+      }
+    ],
+    "tips": "Phân biệt: そうですね (đồng ý, đồng cảm với điều ai cũng biết) và そうですか (tiếp nhận thông tin mới)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "N を V (ngoại động từ)",
+    "meaning_vi": "Làm gì đó với N",
+    "structure": "[Danh từ] を [Ngoại động từ]",
+    "examples": [
+      {
+        "jp": "ジュースを飲みます。",
+        "vi": "Tôi uống nước hoa quả."
+      }
+    ],
+    "tips": "を (đọc là 「お」) biểu thị tân ngữ của ngoại động từ và chỉ dùng làm trợ từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "N を します",
+    "meaning_vi": "Làm / chơi / tổ chức (N)",
+    "structure": "[Danh từ] を します",
+    "examples": [
+      {
+        "jp": "サッカーをします。",
+        "vi": "Chơi bóng đá."
+      },
+      {
+        "jp": "パーティーをします。",
+        "vi": "Mở tiệc."
+      }
+    ],
+    "tips": "します kết hợp với rất nhiều danh từ: thể thao, tiệc/sự kiện (会議をします), và các cụm như 宿題をします, 仕事をします, 電話をします."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "何を しますか",
+    "meaning_vi": "Làm gì?",
+    "structure": "何を しますか",
+    "examples": [
+      {
+        "jp": "月曜日何をしますか。……京都へ行きます。",
+        "vi": "Thứ hai anh/chị làm gì? ...Tôi đi Kyoto."
+      },
+      {
+        "jp": "きのう何をしましたか。……サッカーをしました。",
+        "vi": "Hôm qua anh/chị đã làm gì? ...Tôi chơi bóng đá."
+      }
+    ],
+    "tips": "Hỏi nội dung hành động."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "なん và なに",
+    "meaning_vi": "Cái gì (hai cách đọc 何)",
+    "structure": "なん: trước từ bắt đầu bằng hàng た, だ, な hoặc trước trợ số từ; なに: các trường hợp khác",
+    "examples": [
+      {
+        "jp": "それは何ですか。",
+        "vi": "Đó là cái gì?"
+      },
+      {
+        "jp": "何で東京へ行きますか。……新幹線で行きます。",
+        "vi": "Anh/chị đi Tokyo bằng phương tiện gì? ...Tôi đi bằng tàu Shinkansen."
+      },
+      {
+        "jp": "何を買いますか。",
+        "vi": "Anh/Chị mua gì?"
+      }
+    ],
+    "tips": "何で vừa hỏi phương tiện vừa hỏi lí do; muốn hỏi rõ phương tiện thì dùng 何で."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "N (địa điểm) で V",
+    "meaning_vi": "Làm gì ở (địa điểm)",
+    "structure": "[Địa điểm] で [Động từ]",
+    "examples": [
+      {
+        "jp": "駅で新聞を買います。",
+        "vi": "Tôi mua báo ở ga."
+      }
+    ],
+    "tips": "で chỉ nơi diễn ra hành động. Phân biệt với に chỉ nơi tồn tại (あります/います, Bài 10)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "V ませんか",
+    "meaning_vi": "Cùng ~ không? (mời rủ)",
+    "structure": "V(thể ます bỏ ます) + ませんか",
+    "examples": [
+      {
+        "jp": "いっしょに京都へ行きませんか。……ええ、いいですね。",
+        "vi": "Anh/Chị có cùng đi Kyoto với tôi không? ...Vâng, hay quá."
+      }
+    ],
+    "tips": "ませんか thể hiện sự tôn trọng ý chí của người nghe hơn ましょう."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "V ましょう",
+    "meaning_vi": "Chúng ta cùng ~ nhé",
+    "structure": "V(thể ます bỏ ます) + ましょう",
+    "examples": [
+      {
+        "jp": "ちょっと休みましょう。",
+        "vi": "Chúng ta cùng nghỉ một lát đi."
+      },
+      {
+        "jp": "いっしょに昼ごはんを食べませんか。……ええ、食べましょう。",
+        "vi": "Anh/Chị có cùng ăn cơm trưa với tôi không? ...Được, chúng ta cùng ăn nhé."
+      }
+    ],
+    "tips": "Dùng khi người nói tích cực đề xuất hoặc đáp lại lời mời."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 6",
+    "type": "grammar",
+    "grammar_point": "～か (tiếp nhận thông tin mới)",
+    "meaning_vi": "~ à? / ~ thế à",
+    "structure": "[Từ/cụm từ] ですか / か",
+    "examples": [
+      {
+        "jp": "日曜日京都へ行きました。……京都ですか。いいですね。",
+        "vi": "Chủ nhật tôi đã đi Kyoto. ...Kyoto à? Hay quá nhỉ."
+      }
+    ],
+    "tips": "Giống 「そうですか」 (Bài 2): biểu thị đã nắm bắt thông tin mới."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 7",
+    "type": "grammar",
+    "grammar_point": "N (công cụ/phương tiện) で V",
+    "meaning_vi": "Làm gì bằng (công cụ, ngôn ngữ)",
+    "structure": "[Công cụ/Ngôn ngữ] で [Động từ]",
+    "examples": [
+      {
+        "jp": "はしで食べます。",
+        "vi": "Tôi ăn (cơm) bằng đũa."
+      },
+      {
+        "jp": "日本語でレポートを書きます。",
+        "vi": "Tôi viết báo cáo bằng tiếng Nhật."
+      }
+    ],
+    "tips": "で ở đây biểu thị phương tiện/cách thức. Bẫy: phân biệt で chỉ địa điểm diễn ra hành động và で chỉ công cụ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 7",
+    "type": "grammar",
+    "grammar_point": "「Từ/Câu」は ～語で何ですか",
+    "meaning_vi": "(Từ/câu) trong tiếng ~ nói thế nào?",
+    "structure": "「～」は [Ngôn ngữ] で 何ですか",
+    "examples": [
+      {
+        "jp": "「ありがとう」は英語で何ですか。……「Thank you」です。",
+        "vi": "“Arigato” tiếng Anh nói thế nào? ...Tiếng Anh nói là “Thank you”."
+      }
+    ],
+    "tips": "Dùng để hỏi nghĩa của một từ/câu ở ngôn ngữ khác."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 7",
+    "type": "grammar",
+    "grammar_point": "N1 (người) に N2 を あげます / かします / おしえます",
+    "meaning_vi": "Cho/tặng/cho mượn/dạy N2 cho N1",
+    "structure": "[Người nhận] に [Vật/Thông tin] を あげます・かします・おしえます",
+    "examples": [
+      {
+        "jp": "[わたしは]木村さんに花をあげました。",
+        "vi": "Tôi tặng hoa cho chị Kimura."
+      },
+      {
+        "jp": "[わたしは]山田さんに英語を教えます。",
+        "vi": "Tôi dạy tiếng Anh cho ông Yamada."
+      }
+    ],
+    "tips": "Động từ cần có đối tượng thì đối tượng đi với に."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 7",
+    "type": "grammar",
+    "grammar_point": "N1 (người) に N2 を もらいます / かります / ならいます",
+    "meaning_vi": "Nhận/mượn/học N2 từ N1",
+    "structure": "[Người cho] に/から [Vật] を もらいます・かります・ならいます",
+    "examples": [
+      {
+        "jp": "[わたしは]山田さんに花をもらいました。",
+        "vi": "Tôi đã nhận hoa từ ông Yamada."
+      },
+      {
+        "jp": "[わたしは]ワンさんに中国語を習います。",
+        "vi": "Tôi học tiếng Trung từ ông Wang."
+      },
+      {
+        "jp": "銀行からお金を借りました。",
+        "vi": "Tôi đã vay tiền từ ngân hàng."
+      }
+    ],
+    "tips": "Có thể thay に bằng から; khi đối tượng là tổ chức (công ty, trường học, ngân hàng) thì phải dùng から, không dùng に."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 7",
+    "type": "grammar",
+    "grammar_point": "もう V ました",
+    "meaning_vi": "Đã ~ rồi",
+    "structure": "もう + V ました",
+    "examples": [
+      {
+        "jp": "もう荷物を送りましたか。……はい、[もう]送りました。",
+        "vi": "Anh/Chị đã gửi đồ chưa? ...Rồi, tôi đã gửi rồi."
+      },
+      {
+        "jp": "もう荷物を送りましたか。……いいえ、まだです。",
+        "vi": "Anh/Chị đã gửi đồ chưa? ...Chưa, tôi chưa gửi."
+      }
+    ],
+    "tips": "Phủ định: いいえ、まだです hoặc いいえ、V ていません (Bài 31). Không dùng 「V ませんでした」để trả lời, vì câu đó nghĩa là đã không làm."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 7",
+    "type": "grammar",
+    "grammar_point": "Lược bỏ trợ từ",
+    "meaning_vi": "Trợ từ hay bị lược trong hội thoại",
+    "structure": "[N] [は/を] bị lược khi nghĩa đã rõ",
+    "examples": [
+      {
+        "jp": "このスプーン[は]、すてきですね。",
+        "vi": "Cái thìa này đẹp nhỉ!"
+      },
+      {
+        "jp": "コーヒー[を]、もう一杯いかがですか。",
+        "vi": "Anh/chị dùng thêm một cốc cà phê nhé!"
+      }
+    ],
+    "tips": "Trợ từ に, で, から, まで, と không lược được vì sẽ mất nghĩa."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "N は Aな[な]です / Aい(～い)です (khẳng định)",
+    "meaning_vi": "N thì (tính chất)",
+    "structure": "[N] は [Tính từ đuôi な (bỏ な)] です; [N] は [Tính từ đuôi い] です",
+    "examples": [
+      {
+        "jp": "ワット先生は親切です。",
+        "vi": "Thầy Watt tốt bụng."
+      },
+      {
+        "jp": "富士山は高いです。",
+        "vi": "Núi Phú Sĩ cao."
+      }
+    ],
+    "tips": "Tính từ đuôi な bỏ な trước です, tính từ đuôi い giữ nguyên. Chú ý きれい, ゆうめい là tính từ đuôi な dù tận cùng bằng い."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "Phủ định của tính từ: Aな じゃ(では)ありません / Aい くないです",
+    "meaning_vi": "Không (tính chất)",
+    "structure": "Aな[な] → じゃ(では)ありません; Aい → ～くないです",
+    "examples": [
+      {
+        "jp": "あそこは静かじゃありません。",
+        "vi": "Chỗ kia không yên tĩnh."
+      },
+      {
+        "jp": "この本はおもしろくないです。",
+        "vi": "Quyển sách này không hay."
+      }
+    ],
+    "tips": "Phủ định của いいです là よくないです (Bẫy: không phải 「いくないです」)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "Tính từ + Danh từ",
+    "meaning_vi": "Danh từ có tính chất ~",
+    "structure": "Aな な + N; Aい (～い) + N",
+    "examples": [
+      {
+        "jp": "ワット先生は親切な先生です。",
+        "vi": "Thầy Watt là thầy giáo tốt bụng."
+      },
+      {
+        "jp": "富士山は高い山です。",
+        "vi": "Núi Phú Sĩ là núi cao."
+      }
+    ],
+    "tips": "Tính từ đuôi な phải giữ な trước danh từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "～が、～",
+    "meaning_vi": "~ nhưng ~",
+    "structure": "[Mệnh đề 1] が、[Mệnh đề 2]",
+    "examples": [
+      {
+        "jp": "日本の食べ物はおいしいですが、高いです。",
+        "vi": "Món ăn Nhật ngon nhưng mà đắt."
+      }
+    ],
+    "tips": "Nếu mệnh đề trước đánh giá tích cực thì mệnh đề sau thường đánh giá tiêu cực, và ngược lại."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "とても / あまり",
+    "meaning_vi": "Rất / không ~ lắm",
+    "structure": "とても + A (khẳng định); あまり + A (phủ định)",
+    "examples": [
+      {
+        "jp": "ペキンはとても寒いです。",
+        "vi": "Bắc Kinh rất lạnh."
+      },
+      {
+        "jp": "シャンハイはあまり寒くないです。",
+        "vi": "Thượng Hải không lạnh lắm."
+      }
+    ],
+    "tips": "あまり luôn đi với phủ định. Bẫy: 「あまり寒いです」là sai."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "N は どうですか",
+    "meaning_vi": "~ thế nào?",
+    "structure": "[N] は どうですか",
+    "examples": [
+      {
+        "jp": "日本の生活はどうですか。……楽しいです。",
+        "vi": "Cuộc sống của anh/chị ở Nhật thế nào? ...Vui ạ."
+      }
+    ],
+    "tips": "Hỏi ấn tượng/cảm tưởng. Phân biệt với どんな N (hỏi tính chất của N)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "N1 は どんな N2 ですか",
+    "meaning_vi": "N1 là N2 như thế nào?",
+    "structure": "[N1] は どんな [N2] ですか",
+    "examples": [
+      {
+        "jp": "奈良はどんな町ですか。……古い町です。",
+        "vi": "Nara là thành phố như thế nào? ...Là thành phố cổ kính."
+      }
+    ],
+    "tips": "どんな luôn đi kèm danh từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 8",
+    "type": "grammar",
+    "grammar_point": "そうですね (ngập ngừng suy nghĩ)",
+    "meaning_vi": "À... để xem nào",
+    "structure": "そうですね。[câu trả lời]",
+    "examples": [
+      {
+        "jp": "お仕事はどうですか。……そうですね。忙しいですが、おもしろいです。",
+        "vi": "Công việc của anh/chị thế nào? ...À, vâng. Bận rộn nhưng mà thú vị."
+      }
+    ],
+    "tips": "Ngoài nghĩa đồng ý (Bài 5), そうですね còn dùng khi ngập ngừng suy nghĩ trước khi trả lời."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 9",
+    "type": "grammar",
+    "grammar_point": "N が あります / わかります / 好きです / 嫌いです / 上手です / 下手です",
+    "meaning_vi": "Có / hiểu / thích / ghét / giỏi / kém N",
+    "structure": "[N] が + あります・わかります・好きです・嫌いです・上手です・下手です",
+    "examples": [
+      {
+        "jp": "わたしはイタリア料理が好きです。",
+        "vi": "Tôi thích món ăn Ý."
+      },
+      {
+        "jp": "わたしは日本語がわかります。",
+        "vi": "Tôi hiểu tiếng Nhật."
+      },
+      {
+        "jp": "わたしは車があります。",
+        "vi": "Tôi có xe ô-tô."
+      }
+    ],
+    "tips": "Tân ngữ của các từ này dùng が, không dùng を. Bẫy hay gặp trong đề JLPT: 「日本語を好きです」là sai."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 9",
+    "type": "grammar",
+    "grammar_point": "どんな N",
+    "meaning_vi": "N nào / N loại nào",
+    "structure": "どんな + [Danh từ]",
+    "examples": [
+      {
+        "jp": "どんなスポーツが好きですか。……サッカーが好きです。",
+        "vi": "Anh/Chị thích môn thể thao nào? ...Tôi thích môn bóng đá."
+      }
+    ],
+    "tips": "Có thể trả lời bằng tên cụ thể."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 9",
+    "type": "grammar",
+    "grammar_point": "よく / だいたい / たくさん / 少し / あまり / 全然",
+    "meaning_vi": "Phó từ chỉ mức độ và số lượng",
+    "structure": "Phó từ + động từ/tính từ; あまり・全然 + phủ định",
+    "examples": [
+      {
+        "jp": "英語がよくわかります。",
+        "vi": "Tôi hiểu tiếng Anh tốt."
+      },
+      {
+        "jp": "お金が全然ありません。",
+        "vi": "Tôi không có đồng nào cả."
+      }
+    ],
+    "tips": "あまり và 全然 đi với phủ định. Phó từ đặt trước động từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 9",
+    "type": "grammar",
+    "grammar_point": "～から、～",
+    "meaning_vi": "Vì ~ nên ~",
+    "structure": "[Mệnh đề lí do] から、[Mệnh đề kết quả]",
+    "examples": [
+      {
+        "jp": "時間がありませんから、新聞を読みません。",
+        "vi": "Vì không có thời gian nên tôi không đọc báo."
+      }
+    ],
+    "tips": "Lí do đặt trước から. Cũng có thể đảo: [Kết quả]。[Lí do] から。"
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 9",
+    "type": "grammar",
+    "grammar_point": "どうして",
+    "meaning_vi": "Tại sao",
+    "structure": "どうして + [Câu]? → ～から",
+    "examples": [
+      {
+        "jp": "どうして朝新聞を読みませんか。……時間がありませんから。",
+        "vi": "Tại sao anh/chị không đọc báo vào buổi sáng? ...Vì tôi không có thời gian."
+      }
+    ],
+    "tips": "Trả lời どうして phải kết thúc bằng から. Có thể hỏi どうしてですか để hỏi lại lí do."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 10",
+    "type": "grammar",
+    "grammar_point": "N が あります / います",
+    "meaning_vi": "Có N (tồn tại)",
+    "structure": "[Vật] が あります; [Người/Động vật] が います",
+    "examples": [
+      {
+        "jp": "コンピューターがあります。",
+        "vi": "Có máy tính."
+      },
+      {
+        "jp": "犬がいます。",
+        "vi": "Có con chó."
+      }
+    ],
+    "tips": "あります dùng cho vật không tự di chuyển (kể cả cây cối, sự kiện); います dùng cho người và động vật."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 10",
+    "type": "grammar",
+    "grammar_point": "Địa điểm に N が あります / います",
+    "meaning_vi": "Ở (địa điểm) có N",
+    "structure": "[Địa điểm] に [N] が あります/います",
+    "examples": [
+      {
+        "jp": "事務所にミラーさんがいます。",
+        "vi": "Ở văn phòng có anh Miller."
+      },
+      {
+        "jp": "地下に何がありますか。……レストランがあります。",
+        "vi": "Ở dưới tầng hầm có cái gì? ...Có nhà hàng."
+      }
+    ],
+    "tips": "Hỏi vật dùng 何が, hỏi người dùng だれが. Trợ từ sau nghi vấn từ luôn là が."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 10",
+    "type": "grammar",
+    "grammar_point": "N は địa điểm に あります / います",
+    "meaning_vi": "N ở (địa điểm)",
+    "structure": "[N] は [Địa điểm] に あります/います",
+    "examples": [
+      {
+        "jp": "ミラーさんは事務所にいます。",
+        "vi": "Anh Miller ở văn phòng."
+      },
+      {
+        "jp": "東京ディズニーランドは千葉県にあります。",
+        "vi": "Công viên Tokyo Disneyland ở tỉnh Chiba."
+      }
+    ],
+    "tips": "So sánh: 「Địa điểm に N が あります」 (giới thiệu sự tồn tại, N là thông tin mới) và 「N は Địa điểm に あります」 (N là chủ đề đã biết). Cũng có thể nói N は Địa điểm です."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 10",
+    "type": "grammar",
+    "grammar_point": "N1 の N2 (vị trí): 上, 下, 前, 後ろ, 右, 左, 中, 外, 隣, 近く, 間",
+    "meaning_vi": "Phía trên/dưới/trước/sau/phải/trái/trong/ngoài/cạnh/gần/giữa của N1",
+    "structure": "[N1] の [上/下/前/後ろ/右/左/中/外/隣/近く/間]",
+    "examples": [
+      {
+        "jp": "机の上に写真があります。",
+        "vi": "Ở trên bàn có bức ảnh."
+      },
+      {
+        "jp": "郵便局は銀行の隣にあります。",
+        "vi": "Bưu điện ở bên cạnh ngân hàng."
+      }
+    ],
+    "tips": "Các từ chỉ vị trí này cũng làm danh từ chỉ nơi chốn, có thể dùng với で: 駅の近くで友達に会いました."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 10",
+    "type": "grammar",
+    "grammar_point": "N1 や N2 (など)",
+    "meaning_vi": "N1 và N2 (v.v.)",
+    "structure": "[N1] や [N2] (など)",
+    "examples": [
+      {
+        "jp": "箱の中に手紙や写真があります。",
+        "vi": "Trong hộp có thư và ảnh."
+      },
+      {
+        "jp": "箱の中に手紙や写真などがあります。",
+        "vi": "Trong hộp có những thứ như thư, ảnh."
+      }
+    ],
+    "tips": "Phân biệt: と liệt kê đầy đủ, や chỉ liệt kê vài ví dụ tiêu biểu (thêm など nhấn mạnh còn thứ khác)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 10",
+    "type": "grammar",
+    "grammar_point": "Nhắc lại câu hỏi để xác nhận (～ですか)",
+    "meaning_vi": "Xác nhận lại nội dung câu hỏi trước khi trả lời",
+    "structure": "[Từ được hỏi] ですか。[Câu trả lời]",
+    "examples": [
+      {
+        "jp": "すみません。アジアストアはどこですか。……アジアストアですか。あのビルの中です。",
+        "vi": "Xin lỗi, siêu thị Ajia ở đâu? ...Siêu thị Ajia ấy à? Ở trong tòa nhà kia."
+      }
+    ],
+    "tips": "Trong hội thoại thực tế người ta thường xác nhận lại rồi mới trả lời."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 11",
+    "type": "grammar",
+    "grammar_point": "Cách đếm và trợ số từ",
+    "meaning_vi": "Cách đếm vật, người, thời gian",
+    "structure": "ひとつ～とお (1-10); từ 11 dùng số + trợ số từ: ～人 (người), ～台 (máy móc/xe), ～枚 (vật mỏng), ～回 (lần), ～分, ～時間, ～日, ～週間, ～か月, ～年",
+    "examples": [
+      {
+        "jp": "りんごを4つ買いました。",
+        "vi": "Tôi đã mua 4 quả táo."
+      },
+      {
+        "jp": "外国人の学生が2人います。",
+        "vi": "Có hai sinh viên người nước ngoài."
+      },
+      {
+        "jp": "国で2か月日本語を勉強しました。",
+        "vi": "Tôi đã học tiếng Nhật 2 tháng ở trong nước."
+      }
+    ],
+    "tips": "Số lượng từ đặt ngay trước động từ, không có trợ từ. Đặc biệt: 1人=ひとり, 2人=ふたり, 4人=よにん."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 11",
+    "type": "grammar",
+    "grammar_point": "Hỏi số lượng: いくつ / 何+trợ số từ / どのくらい",
+    "meaning_vi": "Bao nhiêu / mấy / bao lâu",
+    "structure": "いくつ; 何人・何時間...; どのくらい",
+    "examples": [
+      {
+        "jp": "みかんをいくつ買いましたか。……8つ買いました。",
+        "vi": "Anh/Chị đã mua mấy quả quýt? ...Tôi đã mua 8 quả."
+      },
+      {
+        "jp": "毎晩何時間日本語を勉強しますか。……2時間勉強します。",
+        "vi": "Mỗi tối anh/chị học tiếng Nhật mấy tiếng? ...Tôi học 2 tiếng."
+      },
+      {
+        "jp": "大阪から東京までどのくらいかかりますか。……新幹線で2時間半かかります。",
+        "vi": "Từ Osaka đến Tokyo mất bao lâu? ...Mất 2 tiếng rưỡi đi bằng tàu Shinkansen."
+      }
+    ],
+    "tips": "どのくらい hỏi độ dài thời gian/khoảng cách."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 11",
+    "type": "grammar",
+    "grammar_point": "～ぐらい",
+    "meaning_vi": "Khoảng ~",
+    "structure": "[Số lượng từ] ぐらい",
+    "examples": [
+      {
+        "jp": "学校に先生が30人ぐらいいます。",
+        "vi": "Ở trường học có khoảng 30 giáo viên."
+      },
+      {
+        "jp": "15分ぐらいかかります。",
+        "vi": "Mất khoảng 15 phút."
+      }
+    ],
+    "tips": "Biểu thị số lượng ước chừng. Bẫy: 「ぐらい」 đặt sau số lượng, không đặt trước."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 11",
+    "type": "grammar",
+    "grammar_point": "Số lượng từ (chỉ thời gian) に ―回 V",
+    "meaning_vi": "Làm ~ lần trong khoảng thời gian ~",
+    "structure": "[Khoảng thời gian] に [Số] 回 [V]",
+    "examples": [
+      {
+        "jp": "1か月に2回映画を見ます。",
+        "vi": "Một tháng tôi xem phim 2 lần."
+      }
+    ],
+    "tips": "Biểu thị tần suất. に đứng sau khoảng thời gian."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 11",
+    "type": "grammar",
+    "grammar_point": "だけ",
+    "meaning_vi": "Chỉ ~ thôi",
+    "structure": "[Số lượng từ/Danh từ] だけ",
+    "examples": [
+      {
+        "jp": "パワー電気に外国人の社員が1人だけいます。",
+        "vi": "Công ty điện lực Power chỉ có một nhân viên người nước ngoài."
+      },
+      {
+        "jp": "休みは日曜日だけです。",
+        "vi": "Ngày nghỉ của tôi chỉ có chủ nhật thôi."
+      }
+    ],
+    "tips": "だけ nghĩa là không nhiều hơn/không có gì khác; khác với ばかり (N3, thường mang sắc thái lặp lại hoặc than phiền)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 12",
+    "type": "grammar",
+    "grammar_point": "Thì của câu danh từ và tính từ đuôi な",
+    "meaning_vi": "~ là / không là (hiện tại, quá khứ)",
+    "structure": "N/Aな: です → でした; じゃありません → じゃありませんでした",
+    "examples": [
+      {
+        "jp": "きのうは雨でした。",
+        "vi": "Hôm qua trời mưa."
+      },
+      {
+        "jp": "きのうの試験は簡単じゃありませんでした。",
+        "vi": "Bài thi ngày hôm qua không dễ."
+      }
+    ],
+    "tips": "Quá khứ khẳng định: でした; quá khứ phủ định: じゃありませんでした."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 12",
+    "type": "grammar",
+    "grammar_point": "Thì của tính từ đuôi い",
+    "meaning_vi": "~ (hiện tại, quá khứ)",
+    "structure": "Aい: ～いです → ～かったです; ～くないです → ～くなかったです",
+    "examples": [
+      {
+        "jp": "きのうは暑かったです。",
+        "vi": "Hôm qua trời nóng."
+      },
+      {
+        "jp": "きのうのパーティーはあまり楽しくなかったです。",
+        "vi": "Bữa tiệc hôm qua không vui lắm."
+      }
+    ],
+    "tips": "Bẫy: 「暑いでした」là sai. いい → よかったです; よくなかったです."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 12",
+    "type": "grammar",
+    "grammar_point": "N1 は N2 より A です",
+    "meaning_vi": "N1 A hơn N2",
+    "structure": "[N1] は [N2] より [Tính từ] です",
+    "examples": [
+      {
+        "jp": "この車はあの車より大きいです。",
+        "vi": "Chiếc xe ô-tô này lớn hơn chiếc xe ô-tô kia."
+      }
+    ],
+    "tips": "より đứng sau danh từ làm chuẩn so sánh."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 12",
+    "type": "grammar",
+    "grammar_point": "N1 と N2 と どちらが A ですか",
+    "meaning_vi": "Giữa N1 và N2, cái nào A hơn?",
+    "structure": "[N1] と [N2] と どちらが [A] ですか → [N] のほうが [A] です",
+    "examples": [
+      {
+        "jp": "サッカーと野球とどちらがおもしろいですか。……サッカーのほうがおもしろいです。",
+        "vi": "Bóng đá và bóng chày, môn nào thú vị hơn? ...Bóng đá thú vị hơn."
+      }
+    ],
+    "tips": "So sánh hai đối tượng dùng どちら (kể cả người, vật, địa điểm); trả lời bằng ～のほうが."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 12",
+    "type": "grammar",
+    "grammar_point": "N [の中]で ～が いちばん A です",
+    "meaning_vi": "Trong N, ~ nhất",
+    "structure": "[N] [の中]で [何/どこ/だれ/いつ] が いちばん [A] ですか",
+    "examples": [
+      {
+        "jp": "日本料理[の中]で何がいちばんおいしいですか。……てんぷらがいちばんおいしいです。",
+        "vi": "Trong các món ăn Nhật Bản, món nào ngon nhất? ...Món tôm chiên tẩm bột ngon nhất."
+      },
+      {
+        "jp": "1年でいつがいちばん寒いですか。……2月がいちばん寒いです。",
+        "vi": "Trong một năm, thời điểm nào lạnh nhất? ...Tháng 2 lạnh nhất."
+      }
+    ],
+    "tips": "So sánh từ ba đối tượng trở lên dùng nghi vấn từ tương ứng (何, どこ, だれ, いつ), còn hai đối tượng dùng どちら. Trợ từ で biểu thị phạm vi."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 12",
+    "type": "grammar",
+    "grammar_point": "Tính từ の",
+    "meaning_vi": "Cái ~ (の thay danh từ, đi với tính từ)",
+    "structure": "[Tính từ] の",
+    "examples": [
+      {
+        "jp": "カリナさんのかばんはどれですか。……あの赤くて、大きいのです。",
+        "vi": "Cặp của chị Karina là cái nào? ...Là cái lớn, màu đỏ kia."
+      }
+    ],
+    "tips": "の thay danh từ đã xuất hiện, tương tự 「N の」 (Bài 2)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 13",
+    "type": "grammar",
+    "grammar_point": "N が ほしいです",
+    "meaning_vi": "Muốn có N",
+    "structure": "[N] が ほしいです",
+    "examples": [
+      {
+        "jp": "わたしは友達がほしいです。",
+        "vi": "Tôi muốn có bạn."
+      },
+      {
+        "jp": "今何がいちばんほしいですか。……車がほしいです。",
+        "vi": "Bây giờ anh/chị muốn cái gì nhất? ...Tôi muốn một cái ô-tô."
+      }
+    ],
+    "tips": "Dùng cho ngôi thứ nhất và khi hỏi ngôi thứ hai, không dùng cho ngôi thứ ba. Không dùng để mời (Bẫy: không nói 「コーヒーがほしいですか」để mời mà nói コーヒーはいかがですか)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 13",
+    "type": "grammar",
+    "grammar_point": "V (thể ます) たいです",
+    "meaning_vi": "Muốn làm ~",
+    "structure": "V(thể ます bỏ ます) + たいです",
+    "examples": [
+      {
+        "jp": "わたしは沖縄へ行きたいです。",
+        "vi": "Tôi muốn đi Okinawa."
+      },
+      {
+        "jp": "わたしはてんぷらを食べたいです。",
+        "vi": "Tôi muốn ăn món tôm chiên tẩm bột."
+      },
+      {
+        "jp": "おなかが痛いですから、何も食べたくないです。",
+        "vi": "Vì bị đau bụng nên tôi không muốn ăn gì."
+      }
+    ],
+    "tips": "Tân ngữ có thể dùng を hoặc が. ～たい chia giống tính từ đuôi い. Chỉ dùng cho ngôi thứ nhất/hỏi ngôi thứ hai."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 13",
+    "type": "grammar",
+    "grammar_point": "N (địa điểm) へ {V thể ます / N} に 行きます / 来ます / 帰ります",
+    "meaning_vi": "Đi/đến/về (địa điểm) để làm ~",
+    "structure": "[Địa điểm] へ [V(thể ます bỏ ます) / N hành động] に 行きます・来ます・帰ります",
+    "examples": [
+      {
+        "jp": "神戸へインド料理を食べに行きます。",
+        "vi": "Tôi đi Kobe để ăn món ăn Ấn Độ."
+      },
+      {
+        "jp": "神戸へ買い物に行きます。",
+        "vi": "Tôi đi Kobe để mua sắm."
+      }
+    ],
+    "tips": "Danh từ làm mục đích phải là danh từ chỉ hành động (買い物, 勉強, 見学...). Khác với 「V て、V」(chuỗi hành động)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 13",
+    "type": "grammar",
+    "grammar_point": "どこか / 何か",
+    "meaning_vi": "Đâu đó / cái gì đó",
+    "structure": "どこか[へ] / 何か[を]",
+    "examples": [
+      {
+        "jp": "冬休みはどこか[へ]行きましたか。……はい。北海道へスキーに行きました。",
+        "vi": "Nghỉ đông anh/chị có đi đâu (đó) không? ...Vâng, tôi có đi trượt tuyết ở Hokkaido."
+      }
+    ],
+    "tips": "Có thể lược へ và を sau どこか/何か. Phân biệt với どこも/何も + phủ định."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 13",
+    "type": "grammar",
+    "grammar_point": "ご～",
+    "meaning_vi": "Tiền tố kính ngữ",
+    "structure": "ご + [Danh từ Hán Nhật]",
+    "examples": [
+      {
+        "jp": "ご注文は？",
+        "vi": "Anh/Chị dùng món gì ạ?"
+      }
+    ],
+    "tips": "ご đi với từ gốc Hán (音読み), còn お thường đi với từ gốc Nhật (訓読み)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 14",
+    "type": "grammar",
+    "grammar_point": "Phân nhóm động từ và thể て",
+    "meaning_vi": "Cách chia động từ ở thể て",
+    "structure": "Nhóm I: い,ち,り→って; み,び,に→んで; き→いて; ぎ→いで; し→して; (行きます→行って). Nhóm II: bỏ ます + て. Nhóm III: して, 来て",
+    "examples": [
+      {
+        "jp": "かいます → かって",
+        "vi": "mua"
+      },
+      {
+        "jp": "のみます → のんで",
+        "vi": "uống"
+      },
+      {
+        "jp": "かきます → かいて",
+        "vi": "viết"
+      },
+      {
+        "jp": "たべます → たべて",
+        "vi": "ăn"
+      },
+      {
+        "jp": "きます → きて",
+        "vi": "đến"
+      }
+    ],
+    "tips": "Ngoại lệ hay gặp trong đề: 行きます → 行って (không phải 行いて). Nhóm I: âm cuối thể ます thuộc hàng い; nhóm II: thuộc hàng え (và vài từ hàng い như 見ます); nhóm III: します, 来ます."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 14",
+    "type": "grammar",
+    "grammar_point": "V て ください",
+    "meaning_vi": "Hãy ~ (nhờ vả, chỉ thị, khuyến khích)",
+    "structure": "V(thể て) + ください",
+    "examples": [
+      {
+        "jp": "すみませんが、この漢字の読み方を教えてください。",
+        "vi": "Xin lỗi, hãy chỉ cho tôi cách đọc chữ Hán này."
+      },
+      {
+        "jp": "ボールペンで名前を書いてください。",
+        "vi": "Anh/Chị hãy viết tên bằng bút bi."
+      },
+      {
+        "jp": "どうぞたくさん食べてください。",
+        "vi": "Xin mời anh/chị hãy ăn nhiều vào nhé."
+      }
+    ],
+    "tips": "Khi nhờ vả nên thêm すみませんが cho lịch sự."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 14",
+    "type": "grammar",
+    "grammar_point": "V て います (hành động đang diễn ra)",
+    "meaning_vi": "Đang ~",
+    "structure": "V(thể て) + います",
+    "examples": [
+      {
+        "jp": "ミラーさんは今電話をかけています。",
+        "vi": "Anh Miller đang gọi điện thoại."
+      },
+      {
+        "jp": "今雨が降っていますか。……はい、降っています。",
+        "vi": "Trời (đang) mưa không? ...Có, trời đang mưa."
+      }
+    ],
+    "tips": "Bài 15 mở rộng sang trạng thái và thói quen/nghề nghiệp."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 14",
+    "type": "grammar",
+    "grammar_point": "V (thể ます) ましょうか",
+    "meaning_vi": "Để tôi ~ nhé? (đề nghị giúp)",
+    "structure": "V(thể ます bỏ ます) + ましょうか",
+    "examples": [
+      {
+        "jp": "傘を貸しましょうか。……すみません。お願いします。",
+        "vi": "Tôi cho anh/chị mượn ô nhé? ...Cảm ơn anh. Nhờ anh."
+      },
+      {
+        "jp": "荷物を持ちましょうか。……いいえ、けっこうです。",
+        "vi": "Tôi mang hành lý giúp anh/chị nhé? ...Không, tôi tự mang được ạ."
+      }
+    ],
+    "tips": "Đồng ý: お願いします; từ chối lịch sự: けっこうです / だいじょうぶです."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 14",
+    "type": "grammar",
+    "grammar_point": "N が V",
+    "meaning_vi": "Miêu tả hiện tượng nhìn/nghe thấy",
+    "structure": "[N] が [V]",
+    "examples": [
+      {
+        "jp": "雨が降っています。",
+        "vi": "Trời đang mưa."
+      },
+      {
+        "jp": "ミラーさんがいませんね。",
+        "vi": "Anh Miller không có (ở đây) nhỉ!"
+      }
+    ],
+    "tips": "Dùng が khi diễn tả y nguyên hiện tượng cảm nhận bằng giác quan."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 14",
+    "type": "grammar",
+    "grammar_point": "すみませんが",
+    "meaning_vi": "Xin lỗi, ~ (mở đầu nhẹ nhàng)",
+    "structure": "すみませんが、[Câu]",
+    "examples": [
+      {
+        "jp": "すみませんが、塩を取ってください。",
+        "vi": "Xin lỗi, anh/chị lấy giúp tôi lọ muối."
+      },
+      {
+        "jp": "失礼ですが、お名前は？",
+        "vi": "Xin lỗi, anh/chị tên gì ạ?"
+      }
+    ],
+    "tips": "Ở đây が không mang nghĩa đối lập mà chỉ mở đầu nhẹ nhàng."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 15",
+    "type": "grammar",
+    "grammar_point": "V て も いいですか",
+    "meaning_vi": "Làm ~ có được không? (xin phép)",
+    "structure": "V(thể て) + も いいですか",
+    "examples": [
+      {
+        "jp": "写真を撮ってもいいですか。",
+        "vi": "Tôi chụp ảnh có được không?"
+      },
+      {
+        "jp": "ここでたばこを吸ってもいいですか。……ええ、[吸っても]いいですよ。",
+        "vi": "Tôi hút thuốc ở đây có được không? ...Vâng, [hút cũng] được."
+      }
+    ],
+    "tips": "Từ chối thường nói nhẹ nhàng kèm lí do (すみません、ちょっと……). Cấm thẳng dùng ～てはいけません."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 15",
+    "type": "grammar",
+    "grammar_point": "V て は いけません",
+    "meaning_vi": "Không được ~ (cấm đoán)",
+    "structure": "V(thể て) + は いけません",
+    "examples": [
+      {
+        "jp": "ここでたばこを吸ってはいけません。禁煙ですから。",
+        "vi": "Không được hút thuốc ở đây. Vì ở đây cấm hút thuốc."
+      }
+    ],
+    "tips": "Không dùng với người trên. Phân biệt với ～てもいいです (cho phép) và ～なくてもいいです (không cần, Bài 17)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 15",
+    "type": "grammar",
+    "grammar_point": "V て います (trạng thái, thói quen, nghề nghiệp)",
+    "meaning_vi": "Đang ở trạng thái ~ / thường xuyên ~",
+    "structure": "V(thể て) + います",
+    "examples": [
+      {
+        "jp": "わたしは結婚しています。",
+        "vi": "Tôi đã lập gia đình."
+      },
+      {
+        "jp": "わたしは田中さんを知っています。",
+        "vi": "Tôi biết anh Tanaka."
+      },
+      {
+        "jp": "ミラーさんはIMCで働いています。",
+        "vi": "Anh Miller làm việc ở công ty IMC."
+      }
+    ],
+    "tips": "Phủ định của 知っています là 知りません (Bẫy: không phải 知っていません). Phân biệt 結婚します (hành động) và 結婚しています (trạng thái)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 15",
+    "type": "grammar",
+    "grammar_point": "N に V (入ります, 座ります, 乗ります)",
+    "meaning_vi": "Vào/ngồi/lên (địa điểm)",
+    "structure": "[Địa điểm] に [入ります/座ります/乗ります...]",
+    "examples": [
+      {
+        "jp": "ここに座ってもいいですか。",
+        "vi": "Tôi ngồi ở đây có được không?"
+      },
+      {
+        "jp": "京都駅から16番のバスに乗ってください。",
+        "vi": "Anh/chị hãy lên xe buýt tuyến số 16 từ ga Kyoto nhé."
+      }
+    ],
+    "tips": "Các động từ này dùng に chứ không dùng を. Trợ từ に biểu thị địa điểm chủ ngữ có mặt sau hành động."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 15",
+    "type": "grammar",
+    "grammar_point": "N1 に N2 を V",
+    "meaning_vi": "Làm gì với N2 ở (địa điểm) N1",
+    "structure": "[Địa điểm] に [N2] を [V]",
+    "examples": [
+      {
+        "jp": "ここに車を止めてください。",
+        "vi": "Anh/chị hãy dỗ xe ở đây."
+      },
+      {
+        "jp": "ここに住所を書いてください。",
+        "vi": "Anh/chị hãy ghi địa chỉ vào đây."
+      }
+    ],
+    "tips": "に biểu thị địa điểm có mặt N2 sau hành động."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 16",
+    "type": "grammar",
+    "grammar_point": "V1 て、V2 て、V3 (nối nhiều động từ)",
+    "meaning_vi": "Làm V1, rồi V2, rồi V3",
+    "structure": "V1(thể て)、V2(thể て)、V3",
+    "examples": [
+      {
+        "jp": "朝ジョギングをして、シャワーを浴びて、会社へ行きます。",
+        "vi": "Buổi sáng tôi chạy bộ, tắm, rồi đến công ty."
+      },
+      {
+        "jp": "神戸へ行って、映画を見て、お茶を飲みました。",
+        "vi": "Tôi (đã) đến Kobe, xem phim, rồi uống trà."
+      }
+    ],
+    "tips": "Thì của câu do thì của động từ cuối cùng quyết định. Khác với V1 たり V2 たり します (Bài 19) vì không có trật tự thời gian."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 16",
+    "type": "grammar",
+    "grammar_point": "Nối tính từ và danh từ bằng て",
+    "meaning_vi": "~ và ~ (A và A / N và N)",
+    "structure": "Aい → ～くて (いい → よくて); Aな[な] → ～で; N → N で",
+    "examples": [
+      {
+        "jp": "ミラーさんは若くて、元気です。",
+        "vi": "Anh Miller trẻ và khỏe mạnh."
+      },
+      {
+        "jp": "ミラーさんはハンサムで、親切です。",
+        "vi": "Anh Miller đẹp trai và tốt bụng."
+      },
+      {
+        "jp": "カリナさんはインドネシア人で、富士大学の留学生です。",
+        "vi": "Chị Karina là người In-đô-nê-xi-a và là lưu học sinh của Trường Đại học Fuji."
+      }
+    ],
+    "tips": "Chỉ dùng で/くて để nối khi hai vế cùng đánh giá tích cực hoặc cùng tiêu cực; nếu trái nhau phải dùng が. Sai: この部屋は狭くて、きれいです → đúng: この部屋は狭いですが、きれいです."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 16",
+    "type": "grammar",
+    "grammar_point": "V1 て から、V2",
+    "meaning_vi": "Sau khi V1 thì V2",
+    "structure": "V1(thể て) + から、V2",
+    "examples": [
+      {
+        "jp": "お金を入れてから、ボタンを押してください。",
+        "vi": "Sau khi cho tiền vào, hãy ấn nút."
+      },
+      {
+        "jp": "もう昼ごはんを食べましたか。……この仕事が終わってから、食べます。",
+        "vi": "Anh/chị đã ăn cơm trưa chưa? ...Sau khi làm xong việc này tôi sẽ ăn."
+      }
+    ],
+    "tips": "Nhấn mạnh trình tự V1 xong rồi mới đến V2, khác với V て、V (chỉ nối hành động). Chủ ngữ của vế てから biểu thị bằng が."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 16",
+    "type": "grammar",
+    "grammar_point": "N1 は N2 が Tính từ",
+    "meaning_vi": "N1 thì N2 ~ (N1 là chủ đề)",
+    "structure": "[N1] は [N2] が [Tính từ]",
+    "examples": [
+      {
+        "jp": "大阪は食べ物がおいしいです。",
+        "vi": "Món ăn ở Osaka ngon."
+      },
+      {
+        "jp": "マリアさんは髪が長いです。",
+        "vi": "Chị Maria tóc dài."
+      }
+    ],
+    "tips": "N1 là chủ đề mang tính chất “N2 が Tính từ”."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 16",
+    "type": "grammar",
+    "grammar_point": "N を V (xuất phát: 出ます / 降ります)",
+    "meaning_vi": "Rời khỏi / xuống (N)",
+    "structure": "[N] を 出ます・降ります",
+    "examples": [
+      {
+        "jp": "7時にうちを出ます。",
+        "vi": "Tôi (sẽ) rời khỏi nhà lúc 7 giờ."
+      },
+      {
+        "jp": "梅田で電車を降りました。",
+        "vi": "Tôi đã xuống tàu (điện) ở Umeda."
+      }
+    ],
+    "tips": "Trợ từ を biểu thị điểm xuất phát. Phân biệt 乗ります dùng に, 降ります dùng を."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 16",
+    "type": "grammar",
+    "grammar_point": "どうやって",
+    "meaning_vi": "Bằng cách nào",
+    "structure": "どうやって + V",
+    "examples": [
+      {
+        "jp": "大学までどうやって行きますか。……京都駅から16番のバスに乗って、大学前で降ります。",
+        "vi": "Chúng ta ra trường bằng cách nào? ...Chúng ta lên xe buýt số 16 từ ga Kyoto, rồi xuống ở điểm đỗ Daigaku-mae."
+      }
+    ],
+    "tips": "Hỏi trình tự đường đi hoặc cách làm."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 16",
+    "type": "grammar",
+    "grammar_point": "どれ / どの N",
+    "meaning_vi": "Cái nào / N nào",
+    "structure": "どれ (chọn từ 3 vật trở lên); どの + N",
+    "examples": [
+      {
+        "jp": "ミラーさんの傘はどれですか。……あの青い傘です。",
+        "vi": "Cái ô của anh Miller là cái nào? ...Là cái ô màu xanh da trời kia."
+      },
+      {
+        "jp": "サントスさんはどの人ですか。……あの背が高くて、髪が黒い人です。",
+        "vi": "Anh Santos là người nào? ...Là người cao, tóc đen."
+      }
+    ],
+    "tips": "どれ không bổ nghĩa trực tiếp cho danh từ, phải dùng どの."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 17",
+    "type": "grammar",
+    "grammar_point": "Thể ない của động từ",
+    "meaning_vi": "Dạng phủ định thông thường",
+    "structure": "Nhóm I: âm cuối hàng い → hàng あ (い→わ); Nhóm II: bỏ ます + ない; Nhóm III: しない, 来ない (こない)",
+    "examples": [
+      {
+        "jp": "かきます → かかない",
+        "vi": "không viết"
+      },
+      {
+        "jp": "たべます → たべない",
+        "vi": "không ăn"
+      },
+      {
+        "jp": "かいます → かわない",
+        "vi": "không mua"
+      },
+      {
+        "jp": "きます → こない",
+        "vi": "không đến"
+      }
+    ],
+    "tips": "Nhóm I với âm cuối là nguyên âm い (như かいます) thì đổi thành わ, không phải あ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 17",
+    "type": "grammar",
+    "grammar_point": "V ないで ください",
+    "meaning_vi": "Xin đừng ~",
+    "structure": "V(thể ない) + ないで ください",
+    "examples": [
+      {
+        "jp": "ここで写真を撮らないでください。",
+        "vi": "Không chụp ảnh ở đây."
+      },
+      {
+        "jp": "わたしは元気ですから、心配しないでください。",
+        "vi": "Tôi khỏe nên anh/chị đừng lo lắng."
+      }
+    ],
+    "tips": "Dùng để yêu cầu/chỉ thị ai đừng làm gì, hoặc nói ai đó không cần phải làm gì."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 17",
+    "type": "grammar",
+    "grammar_point": "V ない なければなりません",
+    "meaning_vi": "Phải ~",
+    "structure": "V(thể ない bỏ い) + なければ なりません",
+    "examples": [
+      {
+        "jp": "薬を飲まなければなりません。",
+        "vi": "Tôi phải uống thuốc."
+      }
+    ],
+    "tips": "Dù có ない nhưng nghĩa là bắt buộc, không phải phủ định. Bẫy: nghĩa đối lập của ～なくてもいいです."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 17",
+    "type": "grammar",
+    "grammar_point": "V ない なくても いいです",
+    "meaning_vi": "Không cần phải ~ cũng được",
+    "structure": "V(thể ない bỏ い) + くても いいです",
+    "examples": [
+      {
+        "jp": "あした来なくてもいいです。",
+        "vi": "Ngày mai anh/chị không cần phải đến."
+      }
+    ],
+    "tips": "Cẩn thận phân biệt với ～てはいけません (cấm) và ～なければなりません (phải)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 17",
+    "type": "grammar",
+    "grammar_point": "Chủ đề hóa tân ngữ (N は V)",
+    "meaning_vi": "Đưa tân ngữ lên làm chủ đề",
+    "structure": "[N] を V → [N] は V",
+    "examples": [
+      {
+        "jp": "荷物はここに置かないでください。",
+        "vi": "Hành lý thì xin đừng để ở đây."
+      },
+      {
+        "jp": "昼ごはんは会社の食堂で食べます。",
+        "vi": "Cơm trưa thì tôi ăn ở nhà ăn của công ty."
+      }
+    ],
+    "tips": "Thay を bằng は và đưa danh từ ra đầu câu để nhấn mạnh."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 17",
+    "type": "grammar",
+    "grammar_point": "N (thời gian) までに V",
+    "meaning_vi": "Trước (hạn) ~ phải làm ~",
+    "structure": "[Thời điểm] までに [Động từ]",
+    "examples": [
+      {
+        "jp": "会議は5時までに終わります。",
+        "vi": "Cuộc họp sẽ kết thúc trước 5 giờ."
+      },
+      {
+        "jp": "土曜日までに本を返さなければなりません。",
+        "vi": "Anh/Chị phải trả sách trước ngày thứ bảy."
+      }
+    ],
+    "tips": "Bẫy kinh điển: までに (thời hạn, hành động xảy ra một lần) vs まで (kéo dài liên tục): 5時まで働きます."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 18",
+    "type": "grammar",
+    "grammar_point": "Thể nguyên dạng của động từ",
+    "meaning_vi": "Dạng từ điển",
+    "structure": "Nhóm I: âm cuối hàng い → hàng う; Nhóm II: bỏ ます + る; Nhóm III: する, 来る (くる)",
+    "examples": [
+      {
+        "jp": "かきます → かく",
+        "vi": "viết"
+      },
+      {
+        "jp": "たべます → たべる",
+        "vi": "ăn"
+      },
+      {
+        "jp": "します → する",
+        "vi": "làm"
+      }
+    ],
+    "tips": "Đây là dạng viết trong từ điển; cần nắm vững để học các mẫu tiếp theo."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 18",
+    "type": "grammar",
+    "grammar_point": "N / V(thể nguyên dạng) こと が できます",
+    "meaning_vi": "Có thể ~ (khả năng)",
+    "structure": "[N] が できます; [V nguyên dạng] ことが できます",
+    "examples": [
+      {
+        "jp": "ミラーさんは日本語ができます。",
+        "vi": "Anh Miller có thể nói tiếng Nhật."
+      },
+      {
+        "jp": "ミラーさんは漢字を読むことができます。",
+        "vi": "Anh Miller có thể đọc tiếng Hán."
+      },
+      {
+        "jp": "カードで払うことができます。",
+        "vi": "Có thể trả tiền bằng thẻ."
+      }
+    ],
+    "tips": "Danh từ đi với できます phải là danh từ chỉ hành động hoặc kỹ năng. Chuyển động từ thành danh từ bằng こと."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 18",
+    "type": "grammar",
+    "grammar_point": "わたしの趣味は N / V(nguyên dạng) こと です",
+    "meaning_vi": "Sở thích của tôi là ~",
+    "structure": "[わたしの趣味は] + N / V nguyên dạng こと + です",
+    "examples": [
+      {
+        "jp": "わたしの趣味は音楽です。",
+        "vi": "Sở thích của tôi là âm nhạc."
+      },
+      {
+        "jp": "わたしの趣味は音楽を聞くことです。",
+        "vi": "Sở thích của tôi là nghe nhạc."
+      }
+    ],
+    "tips": "Dùng ～こと để nói cụ thể hơn."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 18",
+    "type": "grammar",
+    "grammar_point": "V(nguyên dạng) / N の / Số lượng từ (thời gian) まえに、V2",
+    "meaning_vi": "Trước khi ~",
+    "structure": "V nguyên dạng まえに; N の まえに; [Số lượng từ thời gian] まえに",
+    "examples": [
+      {
+        "jp": "日本へ来るまえに、日本語を勉強しました。",
+        "vi": "Trước khi đến Nhật tôi đã học tiếng Nhật."
+      },
+      {
+        "jp": "食事のまえに、手を洗います。",
+        "vi": "Trước bữa ăn, tôi rửa tay."
+      },
+      {
+        "jp": "田中さんは1時間まえに、出かけました。",
+        "vi": "Anh Tanaka đã đi ra ngoài cách đây 1 tiếng."
+      }
+    ],
+    "tips": "Trước まえに luôn dùng thể nguyên dạng dù câu ở quá khứ. Số lượng từ thời gian thì không thêm の."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 18",
+    "type": "grammar",
+    "grammar_point": "なかなか",
+    "meaning_vi": "Mãi mà không ~ / khó mà ~",
+    "structure": "なかなか + V (phủ định)",
+    "examples": [
+      {
+        "jp": "日本ではなかなか馬を見ることができません。",
+        "vi": "Ở Nhật khó mà có cơ hội để thấy ngựa."
+      }
+    ],
+    "tips": "なかなか đi với phủ định nghĩa là không dễ gì; khác với とても (rất)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 18",
+    "type": "grammar",
+    "grammar_point": "ぜひ",
+    "meaning_vi": "Nhất định / rất muốn",
+    "structure": "ぜひ + V たいです / V て ください",
+    "examples": [
+      {
+        "jp": "ぜひ北海道へ行きたいです。",
+        "vi": "Tôi rất muốn đi Hokkaido."
+      },
+      {
+        "jp": "ぜひ遊びに来てください。",
+        "vi": "Nhất định anh/chị phải đến chơi nhé."
+      }
+    ],
+    "tips": "Đi với biểu hiện nguyện vọng hoặc đề nghị để nhấn mạnh."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 19",
+    "type": "grammar",
+    "grammar_point": "Thể た của động từ",
+    "meaning_vi": "Thể quá khứ thông thường",
+    "structure": "Thể て → thể た (て→た, で→だ)",
+    "examples": [
+      {
+        "jp": "かいて → かいた",
+        "vi": "đã viết"
+      },
+      {
+        "jp": "のんで → のんだ",
+        "vi": "đã uống"
+      },
+      {
+        "jp": "たべて → たべた",
+        "vi": "đã ăn"
+      },
+      {
+        "jp": "して → した",
+        "vi": "đã làm"
+      }
+    ],
+    "tips": "Cách chia hoàn toàn tương tự thể て."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 19",
+    "type": "grammar",
+    "grammar_point": "V た ことが あります",
+    "meaning_vi": "Đã từng ~ (kinh nghiệm)",
+    "structure": "V(thể た) + ことが あります",
+    "examples": [
+      {
+        "jp": "馬に乗ったことがあります。",
+        "vi": "Tôi đã từng cưỡi ngựa."
+      },
+      {
+        "jp": "去年北海道で馬に乗りました。",
+        "vi": "Năm ngoái tôi cưỡi ngựa ở Hokkaido."
+      }
+    ],
+    "tips": "Chỉ kinh nghiệm đã trải qua; nếu chỉ nói việc đã làm tại một thời điểm trong quá khứ thì chỉ dùng thể quá khứ thông thường."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 19",
+    "type": "grammar",
+    "grammar_point": "V1 たり、V2 たり します",
+    "meaning_vi": "Lúc thì ~, lúc thì ~ (liệt kê hành động tiêu biểu)",
+    "structure": "V1(thể た)り、V2(thể た)り します",
+    "examples": [
+      {
+        "jp": "日曜日はテニスをしたり、映画を見たりします。",
+        "vi": "Chủ nhật tôi chơi quần vợt, xem phim, v.v.."
+      },
+      {
+        "jp": "日曜日はテニスをして、映画を見ました。",
+        "vi": "Chủ nhật tôi chơi quần vợt rồi xem phim."
+      }
+    ],
+    "tips": "Khác với V て、V: ～たり～たり không quan tâm trật tự thời gian; thì của câu thể hiện ở cuối câu."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 19",
+    "type": "grammar",
+    "grammar_point": "Aい → ～く / Aな → ～に / N に なります",
+    "meaning_vi": "Trở nên ~ / trở thành ~",
+    "structure": "Aい(bỏ い) + く なります; Aな[な] + に なります; N + に なります",
+    "examples": [
+      {
+        "jp": "寒くなります。",
+        "vi": "Trở nên lạnh."
+      },
+      {
+        "jp": "元気になります。",
+        "vi": "Trở nên khỏe/khỏe lên."
+      },
+      {
+        "jp": "25歳になります。",
+        "vi": "Sang tuổi 25."
+      }
+    ],
+    "tips": "なります biểu thị sự thay đổi trạng thái. Bẫy hay gặp trong đề: Aい phải đổi い→く, không dùng に."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 20",
+    "type": "grammar",
+    "grammar_point": "Thể lịch sự và thể thông thường",
+    "meaning_vi": "Hai thể của câu tiếng Nhật",
+    "structure": "Lịch sự: ～です/～ます; Thông thường: ～だ/V nguyên dạng/～ない",
+    "examples": [
+      {
+        "jp": "あした東京へ行く。",
+        "vi": "Ngày mai tôi đi Tokyo."
+      },
+      {
+        "jp": "毎日忙しい。",
+        "vi": "Hàng ngày tôi bận."
+      },
+      {
+        "jp": "相撲が好きだ。",
+        "vi": "Tôi thích sumo."
+      },
+      {
+        "jp": "ドイツへ行ったことがない。",
+        "vi": "Tôi chưa từng đi Đức."
+      }
+    ],
+    "tips": "Thể lịch sự dùng với người mới gặp, người trên; thể thông thường dùng với bạn thân, gia đình, và văn viết như nhật ký, luận văn, báo cáo."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 20",
+    "type": "grammar",
+    "grammar_point": "Câu nghi vấn thể thông thường (bỏ か)",
+    "meaning_vi": "Hỏi thân mật",
+    "structure": "[Câu thể thông thường] ? (lên giọng, bỏ か)",
+    "examples": [
+      {
+        "jp": "コーヒーを飲む？……うん、飲む。",
+        "vi": "Anh/Chị có uống cà phê không? ...Có, tôi uống."
+      },
+      {
+        "jp": "今晩暇？……うん、暇／暇だ／暇だよ。",
+        "vi": "Tối nay anh/chị có rỗi không? ...Có, rỗi."
+      }
+    ],
+    "tips": "Với danh từ/tính từ đuôi な thì だ thường bị lược vì nghe nặng nề; nữ giới thường dùng よ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 20",
+    "type": "grammar",
+    "grammar_point": "Lược trợ từ và lược い trong ている",
+    "meaning_vi": "Rút gọn trong hội thoại thân mật",
+    "structure": "Lược は, を, が, へ; V ている → V てる",
+    "examples": [
+      {
+        "jp": "あした京都[へ]行かない？",
+        "vi": "Ngày mai (anh/chị) đi Kyoto với tôi không?"
+      },
+      {
+        "jp": "辞書、持って[い]る？……うん、持って[い]る。",
+        "vi": "Anh/Chị có từ điển không? ...Có, tôi có (từ điển)."
+      }
+    ],
+    "tips": "Các trợ từ で, に, から, まで, と không thể lược vì mất nghĩa."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 20",
+    "type": "grammar",
+    "grammar_point": "けど",
+    "meaning_vi": "Nhưng (dạng thân mật của が)",
+    "structure": "[Mệnh đề 1] けど、[Mệnh đề 2]",
+    "examples": [
+      {
+        "jp": "そのカレー[は]おいしい？……うん、辛いけど、おいしい。",
+        "vi": "Món cơm ca-ri đó có ngon không? ...Có, tuy hơi cay nhưng ngon."
+      }
+    ],
+    "tips": "けど có chức năng giống が và dùng nhiều trong hội thoại."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 21",
+    "type": "grammar",
+    "grammar_point": "Thể thông thường と 思います",
+    "meaning_vi": "Tôi nghĩ rằng ~",
+    "structure": "[Câu thể thông thường] と 思います",
+    "examples": [
+      {
+        "jp": "あした雨が降ると思います。",
+        "vi": "Tôi nghĩ ngày mai trời sẽ mưa."
+      },
+      {
+        "jp": "ミラーさんはこのニュースを知っていますか。……いいえ、知らないと思います。",
+        "vi": "Anh Miller có biết tin này không? ...Không, tôi nghĩ anh ấy không biết."
+      }
+    ],
+    "tips": "Khi phỏng đoán phủ định thì chuyển phần phủ định vào trước と (知らないと思います), không nói 「知ると思いません」. Hỏi ý kiến dùng ～についてどう思いますか, không có と."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 21",
+    "type": "grammar",
+    "grammar_point": "「Câu」/ Thể thông thường と 言います",
+    "meaning_vi": "Nói rằng ~",
+    "structure": "「Câu」と 言います; [Thể thông thường] と 言います",
+    "examples": [
+      {
+        "jp": "寝るまえに、「おやすみなさい」と言います。",
+        "vi": "Trước khi đi ngủ chúng ta nói “Oyasuminasai”."
+      },
+      {
+        "jp": "ミラーさんは東京へ出張すると言いました。",
+        "vi": "Anh Miller đã nói là anh ấy sẽ đi công tác ở Tokyo."
+      }
+    ],
+    "tips": "Trích dẫn gián tiếp dùng thể thông thường, thời của phần trích dẫn không phụ thuộc vào thời của câu. Đối tượng của phát ngôn dùng に."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 21",
+    "type": "grammar",
+    "grammar_point": "～でしょう？",
+    "meaning_vi": "~ phải không? (tìm sự đồng ý)",
+    "structure": "[Thể thông thường] でしょう? (N và Aな bỏ だ)",
+    "examples": [
+      {
+        "jp": "あしたパーティーに行くでしょう？……ええ、行きます。",
+        "vi": "Ngày mai chắc anh/chị sẽ đi dự tiệc, phải không? ...Vâng, tôi sẽ đi."
+      }
+    ],
+    "tips": "Đọc lên giọng; dùng khi kêu gọi sự đồng ý hoặc xác nhận."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 21",
+    "type": "grammar",
+    "grammar_point": "N (địa điểm) で N が あります",
+    "meaning_vi": "(Sự kiện) được tổ chức/diễn ra ở ~",
+    "structure": "[Địa điểm] で [Sự kiện] が あります",
+    "examples": [
+      {
+        "jp": "東京で日本とブラジルのサッカーの試合があります。",
+        "vi": "Trận bóng đá Nhật-Braxin được tổ chức ở Tokyo."
+      }
+    ],
+    "tips": "Khi N là sự kiện (tiệc, buổi hòa nhạc, lễ hội...), あります nghĩa là được tổ chức/diễn ra, và địa điểm dùng で (không phải に)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 21",
+    "type": "grammar",
+    "grammar_point": "N (tình huống) で",
+    "meaning_vi": "Tại/trong (tình huống)",
+    "structure": "[Tình huống] で + V",
+    "examples": [
+      {
+        "jp": "会議で何か意見を言いましたか。",
+        "vi": "Trong cuộc họp anh/chị đã có phát biểu ý kiến gì không?"
+      }
+    ],
+    "tips": "で biểu thị tình huống mà việc gì đó xảy ra."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 21",
+    "type": "grammar",
+    "grammar_point": "N でも V",
+    "meaning_vi": "~ hay gì đó (đề nghị, ví dụ)",
+    "structure": "[N] でも [V]",
+    "examples": [
+      {
+        "jp": "ちょっとビールでも飲みませんか。",
+        "vi": "Anh/Chị dùng một chút bia (hay gì đó) không?"
+      }
+    ],
+    "tips": "Đưa ra một ví dụ chứ không giới hạn đối tượng cụ thể, dùng khi đề nghị/mời."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 21",
+    "type": "grammar",
+    "grammar_point": "V ない と……",
+    "meaning_vi": "Phải ~ (lược 「いけません」)",
+    "structure": "V(thể ない) + と……",
+    "examples": [
+      {
+        "jp": "もう帰らないと……。",
+        "vi": "Tôi phải về rồi ..."
+      }
+    ],
+    "tips": "Rút gọn của ～ないといけません, gần nghĩa với ～なければなりません (Bài 17)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 22",
+    "type": "grammar",
+    "grammar_point": "Mệnh đề bổ nghĩa cho danh từ",
+    "meaning_vi": "Danh từ được bổ nghĩa bởi cả một mệnh đề (người ~, cái ~)",
+    "structure": "[Mệnh đề thể thông thường] + [Danh từ]; Aな → ～な; N → ～の",
+    "examples": [
+      {
+        "jp": "これはミラーさんが住んでいたうちです。",
+        "vi": "Đây là ngôi nhà mà anh Miller đã ở."
+      },
+      {
+        "jp": "これはミラーさんが作ったケーキです。",
+        "vi": "Đây là chiếc bánh ngọt mà anh Miller đã làm."
+      },
+      {
+        "jp": "わたしはカリナさんがかいた絵が好きです。",
+        "vi": "Tôi thích bức tranh mà chị Karina đã vẽ."
+      }
+    ],
+    "tips": "Động từ/tính từ/danh từ trong mệnh đề bổ nghĩa luôn ở thể thông thường. Chủ ngữ của mệnh đề bổ nghĩa dùng が, không dùng は. Mệnh đề bổ nghĩa luôn đứng trước danh từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 22",
+    "type": "grammar",
+    "grammar_point": "V(nguyên dạng) 時間 / 約束 / 用事",
+    "meaning_vi": "Thời gian để / hẹn đi / việc phải làm",
+    "structure": "[V nguyên dạng] + 時間・約束・用事 が あります",
+    "examples": [
+      {
+        "jp": "わたしは朝ごはんを食べる時間がありません。",
+        "vi": "Tôi không có thời gian để ăn sáng."
+      },
+      {
+        "jp": "わたしは友達と映画を見る約束があります。",
+        "vi": "Tôi có hẹn đi xem phim với bạn."
+      },
+      {
+        "jp": "きょうは市役所へ行く用事があります。",
+        "vi": "Hôm nay tôi có việc phải đi đến tòa thị chính."
+      }
+    ],
+    "tips": "Đây là một trường hợp của mệnh đề bổ nghĩa cho danh từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 22",
+    "type": "grammar",
+    "grammar_point": "V (thể ます) ましょうか (rủ cùng làm)",
+    "meaning_vi": "Chúng ta hãy ~ nhé?",
+    "structure": "V(thể ます bỏ ます) + ましょうか",
+    "examples": [
+      {
+        "jp": "この部屋、きょう見ることができますか。……ええ。今から行きましょうか。",
+        "vi": "Tôi có thể xem căn phòng này hôm nay được không? ...Vâng. Chúng ta đi ngay bây giờ nhé?"
+      }
+    ],
+    "tips": "Ngoài nghĩa đề nghị giúp (Bài 14), còn dùng với nghĩa người nói và người nghe cùng làm."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 23",
+    "type": "grammar",
+    "grammar_point": "V nguyên dạng / V ない / Aい / Aな[～な] / N の + とき、～",
+    "meaning_vi": "Khi / nếu ~",
+    "structure": "[V nguyên dạng/V ない/Aい/Aな[な]/N の] + とき、[Mệnh đề chính]",
+    "examples": [
+      {
+        "jp": "図書館で本を借りるとき、カードが要ります。",
+        "vi": "Khi mượn sách ở thư viện thì cần có thẻ."
+      },
+      {
+        "jp": "暇なとき、うちへ遊びに来ませんか。",
+        "vi": "Khi anh/chị rảnh rỗi thì đến nhà tôi chơi nhé!"
+      },
+      {
+        "jp": "子どものとき、よく川で泳ぎました。",
+        "vi": "Khi còn là trẻ con, tôi hay bơi ở sông."
+      }
+    ],
+    "tips": "Thể đứng trước とき giống như thể bổ nghĩa cho danh từ (Aな → な, N → の). Thời của mệnh đề bổ nghĩa cho とき không phụ thuộc vào thời của mệnh đề chính."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 23",
+    "type": "grammar",
+    "grammar_point": "V nguyên dạng とき / V た とき",
+    "meaning_vi": "Khi ~ (trước khi / sau khi hành động hoàn thành)",
+    "structure": "V nguyên dạng + とき (xảy ra trước mệnh đề chính); V た + とき (xảy ra sau mệnh đề ~とき)",
+    "examples": [
+      {
+        "jp": "パリへ行くとき、かばんを買いました。",
+        "vi": "(Trước) khi đi Pari tôi đã mua một cái túi xách."
+      },
+      {
+        "jp": "パリへ行ったとき、かばんを買いました。",
+        "vi": "(Sau) khi đi Pari tôi đã mua một cái túi xách."
+      }
+    ],
+    "tips": "Bẫy JLPT hay gặp: 行くとき → hành động mua xảy ra trước khi đến Pari (có thể là trên đường đi); 行ったとき → mua ở Pari sau khi đã đến."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 23",
+    "type": "grammar",
+    "grammar_point": "V nguyên dạng と、～ (mệnh đề chính)",
+    "meaning_vi": "Hễ ~ thì ~ / khi ~ thì (kết quả tất yếu)",
+    "structure": "[V thể nguyên dạng] と、[Mệnh đề chính]",
+    "examples": [
+      {
+        "jp": "このボタンを押すと、お釣りが出ます。",
+        "vi": "Khi ấn nút này thì tiền thừa sẽ ra."
+      },
+      {
+        "jp": "これを回すと、音が大きくなります。",
+        "vi": "Khi vặn cái này thì âm thanh sẽ to hơn."
+      },
+      {
+        "jp": "右へ曲がると、郵便局があります。",
+        "vi": "(Khi) rẽ phải thì/là thấy bưu điện."
+      }
+    ],
+    "tips": "と biểu thị kết quả tất yếu, hiện tượng đương nhiên xảy ra sau động tác. Mệnh đề chính không dùng ý chí, nguyện vọng, mời rủ, nhờ vả (Bài 25 sẽ so sánh với ～たら). Bẫy JLPT: ～と và ～とき khác nhau ở tính tất yếu."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 23",
+    "type": "grammar",
+    "grammar_point": "N が Tính từ",
+    "meaning_vi": "Miêu tả khách quan một sự việc (câu tính từ có chủ ngữ が)",
+    "structure": "[N] が [Tính từ]",
+    "examples": [
+      {
+        "jp": "音が小さいです。",
+        "vi": "Âm thanh nhỏ."
+      }
+    ],
+    "tips": "Giống N が V (Bài 14): dùng が khi truyền đạt y nguyên điều cảm nhận bằng giác quan hoặc diễn đạt khách quan sự việc, kể cả với câu tính từ."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 23",
+    "type": "grammar",
+    "grammar_point": "N を V (động từ chuyển động)",
+    "meaning_vi": "Đi qua / đi dọc (nơi chốn)",
+    "structure": "[Nơi chốn] を 散歩します・渡ります・歩きます・曲がります",
+    "examples": [
+      {
+        "jp": "公園を散歩します。",
+        "vi": "Tôi đi dạo ở công viên."
+      },
+      {
+        "jp": "道を渡ります。",
+        "vi": "Tôi qua đường."
+      },
+      {
+        "jp": "交差点を右へ曲がります。",
+        "vi": "Tôi rẽ phải ở ngã tư."
+      }
+    ],
+    "tips": "を ở đây biểu thị nơi chốn mà người hoặc đồ vật đi qua. Phân biệt với を chỉ điểm xuất phát (出ます/降ります, Bài 16)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 24",
+    "type": "grammar",
+    "grammar_point": "くれます",
+    "meaning_vi": "Cho/tặng (tôi hoặc người nhà tôi)",
+    "structure": "[Người cho] は わたし(に)/[người nhà tôi]に [Vật] を くれます",
+    "examples": [
+      {
+        "jp": "佐藤さんはわたしにクリスマスカードをくれました。",
+        "vi": "Chị Sato đã tặng tôi thiệp mừng Giáng sinh."
+      },
+      {
+        "jp": "佐藤さんは妹にお菓子をくれました。",
+        "vi": "Chị Sato đã cho em gái tôi bánh kẹo."
+      }
+    ],
+    "tips": "Bẫy JLPT: あげます không dùng khi người khác cho/tặng tôi hoặc người nhà tôi (sai: 佐藤さんはわたしにクリスマスカードをあげました). Dùng くれます khi người nhận là tôi hoặc người trong gia đình/nhóm của tôi."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 24",
+    "type": "grammar",
+    "grammar_point": "V て あげます",
+    "meaning_vi": "Làm ~ cho (ai) (hành vi mang lại ơn huệ)",
+    "structure": "V(thể て) + あげます",
+    "examples": [
+      {
+        "jp": "わたしは木村さんに本を貸してあげました。",
+        "vi": "Tôi cho chị Kimura mượn sách."
+      },
+      {
+        "jp": "タクシーを呼びましょうか。",
+        "vi": "Tôi gọi taxi cho anh/chị nhé."
+      }
+    ],
+    "tips": "Dùng ～てあげます cho người trên có thể gây ấn tượng người nói muốn ra vẻ ban ơn; khi muốn nói về hành vi giúp người trên, dùng V(ます)ましょうか (Bài 14)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 24",
+    "type": "grammar",
+    "grammar_point": "V て もらいます",
+    "meaning_vi": "Được (ai) làm ~ cho",
+    "structure": "[Người làm] に V(thể て) + もらいます",
+    "examples": [
+      {
+        "jp": "わたしは山田さんに図書館の電話番号を教えてもらいました。",
+        "vi": "Tôi (đã) được anh Yamada cho biết số điện thoại của thư viện."
+      }
+    ],
+    "tips": "Chủ ngữ là người nhận ơn huệ; chủ ngữ わたし thường bị lược. Người làm hành vi đi với に."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 24",
+    "type": "grammar",
+    "grammar_point": "V て くれます",
+    "meaning_vi": "(Ai) làm ~ cho tôi/người nhà tôi",
+    "structure": "[Người làm] は [わたし に] V(thể て) + くれます",
+    "examples": [
+      {
+        "jp": "母は[わたしに]セーターを送ってくれました。",
+        "vi": "Mẹ gửi [cho tôi] một cái áo len."
+      },
+      {
+        "jp": "わたしに旅行の写真を見せてくれます。",
+        "vi": "Anh ấy cho tôi xem ảnh chụp khi đi du lịch."
+      },
+      {
+        "jp": "わたしを大阪城へ連れて行ってくれます。",
+        "vi": "Anh ấy đưa tôi đi thăm thành Osaka."
+      }
+    ],
+    "tips": "Chủ ngữ là người làm hành vi, người nhận ơn huệ (わたし) thường được lược. Trợ từ chỉ người nhận (に, を, の) giữ nguyên như trong câu gốc."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 24",
+    "type": "grammar",
+    "grammar_point": "N1 は N2 が V (chủ đề hóa tân ngữ trong câu くれます)",
+    "meaning_vi": "N1 thì chính N2 đã ~",
+    "structure": "[N1 (tân ngữ đã nhắc)] は [N2 (chủ ngữ)] が [Động từ]",
+    "examples": [
+      {
+        "jp": "おいしいワインですね。……ええ、[このワインは]佐藤さんがくれました。",
+        "vi": "Rượu vang này ngon nhỉ. ...Vâng, [rượu vang này là] chị Sato tặng đấy ạ."
+      }
+    ],
+    "tips": "Tân ngữ đưa lên làm chủ đề (như Bài 17), chủ ngữ thực sự dùng が."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 25",
+    "type": "grammar",
+    "grammar_point": "Thể thông thường quá khứ ら、～ (V たら)",
+    "meaning_vi": "Nếu ~ thì ~ (điều kiện giả định)",
+    "structure": "[V/A/N thể thông thường quá khứ] + ら、[Mệnh đề chính]",
+    "examples": [
+      {
+        "jp": "お金があったら、旅行します。",
+        "vi": "Nếu có tiền thì tôi sẽ đi du lịch."
+      },
+      {
+        "jp": "時間がなかったら、テレビを見ません。",
+        "vi": "Nếu không có thời gian thì tôi sẽ không xem ti-vi."
+      },
+      {
+        "jp": "安かったら、パソコンを買いたいです。",
+        "vi": "Nếu máy tính cá nhân rẻ thì tôi muốn mua."
+      },
+      {
+        "jp": "暇だったら、手伝ってください。",
+        "vi": "Nếu anh/chị rảnh rỗi thì hãy giúp tôi."
+      }
+    ],
+    "tips": "Mệnh đề chính của ～たら có thể dùng ý chí, nguyện vọng, mời rủ, nhờ vả. Bẫy JLPT: ～と thì KHÔNG đi với các biểu hiện đó (sai: 時間があると、コンサートに行きたいです)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 25",
+    "type": "grammar",
+    "grammar_point": "V たら、～ (khi/sau khi)",
+    "meaning_vi": "Khi ~ / sau khi ~ thì ~ (chắc chắn xảy ra)",
+    "structure": "[V thể た] + ら、[Mệnh đề chính]",
+    "examples": [
+      {
+        "jp": "10時になったら、出かけましょう。",
+        "vi": "(Khi) đến 10 giờ thì chúng ta đi nhé."
+      },
+      {
+        "jp": "うちへ帰ったら、すぐシャワーを浴びます。",
+        "vi": "Sau khi về nhà tôi sẽ tắm ngay."
+      }
+    ],
+    "tips": "Dùng khi hành động ở mệnh đề chính chắc chắn xảy ra sau khi điều kiện thành hình (không còn là giả định)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 25",
+    "type": "grammar",
+    "grammar_point": "V て / V なくて / Aい → ～くて / Aな → ～で / N で + も、～",
+    "meaning_vi": "Cho dù ~ cũng ~",
+    "structure": "[V て / V なくて / Aい くて / Aな で / N で] + も、[Mệnh đề chính]",
+    "examples": [
+      {
+        "jp": "雨が降っても、洗濯します。",
+        "vi": "Cho dù trời có mưa tôi cũng giặt quần áo."
+      },
+      {
+        "jp": "安くても、わたしはグループ旅行が嫌いです。",
+        "vi": "Cho dù có rẻ nhưng tôi cũng không thích đi du lịch theo đoàn."
+      },
+      {
+        "jp": "便利でも、パソコンを使いません。",
+        "vi": "Cho dù máy tính cá nhân tiện lợi nhưng tôi cũng không dùng."
+      },
+      {
+        "jp": "日曜日でも、働きます。",
+        "vi": "Cho dù chủ nhật tôi cũng làm việc."
+      }
+    ],
+    "tips": "Biểu thị điều kiện giả định nghịch: kết quả trái với nhận định thông thường. Đừng nhầm với ～たら (thuận) và ～ても いいです (cho phép, Bài 15)."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 25",
+    "type": "grammar",
+    "grammar_point": "もし",
+    "meaning_vi": "Nếu (nhấn mạnh giả định)",
+    "structure": "もし + ～たら、～",
+    "examples": [
+      {
+        "jp": "もし1億円あったら、いろいろな国を旅行したいです。",
+        "vi": "Nếu có 100 triệu yên thì tôi muốn đi du lịch đến nhiều nước."
+      }
+    ],
+    "tips": "もし đi cùng ～たら, báo hiệu câu điều kiện và nhấn mạnh tâm lý giả định của người nói."
+  },
+  {
+    "level": "N5",
+    "lesson": "Bài 25",
+    "type": "grammar",
+    "grammar_point": "Chủ ngữ của mệnh đề phụ (が)",
+    "meaning_vi": "Chủ ngữ trong mệnh đề phụ dùng が",
+    "structure": "[N] が + V ～てから / ～とき / ～と / ～まえに / ～たら / ～ても",
+    "examples": [
+      {
+        "jp": "友達が来るまえに、部屋を掃除します。",
+        "vi": "Trước khi bạn đến chơi, tôi dọn phòng."
+      },
+      {
+        "jp": "妻が病気のとき、会社を休みます。",
+        "vi": "Khi vợ bị ốm thì tôi nghỉ làm."
+      },
+      {
+        "jp": "友達が約束の時間に来なかったら、どうしますか。",
+        "vi": "Nếu (người) bạn không đến đúng giờ hẹn thì anh/chị sẽ làm gì?"
+      }
+    ],
+    "tips": "Trong mệnh đề phụ (～てから, ～とき, ～と, ～まえに, ～たら, ～ても), chủ ngữ của mệnh đề phụ dùng が, còn chủ đề của cả câu mới dùng は."
+  }
+]

@@ -1,0 +1,427 @@
+[
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "増大",
+    "furigana": "ぞうだい",
+    "romaji": "zoudai",
+    "meaning_vi": "Sự mở rộng, sự tăng thêm",
+    "examples": [
+      {
+        "jp": "輸出が増大している。",
+        "furigana": "ゆしゅつがぞうだいしている。",
+        "vi": "Xuất khẩu đang tăng lên."
+      }
+    ],
+    "tips": "Động từ: 増大する. Đối nghĩa: 減少."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "増量",
+    "furigana": "ぞうりょう",
+    "romaji": "zouryou",
+    "meaning_vi": "Tăng thêm lượng",
+    "examples": [
+      {
+        "jp": "今月は増量キャンペーン中です。",
+        "furigana": "こんげつはぞうりょうキャンペーンちゅうです。",
+        "vi": "Tháng này đang có chương trình tăng thêm dung lượng."
+      }
+    ],
+    "tips": "Đối nghĩa: 減量."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "増税",
+    "furigana": "ぞうぜい",
+    "romaji": "zouzei",
+    "meaning_vi": "Tăng thuế",
+    "examples": [
+      {
+        "jp": "来年から増税される予定だ。",
+        "furigana": "らいねんからぞうぜいされるよていだ。",
+        "vi": "Dự kiến từ năm sau sẽ tăng thuế."
+      }
+    ],
+    "tips": "Đối nghĩa: 減税."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "増員",
+    "furigana": "ぞういん",
+    "romaji": "zouin",
+    "meaning_vi": "Tăng số lượng nhân viên",
+    "examples": [
+      {
+        "jp": "忙しいので増員が必要だ。",
+        "furigana": "いそがしいのでぞういんがひつようだ。",
+        "vi": "Vì bận nên cần tăng thêm nhân sự."
+      }
+    ],
+    "tips": "Đối nghĩa: 減員."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "減点",
+    "furigana": "げんてん",
+    "romaji": "genten",
+    "meaning_vi": "Giảm trừ (điểm)",
+    "examples": [
+      {
+        "jp": "遅刻すると減点される。",
+        "furigana": "ちこくするとげんてんされる。",
+        "vi": "Nếu đi trễ sẽ bị trừ điểm."
+      }
+    ],
+    "tips": "Đối nghĩa: 加点."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "減退",
+    "furigana": "げんたい",
+    "romaji": "gentai",
+    "meaning_vi": "Giảm sút, suy thoái",
+    "examples": [
+      {
+        "jp": "暑さで食欲が減退した。",
+        "furigana": "あつさでしょくよくがげんたいした。",
+        "vi": "Vì nóng nên ăn không ngon miệng."
+      }
+    ],
+    "tips": "食欲減退 = chán ăn."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "減量",
+    "furigana": "げんりょう",
+    "romaji": "genryou",
+    "meaning_vi": "Giảm cân, lượng hao hụt",
+    "examples": [
+      {
+        "jp": "試合のために減量している。",
+        "furigana": "しあいのためにげんりょうしている。",
+        "vi": "Tôi đang giảm cân để thi đấu."
+      }
+    ],
+    "tips": "Thường dùng cho võ sĩ."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "開発",
+    "furigana": "かいはつ",
+    "romaji": "kaihatsu",
+    "meaning_vi": "Phát triển, khai thác",
+    "examples": [
+      {
+        "jp": "新しい薬を開発する。",
+        "furigana": "あたらしいくすりをかいはつする。",
+        "vi": "Phát triển loại thuốc mới."
+      }
+    ],
+    "tips": "Động từ: 開発する."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "開店",
+    "furigana": "かいてん",
+    "romaji": "kaiten",
+    "meaning_vi": "Mở cửa hàng, khai trương nhà hàng",
+    "examples": [
+      {
+        "jp": "このレストランは十時に開店する。",
+        "furigana": "このレストランはじゅうじにかいてんする。",
+        "vi": "Nhà hàng này mở cửa lúc 10 giờ."
+      }
+    ],
+    "tips": "Đối nghĩa: 閉店."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "開業",
+    "furigana": "かいぎょう",
+    "romaji": "kaigyou",
+    "meaning_vi": "Khởi nghiệp, triển khai, mở",
+    "examples": [
+      {
+        "jp": "彼は来月、病院を開業する。",
+        "furigana": "かれはらいげつ、びょういんをかいぎょうする。",
+        "vi": "Tháng sau anh ấy mở bệnh viện."
+      }
+    ],
+    "tips": "Đối nghĩa: 廃業."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "開催",
+    "furigana": "かいさい",
+    "romaji": "kaisai",
+    "meaning_vi": "Tổ chức, đăng cai",
+    "examples": [
+      {
+        "jp": "オリンピックが東京で開催された。",
+        "furigana": "オリンピックがとうきょうでかいさいされた。",
+        "vi": "Thế vận hội đã được tổ chức tại Tokyo."
+      }
+    ],
+    "tips": "Động từ: 開催する."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "開放",
+    "furigana": "かいほう",
+    "romaji": "kaihou",
+    "meaning_vi": "Sự mở cửa; sự tự do hoá",
+    "examples": [
+      {
+        "jp": "学校の体育館を地域に開放する。",
+        "furigana": "がっこうのたいいくかんをちいきにかいほうする。",
+        "vi": "Mở cửa nhà thi đấu của trường cho khu vực."
+      }
+    ],
+    "tips": "Khác 解放 (giải phóng)."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "閉鎖",
+    "furigana": "へいさ",
+    "romaji": "heisa",
+    "meaning_vi": "Phong tỏa, đóng lối ra vào, tạm dừng công việc",
+    "examples": [
+      {
+        "jp": "工場が閉鎖された。",
+        "furigana": "こうじょうがへいさされた。",
+        "vi": "Nhà máy đã bị đóng cửa."
+      }
+    ],
+    "tips": "Động từ: 閉鎖する."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "密閉",
+    "furigana": "みっぺい",
+    "romaji": "mippei",
+    "meaning_vi": "Kín hơi, niêm phong",
+    "examples": [
+      {
+        "jp": "容器を密閉して保存する。",
+        "furigana": "ようきをみっぺいしてほぞんする。",
+        "vi": "Đậy kín hộp để bảo quản."
+      }
+    ],
+    "tips": "Động từ: 密閉する."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "改善",
+    "furigana": "かいぜん",
+    "romaji": "kaizen",
+    "meaning_vi": "Cải thiện",
+    "examples": [
+      {
+        "jp": "生活を改善する。",
+        "furigana": "せいかつをかいぜんする。",
+        "vi": "Cải thiện cuộc sống."
+      }
+    ],
+    "tips": "Cải thiện điều chưa tốt."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "改良",
+    "furigana": "かいりょう",
+    "romaji": "kairyou",
+    "meaning_vi": "Cải tiến (vật chất)",
+    "examples": [
+      {
+        "jp": "品種を改良した。",
+        "furigana": "ひんしゅをかいりょうした。",
+        "vi": "Đã cải tiến giống."
+      }
+    ],
+    "tips": "Dùng cho vật, sản phẩm."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "改革",
+    "furigana": "かいかく",
+    "romaji": "kaikaku",
+    "meaning_vi": "Cải cách",
+    "examples": [
+      {
+        "jp": "政治を改革する。",
+        "furigana": "せいじをかいかくする。",
+        "vi": "Cải cách chính trị."
+      }
+    ],
+    "tips": "Cải cách chế độ, tổ chức."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "改正",
+    "furigana": "かいせい",
+    "romaji": "kaisei",
+    "meaning_vi": "Cải chính, sửa đổi",
+    "examples": [
+      {
+        "jp": "法律が改正された。",
+        "furigana": "ほうりつがかいせいされた。",
+        "vi": "Luật đã được sửa đổi."
+      }
+    ],
+    "tips": "Dùng cho luật, quy tắc."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "改定",
+    "furigana": "かいてい",
+    "romaji": "kaitei",
+    "meaning_vi": "Sửa đổi, thay đổi",
+    "examples": [
+      {
+        "jp": "料金が改定された。",
+        "furigana": "りょうきんがかいていされた。",
+        "vi": "Biểu phí đã được điều chỉnh."
+      }
+    ],
+    "tips": "Dùng cho giá, mức, chế độ."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "改修",
+    "furigana": "かいしゅう",
+    "romaji": "kaishuu",
+    "meaning_vi": "Cải tạo, tu bổ, nâng cấp",
+    "examples": [
+      {
+        "jp": "古い橋を改修する。",
+        "furigana": "ふるいはしをかいしゅうする。",
+        "vi": "Tu bổ cây cầu cũ."
+      }
+    ],
+    "tips": "Dùng cho công trình xây dựng."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "一致",
+    "furigana": "いっち",
+    "romaji": "icchi",
+    "meaning_vi": "Nhất trí, thống nhất, trùng hợp",
+    "examples": [
+      {
+        "jp": "二人の意見が一致した。",
+        "furigana": "ふたりのいけんがいっちした。",
+        "vi": "Ý kiến của hai người đã thống nhất."
+      }
+    ],
+    "tips": "Động từ: 一致する."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "一方",
+    "furigana": "いっぽう",
+    "romaji": "ippou",
+    "meaning_vi": "Mặt khác, ngày càng",
+    "examples": [
+      {
+        "jp": "物価は上がる一方だ。",
+        "furigana": "ぶっかはあがるいっぽうだ。",
+        "vi": "Giá cả cứ ngày càng tăng."
+      }
+    ],
+    "tips": "V辞書形 + 一方だ: càng ngày càng."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "一定",
+    "furigana": "いってい",
+    "romaji": "ittei",
+    "meaning_vi": "Nhất định, không thay đổi",
+    "examples": [
+      {
+        "jp": "部屋の温度を一定に保つ。",
+        "furigana": "へやのおんどをいっていにたもつ。",
+        "vi": "Giữ nhiệt độ phòng ổn định."
+      }
+    ],
+    "tips": "Động từ: 一定する."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "一人前",
+    "furigana": "いちにんまえ",
+    "romaji": "ichininmae",
+    "meaning_vi": "Suất ăn, trưởng thành",
+    "examples": [
+      {
+        "jp": "彼もやっと一人前になった。",
+        "furigana": "かれもやっといちにんまえになった。",
+        "vi": "Cuối cùng anh ấy cũng đã trưởng thành."
+      }
+    ],
+    "tips": "Nghĩa: người lớn, thạo việc; hoặc 1 suất ăn."
+  },
+  {
+    "level": "N2",
+    "lesson": "まとめ 2",
+    "type": "vocabulary",
+    "word": "一流",
+    "furigana": "いちりゅう",
+    "romaji": "ichiryuu",
+    "meaning_vi": "Bậc nhất, hàng đầu",
+    "examples": [
+      {
+        "jp": "彼は一流のピアニストだ。",
+        "furigana": "かれはいちりゅうのピアニストだ。",
+        "vi": "Anh ấy là nghệ sĩ piano hàng đầu."
+      }
+    ],
+    "tips": "一流企業 = công ty hàng đầu."
+  }
+]

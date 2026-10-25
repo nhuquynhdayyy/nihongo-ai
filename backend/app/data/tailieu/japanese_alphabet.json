@@ -1,0 +1,2351 @@
+[
+  {
+    "alphabet_type": "Hiragana",
+    "character": "あ",
+    "romaji": "a",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Giống người dang tay há miệng la 'A!' vì bị muỗi đốt."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "い",
+    "romaji": "i",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét đứng như hai chiếc răng nanh đang cười 'i i'."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "う",
+    "romaji": "u",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái đầu đội mũ nhọn, ngẩng lên ngạc nhiên 'ú!' (ư?)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "え",
+    "romaji": "e",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chú chim én vẫy đuôi dài, kêu 'e e' trên dây điện."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "お",
+    "romaji": "o",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người chống nạnh, chấm bên phải là cái miệng tròn 'ô!'."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "か",
+    "romaji": "ka",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con quạ đang vỗ cánh kêu 'ca ca' (ka ka)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "き",
+    "romaji": "ki",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chiếc chìa khóa (key = ki) có hai răng cưa."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "く",
+    "romaji": "ku",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Mỏ chim cu gáy mở ra kêu 'cu cu' (ku ku)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "け",
+    "romaji": "ke",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái kệ gỗ có chân đứng vững, để đồ 'kệ' nó đó."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "こ",
+    "romaji": "ko",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét ngang như hai làn môi trên dưới, nói 'cô'."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "さ",
+    "romaji": "sa",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cây sào phơi đồ có vắt thêm chiếc áo nghiêng nghiêng."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "し",
+    "romaji": "shi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái cần câu cong, thả xuống nước 'shi shi' (suỵt!) đừng làm cá sợ."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "す",
+    "romaji": "su",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Sợi mì xoắn một vòng bị húp 'xụp' vào miệng (su)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "せ",
+    "romaji": "se",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Ông đội mũ cao nói 'sẽ' làm, có cái miệng nói rộng ngang."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "そ",
+    "romaji": "so",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con rắn ngoằn ngoèo zích zắc, thấy là 'sợ' (so) ngay."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "た",
+    "romaji": "ta",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người nâng quả tạ (ta) lên cao, bên phải là quả tạ nhỏ."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ち",
+    "romaji": "chi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cô chị (chi) đội nón, dáng mảnh khảnh giống số 5."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "つ",
+    "romaji": "tsu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con sóng thần (tsu-nami) cuộn lên một nét cong."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "て",
+    "romaji": "te",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Bàn tay (手 = te) duỗi ra, nét ngang là cánh tay."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "と",
+    "romaji": "to",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Ngón chân cái (toe = to) bị cái đinh nhỏ đâm vào."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "な",
+    "romaji": "na",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Quả na (mãng cầu) có cuống bên trái, chấm là hạt na."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "に",
+    "romaji": "ni",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét ngang như số 2 (二 = ni), thêm một nét đứng làm chân."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぬ",
+    "romaji": "nu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Sợi mì (noodle - nu) cuộn tròn ở cuối như cái nơ buộc."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ね",
+    "romaji": "ne",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con mèo (neko) ngồi, đuôi cuộn vòng tròn ở cuối."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "の",
+    "romaji": "no",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Vòng xoáy 'no!' - cứ thế xoắn đi, không (no) chịu dừng."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "は",
+    "romaji": "ha",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người đứng cười 'ha ha ha', miệng há to bên phải."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ひ",
+    "romaji": "hi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Khuôn mặt cười khúc khích 'hi hi', miệng cong như chữ U."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ふ",
+    "romaji": "fu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Núi Phú Sĩ (Fuji) đứng sừng sững với bốn bông tuyết rơi quanh."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "へ",
+    "romaji": "he",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Ngọn đồi nhỏ nhọn như mái nhà, ngồi thở 'hê' sau khi leo."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ほ",
+    "romaji": "ho",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Giống は nhưng có thêm 1 nét: ông già Noel cười 'hô hô hô'."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ま",
+    "romaji": "ma",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người mẹ (ma-ma) hai tay dang rộng, bụng tròn ở dưới."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "み",
+    "romaji": "mi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Giống số 21 viết nghiêng, nhớ 'mi' = mình hai mốt tuổi."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "む",
+    "romaji": "mu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con bò 'mu' (moo) có sừng, chấm bên phải là cái đuôi vẩy."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "め",
+    "romaji": "me",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con mắt (目 = me) có đuôi mắt kéo dài và tròng đen."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "も",
+    "romaji": "mo",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cần câu có hai con mồi (mo) giun lủng lẳng."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "や",
+    "romaji": "ya",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chú bò Yak có cặp sừng cong, chân đứng vững."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ゆ",
+    "romaji": "yu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Bồn nước nóng (湯 = yu) có con cá bơi và hơi nước bốc lên."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "よ",
+    "romaji": "yo",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Quả yo-yo đang đu đưa trên sợi dây, trục thẳng đứng."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ら",
+    "romaji": "ra",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Đầu con thỏ (ra-bbit) có đôi tai dựng đứng."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "り",
+    "romaji": "ri",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét như hai dòng suối (ri-ver) chảy xuống 'rì rào'."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "る",
+    "romaji": "ru",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con đường (route = ru) quanh co có vòng xoay ở cuối."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "れ",
+    "romaji": "re",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người chạy rồi 'rẽ' ngoặt, chân hất ra phía ngoài."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ろ",
+    "romaji": "ro",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Giống る nhưng không có vòng: con đường (road = ro) thẳng hơn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "わ",
+    "romaji": "wa",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Giống れ nhưng tròn hơn: người hét 'oa!' (wa!) ngạc nhiên."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "を",
+    "romaji": "wo",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người cúi khom đưa món đồ ra, trợ từ đánh dấu tân ngữ (đọc 'ô')."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ん",
+    "romaji": "n",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chữ 'h' lệch đang gật đầu 'ừn' - âm mũi n duy nhất."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ア",
+    "romaji": "a",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái rìu (axe → a) cắm vào khúc gỗ."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "イ",
+    "romaji": "i",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Ông lão chống gậy đứng nghiêng, thở 'ì ạch'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ウ",
+    "romaji": "u",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Đầu 'ú' đội mũ nhọn, nét dưới là cái mặt hình chữ U."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "エ",
+    "romaji": "e",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Thanh dầm sắt hình chữ I nằm ngang của công trường (elevator = e)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "オ",
+    "romaji": "o",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người dang tay đứng trước cột 'ô', hô to 'ô kìa!'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "カ",
+    "romaji": "ka",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cánh tay gồng cơ (力 = sức mạnh), chặt karate 'ka!'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "キ",
+    "romaji": "ki",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chìa khóa (key = ki) cắm ngang có hai răng nhô ra."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ク",
+    "romaji": "ku",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Mỏ chim cu nghiêng, kêu 'cu cu' (ku)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ケ",
+    "romaji": "ke",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái bánh kem (cake = ke) cắm cây nến nghiêng."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "コ",
+    "romaji": "ko",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Góc tường (corner = ko) hình chữ L vuông vức."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "サ",
+    "romaji": "sa",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Tháp chuông có ba cột đứng xa xa, 'sa' = xa."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "シ",
+    "romaji": "shi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai chấm là mắt, nét dài là miệng cười nghiêng sang phải: cười 'shi shi' (nét dài hướng lên)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ス",
+    "romaji": "su",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cầu trượt cong cong: trượt xuống 'xuuu' (su)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "セ",
+    "romaji": "se",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái xẻng (se) có cán dài, cắm xuống đất."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ソ",
+    "romaji": "so",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét nghiêng, nét dài kéo xuống TRÁI như dây thả xuống 'sò' - phân biệt với ン."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "タ",
+    "romaji": "ta",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Số 9 mini treo lủng lẳng như quả tạ (ta)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "チ",
+    "romaji": "chi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cây chĩa (chi) ba nhánh, dùng xiên cá."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ツ",
+    "romaji": "tsu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai chấm và nét dài đều hướng xuống: mưa rơi từ trên xuống 'tsu' - phân biệt với シ."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "テ",
+    "romaji": "te",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Ăng-ten TV (tele-vision = te) với hai thanh ngang trên đầu."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ト",
+    "romaji": "to",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cột totem (to) cao với một cành chìa ra."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ナ",
+    "romaji": "na",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người chống nạng (na), nét nghiêng là cái nạng."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ニ",
+    "romaji": "ni",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét ngang = số 2 (ni), gọn gàng hơn Hiragana."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヌ",
+    "romaji": "nu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai sợi mì (noodle = nu) bắt chéo nhau trên đũa."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ネ",
+    "romaji": "ne",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Con chim làm tổ (nest = ne) trên cành cây có hai chấm trứng."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ノ",
+    "romaji": "no",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Một nét sổ nghiêng như dấu 'no' (không) gạt ngang."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ハ",
+    "romaji": "ha",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét như mái nhà chữ A hở đáy, cười 'ha ha'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヒ",
+    "romaji": "hi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Nụ cười nghiêng có cằm nhô ra, cười 'hi hi'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "フ",
+    "romaji": "fu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái phễu (funnel = fu) nghiêng, rót nước vào chai."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヘ",
+    "romaji": "he",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Giống hệt Hiragana へ - ngọn đồi nhọn, hai bảng chữ chung một hình."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ホ",
+    "romaji": "ho",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cột cờ có hai lá nhỏ hai bên, vẫy 'hô hô'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "マ",
+    "romaji": "ma",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hồn ma (ma) đội mũ nhọn bay lơ lửng."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ミ",
+    "romaji": "mi",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Ba nét ngang = số 3, mittsu (みっつ) → 'mi'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ム",
+    "romaji": "mu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Đầu bò 'mu' (moo) có cặp sừng nhọn."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "メ",
+    "romaji": "me",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Dấu nhân X: bản đồ kho báu, mê (me) chưa?"
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "モ",
+    "romaji": "mo",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cây 'mo' có hai nhánh ngang và một thân đứng."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヤ",
+    "romaji": "ya",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Người phi lao hô 'yaaa!' - cây lao xuyên qua giữa."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ユ",
+    "romaji": "yu",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chữ U có đáy: 'you' (yu) = chỉ tay vào bạn."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヨ",
+    "romaji": "yo",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chữ E bị lật ngược, hai bạn 'yo yo' chào nhau."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ラ",
+    "romaji": "ra",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai tầng rạ (ra) rơm xếp chồng, có nét móc bên dưới."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "リ",
+    "romaji": "ri",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai nét dọc như hai dòng suối rì rào (ri), nét phải dài hơn."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ル",
+    "romaji": "ru",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Hai chân người đang rúc rích bước đi (ru)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "レ",
+    "romaji": "re",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Dấu tích ✓ (check) - 'rê' chuột để tích chọn."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ロ",
+    "romaji": "ro",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái khung vuông như miệng cười tròn trịa (ro-ll)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ワ",
+    "romaji": "wa",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Cái nồi úp nắp, mở ra 'oa!' (wa) - giống ウ nhưng thiếu nét trên."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヲ",
+    "romaji": "wo",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Giống ヨ có thêm nét ngang: trợ từ 'wo', hiếm khi gặp ngoài biển hiệu."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ン",
+    "romaji": "n",
+    "category": "Âm cơ bản",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "Chấm bên trái và nét dài kéo LÊN phải - người gật đầu 'ừn'; phân biệt với ソ."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "が",
+    "romaji": "ga",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "か + dấu ゛ (hai giọt mồ hôi): ka → ga, cổ họng rung lên."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ガ",
+    "romaji": "ga",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "カ + dấu ゛ (hai giọt mồ hôi): ka → ga, cổ họng rung lên. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぎ",
+    "romaji": "gi",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "き + dấu ゛ (hai giọt mồ hôi): ki → gi, cổ họng rung lên."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ギ",
+    "romaji": "gi",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "キ + dấu ゛ (hai giọt mồ hôi): ki → gi, cổ họng rung lên. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぐ",
+    "romaji": "gu",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "く + dấu ゛ (hai giọt mồ hôi): ku → gu, cổ họng rung lên."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "グ",
+    "romaji": "gu",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ク + dấu ゛ (hai giọt mồ hôi): ku → gu, cổ họng rung lên. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "げ",
+    "romaji": "ge",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "け + dấu ゛ (hai giọt mồ hôi): ke → ge, cổ họng rung lên."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ゲ",
+    "romaji": "ge",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ケ + dấu ゛ (hai giọt mồ hôi): ke → ge, cổ họng rung lên. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ご",
+    "romaji": "go",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "こ + dấu ゛ (hai giọt mồ hôi): ko → go, cổ họng rung lên."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ゴ",
+    "romaji": "go",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "コ + dấu ゛ (hai giọt mồ hôi): ko → go, cổ họng rung lên. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ざ",
+    "romaji": "za",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "さ + dấu ゛ (hai giọt mồ hôi): sa → za, âm xì biến thành tiếng ong vo ve."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ザ",
+    "romaji": "za",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "サ + dấu ゛ (hai giọt mồ hôi): sa → za, âm xì biến thành tiếng ong vo ve. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "じ",
+    "romaji": "ji",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "し + dấu ゛ (hai giọt mồ hôi): shi → ji, âm xì biến thành tiếng ong vo ve."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ジ",
+    "romaji": "ji",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "シ + dấu ゛ (hai giọt mồ hôi): shi → ji, âm xì biến thành tiếng ong vo ve. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ず",
+    "romaji": "zu",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "す + dấu ゛ (hai giọt mồ hôi): su → zu, âm xì biến thành tiếng ong vo ve."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ズ",
+    "romaji": "zu",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ス + dấu ゛ (hai giọt mồ hôi): su → zu, âm xì biến thành tiếng ong vo ve. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぜ",
+    "romaji": "ze",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "せ + dấu ゛ (hai giọt mồ hôi): se → ze, âm xì biến thành tiếng ong vo ve."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ゼ",
+    "romaji": "ze",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "セ + dấu ゛ (hai giọt mồ hôi): se → ze, âm xì biến thành tiếng ong vo ve. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぞ",
+    "romaji": "zo",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "そ + dấu ゛ (hai giọt mồ hôi): so → zo, âm xì biến thành tiếng ong vo ve."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ゾ",
+    "romaji": "zo",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ソ + dấu ゛ (hai giọt mồ hôi): so → zo, âm xì biến thành tiếng ong vo ve. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "だ",
+    "romaji": "da",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "た + dấu ゛ (hai giọt mồ hôi): ta → da, đầu lưỡi gõ mạnh hơn."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ダ",
+    "romaji": "da",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "タ + dấu ゛ (hai giọt mồ hôi): ta → da, đầu lưỡi gõ mạnh hơn. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぢ",
+    "romaji": "ji (di)",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ち + dấu ゛ (hai giọt mồ hôi): chi → ji, đầu lưỡi gõ mạnh hơn. (ぢ/づ phát âm giống じ/ず, rất ít dùng)"
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヂ",
+    "romaji": "ji (di)",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "チ + dấu ゛ (hai giọt mồ hôi): chi → ji, đầu lưỡi gõ mạnh hơn. (ヂ/ヅ phát âm giống ジ/ズ, rất ít dùng) Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "づ",
+    "romaji": "zu (du)",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "つ + dấu ゛ (hai giọt mồ hôi): tsu → zu, đầu lưỡi gõ mạnh hơn. (ぢ/づ phát âm giống じ/ず, rất ít dùng)"
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヅ",
+    "romaji": "zu (du)",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ツ + dấu ゛ (hai giọt mồ hôi): tsu → zu, đầu lưỡi gõ mạnh hơn. (ヂ/ヅ phát âm giống ジ/ズ, rất ít dùng) Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "で",
+    "romaji": "de",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "て + dấu ゛ (hai giọt mồ hôi): te → de, đầu lưỡi gõ mạnh hơn."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "デ",
+    "romaji": "de",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "テ + dấu ゛ (hai giọt mồ hôi): te → de, đầu lưỡi gõ mạnh hơn. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ど",
+    "romaji": "do",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "と + dấu ゛ (hai giọt mồ hôi): to → do, đầu lưỡi gõ mạnh hơn."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ド",
+    "romaji": "do",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ト + dấu ゛ (hai giọt mồ hôi): to → do, đầu lưỡi gõ mạnh hơn. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ば",
+    "romaji": "ba",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "は + dấu ゛ (hai giọt mồ hôi): ha → ba, môi bật 'bờ' thay cho hơi thở."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "バ",
+    "romaji": "ba",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ハ + dấu ゛ (hai giọt mồ hôi): ha → ba, môi bật 'bờ' thay cho hơi thở. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "び",
+    "romaji": "bi",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ひ + dấu ゛ (hai giọt mồ hôi): hi → bi, môi bật 'bờ' thay cho hơi thở."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ビ",
+    "romaji": "bi",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ヒ + dấu ゛ (hai giọt mồ hôi): hi → bi, môi bật 'bờ' thay cho hơi thở. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぶ",
+    "romaji": "bu",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ふ + dấu ゛ (hai giọt mồ hôi): fu → bu, môi bật 'bờ' thay cho hơi thở."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ブ",
+    "romaji": "bu",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "フ + dấu ゛ (hai giọt mồ hôi): fu → bu, môi bật 'bờ' thay cho hơi thở. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "べ",
+    "romaji": "be",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "へ + dấu ゛ (hai giọt mồ hôi): he → be, môi bật 'bờ' thay cho hơi thở."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ベ",
+    "romaji": "be",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ヘ + dấu ゛ (hai giọt mồ hôi): he → be, môi bật 'bờ' thay cho hơi thở. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぼ",
+    "romaji": "bo",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ほ + dấu ゛ (hai giọt mồ hôi): ho → bo, môi bật 'bờ' thay cho hơi thở."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ボ",
+    "romaji": "bo",
+    "category": "Âm đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ホ + dấu ゛ (hai giọt mồ hôi): ho → bo, môi bật 'bờ' thay cho hơi thở. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぱ",
+    "romaji": "pa",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "は + vòng tròn ゜ (bong bóng nhỏ): ha → pa, môi nổ 'pờ' như bong bóng vỡ 'póp'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "パ",
+    "romaji": "pa",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ハ + vòng tròn ゜ (bong bóng nhỏ): ha → pa, môi nổ 'pờ' như bong bóng vỡ 'póp'. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぴ",
+    "romaji": "pi",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ひ + vòng tròn ゜ (bong bóng nhỏ): hi → pi, môi nổ 'pờ' như bong bóng vỡ 'póp'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ピ",
+    "romaji": "pi",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ヒ + vòng tròn ゜ (bong bóng nhỏ): hi → pi, môi nổ 'pờ' như bong bóng vỡ 'póp'. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぷ",
+    "romaji": "pu",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ふ + vòng tròn ゜ (bong bóng nhỏ): fu → pu, môi nổ 'pờ' như bong bóng vỡ 'póp'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "プ",
+    "romaji": "pu",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "フ + vòng tròn ゜ (bong bóng nhỏ): fu → pu, môi nổ 'pờ' như bong bóng vỡ 'póp'. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぺ",
+    "romaji": "pe",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "へ + vòng tròn ゜ (bong bóng nhỏ): he → pe, môi nổ 'pờ' như bong bóng vỡ 'póp'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ペ",
+    "romaji": "pe",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ヘ + vòng tròn ゜ (bong bóng nhỏ): he → pe, môi nổ 'pờ' như bong bóng vỡ 'póp'. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぽ",
+    "romaji": "po",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ほ + vòng tròn ゜ (bong bóng nhỏ): ho → po, môi nổ 'pờ' như bong bóng vỡ 'póp'."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ポ",
+    "romaji": "po",
+    "category": "Âm bán đục",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ホ + vòng tròn ゜ (bong bóng nhỏ): ho → po, môi nổ 'pờ' như bong bóng vỡ 'póp'. Dùng cho từ mượn."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "きゃ",
+    "romaji": "kya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "き + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'kya'. Ví dụ: きゃく (khách)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "キャ",
+    "romaji": "kya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "キ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'kya'. Ví dụ: キャベツ (bắp cải)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "きゅ",
+    "romaji": "kyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "き + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'kyu'. Ví dụ: きゅう (số 9)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "キュ",
+    "romaji": "kyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "キ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'kyu'. Ví dụ: キュウリ (dưa leo)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "きょ",
+    "romaji": "kyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "き + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'kyo'. Ví dụ: きょう (hôm nay)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "キョ",
+    "romaji": "kyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "キ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'kyo'. Ví dụ: キョウト (Kyoto)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "しゃ",
+    "romaji": "sha",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "し + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'sha'. Ví dụ: しゃしん (ảnh)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "シャ",
+    "romaji": "sha",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "シ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'sha'. Ví dụ: シャツ (áo sơ mi)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "しゅ",
+    "romaji": "shu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "し + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'shu'. Ví dụ: しゅみ (sở thích)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "シュ",
+    "romaji": "shu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "シ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'shu'. Ví dụ: シュークリーム (bánh su kem)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "しょ",
+    "romaji": "sho",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "し + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'sho'. Ví dụ: しょくじ (bữa ăn)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ショ",
+    "romaji": "sho",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "シ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'sho'. Ví dụ: ショップ (cửa hàng)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ちゃ",
+    "romaji": "cha",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ち + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'cha'. Ví dụ: おちゃ (trà)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "チャ",
+    "romaji": "cha",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "チ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'cha'. Ví dụ: チャンス (cơ hội)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ちゅ",
+    "romaji": "chu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ち + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'chu'. Ví dụ: ちゅうい (chú ý)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "チュ",
+    "romaji": "chu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "チ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'chu'. Ví dụ: チューブ (ống tuýp)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ちょ",
+    "romaji": "cho",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ち + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'cho'. Ví dụ: ちょうど (vừa vặn)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "チョ",
+    "romaji": "cho",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "チ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'cho'. Ví dụ: チョコ (sô-cô-la)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "にゃ",
+    "romaji": "nya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "に + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'nya'. Ví dụ: こんにゃく (konnyaku)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ニャ",
+    "romaji": "nya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ニ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'nya'. Ví dụ: ニャー (meo)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "にゅ",
+    "romaji": "nyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "に + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'nyu'. Ví dụ: にゅういん (nhập viện)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ニュ",
+    "romaji": "nyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ニ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'nyu'. Ví dụ: ニュース (tin tức)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "にょ",
+    "romaji": "nyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "に + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'nyo'. Ví dụ: にょろにょろ (uốn éo)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ニョ",
+    "romaji": "nyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ニ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'nyo'. Ví dụ: ニョッキ (gnocchi)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ひゃ",
+    "romaji": "hya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ひ + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'hya'. Ví dụ: ひゃく (100)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヒャ",
+    "romaji": "hya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ヒ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'hya'. Ví dụ: ヒャッホー (reo hò)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ひゅ",
+    "romaji": "hyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ひ + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'hyu'. Ví dụ: ひゅう (vù, tiếng gió)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヒュ",
+    "romaji": "hyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ヒ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'hyu'. Ví dụ: ヒューマン (human)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ひょ",
+    "romaji": "hyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ひ + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'hyo'. Ví dụ: ひょう (báo)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヒョ",
+    "romaji": "hyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ヒ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'hyo'. Ví dụ: ヒョウ (báo)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "みゃ",
+    "romaji": "mya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "み + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'mya'. Ví dụ: みゃく (mạch)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ミャ",
+    "romaji": "mya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ミ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'mya'. Ví dụ: ミャンマー (Myanmar)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "みゅ",
+    "romaji": "myu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "み + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'myu'. Ví dụ: みゅう (meo meo)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ミュ",
+    "romaji": "myu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ミ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'myu'. Ví dụ: ミュージック (âm nhạc)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "みょ",
+    "romaji": "myo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "み + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'myo'. Ví dụ: みょう (kỳ lạ)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ミョ",
+    "romaji": "myo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ミ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'myo'. Ví dụ: ミョウガ (gừng Nhật)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "りゃ",
+    "romaji": "rya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "り + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'rya'. Ví dụ: りゃく (lược)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "リャ",
+    "romaji": "rya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "リ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'rya'. Ví dụ: リャマ (llama)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "りゅ",
+    "romaji": "ryu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "り + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'ryu'. Ví dụ: りゅう (rồng)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "リュ",
+    "romaji": "ryu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "リ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'ryu'. Ví dụ: リュック (ba lô)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "りょ",
+    "romaji": "ryo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "り + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'ryo'. Ví dụ: りょこう (du lịch)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "リョ",
+    "romaji": "ryo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "リ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'ryo'. Ví dụ: リョウリ (món ăn)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぎゃ",
+    "romaji": "gya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ぎ + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'gya'. Ví dụ: ぎゃく (ngược)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ギャ",
+    "romaji": "gya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ギ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'gya'. Ví dụ: ギャグ (trò đùa)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぎゅ",
+    "romaji": "gyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ぎ + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'gyu'. Ví dụ: ぎゅうにく (thịt bò)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ギュ",
+    "romaji": "gyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ギ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'gyu'. Ví dụ: ギュッ (siết chặt)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぎょ",
+    "romaji": "gyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ぎ + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'gyo'. Ví dụ: ぎょうざ (há cảo)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ギョ",
+    "romaji": "gyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ギ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'gyo'. Ví dụ: ギョーザ (há cảo)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "じゃ",
+    "romaji": "ja",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "じ + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'ja'. Ví dụ: じゃがいも (khoai tây)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ジャ",
+    "romaji": "ja",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ジ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'ja'. Ví dụ: ジャム (mứt)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "じゅ",
+    "romaji": "ju",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "じ + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'ju'. Ví dụ: じゅう (số 10)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ジュ",
+    "romaji": "ju",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ジ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'ju'. Ví dụ: ジュース (nước ép)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "じょ",
+    "romaji": "jo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "じ + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'jo'. Ví dụ: じょうず (giỏi)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ジョ",
+    "romaji": "jo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ジ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'jo'. Ví dụ: ジョギング (chạy bộ)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "びゃ",
+    "romaji": "bya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "び + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'bya'. Ví dụ: びゃくや (đêm trắng)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ビャ",
+    "romaji": "bya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ビ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'bya'. Ví dụ: ビャクダン (đàn hương)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "びゅ",
+    "romaji": "byu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "び + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'byu'. Ví dụ: びゅう (vút)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ビュ",
+    "romaji": "byu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ビ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'byu'. Ví dụ: ビュッフェ (buffet)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "びょ",
+    "romaji": "byo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "び + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'byo'. Ví dụ: びょういん (bệnh viện)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ビョ",
+    "romaji": "byo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ビ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'byo'. Ví dụ: ビョーキ (bệnh)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぴゃ",
+    "romaji": "pya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ぴ + ゃ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'pya'. Ví dụ: ぴゃあ (thét lên)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ピャ",
+    "romaji": "pya",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ピ + ャ nhỏ: chú 'ya' tí hon nhảy lên lưng, cả hai đọc liền một nhịp thành 'pya'. Ví dụ: ピャー (thét)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぴゅ",
+    "romaji": "pyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ぴ + ゅ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'pyu'. Ví dụ: ぴゅう (vèo)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ピュ",
+    "romaji": "pyu",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ピ + ュ nhỏ: bé 'yu' tí hon ôm chặt lấy, cả hai đọc liền một nhịp thành 'pyu'. Ví dụ: ピューマ (báo sư tử)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ぴょ",
+    "romaji": "pyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ぴ + ょ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'pyo'. Ví dụ: ぴょん (nhảy tưng)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ピョ",
+    "romaji": "pyo",
+    "category": "Âm ghép",
+    "subcategory": "",
+    "audio_url": "",
+    "mnemonic_tip": "ピ + ョ nhỏ: bé 'yo' tí hon đu theo, cả hai đọc liền một nhịp thành 'pyo'. Ví dụ: ピョン (nhảy tưng)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ゃ",
+    "romaji": "ya (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "Chữ や thu nhỏ, viết lệch xuống dưới-phải: chú 'ya' tí hon chuyên cõng phụ âm khác."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ゅ",
+    "romaji": "yu (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "Chữ ゆ thu nhỏ: bé 'yu' tí hon dùng để ghép âm."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ょ",
+    "romaji": "yo (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "Chữ よ thu nhỏ: bé 'yo' tí hon đu theo phụ âm đứng trước."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "っ",
+    "romaji": "nhân đôi phụ âm",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngắt",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngắt (Sokuon): つ nhỏ như người nín thở 0,5 giây rồi nhân đôi phụ âm sau. Ví dụ: きって (tem), ざっし (tạp chí)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ああ",
+    "romaji": "aa",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Trường âm hàng あ: kéo dài 'a' gấp đôi, như há miệng ngáp 'aaa'. Ví dụ: おかあさん (mẹ)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "いい",
+    "romaji": "ii",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Trường âm hàng い: kéo dài 'i' gấp đôi. Ví dụ: おにいさん (anh trai)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "うう",
+    "romaji": "uu",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Trường âm hàng う: kéo dài 'u' gấp đôi. Ví dụ: くうき (không khí)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "えい",
+    "romaji": "ei",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Trường âm hàng え: え/い đứng sau đọc kéo dài 'ê'. Ví dụ: せんせい (giáo viên), おねえさん (chị gái)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "ええ",
+    "romaji": "ee",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Trường âm hàng え: え + え đọc kéo dài 'ê' gấp đôi. Ví dụ: ええ (vâng), おねえさん (chị gái)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "おう",
+    "romaji": "ou",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Trường âm hàng お: お/う đứng sau đọc kéo dài 'ô'. Ví dụ: ありがとう (cảm ơn), おおきい (to)."
+  },
+  {
+    "alphabet_type": "Hiragana",
+    "character": "おお",
+    "romaji": "oo",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Trường âm hàng お: お + お đọc kéo dài 'ô' gấp đôi. Ví dụ: おおきい (to), とおい (xa)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ー",
+    "romaji": "kéo dài",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Trường âm",
+    "audio_url": "",
+    "mnemonic_tip": "Gạch kéo dài (Chōonpu): như sợi dây kéo giãn nguyên âm trước nó. Ví dụ: コーヒー (cà phê), ケーキ (bánh kem)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ッ",
+    "romaji": "nhân đôi phụ âm",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngắt",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngắt Katakana: ツ nhỏ như tiếng gõ 'cạch' dứt khoát, nhân đôi phụ âm sau. Ví dụ: ベッド (giường), カップ (cốc)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ャ",
+    "romaji": "ya (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "ヤ thu nhỏ: người phi lao tí hon bám sau phụ âm."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ュ",
+    "romaji": "yu (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "ユ thu nhỏ: chữ U tí hon ôm lấy phụ âm trước."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ョ",
+    "romaji": "yo (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "ヨ thu nhỏ: chữ E ngược tí hon đu theo phụ âm."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ァ",
+    "romaji": "a (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "ア nhỏ: rìu mini, dùng ghép âm ngoại lai (ファ, ヴァ)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ィ",
+    "romaji": "i (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "イ nhỏ: ông lão chống gậy mini, ghép âm ngoại lai (ティ, ウィ)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ゥ",
+    "romaji": "u (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "ウ nhỏ: cái mũ nhọn mini, ghép âm ngoại lai (トゥ)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ェ",
+    "romaji": "e (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "エ nhỏ: thanh dầm mini, ghép âm ngoại lai (シェ, ジェ)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ォ",
+    "romaji": "o (nhỏ)",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Chữ nhỏ",
+    "audio_url": "",
+    "mnemonic_tip": "オ nhỏ: cột nhỏ mini, ghép âm ngoại lai (フォ, ウォ)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ウィ",
+    "romaji": "wi",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ウ + ィ nhỏ ghép thành 'wi', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ウィンドウ (window)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ウェ",
+    "romaji": "we",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ウ + ェ nhỏ ghép thành 'we', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ウェブ (web)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ウォ",
+    "romaji": "uo",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ウ + ォ nhỏ ghép thành 'wo', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ウォーター (water)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヴ",
+    "romaji": "vu",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm 'v' ngoại lai: ウ thêm dấu ゛ (hai giọt mồ hôi) đọc 'vu'. Ví dụ: ヴァイオリン (violin)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヴァ",
+    "romaji": "va",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ヴ + ァ nhỏ ghép thành 'va', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ヴァイオリン (violin)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヴィ",
+    "romaji": "vi",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ヴ + ィ nhỏ ghép thành 'vi', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ヴィーナス (Venus)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヴェ",
+    "romaji": "ve",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ヴ + ェ nhỏ ghép thành 've', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ヴェール (khăn voan)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ヴォ",
+    "romaji": "vo",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ヴ + ォ nhỏ ghép thành 'vo', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ヴォーカル (vocal)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "シェ",
+    "romaji": "she",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: シ + ェ nhỏ ghép thành 'she', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: シェフ (đầu bếp)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ジェ",
+    "romaji": "je",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ジ + ェ nhỏ ghép thành 'je', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ジェット (máy bay phản lực)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "チェ",
+    "romaji": "che",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: チ + ェ nhỏ ghép thành 'che', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: チェック (kiểm tra)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ツァ",
+    "romaji": "tsa",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ツ + ァ nhỏ ghép thành 'tsa', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ツァー (tour)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ツィ",
+    "romaji": "tsi",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ツ + ィ nhỏ ghép thành 'tsi', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ツィ - hiếm gặp."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ツェ",
+    "romaji": "tse",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ツ + ェ nhỏ ghép thành 'tse', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ツェッペリン (Zeppelin)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ツォ",
+    "romaji": "tso",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ツ + ォ nhỏ ghép thành 'tso', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ツォ - hiếm gặp."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ティ",
+    "romaji": "ti",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: テ + ィ nhỏ ghép thành 'ti', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: パーティー (party)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "トゥ",
+    "romaji": "tu",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ト + ゥ nhỏ ghép thành 'tu', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: トゥデイ (today)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ディ",
+    "romaji": "di",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: デ + ィ nhỏ ghép thành 'di', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ディナー (dinner)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ドゥ",
+    "romaji": "du",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ド + ゥ nhỏ ghép thành 'du', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ドゥ (do)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "ファ",
+    "romaji": "fa",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: フ + ァ nhỏ ghép thành 'fa', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: ファン (fan)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "フィ",
+    "romaji": "fi",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: フ + ィ nhỏ ghép thành 'fi', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: フィルム (film)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "フェ",
+    "romaji": "fe",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: フ + ェ nhỏ ghép thành 'fe', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: カフェ (cà phê quán)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "フォ",
+    "romaji": "fo",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: フ + ォ nhỏ ghép thành 'fo', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: フォーク (nĩa)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "フュ",
+    "romaji": "fyu",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: フ + ュ nhỏ ghép thành 'fyu', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: フュージョン (fusion)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "デュ",
+    "romaji": "dyu",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: デ + ュ nhỏ ghép thành 'dyu', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: デュエット (song ca)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "テュ",
+    "romaji": "tyu",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: テ + ュ nhỏ ghép thành 'tyu', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: テュ - hiếm gặp."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "イェ",
+    "romaji": "ye",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: イ + ェ nhỏ ghép thành 'ye', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: イェス (yes)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "クァ",
+    "romaji": "kwa",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ク + ァ nhỏ ghép thành 'kwa', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: クァ - hiếm gặp."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "クィ",
+    "romaji": "kwi",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ク + ィ nhỏ ghép thành 'kwi', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: クイーン (queen)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "クェ",
+    "romaji": "kwe",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ク + ェ nhỏ ghép thành 'kwe', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: クェ - hiếm gặp."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "クォ",
+    "romaji": "kwo",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: ク + ォ nhỏ ghép thành 'kwo', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: クォーター (quarter)."
+  },
+  {
+    "alphabet_type": "Katakana",
+    "character": "グァ",
+    "romaji": "gwa",
+    "category": "Biến âm/Trường âm",
+    "subcategory": "Âm ngoại lai",
+    "audio_url": "",
+    "mnemonic_tip": "Âm ngoại lai: グ + ァ nhỏ ghép thành 'gwa', Nhật dùng để phiên âm tiếng nước ngoài. Ví dụ: グァ - hiếm gặp."
+  }
+]

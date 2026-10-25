@@ -1,0 +1,1532 @@
+[
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "頑丈な",
+    "furigana": "がんじょうな",
+    "romaji": "ganjou na",
+    "meaning_vi": "Chặt, bền, chắc",
+    "examples": [
+      {
+        "jp": "このかばんは頑丈で長く使える。",
+        "furigana": "このかばんはがんじょうでながくつかえる。",
+        "vi": "Chiếc túi này bền nên dùng được lâu."
+      }
+    ],
+    "tips": "Hán Việt: NGOAN TRƯỢNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "柔軟な",
+    "furigana": "じゅうなんな",
+    "romaji": "juunan na",
+    "meaning_vi": "Mềm dẻo, linh hoạt",
+    "examples": [
+      {
+        "jp": "状況に応じて柔軟に対応する。",
+        "furigana": "じょうきょうにおうじてじゅうなんにたいおうする。",
+        "vi": "Ứng phó linh hoạt tùy theo tình hình."
+      }
+    ],
+    "tips": "Hán Việt: NHU NHUYỄN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "平らな",
+    "furigana": "たいらな",
+    "romaji": "taira na",
+    "meaning_vi": "Bằng phẳng",
+    "examples": [
+      {
+        "jp": "平らな場所にテントを張った。",
+        "furigana": "たいらなばしょにテントをはった。",
+        "vi": "Tôi dựng lều ở chỗ bằng phẳng."
+      }
+    ],
+    "tips": "Hán Việt: BÌNH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "平行な",
+    "furigana": "へいこうな",
+    "romaji": "heikou na",
+    "meaning_vi": "Song song, song hành",
+    "examples": [
+      {
+        "jp": "二本の線は平行になっている。",
+        "furigana": "にほんのせんはへいこうになっている。",
+        "vi": "Hai đường thẳng song song với nhau."
+      }
+    ],
+    "tips": "Hán Việt: BÌNH HÀNH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "手近な",
+    "furigana": "てぢかな",
+    "romaji": "tejika na",
+    "meaning_vi": "Quen thuộc, gần gũi, có sẵn",
+    "examples": [
+      {
+        "jp": "手近な材料で料理を作った。",
+        "furigana": "てぢかなざいりょうでりょうりをつくった。",
+        "vi": "Tôi nấu ăn bằng nguyên liệu có sẵn."
+      }
+    ],
+    "tips": "Hán Việt: THỦ CẬN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "渋い",
+    "furigana": "しぶい",
+    "romaji": "shibui",
+    "meaning_vi": "Chát, đắng",
+    "examples": [
+      {
+        "jp": "この柿は渋くて食べられない。",
+        "furigana": "このかきはしぶくてたべられない。",
+        "vi": "Quả hồng này chát nên không ăn được."
+      }
+    ],
+    "tips": "Hán Việt: SÁP. Nghĩa bóng: trầm lắng, có gu (渋い俳優); hoặc keo kiệt."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "香ばしい",
+    "furigana": "こうばしい",
+    "romaji": "koubashii",
+    "meaning_vi": "Có mùi thơm, thơm phức",
+    "examples": [
+      {
+        "jp": "パンの香ばしい匂いがする。",
+        "furigana": "パンのこうばしいにおいがする。",
+        "vi": "Có mùi bánh mì nướng thơm phức."
+      }
+    ],
+    "tips": "Hán Việt: HƯƠNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "華やかな",
+    "furigana": "はなやかな",
+    "romaji": "hanayaka na",
+    "meaning_vi": "Lộng lẫy, tráng lệ",
+    "examples": [
+      {
+        "jp": "パーティーは華やかな雰囲気だった。",
+        "furigana": "パーティーははなやかなふんいきだった。",
+        "vi": "Bữa tiệc có bầu không khí lộng lẫy."
+      }
+    ],
+    "tips": "Hán Việt: HOA."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "盛大な",
+    "furigana": "せいだいな",
+    "romaji": "seidai na",
+    "meaning_vi": "Hoành tráng, long trọng",
+    "examples": [
+      {
+        "jp": "結婚式は盛大に行われた。",
+        "furigana": "けっこんしきはせいだいにおこなわれた。",
+        "vi": "Lễ cưới được tổ chức hoành tráng."
+      }
+    ],
+    "tips": "Hán Việt: THỊNH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "鮮やかな",
+    "furigana": "あざやかな",
+    "romaji": "azayaka na",
+    "meaning_vi": "Rực rỡ, chói lọi, nổi bật",
+    "examples": [
+      {
+        "jp": "鮮やかな色の花が咲いている。",
+        "furigana": "あざやかないろのはながさいている。",
+        "vi": "Hoa màu rực rỡ đang nở."
+      }
+    ],
+    "tips": "Hán Việt: TIÊN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "滑らかな",
+    "furigana": "なめらかな",
+    "romaji": "nameraka na",
+    "meaning_vi": "Trơn tru, lưu loát, trôi chảy",
+    "examples": [
+      {
+        "jp": "このプリンは滑らかな口当たりだ。",
+        "furigana": "このプリンはなめらかなくちあたりだ。",
+        "vi": "Món pudding này mềm mịn khi ăn."
+      }
+    ],
+    "tips": "Hán Việt: HOẠT."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "平凡な",
+    "furigana": "へいぼんな",
+    "romaji": "heibon na",
+    "meaning_vi": "Bình thường, tầm thường",
+    "examples": [
+      {
+        "jp": "平凡な毎日が一番幸せだと思う。",
+        "furigana": "へいぼんなまいにちがいちばんしあわせだとおもう。",
+        "vi": "Tôi nghĩ những ngày bình thường là hạnh phúc nhất."
+      }
+    ],
+    "tips": "Hán Việt: BÌNH PHÀM."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "素朴な",
+    "furigana": "そぼくな",
+    "romaji": "soboku na",
+    "meaning_vi": "Mộc mạc, đơn giản",
+    "examples": [
+      {
+        "jp": "素朴な味の田舎料理を楽しんだ。",
+        "furigana": "そぼくなあじのいなかりょうりをたのしんだ。",
+        "vi": "Tôi thưởng thức món quê hương vị mộc mạc."
+      }
+    ],
+    "tips": "Hán Việt: TỐ PHÁC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "精密な",
+    "furigana": "せいみつな",
+    "romaji": "seimitsu na",
+    "meaning_vi": "Chính xác, chi tiết, tỉ mỉ",
+    "examples": [
+      {
+        "jp": "精密な機械なので慎重に扱ってください。",
+        "furigana": "せいみつなきかいなのでしんちょうにあつかってください。",
+        "vi": "Vì là máy móc chính xác nên hãy xử lý cẩn thận."
+      }
+    ],
+    "tips": "Hán Việt: TINH MẬT."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "極端な",
+    "furigana": "きょくたんな",
+    "romaji": "kyokutan na",
+    "meaning_vi": "Cực đoan",
+    "examples": [
+      {
+        "jp": "彼の意見は極端すぎる。",
+        "furigana": "かれのいけんはきょくたんすぎる。",
+        "vi": "Ý kiến của anh ấy quá cực đoan."
+      }
+    ],
+    "tips": "Hán Việt: CỰC ĐOAN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "猛烈な",
+    "furigana": "もうれつな",
+    "romaji": "mouretsu na",
+    "meaning_vi": "Mãnh liệt, dữ dội",
+    "examples": [
+      {
+        "jp": "猛烈な暑さで外に出られない。",
+        "furigana": "もうれつなあつさでそとにでられない。",
+        "vi": "Nóng dữ dội nên không ra ngoài được."
+      }
+    ],
+    "tips": "Hán Việt: MÃNH LIỆT."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "厳重な",
+    "furigana": "げんじゅうな",
+    "romaji": "genjuu na",
+    "meaning_vi": "Nghiêm trọng, nghiêm khắc, nghiêm ngặt",
+    "examples": [
+      {
+        "jp": "空港では厳重な警備が行われている。",
+        "furigana": "くうこうではげんじゅうなけいびがおこなわれている。",
+        "vi": "Sân bay đang được canh gác nghiêm ngặt."
+      }
+    ],
+    "tips": "Hán Việt: NGHIÊM TRỌNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "十分な",
+    "furigana": "じゅうぶんな",
+    "romaji": "juubun na",
+    "meaning_vi": "Đầy đủ",
+    "examples": [
+      {
+        "jp": "十分な睡眠をとることが大切だ。",
+        "furigana": "じゅうぶんなすいみんをとることがたいせつだ。",
+        "vi": "Ngủ đủ giấc là rất quan trọng."
+      }
+    ],
+    "tips": "Hán Việt: THẬP PHÂN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "大幅な",
+    "furigana": "おおはばな",
+    "romaji": "oohaba na",
+    "meaning_vi": "Khá, đáng kể, nhiều, mạnh",
+    "examples": [
+      {
+        "jp": "来月から大幅な値上げが行われる。",
+        "furigana": "らいげつからおおはばなねあげがおこなわれる。",
+        "vi": "Từ tháng sau sẽ tăng giá mạnh."
+      }
+    ],
+    "tips": "Hán Việt: ĐẠI PHÚC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "膨大な",
+    "furigana": "ぼうだいな",
+    "romaji": "boudai na",
+    "meaning_vi": "Khổng lồ, bành trướng",
+    "examples": [
+      {
+        "jp": "膨大な量のデータを分析した。",
+        "furigana": "ぼうだいなりょうのデータをぶんせきした。",
+        "vi": "Tôi đã phân tích lượng dữ liệu khổng lồ."
+      }
+    ],
+    "tips": "Hán Việt: BÀNH ĐẠI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "乏しい",
+    "furigana": "とぼしい",
+    "romaji": "toboshii",
+    "meaning_vi": "Nghèo, giới hạn, thiếu thốn",
+    "examples": [
+      {
+        "jp": "この国は資源に乏しい。",
+        "furigana": "このくにはしげんにとぼしい。",
+        "vi": "Đất nước này nghèo tài nguyên."
+      }
+    ],
+    "tips": "Hán Việt: PHẠP."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "僅かな",
+    "furigana": "わずかな",
+    "romaji": "wazuka na",
+    "meaning_vi": "Chút ít, chỉ, nhẹ, suýt",
+    "examples": [
+      {
+        "jp": "僅かな違いに気がついた。",
+        "furigana": "わずかなちがいにきがついた。",
+        "vi": "Tôi nhận ra một khác biệt nhỏ."
+      }
+    ],
+    "tips": "Hán Việt: CẬN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "かすかな",
+    "furigana": "かすかな",
+    "romaji": "kasuka na",
+    "meaning_vi": "Loáng thoáng, nhỏ bé, mờ nhạt",
+    "examples": [
+      {
+        "jp": "遠くからかすかな音が聞こえる。",
+        "furigana": "とおくからかすかなおとがきこえる。",
+        "vi": "Từ xa nghe thấy âm thanh yếu ớt."
+      }
+    ],
+    "tips": "Thường viết 微かな."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "微妙な",
+    "furigana": "びみょうな",
+    "romaji": "bimyou na",
+    "meaning_vi": "Sao sao đó, không rõ ràng, tế nhị",
+    "examples": [
+      {
+        "jp": "その二つの色の違いは微妙だ。",
+        "furigana": "そのふたつのいろのちがいはびみょうだ。",
+        "vi": "Sự khác biệt giữa hai màu ấy rất tinh tế."
+      }
+    ],
+    "tips": "Hán Việt: VI DIỆU. Khẩu ngữ hay dùng với nghĩa \"không được hay lắm, sao sao đó\"."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "急激な",
+    "furigana": "きゅうげきな",
+    "romaji": "kyuugeki na",
+    "meaning_vi": "Đột ngột, đột biến",
+    "examples": [
+      {
+        "jp": "気温が急激に下がった。",
+        "furigana": "きおんがきゅうげきにさがった。",
+        "vi": "Nhiệt độ giảm đột ngột."
+      }
+    ],
+    "tips": "Hán Việt: CẤP KÍCH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "急速な",
+    "furigana": "きゅうそくな",
+    "romaji": "kyuusoku na",
+    "meaning_vi": "Cấp tốc, nhanh chóng",
+    "examples": [
+      {
+        "jp": "技術は急速に進歩している。",
+        "furigana": "ぎじゅつはきゅうそくにしんぽしている。",
+        "vi": "Kỹ thuật đang tiến bộ nhanh chóng."
+      }
+    ],
+    "tips": "Hán Việt: CẤP TỐC. Phân biệt 急激 (đột ngột, thay đổi mạnh) và 急速 (nhanh)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "強硬な",
+    "furigana": "きょうこうな",
+    "romaji": "kyoukou na",
+    "meaning_vi": "Ngoan cường, cứng rắn, cứng nhắc",
+    "examples": [
+      {
+        "jp": "政府は強硬な態度をとった。",
+        "furigana": "せいふはきょうこうなたいどをとった。",
+        "vi": "Chính phủ đã có thái độ cứng rắn."
+      }
+    ],
+    "tips": "Hán Việt: CƯỜNG NGẠNH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "余計な",
+    "furigana": "よけいな",
+    "romaji": "yokei na",
+    "meaning_vi": "Không cần thiết, vô nghĩa, thừa",
+    "examples": [
+      {
+        "jp": "余計なことは言わないでください。",
+        "furigana": "よけいなことはいわないでください。",
+        "vi": "Xin đừng nói những điều thừa thãi."
+      }
+    ],
+    "tips": "Hán Việt: DƯ KẾ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "不審な",
+    "furigana": "ふしんな",
+    "romaji": "fushin na",
+    "meaning_vi": "Nghi ngờ, đáng nghi",
+    "examples": [
+      {
+        "jp": "不審な人物が建物の周りにいた。",
+        "furigana": "ふしんなじんぶつがたてもののまわりにいた。",
+        "vi": "Có người khả nghi quanh tòa nhà."
+      }
+    ],
+    "tips": "Hán Việt: BẤT THẨM."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "公式な",
+    "furigana": "こうしきな",
+    "romaji": "koushiki na",
+    "meaning_vi": "Chính thức, công thức",
+    "examples": [
+      {
+        "jp": "公式な発表はまだ行われていない。",
+        "furigana": "こうしきなはっぴょうはまだおこなわれていない。",
+        "vi": "Chưa có công bố chính thức."
+      }
+    ],
+    "tips": "Hán Việt: CÔNG THỨC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "正当な",
+    "furigana": "せいとうな",
+    "romaji": "seitou na",
+    "meaning_vi": "Chính đáng, đúng đắn, chính trực",
+    "examples": [
+      {
+        "jp": "彼には怒る正当な理由がある。",
+        "furigana": "かれにはおこるせいとうなりゆうがある。",
+        "vi": "Anh ấy có lý do chính đáng để giận."
+      }
+    ],
+    "tips": "Hán Việt: CHÍNH ĐƯƠNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "正常な",
+    "furigana": "せいじょうな",
+    "romaji": "seijou na",
+    "meaning_vi": "Thông thường, bình thường",
+    "examples": [
+      {
+        "jp": "機械は正常に作動している。",
+        "furigana": "きかいはせいじょうにさどうしている。",
+        "vi": "Máy vận hành bình thường."
+      }
+    ],
+    "tips": "Hán Việt: CHÍNH THƯỜNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "完璧な",
+    "furigana": "かんぺきな",
+    "romaji": "kanpeki na",
+    "meaning_vi": "Hoàn hảo, chuẩn mực",
+    "examples": [
+      {
+        "jp": "彼の発音は完璧だ。",
+        "furigana": "かれのはつおんはかんぺきだ。",
+        "vi": "Phát âm của anh ấy hoàn hảo."
+      }
+    ],
+    "tips": "Hán Việt: HOÀN BÍCH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "簡潔な",
+    "furigana": "かんけつな",
+    "romaji": "kanketsu na",
+    "meaning_vi": "Đơn giản, ngắn gọn, súc tích",
+    "examples": [
+      {
+        "jp": "報告は簡潔にまとめてください。",
+        "furigana": "ほうこくはかんけつにまとめてください。",
+        "vi": "Hãy tổng hợp báo cáo ngắn gọn."
+      }
+    ],
+    "tips": "Hán Việt: GIẢN KHIẾT."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "明白な",
+    "furigana": "めいはくな",
+    "romaji": "meihaku na",
+    "meaning_vi": "Rõ ràng, hiển nhiên",
+    "examples": [
+      {
+        "jp": "彼が間違っているのは明白だ。",
+        "furigana": "かれがまちがっているのはめいはくだ。",
+        "vi": "Rõ ràng là anh ấy sai."
+      }
+    ],
+    "tips": "Hán Việt: MINH BẠCH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "客観的な",
+    "furigana": "きゃっかんてきな",
+    "romaji": "kyakkanteki na",
+    "meaning_vi": "Khách quan",
+    "examples": [
+      {
+        "jp": "物事を客観的に見ることが大切だ。",
+        "furigana": "ものごとをきゃっかんてきにみることがたいせつだ。",
+        "vi": "Nhìn sự việc một cách khách quan là rất quan trọng."
+      }
+    ],
+    "tips": "Hán Việt: KHÁCH QUAN ĐÍCH. Trái nghĩa: 主観的な (しゅかんてきな)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "婉曲な",
+    "furigana": "えんきょくな",
+    "romaji": "enkyoku na",
+    "meaning_vi": "Quanh co, vòng vo",
+    "examples": [
+      {
+        "jp": "彼は婉曲な言い方で断った。",
+        "furigana": "かれはえんきょくないいかたでことわった。",
+        "vi": "Anh ấy từ chối bằng cách nói vòng vo."
+      }
+    ],
+    "tips": "Hán Việt: UYỂN KHÚC. Trong tài liệu gốc viết là えん曲な."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "不可欠な",
+    "furigana": "ふかけつな",
+    "romaji": "fukaketsu na",
+    "meaning_vi": "Không thể thiếu",
+    "examples": [
+      {
+        "jp": "水は生活に不可欠なものだ。",
+        "furigana": "みずはせいかつにふかけつなものだ。",
+        "vi": "Nước là thứ không thể thiếu trong cuộc sống."
+      }
+    ],
+    "tips": "Hán Việt: BẤT KHẢ KHIẾM."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "有利な",
+    "furigana": "ゆうりな",
+    "romaji": "yuuri na",
+    "meaning_vi": "Có ích, có lợi",
+    "examples": [
+      {
+        "jp": "経験があると就職に有利だ。",
+        "furigana": "けいけんがあるとしゅうしょくにゆうりだ。",
+        "vi": "Có kinh nghiệm thì có lợi khi xin việc."
+      }
+    ],
+    "tips": "Hán Việt: HỮU LỢI. Trái nghĩa: 不利な (ふりな)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "有望な",
+    "furigana": "ゆうぼうな",
+    "romaji": "yuubou na",
+    "meaning_vi": "Có triển vọng, có tương lai",
+    "examples": [
+      {
+        "jp": "彼は有望な新人選手だ。",
+        "furigana": "かれはゆうぼうなしんじんせんしゅだ。",
+        "vi": "Anh ấy là tân binh đầy triển vọng."
+      }
+    ],
+    "tips": "Hán Việt: HỮU VỌNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "待ち遠しい",
+    "furigana": "まちどおしい",
+    "romaji": "machidooshii",
+    "meaning_vi": "Ngóng chờ, mong đợi",
+    "examples": [
+      {
+        "jp": "夏休みが待ち遠しい。",
+        "furigana": "なつやすみがまちどおしい。",
+        "vi": "Tôi mong chờ kỳ nghỉ hè."
+      }
+    ],
+    "tips": "Hán Việt: ĐÃI VIỄN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "喜ばしい",
+    "furigana": "よろこばしい",
+    "romaji": "yorokobashii",
+    "meaning_vi": "Hạnh phúc, vui mừng",
+    "examples": [
+      {
+        "jp": "それは喜ばしいニュースだ。",
+        "furigana": "それはよろこばしいニュースだ。",
+        "vi": "Đó là một tin vui."
+      }
+    ],
+    "tips": "Hán Việt: HỈ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "望ましい",
+    "furigana": "のぞましい",
+    "romaji": "nozomashii",
+    "meaning_vi": "Được ưa chuộng, lý tưởng",
+    "examples": [
+      {
+        "jp": "毎日運動するのが望ましい。",
+        "furigana": "まいにちうんどうするのがのぞましい。",
+        "vi": "Tốt nhất nên vận động mỗi ngày."
+      }
+    ],
+    "tips": "Hán Việt: VỌNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "疑わしい",
+    "furigana": "うたがわしい",
+    "romaji": "utagawashii",
+    "meaning_vi": "Nghi ngờ",
+    "examples": [
+      {
+        "jp": "彼の話は疑わしい。",
+        "furigana": "かれのはなしはうたがわしい。",
+        "vi": "Câu chuyện của anh ta đáng nghi."
+      }
+    ],
+    "tips": "Hán Việt: NGHI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "楽観的な",
+    "furigana": "らっかんてきな",
+    "romaji": "rakkanteki na",
+    "meaning_vi": "Lạc quan",
+    "examples": [
+      {
+        "jp": "彼は何事も楽観的に考える。",
+        "furigana": "かれはなにごともらっかんてきにかんがえる。",
+        "vi": "Anh ấy nghĩ mọi chuyện đều lạc quan."
+      }
+    ],
+    "tips": "Hán Việt: LẠC QUAN ĐÍCH. Trái nghĩa: 悲観的な (ひかんてきな)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "くすぐったい",
+    "furigana": "くすぐったい",
+    "romaji": "kusuguttai",
+    "meaning_vi": "Buồn (nhột)",
+    "examples": [
+      {
+        "jp": "足の裏をさわられるとくすぐったい。",
+        "furigana": "あしのうらをさわられるとくすぐったい。",
+        "vi": "Bị chạm vào lòng bàn chân thì nhột."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "だるい",
+    "furigana": "だるい",
+    "romaji": "darui",
+    "meaning_vi": "Mệt, uể oải",
+    "examples": [
+      {
+        "jp": "風邪を引いて体がだるい。",
+        "furigana": "かぜをひいてからだがだるい。",
+        "vi": "Bị cảm nên người uể oải."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "憂鬱な",
+    "furigana": "ゆううつな",
+    "romaji": "yuuutsu na",
+    "meaning_vi": "Buồn bã, u sầu",
+    "examples": [
+      {
+        "jp": "月曜日の朝は憂鬱だ。",
+        "furigana": "げつようびのあさはゆううつだ。",
+        "vi": "Sáng thứ Hai thật u uất."
+      }
+    ],
+    "tips": "Hán Việt: ƯU ÚC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "勤勉な",
+    "furigana": "きんべんな",
+    "romaji": "kinben na",
+    "meaning_vi": "Cần cù, chăm chỉ",
+    "examples": [
+      {
+        "jp": "日本人は勤勉だと言われている。",
+        "furigana": "にほんじんはきんべんだといわれている。",
+        "vi": "Người Nhật được cho là cần cù."
+      }
+    ],
+    "tips": "Hán Việt: CẦN MIỄN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "冷静な",
+    "furigana": "れいせいな",
+    "romaji": "reisei na",
+    "meaning_vi": "Bình tĩnh, sáng suốt",
+    "examples": [
+      {
+        "jp": "事故の時も彼は冷静だった。",
+        "furigana": "じこのときもかれはれいせいだった。",
+        "vi": "Ngay cả khi xảy ra tai nạn anh ấy vẫn bình tĩnh."
+      }
+    ],
+    "tips": "Hán Việt: LÃNH TĨNH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "賢明な",
+    "furigana": "けんめいな",
+    "romaji": "kenmei na",
+    "meaning_vi": "Thông minh, sáng suốt",
+    "examples": [
+      {
+        "jp": "それは賢明な判断だと思う。",
+        "furigana": "それはけんめいなはんだんだとおもう。",
+        "vi": "Tôi nghĩ đó là một phán đoán sáng suốt."
+      }
+    ],
+    "tips": "Hán Việt: HIỀN MINH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "温和な",
+    "furigana": "おんわな",
+    "romaji": "onwa na",
+    "meaning_vi": "Ôn hòa",
+    "examples": [
+      {
+        "jp": "彼は温和な性格だ。",
+        "furigana": "かれはおんわなせいかくだ。",
+        "vi": "Anh ấy có tính cách ôn hòa."
+      }
+    ],
+    "tips": "Hán Việt: ÔN HÒA. Có thể viết 穏和な."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "大らかな",
+    "furigana": "おおらかな",
+    "romaji": "ooraka na",
+    "meaning_vi": "Rộng lượng, phóng khoáng",
+    "examples": [
+      {
+        "jp": "彼女は大らかな性格で誰にでも優しい。",
+        "furigana": "かのじょはおおらかなせいかくでだれにでもやさしい。",
+        "vi": "Cô ấy tính phóng khoáng, tử tế với tất cả mọi người."
+      }
+    ],
+    "tips": "Hán Việt: ĐẠI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "のんきな",
+    "furigana": "のんきな",
+    "romaji": "nonki na",
+    "meaning_vi": "Vô lo, vô nghĩ",
+    "examples": [
+      {
+        "jp": "彼はのんきで悩みがなさそうだ。",
+        "furigana": "かれはのんきでなやみがなさそうだ。",
+        "vi": "Anh ấy vô tư, trông như chẳng có lo âu gì."
+      }
+    ],
+    "tips": "Thường viết 呑気な."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "大ざっぱな",
+    "furigana": "おおざっぱな",
+    "romaji": "oozappa na",
+    "meaning_vi": "Cẩu thả, không tỉ mỉ, đại khái",
+    "examples": [
+      {
+        "jp": "彼は大ざっぱな性格だ。",
+        "furigana": "かれはおおざっぱなせいかくだ。",
+        "vi": "Anh ấy tính cách đại khái, không tỉ mỉ."
+      }
+    ],
+    "tips": "Hán Việt: ĐẠI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "大げさな",
+    "furigana": "おおげさな",
+    "romaji": "oogesa na",
+    "meaning_vi": "Làm quá lên, phóng đại",
+    "examples": [
+      {
+        "jp": "彼の話はいつも大げさだ。",
+        "furigana": "かれのはなしはいつもおおげさだ。",
+        "vi": "Chuyện anh ấy kể lúc nào cũng phóng đại."
+      }
+    ],
+    "tips": "Hán Việt: ĐẠI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "前向きな",
+    "furigana": "まえむきな",
+    "romaji": "maemuki na",
+    "meaning_vi": "Cầu tiến, lạc quan",
+    "examples": [
+      {
+        "jp": "もっと前向きに考えたほうがいい。",
+        "furigana": "もっとまえむきにかんがえたほうがいい。",
+        "vi": "Bạn nên suy nghĩ tích cực hơn."
+      }
+    ],
+    "tips": "Hán Việt: TIỀN HƯỚNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "陽気な",
+    "furigana": "ようきな",
+    "romaji": "youki na",
+    "meaning_vi": "Cởi mở, hồ hởi, nắng ấm",
+    "examples": [
+      {
+        "jp": "彼は陽気な性格でみんなに好かれている。",
+        "furigana": "かれはようきなせいかくでみんなにすかれている。",
+        "vi": "Anh ấy tính vui vẻ nên được mọi người quý mến."
+      }
+    ],
+    "tips": "Hán Việt: DƯƠNG KHÍ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "若々しい",
+    "furigana": "わかわかしい",
+    "romaji": "wakawakashii",
+    "meaning_vi": "Trẻ trung, đầy sức sống",
+    "examples": [
+      {
+        "jp": "彼女は年齢より若々しく見える。",
+        "furigana": "かのじょはねんれいよりわかわかしくみえる。",
+        "vi": "Cô ấy trông trẻ trung hơn tuổi."
+      }
+    ],
+    "tips": "Hán Việt: NHƯỢC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "敏感な",
+    "furigana": "びんかんな",
+    "romaji": "binkan na",
+    "meaning_vi": "Mẫn cảm, nhạy cảm",
+    "examples": [
+      {
+        "jp": "彼は音に敏感だ。",
+        "furigana": "かれはおとにびんかんだ。",
+        "vi": "Anh ấy nhạy cảm với âm thanh."
+      }
+    ],
+    "tips": "Hán Việt: MẪN CẢM."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "勇敢な",
+    "furigana": "ゆうかんな",
+    "romaji": "yuukan na",
+    "meaning_vi": "Dũng cảm, can đảm",
+    "examples": [
+      {
+        "jp": "勇敢な消防士が子どもを助けた。",
+        "furigana": "ゆうかんなしょうぼうしがこどもをたすけた。",
+        "vi": "Người lính cứu hỏa dũng cảm đã cứu đứa trẻ."
+      }
+    ],
+    "tips": "Hán Việt: DŨNG CẢM."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "無口な",
+    "furigana": "むくちな",
+    "romaji": "mukuchi na",
+    "meaning_vi": "Ít nói",
+    "examples": [
+      {
+        "jp": "彼は無口で何を考えているか分からない。",
+        "furigana": "かれはむくちでなにをかんがえているかわからない。",
+        "vi": "Anh ấy ít nói nên không biết đang nghĩ gì."
+      }
+    ],
+    "tips": "Hán Việt: VÔ KHẨU."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "利口な",
+    "furigana": "りこうな",
+    "romaji": "rikou na",
+    "meaning_vi": "Thông minh, lanh lợi",
+    "examples": [
+      {
+        "jp": "この犬はとても利口だ。",
+        "furigana": "このいぬはとてもりこうだ。",
+        "vi": "Con chó này rất thông minh."
+      }
+    ],
+    "tips": "Hán Việt: LỢI KHẨU."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "愚かな",
+    "furigana": "おろかな",
+    "romaji": "oroka na",
+    "meaning_vi": "Khờ dại, ngu ngốc",
+    "examples": [
+      {
+        "jp": "愚かな行動を後悔している。",
+        "furigana": "おろかなこうどうをこうかいしている。",
+        "vi": "Tôi hối hận về hành động dại dột."
+      }
+    ],
+    "tips": "Hán Việt: NGU."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "臆病な",
+    "furigana": "おくびょうな",
+    "romaji": "okubyou na",
+    "meaning_vi": "Nhát gan",
+    "examples": [
+      {
+        "jp": "彼は臆病で暗い所に行けない。",
+        "furigana": "かれはおくびょうでくらいところにいけない。",
+        "vi": "Anh ấy nhát gan nên không dám đến chỗ tối."
+      }
+    ],
+    "tips": "Hán Việt: ỨC BỆNH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "幼稚な",
+    "furigana": "ようちな",
+    "romaji": "youchi na",
+    "meaning_vi": "Trẻ con, ấu trĩ, sửu nhi",
+    "examples": [
+      {
+        "jp": "そんな幼稚な考えは通用しない。",
+        "furigana": "そんなようちなかんがえはつうようしない。",
+        "vi": "Suy nghĩ trẻ con như vậy không thể chấp nhận."
+      }
+    ],
+    "tips": "Hán Việt: ẤU TRĨ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "未熟な",
+    "furigana": "みじゅくな",
+    "romaji": "mijuku na",
+    "meaning_vi": "Chưa trưởng thành, non nớt",
+    "examples": [
+      {
+        "jp": "私はまだ未熟な医者です。",
+        "furigana": "わたしはまだみじゅくないしゃです。",
+        "vi": "Tôi vẫn là một bác sĩ còn non kinh nghiệm."
+      }
+    ],
+    "tips": "Hán Việt: VỊ THỤC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "貧弱な",
+    "furigana": "ひんじゃくな",
+    "romaji": "hinjaku na",
+    "meaning_vi": "Nghèo, gầy yếu",
+    "examples": [
+      {
+        "jp": "この国の設備はまだ貧弱だ。",
+        "furigana": "このくにのせつびはまだひんじゃくだ。",
+        "vi": "Trang thiết bị của đất nước này vẫn còn nghèo nàn."
+      }
+    ],
+    "tips": "Hán Việt: BẦN NHƯỢC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "哀れな",
+    "furigana": "あわれな",
+    "romaji": "aware na",
+    "meaning_vi": "Đáng thương, bi ai",
+    "examples": [
+      {
+        "jp": "哀れな捨て犬を見て涙が出た。",
+        "furigana": "あわれなすていぬをみてなみだがでた。",
+        "vi": "Thấy chú chó bị bỏ rơi đáng thương, tôi rơi nước mắt."
+      }
+    ],
+    "tips": "Hán Việt: AI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "生意気な",
+    "furigana": "なまいきな",
+    "romaji": "namaiki na",
+    "meaning_vi": "Trơ tráo, hỗn láo, tinh tướng",
+    "examples": [
+      {
+        "jp": "あの子は生意気なことばかり言う。",
+        "furigana": "あのこはなまいきなことばかりいう。",
+        "vi": "Đứa bé đó toàn nói những lời hỗn láo."
+      }
+    ],
+    "tips": "Hán Việt: SANH Ý KHÍ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "厚かましい",
+    "furigana": "あつかましい",
+    "romaji": "atsukamashii",
+    "meaning_vi": "Đanh đá, mặt dày, đểu giả",
+    "examples": [
+      {
+        "jp": "厚かましいお願いですが、手伝ってもらえませんか。",
+        "furigana": "あつかましいおねがいですが、てつだってもらえませんか。",
+        "vi": "Tôi biết là mặt dày, nhưng anh giúp tôi được không?"
+      }
+    ],
+    "tips": "Hán Việt: HẬU."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "乱暴な",
+    "furigana": "らんぼうな",
+    "romaji": "ranbou na",
+    "meaning_vi": "Thô lỗ, cục cằn, thô bạo",
+    "examples": [
+      {
+        "jp": "乱暴な運転は危険だ。",
+        "furigana": "らんぼうなうんてんはきけんだ。",
+        "vi": "Lái xe ẩu rất nguy hiểm."
+      }
+    ],
+    "tips": "Hán Việt: LOẠN BẠO."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "利己的な",
+    "furigana": "りこてきな",
+    "romaji": "rikoteki na",
+    "meaning_vi": "Ích kỷ",
+    "examples": [
+      {
+        "jp": "利己的な考えでは人に嫌われる。",
+        "furigana": "りこてきなかんがえではひとにきらわれる。",
+        "vi": "Suy nghĩ ích kỷ sẽ bị người khác ghét."
+      }
+    ],
+    "tips": "Hán Việt: LỢI KỶ ĐÍCH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "傲慢な",
+    "furigana": "ごうまんな",
+    "romaji": "gouman na",
+    "meaning_vi": "Ngạo mạn, láo xược",
+    "examples": [
+      {
+        "jp": "傲慢な態度は人を不快にする。",
+        "furigana": "ごうまんなたいどはひとをふかいにする。",
+        "vi": "Thái độ ngạo mạn khiến người khác khó chịu."
+      }
+    ],
+    "tips": "Hán Việt: NGẠO MẠN."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "卑怯な",
+    "furigana": "ひきょうな",
+    "romaji": "hikyou na",
+    "meaning_vi": "Chơi bẩn, gian xảo",
+    "examples": [
+      {
+        "jp": "不意打ちとは卑怯なやり方だ。",
+        "furigana": "ふいうちとはひきょうなやりかただ。",
+        "vi": "Tấn công bất ngờ là cách làm hèn hạ."
+      }
+    ],
+    "tips": "Hán Việt: TI KHIẾP."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "無茶な",
+    "furigana": "むちゃな",
+    "romaji": "mucha na",
+    "meaning_vi": "Quá đáng, liều lĩnh, nông nổi",
+    "examples": [
+      {
+        "jp": "無茶な要求には応じられない。",
+        "furigana": "むちゃなようきゅうにはおうじられない。",
+        "vi": "Tôi không thể đáp ứng yêu cầu vô lý."
+      }
+    ],
+    "tips": "Hán Việt: VÔ TRÀ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "めちゃくちゃな",
+    "furigana": "めちゃくちゃな",
+    "romaji": "mechakucha na",
+    "meaning_vi": "Lộn xộn, bừa bãi, lố bịch",
+    "examples": [
+      {
+        "jp": "部屋の中がめちゃくちゃになっている。",
+        "furigana": "へやのなかがめちゃくちゃになっている。",
+        "vi": "Trong phòng lộn xộn hết cả."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "やかましい",
+    "furigana": "やかましい",
+    "romaji": "yakamashii",
+    "meaning_vi": "Ầm ĩ, phiền hà, ồn ào",
+    "examples": [
+      {
+        "jp": "隣の部屋がやかましくて眠れない。",
+        "furigana": "となりのへやがやかましくてねむれない。",
+        "vi": "Phòng bên ồn quá nên không ngủ được."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "大胆な",
+    "furigana": "だいたんな",
+    "romaji": "daitan na",
+    "meaning_vi": "Gan dạ, táo bạo",
+    "examples": [
+      {
+        "jp": "大胆な計画を立てた。",
+        "furigana": "だいたんなけいかくをたてた。",
+        "vi": "Tôi lập một kế hoạch táo bạo."
+      }
+    ],
+    "tips": "Hán Việt: ĐẠI ĐẢM."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "軽快な",
+    "furigana": "けいかいな",
+    "romaji": "keikai na",
+    "meaning_vi": "Nhẹ nhàng, du dương",
+    "examples": [
+      {
+        "jp": "軽快なリズムの音楽が流れている。",
+        "furigana": "けいかいなリズムのおんがくがながれている。",
+        "vi": "Âm nhạc nhịp điệu nhẹ nhàng đang vang lên."
+      }
+    ],
+    "tips": "Hán Việt: KHINH KHOÁI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "窮屈な",
+    "furigana": "きゅうくつな",
+    "romaji": "kyuukutsu na",
+    "meaning_vi": "Gò bó, chật trội, bó buộc",
+    "examples": [
+      {
+        "jp": "この靴は小さくて窮屈だ。",
+        "furigana": "このくつはちいさくてきゅうくつだ。",
+        "vi": "Đôi giày này nhỏ nên chật."
+      }
+    ],
+    "tips": "Hán Việt: CÙNG KHUẤT."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "忠実な",
+    "furigana": "ちゅうじつな",
+    "romaji": "chuujitsu na",
+    "meaning_vi": "Chân thực, chính xác, trung thành",
+    "examples": [
+      {
+        "jp": "この絵は原画に忠実に描かれている。",
+        "furigana": "このえはげんがにちゅうじつにかかれている。",
+        "vi": "Bức tranh này vẽ trung thực với bản gốc."
+      }
+    ],
+    "tips": "Hán Việt: TRUNG THỰC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "あやふやな",
+    "furigana": "あやふやな",
+    "romaji": "ayafuya na",
+    "meaning_vi": "Mập mờ, mơ hồ, quanh co",
+    "examples": [
+      {
+        "jp": "彼の返事はあやふやだった。",
+        "furigana": "かれのへんじはあやふやだった。",
+        "vi": "Câu trả lời của anh ấy rất mập mờ."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "残酷な",
+    "furigana": "ざんこくな",
+    "romaji": "zankoku na",
+    "meaning_vi": "Độc ác, dã man, ghê rợn",
+    "examples": [
+      {
+        "jp": "戦争は残酷なものだ。",
+        "furigana": "せんそうはざんこくなものだ。",
+        "vi": "Chiến tranh là điều tàn khốc."
+      }
+    ],
+    "tips": "Hán Việt: TÀN KHỐC."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "悲惨な",
+    "furigana": "ひさんな",
+    "romaji": "hisan na",
+    "meaning_vi": "Bi thảm",
+    "examples": [
+      {
+        "jp": "事故現場は悲惨な状況だった。",
+        "furigana": "じこげんばはひさんなじょうきょうだった。",
+        "vi": "Hiện trường tai nạn ở trong tình trạng bi thảm."
+      }
+    ],
+    "tips": "Hán Việt: BI THẢM."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "情けない",
+    "furigana": "なさけない",
+    "romaji": "nasakenai",
+    "meaning_vi": "Đáng thương, thảm hại",
+    "examples": [
+      {
+        "jp": "試合に負けて情けない気持ちになった。",
+        "furigana": "しあいにまけてなさけないきもちになった。",
+        "vi": "Thua trận khiến tôi cảm thấy thảm hại."
+      }
+    ],
+    "tips": "Hán Việt: TÌNH."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "根強い",
+    "furigana": "ねづよい",
+    "romaji": "nezuyoi",
+    "meaning_vi": "Sâu sắc, ăn sâu vào...",
+    "examples": [
+      {
+        "jp": "この地域には根強い人気がある。",
+        "furigana": "このちいきにはねづよいにんきがある。",
+        "vi": "Thứ này có sức hút bền bỉ ở khu vực này."
+      }
+    ],
+    "tips": "Hán Việt: CĂN CƯỜNG."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "密接な",
+    "furigana": "みっせつな",
+    "romaji": "missetsu na",
+    "meaning_vi": "Mật thiết",
+    "examples": [
+      {
+        "jp": "二つの問題は密接に関係している。",
+        "furigana": "ふたつのもんだいはみっせつにかんけいしている。",
+        "vi": "Hai vấn đề có quan hệ mật thiết."
+      }
+    ],
+    "tips": "Hán Việt: MẬT TIẾP."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "寛大な",
+    "furigana": "かんだいな",
+    "romaji": "kandai na",
+    "meaning_vi": "Rộng lượng, phóng khoáng, khoan dung",
+    "examples": [
+      {
+        "jp": "先生は寛大な処置をとってくれた。",
+        "furigana": "せんせいはかんだいなしょちをとってくれた。",
+        "vi": "Thầy đã xử lý một cách khoan dung."
+      }
+    ],
+    "tips": "Hán Việt: KHOAN ĐẠI."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 03 - 形容詞A",
+    "type": "vocabulary",
+    "word": "ふさわしい",
+    "furigana": "ふさわしい",
+    "romaji": "fusawashii",
+    "meaning_vi": "Thích hợp, tương ứng",
+    "examples": [
+      {
+        "jp": "彼はこの仕事にふさわしい人だ。",
+        "furigana": "かれはこのしごとにふさわしいひとだ。",
+        "vi": "Anh ấy là người phù hợp với công việc này."
+      }
+    ],
+    "tips": ""
+  }
+]

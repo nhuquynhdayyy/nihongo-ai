@@ -5,6 +5,9 @@ __pycache__/
 .env
 backend/app/data/jmdict_raw.json
 backend/app/data/tatoeba/
+backend/CLAUDE.md
+docs/
+frontend/public/kana-art/
 
 # Node
 node_modules/

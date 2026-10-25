@@ -1,0 +1,1872 @@
+[
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "映る",
+    "furigana": "うつる",
+    "romaji": "utsuru",
+    "meaning_vi": "Phản chiếu, được chiếu",
+    "examples": [
+      {
+        "jp": "鏡に自分の姿が映る。",
+        "furigana": "かがみにじぶんのすがたがうつる。",
+        "vi": "Hình dáng của mình phản chiếu trong gương."
+      }
+    ],
+    "tips": "Tự động từ; tha động từ: 映す."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "映す",
+    "furigana": "うつす",
+    "romaji": "utsusu",
+    "meaning_vi": "Chiếu, phản chiếu, soi",
+    "examples": [
+      {
+        "jp": "スクリーンに映像を映す。",
+        "furigana": "スクリーンにえいぞうをうつす。",
+        "vi": "Chiếu hình ảnh lên màn hình."
+      }
+    ],
+    "tips": "Tha động từ của 映る."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "つかる",
+    "furigana": "つかる",
+    "romaji": "tsukaru",
+    "meaning_vi": "Ngâm nước nóng (chân, mình)",
+    "examples": [
+      {
+        "jp": "温泉に肩までつかる。",
+        "furigana": "おんせんにかたまでつかる。",
+        "vi": "Ngâm mình trong suối nước nóng đến vai."
+      }
+    ],
+    "tips": "Kanji: 浸かる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "つける",
+    "furigana": "つける",
+    "romaji": "tsukeru",
+    "meaning_vi": "Ngâm, chấm",
+    "examples": [
+      {
+        "jp": "パンをスープにつける。",
+        "furigana": "パンをスープにつける。",
+        "vi": "Chấm bánh mì vào súp."
+      }
+    ],
+    "tips": "Kanji: 浸ける; còn nhiều nghĩa khác."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "浮かぶ",
+    "furigana": "うかぶ",
+    "romaji": "ukabu",
+    "meaning_vi": "Nổi, nghĩ ra, lơ lửng",
+    "examples": [
+      {
+        "jp": "いいアイデアが浮かんだ。",
+        "furigana": "いいアイデアがうかんだ。",
+        "vi": "Tôi nghĩ ra một ý tưởng hay."
+      }
+    ],
+    "tips": "Tha động từ: 浮かべる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "浮かべる",
+    "furigana": "うかべる",
+    "romaji": "ukaberu",
+    "meaning_vi": "Làm trôi nổi",
+    "examples": [
+      {
+        "jp": "池に小さな船を浮かべる。",
+        "furigana": "いけにちいさなふねをうかべる。",
+        "vi": "Thả chiếc thuyền nhỏ nổi trên ao."
+      }
+    ],
+    "tips": "笑顔を浮かべる = nở nụ cười."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "浮く",
+    "furigana": "うく",
+    "romaji": "uku",
+    "meaning_vi": "Nổi; lung lay, dư ra, tách biệt, lấp lửng",
+    "examples": [
+      {
+        "jp": "木の葉が水に浮いている。",
+        "furigana": "このはがみずにういている。",
+        "vi": "Chiếc lá nổi trên mặt nước."
+      }
+    ],
+    "tips": "Còn nghĩa: tiết kiệm được (お金が浮く)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "潜る",
+    "furigana": "もぐる",
+    "romaji": "moguru",
+    "meaning_vi": "Lặn, chui",
+    "examples": [
+      {
+        "jp": "海に潜って魚を見た。",
+        "furigana": "うみにもぐってさかなをみた。",
+        "vi": "Tôi lặn xuống biển xem cá."
+      }
+    ],
+    "tips": "Còn: chui vào (布団に潜る)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "跳ねる",
+    "furigana": "はねる",
+    "romaji": "haneru",
+    "meaning_vi": "Bắn ra (dầu, mỡ, bùn…), nhảy",
+    "examples": [
+      {
+        "jp": "油が跳ねて熱かった。",
+        "furigana": "あぶらがはねてあつかった。",
+        "vi": "Dầu bắn ra nên rất nóng."
+      }
+    ],
+    "tips": "Nhảy nhẹ: ウサギが跳ねる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "背負う",
+    "furigana": "せおう",
+    "romaji": "seou",
+    "meaning_vi": "Gánh vác, cõng, đảm đương",
+    "examples": [
+      {
+        "jp": "彼は大きな責任を背負っている。",
+        "furigana": "かれはおおきなせきにんをせおっている。",
+        "vi": "Anh ấy gánh một trách nhiệm lớn."
+      }
+    ],
+    "tips": "Nghĩa đen: cõng trên lưng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "追う",
+    "furigana": "おう",
+    "romaji": "ou",
+    "meaning_vi": "Đuổi, theo đuổi",
+    "examples": [
+      {
+        "jp": "犬がボールを追って走る。",
+        "furigana": "いぬがボールをおってはしる。",
+        "vi": "Con chó chạy đuổi theo quả bóng."
+      }
+    ],
+    "tips": "Cũng: theo đuổi ước mơ (夢を追う)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "追いかける",
+    "furigana": "おいかける",
+    "romaji": "oikakeru",
+    "meaning_vi": "Chạy theo, đuổi theo",
+    "examples": [
+      {
+        "jp": "警察が犯人を追いかけた。",
+        "furigana": "けいさつがはんにんをおいかけた。",
+        "vi": "Cảnh sát đã đuổi theo tên tội phạm."
+      }
+    ],
+    "tips": "V1 + かける."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "追いつく",
+    "furigana": "おいつく",
+    "romaji": "oitsuku",
+    "meaning_vi": "Đuổi kịp",
+    "examples": [
+      {
+        "jp": "やっと先頭に追いついた。",
+        "furigana": "やっとせんとうにおいついた。",
+        "vi": "Cuối cùng cũng đuổi kịp nhóm đầu."
+      }
+    ],
+    "tips": "Dùng trợ từ に."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "追い越す",
+    "furigana": "おいこす",
+    "romaji": "oikosu",
+    "meaning_vi": "Vượt lên",
+    "examples": [
+      {
+        "jp": "前の車を追い越した。",
+        "furigana": "まえのくるまをおいこした。",
+        "vi": "Tôi đã vượt xe phía trước."
+      }
+    ],
+    "tips": "Nghĩa bóng: vượt trội."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "振り向く",
+    "furigana": "ふりむく",
+    "romaji": "furimuku",
+    "meaning_vi": "Ngoảnh lại, quay lại",
+    "examples": [
+      {
+        "jp": "名前を呼ばれて振り向いた。",
+        "furigana": "なまえをよばれてふりむいた。",
+        "vi": "Nghe gọi tên, tôi quay đầu lại."
+      }
+    ],
+    "tips": "Quay đầu nhìn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "捕る/採る/執る",
+    "furigana": "とる",
+    "romaji": "toru",
+    "meaning_vi": "Bắt, tuyển dụng, đảm nhiệm",
+    "examples": [
+      {
+        "jp": "魚を捕る。新入社員を採る。",
+        "furigana": "さかなをとる。しんにゅうしゃいんをとる。",
+        "vi": "Bắt cá. Tuyển nhân viên mới."
+      }
+    ],
+    "tips": "Chữ khác nhau theo nghĩa: 捕 bắt, 採 tuyển/hái, 執 đảm nhiệm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "取り上げる",
+    "furigana": "とりあげる",
+    "romaji": "toriageru",
+    "meaning_vi": "Bình luận, cầm lấy, tịch thu, giơ lên…",
+    "examples": [
+      {
+        "jp": "新聞がその問題を取り上げた。",
+        "furigana": "しんぶんがそのもんだいをとりあげた。",
+        "vi": "Báo chí đã đề cập đến vấn đề đó."
+      }
+    ],
+    "tips": "Cũng: tịch thu."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "取り入れる",
+    "furigana": "とりいれる",
+    "romaji": "toriireru",
+    "meaning_vi": "Thu hoạch, áp dụng, đưa vào",
+    "examples": [
+      {
+        "jp": "新しい方法を取り入れる。",
+        "furigana": "あたらしいほうほうをとりいれる。",
+        "vi": "Áp dụng phương pháp mới."
+      }
+    ],
+    "tips": "Nghĩa: đưa ý tưởng vào."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "削る",
+    "furigana": "けずる",
+    "romaji": "kezuru",
+    "meaning_vi": "Cắt giảm, gọt giũa",
+    "examples": [
+      {
+        "jp": "予算を削る。",
+        "furigana": "よさんをけずる。",
+        "vi": "Cắt giảm ngân sách."
+      }
+    ],
+    "tips": "Nghĩa đen: bào, gọt (鉛筆を削る)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "縛る",
+    "furigana": "しばる",
+    "romaji": "shibaru",
+    "meaning_vi": "Buộc, thắt",
+    "examples": [
+      {
+        "jp": "荷物をひもで縛る。",
+        "furigana": "にもつをひもでしばる。",
+        "vi": "Buộc hành lý bằng dây."
+      }
+    ],
+    "tips": "Nghĩa bóng: trói buộc."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "絞る・搾る",
+    "furigana": "しぼる",
+    "romaji": "shiboru",
+    "meaning_vi": "Vắt, bóp",
+    "examples": [
+      {
+        "jp": "タオルを絞る。",
+        "furigana": "タオルをしぼる。",
+        "vi": "Vắt khăn."
+      }
+    ],
+    "tips": "Vắt sữa: 搾る; thu hẹp: 絞る."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "回る",
+    "furigana": "まわる",
+    "romaji": "mawaru",
+    "meaning_vi": "Xoay quanh, dạo quanh, chuyển (bóng)",
+    "examples": [
+      {
+        "jp": "地球は太陽の周りを回る。",
+        "furigana": "ちきゅうはたいようのまわりをまわる。",
+        "vi": "Trái đất quay quanh mặt trời."
+      }
+    ],
+    "tips": "Tự động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "回す",
+    "furigana": "まわす",
+    "romaji": "mawasu",
+    "meaning_vi": "Xoay, chuyển, vặn núm, truyền tay",
+    "examples": [
+      {
+        "jp": "ハンドルを右に回す。",
+        "furigana": "ハンドルをみぎにまわす。",
+        "vi": "Xoay vô lăng sang phải."
+      }
+    ],
+    "tips": "Tha động từ của 回る."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "区切る",
+    "furigana": "くぎる",
+    "romaji": "kugiru",
+    "meaning_vi": "Phân chia, chia",
+    "examples": [
+      {
+        "jp": "文章を句点で区切る。",
+        "furigana": "ぶんしょうをくてんでくぎる。",
+        "vi": "Chia văn bản bằng dấu chấm."
+      }
+    ],
+    "tips": "Phân ranh giới."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "組む",
+    "furigana": "くむ",
+    "romaji": "kumu",
+    "meaning_vi": "Lên lịch, hợp tác, lắp ghép",
+    "examples": [
+      {
+        "jp": "友達とチームを組む。",
+        "furigana": "ともだちとチームをくむ。",
+        "vi": "Lập đội cùng bạn bè."
+      }
+    ],
+    "tips": "足を組む = vắt chân."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "組み立てる",
+    "furigana": "くみたてる",
+    "romaji": "kumitateru",
+    "meaning_vi": "Lắp ráp, tổ chức",
+    "examples": [
+      {
+        "jp": "机を組み立てる。",
+        "furigana": "つくえをくみたてる。",
+        "vi": "Lắp ráp cái bàn."
+      }
+    ],
+    "tips": "Danh từ: 組み立て."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "加わる",
+    "furigana": "くわわる",
+    "romaji": "kuwawaru",
+    "meaning_vi": "Gia nhập, tăng cường",
+    "examples": [
+      {
+        "jp": "私もプロジェクトに加わった。",
+        "furigana": "わたしもプロジェクトにくわわった。",
+        "vi": "Tôi cũng đã tham gia dự án."
+      }
+    ],
+    "tips": "Tự động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "加える",
+    "furigana": "くわえる",
+    "romaji": "kuwaeru",
+    "meaning_vi": "Thêm vào, làm tăng lên",
+    "examples": [
+      {
+        "jp": "スープに塩を加える。",
+        "furigana": "スープにしおをくわえる。",
+        "vi": "Thêm muối vào súp."
+      }
+    ],
+    "tips": "Tha động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "仕上がる",
+    "furigana": "しあがる",
+    "romaji": "shiagaru",
+    "meaning_vi": "Hoàn thiện, hoàn thành",
+    "examples": [
+      {
+        "jp": "作品が仕上がった。",
+        "furigana": "さくひんがしあがった。",
+        "vi": "Tác phẩm đã hoàn thành."
+      }
+    ],
+    "tips": "Tự động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "仕上げる",
+    "furigana": "しあげる",
+    "romaji": "shiageru",
+    "meaning_vi": "Hoàn thành, giai đoạn hoàn thiện, giai đoạn cuối",
+    "examples": [
+      {
+        "jp": "レポートを今日中に仕上げる。",
+        "furigana": "レポートをきょうじゅうにしあげる。",
+        "vi": "Hoàn thành báo cáo trong hôm nay."
+      }
+    ],
+    "tips": "Tha động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "通り掛かる",
+    "furigana": "とおりかかる",
+    "romaji": "toorikakaru",
+    "meaning_vi": "Đi ngang qua",
+    "examples": [
+      {
+        "jp": "たまたま通りかかった。",
+        "furigana": "たまたまとおりかかった。",
+        "vi": "Tôi tình cờ đi ngang qua."
+      }
+    ],
+    "tips": "Tình cờ đi qua."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "飛び回る",
+    "furigana": "とびまわる",
+    "romaji": "tobimawaru",
+    "meaning_vi": "Chạy tới chạy lui, bay loanh quanh",
+    "examples": [
+      {
+        "jp": "蝶が花の間を飛び回る。",
+        "furigana": "ちょうがはなのあいだをとびまわる。",
+        "vi": "Bướm bay quanh giữa những bông hoa."
+      }
+    ],
+    "tips": "Cũng: bận rộn chạy khắp nơi."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "巡る",
+    "furigana": "めぐる",
+    "romaji": "meguru",
+    "meaning_vi": "Lặp lại, xung quanh (vấn đề gì đó), vòng quanh",
+    "examples": [
+      {
+        "jp": "この問題を巡って議論した。",
+        "furigana": "このもんだいをめぐってぎろんした。",
+        "vi": "Chúng tôi tranh luận xoay quanh vấn đề này."
+      }
+    ],
+    "tips": "〜を巡って = xoay quanh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "補う",
+    "furigana": "おぎなう",
+    "romaji": "oginau",
+    "meaning_vi": "Thêm, bổ sung, đền bù",
+    "examples": [
+      {
+        "jp": "不足分を補う。",
+        "furigana": "ふそくぶんをおぎなう。",
+        "vi": "Bù vào phần thiếu."
+      }
+    ],
+    "tips": "Danh từ: 補い."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "防ぐ",
+    "furigana": "ふせぐ",
+    "romaji": "fusegu",
+    "meaning_vi": "Phòng, chống",
+    "examples": [
+      {
+        "jp": "事故を防ぐ。",
+        "furigana": "じこをふせぐ。",
+        "vi": "Ngăn ngừa tai nạn."
+      }
+    ],
+    "tips": "Danh từ: 防止."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "救う",
+    "furigana": "すくう",
+    "romaji": "sukuu",
+    "meaning_vi": "Cứu, giúp",
+    "examples": [
+      {
+        "jp": "溺れた子供を救った。",
+        "furigana": "おぼれたこどもをすくった。",
+        "vi": "Tôi cứu đứa bé bị đuối nước."
+      }
+    ],
+    "tips": "Cứu khỏi nguy hiểm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "除く",
+    "furigana": "のぞく",
+    "romaji": "nozoku",
+    "meaning_vi": "Loại trừ, bỏ qua, lấy đi",
+    "examples": [
+      {
+        "jp": "彼を除いて全員来た。",
+        "furigana": "かれをのぞいてぜんいんきた。",
+        "vi": "Ngoại trừ anh ấy, tất cả đã đến."
+      }
+    ],
+    "tips": "〜を除いて = ngoại trừ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "省く",
+    "furigana": "はぶく",
+    "romaji": "habuku",
+    "meaning_vi": "Loại bỏ, tiết kiệm",
+    "examples": [
+      {
+        "jp": "説明を省く。",
+        "furigana": "せつめいをはぶく。",
+        "vi": "Lược bỏ phần giải thích."
+      }
+    ],
+    "tips": "Danh từ: 省略."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "誤る",
+    "furigana": "あやまる",
+    "romaji": "ayamaru",
+    "meaning_vi": "Mắc lỗi, lầm lỡ",
+    "examples": [
+      {
+        "jp": "判断を誤った。",
+        "furigana": "はんだんをあやまった。",
+        "vi": "Tôi đã phán đoán sai."
+      }
+    ],
+    "tips": "Khác 謝る (xin lỗi)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "奪う",
+    "furigana": "うばう",
+    "romaji": "ubau",
+    "meaning_vi": "Cướp đoạt, làm say đắm",
+    "examples": [
+      {
+        "jp": "泥棒に財布を奪われた。",
+        "furigana": "どろぼうにさいふをうばわれた。",
+        "vi": "Tôi bị trộm cướp mất ví."
+      }
+    ],
+    "tips": "心を奪われる = bị cuốn hút."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "しまう",
+    "furigana": "しまう",
+    "romaji": "shimau",
+    "meaning_vi": "Cất đi, đưa vào",
+    "examples": [
+      {
+        "jp": "おもちゃを箱にしまう。",
+        "furigana": "おもちゃをはこにしまう。",
+        "vi": "Cất đồ chơi vào hộp."
+      }
+    ],
+    "tips": "Còn là trợ động từ (〜てしまう)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "怠ける",
+    "furigana": "なまける",
+    "romaji": "namakeru",
+    "meaning_vi": "Lười biếng",
+    "examples": [
+      {
+        "jp": "宿題を怠けてはいけない。",
+        "furigana": "しゅくだいをなまけてはいけない。",
+        "vi": "Không được lười làm bài tập."
+      }
+    ],
+    "tips": "Danh từ: 怠け者."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "失う",
+    "furigana": "うしなう",
+    "romaji": "ushinau",
+    "meaning_vi": "Mất",
+    "examples": [
+      {
+        "jp": "事故で家族を失った。",
+        "furigana": "じこでかぞくをうしなった。",
+        "vi": "Tôi mất người thân vì tai nạn."
+      }
+    ],
+    "tips": "Trang trọng hơn なくす."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "攻める",
+    "furigana": "せめる",
+    "romaji": "semeru",
+    "meaning_vi": "Tấn công, táo bạo",
+    "examples": [
+      {
+        "jp": "相手のチームを攻める。",
+        "furigana": "あいてのチームをせめる。",
+        "vi": "Tấn công đội đối phương."
+      }
+    ],
+    "tips": "Đối nghĩa: 守る."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "にらむ",
+    "furigana": "にらむ",
+    "romaji": "niramu",
+    "meaning_vi": "Lườm, liếc, nhìn chằm chằm",
+    "examples": [
+      {
+        "jp": "彼は私をにらんだ。",
+        "furigana": "かれはわたしをにらんだ。",
+        "vi": "Anh ta lườm tôi."
+      }
+    ],
+    "tips": "Kanji: 睨む."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "責める",
+    "furigana": "せめる",
+    "romaji": "semeru",
+    "meaning_vi": "Đổ lỗi, trách móc",
+    "examples": [
+      {
+        "jp": "失敗を責められた。",
+        "furigana": "しっぱいをせめられた。",
+        "vi": "Tôi bị trách về thất bại."
+      }
+    ],
+    "tips": "Khác 攻める."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "裏切る",
+    "furigana": "うらぎる",
+    "romaji": "uragiru",
+    "meaning_vi": "Phản bội, bán đứng",
+    "examples": [
+      {
+        "jp": "友達を裏切った。",
+        "furigana": "ともだちをうらぎった。",
+        "vi": "Tôi đã phản bội bạn."
+      }
+    ],
+    "tips": "Danh từ: 裏切り."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "頼る",
+    "furigana": "たよる",
+    "romaji": "tayoru",
+    "meaning_vi": "Dựa dẫm, dựa vào, nhờ cậy",
+    "examples": [
+      {
+        "jp": "親に頼ってはいけない。",
+        "furigana": "おやにたよってはいけない。",
+        "vi": "Không nên dựa dẫm vào cha mẹ."
+      }
+    ],
+    "tips": "Danh từ: 頼り."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "遭う",
+    "furigana": "あう",
+    "romaji": "au",
+    "meaning_vi": "Gặp gỡ, gặp phải",
+    "examples": [
+      {
+        "jp": "旅行中に事故に遭った。",
+        "furigana": "りょこうちゅうにじこにあった。",
+        "vi": "Tôi gặp tai nạn trong chuyến du lịch."
+      }
+    ],
+    "tips": "Dùng với việc xấu."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "招く",
+    "furigana": "まねく",
+    "romaji": "maneku",
+    "meaning_vi": "Mời, rủ",
+    "examples": [
+      {
+        "jp": "友達を家に招いた。",
+        "furigana": "ともだちをいえにまねいた。",
+        "vi": "Tôi mời bạn đến nhà."
+      }
+    ],
+    "tips": "Cũng: gây ra (誤解を招く)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "引っ掛かる",
+    "furigana": "ひっかかる",
+    "romaji": "hikkakaru",
+    "meaning_vi": "Bị mắc vào, bị vướng vào",
+    "examples": [
+      {
+        "jp": "服が釘に引っ掛かった。",
+        "furigana": "ふくがくぎにひっかかった。",
+        "vi": "Áo bị mắc vào cái đinh."
+      }
+    ],
+    "tips": "Tha động từ: 引っ掛ける."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "引っ掛ける",
+    "furigana": "ひっかける",
+    "romaji": "hikkakeru",
+    "meaning_vi": "Mắc, vướng, hất, bắn...",
+    "examples": [
+      {
+        "jp": "コートをハンガーに引っ掛ける。",
+        "furigana": "コートをハンガーにひっかける。",
+        "vi": "Treo áo khoác lên mắc."
+      }
+    ],
+    "tips": "Tự động từ: 引っ掛かる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "ひっくり返る",
+    "furigana": "ひっくりかえる",
+    "romaji": "hikkurikaeru",
+    "meaning_vi": "Đảo lộn, lật ngược",
+    "examples": [
+      {
+        "jp": "船がひっくり返った。",
+        "furigana": "ふねがひっくりかえった。",
+        "vi": "Con thuyền bị lật úp."
+      }
+    ],
+    "tips": "Tha động từ: ひっくり返す."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "ひっくり返す",
+    "furigana": "ひっくりかえす",
+    "romaji": "hikkurikaesu",
+    "meaning_vi": "Đảo ngược, lật ngửa",
+    "examples": [
+      {
+        "jp": "カップをひっくり返してしまった。",
+        "furigana": "カップをひっくりかえしてしまった。",
+        "vi": "Tôi lỡ làm đổ cái cốc."
+      }
+    ],
+    "tips": "Tự động từ: ひっくり返る."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "ずれる",
+    "furigana": "ずれる",
+    "romaji": "zureru",
+    "meaning_vi": "Trượt, lệch",
+    "examples": [
+      {
+        "jp": "ピントがずれている。",
+        "furigana": "ピントがずれている。",
+        "vi": "Tiêu cự bị lệch."
+      }
+    ],
+    "tips": "Tha động từ: ずらす."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "ずらす",
+    "furigana": "ずらす",
+    "romaji": "zurasu",
+    "meaning_vi": "Lùi lại (lịch trình, kế hoạch)",
+    "examples": [
+      {
+        "jp": "会議の時間を一時間ずらす。",
+        "furigana": "かいぎのじかんをいちじかんずらす。",
+        "vi": "Dời giờ họp lùi một tiếng."
+      }
+    ],
+    "tips": "Tự động từ: ずれる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "崩れる",
+    "furigana": "くずれる",
+    "romaji": "kuzureru",
+    "meaning_vi": "Sạt lở, sụp đổ, lụi tàn",
+    "examples": [
+      {
+        "jp": "雨で山が崩れた。",
+        "furigana": "あめでやまがくずれた。",
+        "vi": "Núi bị sạt lở vì mưa."
+      }
+    ],
+    "tips": "Tha động từ: 崩す."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "崩す",
+    "furigana": "くずす",
+    "romaji": "kuzusu",
+    "meaning_vi": "Thay đổi, đổi (tiền), sụp, vỡ, mất đi",
+    "examples": [
+      {
+        "jp": "体調を崩した。",
+        "furigana": "たいちょうをくずした。",
+        "vi": "Tôi bị mất sức khỏe."
+      }
+    ],
+    "tips": "千円札を崩す = đổi tiền lẻ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "荒れる",
+    "furigana": "あれる",
+    "romaji": "areru",
+    "meaning_vi": "Hỗn loạn, động trời, nứt nẻ, tức giận",
+    "examples": [
+      {
+        "jp": "海が荒れている。",
+        "furigana": "うみがあれている。",
+        "vi": "Biển động dữ dội."
+      }
+    ],
+    "tips": "手が荒れる = tay nứt nẻ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "荒らす",
+    "furigana": "あらす",
+    "romaji": "arasu",
+    "meaning_vi": "Làm lộn xộn, tung tóc, phá hoại",
+    "examples": [
+      {
+        "jp": "動物が畑を荒らす。",
+        "furigana": "どうぶつがはたけをあらす。",
+        "vi": "Động vật phá hoại ruộng."
+      }
+    ],
+    "tips": "Tự động từ: 荒れる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "認める",
+    "furigana": "みとめる",
+    "romaji": "mitomeru",
+    "meaning_vi": "Thừa nhận, thú nhận, khẳng định",
+    "examples": [
+      {
+        "jp": "自分の間違いを認める。",
+        "furigana": "じぶんのまちがいをみとめる。",
+        "vi": "Tôi thừa nhận sai lầm của mình."
+      }
+    ],
+    "tips": "Cũng: công nhận."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "見直す",
+    "furigana": "みなおす",
+    "romaji": "minaosu",
+    "meaning_vi": "Nhìn lại, rà soát",
+    "examples": [
+      {
+        "jp": "計画を見直す。",
+        "furigana": "けいかくをみなおす。",
+        "vi": "Xem xét lại kế hoạch."
+      }
+    ],
+    "tips": "Cũng: đánh giá lại."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "見慣れる",
+    "furigana": "みなれる",
+    "romaji": "minareru",
+    "meaning_vi": "Quen, nhẵn mặt",
+    "examples": [
+      {
+        "jp": "見慣れない顔の人がいる。",
+        "furigana": "みなれないかおのひとがいる。",
+        "vi": "Có người mặt lạ."
+      }
+    ],
+    "tips": "Đối nghĩa: 見慣れない."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "求める",
+    "furigana": "もとめる",
+    "romaji": "motomeru",
+    "meaning_vi": "Cầu mong, mong muốn, hỏi",
+    "examples": [
+      {
+        "jp": "助けを求める。",
+        "furigana": "たすけをもとめる。",
+        "vi": "Cầu cứu."
+      }
+    ],
+    "tips": "Trang trọng, nghĩa mạnh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "漏れる",
+    "furigana": "もれる",
+    "romaji": "moreru",
+    "meaning_vi": "Rò rỉ, bỏ sót, thiếu, thốt ra...",
+    "examples": [
+      {
+        "jp": "ガスが漏れている。",
+        "furigana": "ガスがもれている。",
+        "vi": "Gas đang bị rò rỉ."
+      }
+    ],
+    "tips": "Tha động từ: 漏らす."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "漏らす",
+    "furigana": "もらす",
+    "romaji": "morasu",
+    "meaning_vi": "Biểu hiện, lộ, bỏ sót",
+    "examples": [
+      {
+        "jp": "秘密を漏らした。",
+        "furigana": "ひみつをもらした。",
+        "vi": "Anh ta đã tiết lộ bí mật."
+      }
+    ],
+    "tips": "Tự động từ: 漏れる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "なる",
+    "furigana": "なる",
+    "romaji": "naru",
+    "meaning_vi": "Trở nên, trở thành, kêu, gáy, ra quả",
+    "examples": [
+      {
+        "jp": "庭の木に実がなった。",
+        "furigana": "にわのきにみがなった。",
+        "vi": "Cây trong vườn đã ra quả."
+      }
+    ],
+    "tips": "Nghĩa 'ra quả': 実がなる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "焦げる",
+    "furigana": "こげる",
+    "romaji": "kogeru",
+    "meaning_vi": "Bị cháy",
+    "examples": [
+      {
+        "jp": "魚が焦げた。",
+        "furigana": "さかながこげた。",
+        "vi": "Cá bị cháy."
+      }
+    ],
+    "tips": "Tha động từ: 焦がす."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "反する",
+    "furigana": "はんする",
+    "romaji": "hansuru",
+    "meaning_vi": "Trái lại",
+    "examples": [
+      {
+        "jp": "期待に反する結果になった。",
+        "furigana": "きたいにはんするけっかになった。",
+        "vi": "Kết quả trái với mong đợi."
+      }
+    ],
+    "tips": "〜に反して = trái với."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "膨れる",
+    "furigana": "ふくれる",
+    "romaji": "fukureru",
+    "meaning_vi": "Phồng, sưng, hơn dỗi",
+    "examples": [
+      {
+        "jp": "おなかがいっぱいで膨れた。",
+        "furigana": "おなかがいっぱいでふくれた。",
+        "vi": "No quá nên bụng căng phồng."
+      }
+    ],
+    "tips": "Còn: dỗi (ふくれっ面)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "膨らむ",
+    "furigana": "ふくらむ",
+    "romaji": "fukuramu",
+    "meaning_vi": "Phồng, phình, tăng lên...",
+    "examples": [
+      {
+        "jp": "風船が膨らむ。",
+        "furigana": "ふうせんがふくらむ。",
+        "vi": "Quả bóng bay phồng lên."
+      }
+    ],
+    "tips": "Tha động từ: 膨らます."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "膨らます",
+    "furigana": "ふくらます",
+    "romaji": "fukuramasu",
+    "meaning_vi": "Thổi phồng, làm phong phú",
+    "examples": [
+      {
+        "jp": "風船を膨らます。",
+        "furigana": "ふうせんをふくらます。",
+        "vi": "Thổi phồng bóng bay."
+      }
+    ],
+    "tips": "Tự động từ: 膨らむ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "とがる",
+    "furigana": "とがる",
+    "romaji": "togaru",
+    "meaning_vi": "Nhọn, sắc",
+    "examples": [
+      {
+        "jp": "鉛筆の先がとがっている。",
+        "furigana": "えんぴつのさきがとがっている。",
+        "vi": "Đầu bút chì nhọn."
+      }
+    ],
+    "tips": "Kanji: 尖る."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "当てはまる",
+    "furigana": "あてはまる",
+    "romaji": "atehamaru",
+    "meaning_vi": "Áp dụng, hợp với, đúng",
+    "examples": [
+      {
+        "jp": "この条件に当てはまる人を探す。",
+        "furigana": "このじょうけんにあてはまるひとをさがす。",
+        "vi": "Tìm người phù hợp với điều kiện này."
+      }
+    ],
+    "tips": "Tha động từ: 当てはめる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "就く",
+    "furigana": "つく",
+    "romaji": "tsuku",
+    "meaning_vi": "Đi theo, đi cùng, đảm nhiệm, nắm giữ, tiếp nhận",
+    "examples": [
+      {
+        "jp": "新しい職に就いた。",
+        "furigana": "あたらしいしょくについた。",
+        "vi": "Tôi đã nhận công việc mới."
+      }
+    ],
+    "tips": "Dạng cố định: 職に就く, 床に就く."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "受け持つ",
+    "furigana": "うけもつ",
+    "romaji": "ukemotsu",
+    "meaning_vi": "Đảm nhận",
+    "examples": [
+      {
+        "jp": "私は三年生を受け持っている。",
+        "furigana": "わたしはさんねんせいをうけもっている。",
+        "vi": "Tôi phụ trách lớp học sinh năm ba."
+      }
+    ],
+    "tips": "Danh từ: 受け持ち."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "従う",
+    "furigana": "したがう",
+    "romaji": "shitagau",
+    "meaning_vi": "Theo, tuân theo, tuân thủ",
+    "examples": [
+      {
+        "jp": "ルールに従ってください。",
+        "furigana": "ルールにしたがってください。",
+        "vi": "Hãy tuân theo quy định."
+      }
+    ],
+    "tips": "Dùng trợ từ に."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "つぶやく",
+    "furigana": "つぶやく",
+    "romaji": "tsubuyaku",
+    "meaning_vi": "Thì thầm, lẩm bẩm",
+    "examples": [
+      {
+        "jp": "彼は何かをつぶやいた。",
+        "furigana": "かれはなにかをつぶやいた。",
+        "vi": "Anh ấy lẩm bẩm điều gì đó."
+      }
+    ],
+    "tips": "Tweet = ツイート/つぶやき."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "述べる",
+    "furigana": "のべる",
+    "romaji": "noberu",
+    "meaning_vi": "Phát biểu, bày tỏ, trình bày",
+    "examples": [
+      {
+        "jp": "意見を述べる。",
+        "furigana": "いけんをのべる。",
+        "vi": "Trình bày ý kiến."
+      }
+    ],
+    "tips": "Trang trọng hơn 言う."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "目覚める",
+    "furigana": "めざめる",
+    "romaji": "mezameru",
+    "meaning_vi": "Thức giấc, quan tâm, tự nhận thức",
+    "examples": [
+      {
+        "jp": "朝六時に目覚めた。",
+        "furigana": "あさろくじにめざめた。",
+        "vi": "Tôi thức dậy lúc 6 giờ sáng."
+      }
+    ],
+    "tips": "Nghĩa bóng: thức tỉnh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "限る",
+    "furigana": "かぎる",
+    "romaji": "kagiru",
+    "meaning_vi": "Giới hạn, hạn chế, không bắt buộc",
+    "examples": [
+      {
+        "jp": "参加は二十歳以上に限る。",
+        "furigana": "さんかはにじゅっさいいじょうにかぎる。",
+        "vi": "Chỉ giới hạn người từ 20 tuổi trở lên tham gia."
+      }
+    ],
+    "tips": "〜に限る: chỉ giới hạn; 〜とは限らない: không hẳn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "片寄る",
+    "furigana": "かたよる",
+    "romaji": "katayoru",
+    "meaning_vi": "Nghiêng, lệch, thiếu...",
+    "examples": [
+      {
+        "jp": "栄養が片寄っている。",
+        "furigana": "えいようがかたよっている。",
+        "vi": "Dinh dưỡng bị mất cân đối."
+      }
+    ],
+    "tips": "Cũng viết 偏る."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "薄まる",
+    "furigana": "うすまる",
+    "romaji": "usumaru",
+    "meaning_vi": "Suy nhược, nhạt đi, phai nhòa",
+    "examples": [
+      {
+        "jp": "味が薄まった。",
+        "furigana": "あじがうすまった。",
+        "vi": "Vị đã nhạt đi."
+      }
+    ],
+    "tips": "Tha động từ: 薄める."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "薄める",
+    "furigana": "うすめる",
+    "romaji": "usumeru",
+    "meaning_vi": "Làm nhạt đi; làm thưa bớt, làm loãng",
+    "examples": [
+      {
+        "jp": "水で薄める。",
+        "furigana": "みずでうすめる。",
+        "vi": "Pha loãng bằng nước."
+      }
+    ],
+    "tips": "Tự động từ: 薄まる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "薄れる",
+    "furigana": "うすれる",
+    "romaji": "usureru",
+    "meaning_vi": "Nhạt dần, phai dần",
+    "examples": [
+      {
+        "jp": "記憶が薄れてきた。",
+        "furigana": "きおくがうすれてきた。",
+        "vi": "Ký ức đã dần phai nhạt."
+      }
+    ],
+    "tips": "Dùng cho ký ức, quan tâm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "透き通る",
+    "furigana": "すきとおる",
+    "romaji": "sukitooru",
+    "meaning_vi": "Trong suốt, trong vắt",
+    "examples": [
+      {
+        "jp": "この海は透き通っている。",
+        "furigana": "このうみはすきとおっている。",
+        "vi": "Nước biển này trong vắt."
+      }
+    ],
+    "tips": "Cũng: giọng trong trẻo."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "静まる・鎮まる",
+    "furigana": "しずまる",
+    "romaji": "shizumaru",
+    "meaning_vi": "Yên tĩnh, dịu đi, im lặng",
+    "examples": [
+      {
+        "jp": "騒ぎが静まった。",
+        "furigana": "さわぎがしずまった。",
+        "vi": "Sự ồn ào đã lắng xuống."
+      }
+    ],
+    "tips": "Tha động từ: 静める."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "静める・鎮める",
+    "furigana": "しずめる",
+    "romaji": "shizumeru",
+    "meaning_vi": "Trấn tĩnh, làm bớt đi",
+    "examples": [
+      {
+        "jp": "痛みを鎮める薬を飲む。",
+        "furigana": "いたみをしずめるくすりをのむ。",
+        "vi": "Uống thuốc giảm đau."
+      }
+    ],
+    "tips": "Tự động từ: 静まる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "優れる",
+    "furigana": "すぐれる",
+    "romaji": "sugureru",
+    "meaning_vi": "Giỏi, ưu tú, hoàn hảo",
+    "examples": [
+      {
+        "jp": "彼は優れた才能を持っている。",
+        "furigana": "かれはすぐれたさいのうをもっている。",
+        "vi": "Anh ấy có tài năng xuất sắc."
+      }
+    ],
+    "tips": "Hay dùng: 優れた〜."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "落ち着く",
+    "furigana": "おちつく",
+    "romaji": "ochitsuku",
+    "meaning_vi": "Bình tĩnh, lắng xuống, quyết định, đơn giản",
+    "examples": [
+      {
+        "jp": "落ち着いて話してください。",
+        "furigana": "おちついてはなしてください。",
+        "vi": "Hãy bình tĩnh nói."
+      }
+    ],
+    "tips": "Còn: ổn định cuộc sống."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "長引く",
+    "furigana": "ながびく",
+    "romaji": "nagabiku",
+    "meaning_vi": "Kéo dài",
+    "examples": [
+      {
+        "jp": "風邪が長引いている。",
+        "furigana": "かぜがながびいている。",
+        "vi": "Cảm lạnh kéo dài mãi."
+      }
+    ],
+    "tips": "Thường nói về chuyện không mong muốn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "衰える",
+    "furigana": "おとろえる",
+    "romaji": "otoroeru",
+    "meaning_vi": "Yếu dần đi, sa sút",
+    "examples": [
+      {
+        "jp": "年をとると体力が衰える。",
+        "furigana": "としをとるとたいりょくがおとろえる。",
+        "vi": "Già đi thì thể lực suy giảm."
+      }
+    ],
+    "tips": "Danh từ: 衰え."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "備わる",
+    "furigana": "そなわる",
+    "romaji": "sonawaru",
+    "meaning_vi": "Lắp đặt, sẵn có, sở hữu..",
+    "examples": [
+      {
+        "jp": "彼には品格が備わっている。",
+        "furigana": "かれにはひんかくがそなわっている。",
+        "vi": "Anh ấy vốn có phẩm cách."
+      }
+    ],
+    "tips": "Tự động từ: 備える."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "備える",
+    "furigana": "そなえる",
+    "romaji": "sonaeru",
+    "meaning_vi": "Chuẩn bị, trang bị, cung cấp",
+    "examples": [
+      {
+        "jp": "地震に備える。",
+        "furigana": "じしんにそなえる。",
+        "vi": "Chuẩn bị cho động đất."
+      }
+    ],
+    "tips": "Tha động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "蓄える",
+    "furigana": "たくわえる",
+    "romaji": "takuwaeru",
+    "meaning_vi": "Tích lũy, dự trữ",
+    "examples": [
+      {
+        "jp": "お金を蓄える。",
+        "furigana": "おかねをたくわえる。",
+        "vi": "Tích lũy tiền."
+      }
+    ],
+    "tips": "Danh từ: 蓄え."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "整う",
+    "furigana": "ととのう",
+    "romaji": "totonou",
+    "meaning_vi": "Đã sẵn sàng, chuẩn bị, sắp đặt",
+    "examples": [
+      {
+        "jp": "準備が整った。",
+        "furigana": "じゅんびがととのった。",
+        "vi": "Việc chuẩn bị đã sẵn sàng."
+      }
+    ],
+    "tips": "Tha động từ: 整える."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "整える・調える",
+    "furigana": "ととのえる",
+    "romaji": "totonoeru",
+    "meaning_vi": "Hoàn thiện, chỉnh chu, điều chỉnh",
+    "examples": [
+      {
+        "jp": "髪を整える。",
+        "furigana": "かみをととのえる。",
+        "vi": "Chỉnh lại tóc."
+      }
+    ],
+    "tips": "Tự động từ: 整う."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "覆う",
+    "furigana": "おおう",
+    "romaji": "oou",
+    "meaning_vi": "Phủ, bao bọc, bịt",
+    "examples": [
+      {
+        "jp": "雪が山を覆っている。",
+        "furigana": "ゆきがやまをおおっている。",
+        "vi": "Tuyết phủ trên núi."
+      }
+    ],
+    "tips": "Danh từ: 覆い."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "照る",
+    "furigana": "てる",
+    "romaji": "teru",
+    "meaning_vi": "Chiếu sáng",
+    "examples": [
+      {
+        "jp": "太陽が照っている。",
+        "furigana": "たいようがてっている。",
+        "vi": "Mặt trời đang chiếu sáng."
+      }
+    ],
+    "tips": "Tự động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "照らす",
+    "furigana": "てらす",
+    "romaji": "terasu",
+    "meaning_vi": "Chiếu theo, căn cứ vào",
+    "examples": [
+      {
+        "jp": "懐中電灯で足元を照らす。",
+        "furigana": "かいちゅうでんとうであしもとをてらす。",
+        "vi": "Soi đường dưới chân bằng đèn pin."
+      }
+    ],
+    "tips": "Cũng: đối chiếu (法律に照らして)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "染まる",
+    "furigana": "そまる",
+    "romaji": "somaru",
+    "meaning_vi": "Nhuộm, nhiễm",
+    "examples": [
+      {
+        "jp": "空が赤く染まった。",
+        "furigana": "そらがあかくそまった。",
+        "vi": "Bầu trời nhuộm đỏ."
+      }
+    ],
+    "tips": "Tha động từ: 染める."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "染める",
+    "furigana": "そめる",
+    "romaji": "someru",
+    "meaning_vi": "Nhuộm, nhúng tay",
+    "examples": [
+      {
+        "jp": "髪を茶色に染める。",
+        "furigana": "かみをちゃいろにそめる。",
+        "vi": "Nhuộm tóc màu nâu."
+      }
+    ],
+    "tips": "Tự động từ: 染まる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "ダブル",
+    "furigana": "ダブル",
+    "romaji": "daburu",
+    "meaning_vi": "Gấp đôi, trùng nhau, nhắc lại",
+    "examples": [
+      {
+        "jp": "部屋がダブルブッキングになった。",
+        "furigana": "へやがダブルブッキングになった。",
+        "vi": "Phòng bị đặt trùng."
+      }
+    ],
+    "tips": "Động từ: ダブる."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "憧れる",
+    "furigana": "あこがれる",
+    "romaji": "akogareru",
+    "meaning_vi": "Mong ước, mơ ước, ngưỡng mộ, khao khát",
+    "examples": [
+      {
+        "jp": "彼はプロの選手に憧れている。",
+        "furigana": "かれはプロのせんしゅにあこがれている。",
+        "vi": "Anh ấy ngưỡng mộ các tuyển thủ chuyên nghiệp."
+      }
+    ],
+    "tips": "Danh từ: 憧れ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "羨む",
+    "furigana": "うらやむ",
+    "romaji": "urayamu",
+    "meaning_vi": "Đố kỵ, ghen tị",
+    "examples": [
+      {
+        "jp": "友達の成功を羨む。",
+        "furigana": "ともだちのせいこうをうらやむ。",
+        "vi": "Tôi ghen tị với thành công của bạn."
+      }
+    ],
+    "tips": "Tính từ: 羨ましい."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "諦める",
+    "furigana": "あきらめる",
+    "romaji": "akirameru",
+    "meaning_vi": "Từ bỏ",
+    "examples": [
+      {
+        "jp": "夢を諦めたくない。",
+        "furigana": "ゆめをあきらめたくない。",
+        "vi": "Tôi không muốn từ bỏ ước mơ."
+      }
+    ],
+    "tips": "Kanji: 諦める."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "呆れる",
+    "furigana": "あきれる",
+    "romaji": "akireru",
+    "meaning_vi": "Ngạc nhiên, cạn lời, bó tay",
+    "examples": [
+      {
+        "jp": "彼の態度には呆れた。",
+        "furigana": "かれのたいどにはあきれた。",
+        "vi": "Tôi cạn lời với thái độ của anh ta."
+      }
+    ],
+    "tips": "Mang sắc thái chán ngán."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "恐れる",
+    "furigana": "おそれる",
+    "romaji": "osoreru",
+    "meaning_vi": "Sợ, nguy cơ, khủng khiếp",
+    "examples": [
+      {
+        "jp": "失敗を恐れてはいけない。",
+        "furigana": "しっぱいをおそれてはいけない。",
+        "vi": "Không nên sợ thất bại."
+      }
+    ],
+    "tips": "Danh từ: 恐れ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "恨む",
+    "furigana": "うらむ",
+    "romaji": "uramu",
+    "meaning_vi": "Hận, căm thù, oán hận",
+    "examples": [
+      {
+        "jp": "彼は私を恨んでいる。",
+        "furigana": "かれはわたしをうらんでいる。",
+        "vi": "Anh ta oán hận tôi."
+      }
+    ],
+    "tips": "Danh từ: 恨み."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 08",
+    "type": "vocabulary",
+    "word": "慰める",
+    "furigana": "なぐさめる",
+    "romaji": "nagusameru",
+    "meaning_vi": "An ủi, động viên",
+    "examples": [
+      {
+        "jp": "泣いている友達を慰めた。",
+        "furigana": "ないているともだちをなぐさめた。",
+        "vi": "Tôi an ủi người bạn đang khóc."
+      }
+    ],
+    "tips": "Danh từ: 慰め."
+  }
+]

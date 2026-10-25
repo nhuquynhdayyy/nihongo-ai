@@ -1,0 +1,852 @@
+[
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "単純な",
+    "furigana": "たんじゅんな",
+    "romaji": "tanjunna",
+    "meaning_vi": "Đơn giản",
+    "examples": [
+      {
+        "jp": "この問題は単純ではない。",
+        "furigana": "このもんだいはたんじゅんではない。",
+        "vi": "Vấn đề này không đơn giản."
+      }
+    ],
+    "tips": "Đối nghĩa: 複雑な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "純粋な",
+    "furigana": "じゅんすいな",
+    "romaji": "junsuina",
+    "meaning_vi": "Trong sáng, ngây thơ, tinh khôi, tinh khiết",
+    "examples": [
+      {
+        "jp": "純粋な気持ちで彼を応援した。",
+        "furigana": "じゅんすいなきもちでかれをおうえんした。",
+        "vi": "Tôi cổ vũ anh ấy bằng tấm lòng trong sáng."
+      }
+    ],
+    "tips": "Nghĩa: nguyên chất, trong sáng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "透明な",
+    "furigana": "とうめいな",
+    "romaji": "toumeina",
+    "meaning_vi": "Trong suốt, trong veo",
+    "examples": [
+      {
+        "jp": "透明なガラスのコップを買った。",
+        "furigana": "とうめいなガラスのコップをかった。",
+        "vi": "Tôi mua chiếc cốc thủy tinh trong suốt."
+      }
+    ],
+    "tips": "Danh từ: 透明."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "爽やかな",
+    "furigana": "さわやかな",
+    "romaji": "sawayakana",
+    "meaning_vi": "Sảng khoái, tươi, thoáng",
+    "examples": [
+      {
+        "jp": "今朝は爽やかな風が吹いている。",
+        "furigana": "けさはさわやかなかぜがふいている。",
+        "vi": "Sáng nay gió thổi mát lành."
+      }
+    ],
+    "tips": "Cũng chỉ người thanh niên dễ mến."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "素直な",
+    "furigana": "すなおな",
+    "romaji": "sunaona",
+    "meaning_vi": "Chân thành, thật thà, ngoan ngoãn",
+    "examples": [
+      {
+        "jp": "彼は素直な性格だ。",
+        "furigana": "かれはすなおなせいかくだ。",
+        "vi": "Anh ấy có tính cách chân thật."
+      }
+    ],
+    "tips": "Dễ nghe lời."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "率直な",
+    "furigana": "そっちょくな",
+    "romaji": "socchokuna",
+    "meaning_vi": "Trực tính, thẳng thắn",
+    "examples": [
+      {
+        "jp": "率直な意見を聞かせてください。",
+        "furigana": "そっちょくないけんをきかせてください。",
+        "vi": "Hãy cho tôi nghe ý kiến thẳng thắn của bạn."
+      }
+    ],
+    "tips": "Nói thẳng, không vòng vo."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "誠実な",
+    "furigana": "せいじつな",
+    "romaji": "seijitsuna",
+    "meaning_vi": "Thật thà, chân thành",
+    "examples": [
+      {
+        "jp": "彼は誠実な人だ。",
+        "furigana": "かれはせいじつなひとだ。",
+        "vi": "Anh ấy là người chân thành."
+      }
+    ],
+    "tips": "Đáng tin cậy."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "謙虚な",
+    "furigana": "けんきょな",
+    "romaji": "kenkyona",
+    "meaning_vi": "Khiêm tốn",
+    "examples": [
+      {
+        "jp": "成功しても謙虚な態度を忘れない。",
+        "furigana": "せいこうしてもけんきょなたいどをわすれない。",
+        "vi": "Dù thành công vẫn giữ thái độ khiêm tốn."
+      }
+    ],
+    "tips": "Đối nghĩa: 傲慢な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "賢い",
+    "furigana": "かしこい",
+    "romaji": "kashikoi",
+    "meaning_vi": "Thông minh, khôn ngoan",
+    "examples": [
+      {
+        "jp": "この犬はとても賢い。",
+        "furigana": "このいぬはとてもかしこい。",
+        "vi": "Con chó này rất thông minh."
+      }
+    ],
+    "tips": "Thông minh trong cách cư xử."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "慎重な",
+    "furigana": "しんちょうな",
+    "romaji": "shinchouna",
+    "meaning_vi": "Thận trọng, cẩn thận",
+    "examples": [
+      {
+        "jp": "慎重に行動してください。",
+        "furigana": "しんちょうにこうどうしてください。",
+        "vi": "Hãy hành động một cách thận trọng."
+      }
+    ],
+    "tips": "Danh từ: 慎重さ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "穏やかな",
+    "furigana": "おだやかな",
+    "romaji": "odayakana",
+    "meaning_vi": "Yên ả, ôn hòa, bình yên",
+    "examples": [
+      {
+        "jp": "穏やかな海が広がっている。",
+        "furigana": "おだやかなうみがひろがっている。",
+        "vi": "Biển lặng sóng trải rộng."
+      }
+    ],
+    "tips": "Cũng chỉ tính cách hiền hòa."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "真剣な",
+    "furigana": "しんけんな",
+    "romaji": "shinkenna",
+    "meaning_vi": "Nghiêm túc, nghiêm trọng",
+    "examples": [
+      {
+        "jp": "彼は真剣な顔で話した。",
+        "furigana": "かれはしんけんなかおではなした。",
+        "vi": "Anh ấy nói với vẻ mặt nghiêm túc."
+      }
+    ],
+    "tips": "Thái độ nghiêm túc."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "正式な",
+    "furigana": "せいしきな",
+    "romaji": "seishikina",
+    "meaning_vi": "Chính thức, gốc",
+    "examples": [
+      {
+        "jp": "正式な手続きを済ませた。",
+        "furigana": "せいしきなてつづきをすませた。",
+        "vi": "Tôi đã hoàn tất thủ tục chính thức."
+      }
+    ],
+    "tips": "Đối nghĩa: 非公式."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "主な",
+    "furigana": "おもな",
+    "romaji": "omona",
+    "meaning_vi": "Chính, chủ yếu",
+    "examples": [
+      {
+        "jp": "主な原因は睡眠不足だ。",
+        "furigana": "おもなげんいんはすいみんぶそくだ。",
+        "vi": "Nguyên nhân chính là thiếu ngủ."
+      }
+    ],
+    "tips": "Chỉ dùng trước danh từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "主要な",
+    "furigana": "しゅような",
+    "romaji": "shuyouna",
+    "meaning_vi": "Mấu chốt",
+    "examples": [
+      {
+        "jp": "主要な都市を回る。",
+        "furigana": "しゅようなとしをまわる。",
+        "vi": "Đi thăm các thành phố chính."
+      }
+    ],
+    "tips": "Trang trọng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "貴重な",
+    "furigana": "きちょうな",
+    "romaji": "kichouna",
+    "meaning_vi": "Quý trọng, quý giá",
+    "examples": [
+      {
+        "jp": "貴重な時間をありがとう。",
+        "furigana": "きちょうなじかんをありがとう。",
+        "vi": "Cảm ơn bạn đã dành thời gian quý báu."
+      }
+    ],
+    "tips": "Danh từ: 貴重品."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "偉大な",
+    "furigana": "いだいな",
+    "romaji": "idaina",
+    "meaning_vi": "Vĩ đại",
+    "examples": [
+      {
+        "jp": "彼は偉大な科学者だ。",
+        "furigana": "かれはいだいながくしゃだ。",
+        "vi": "Ông ấy là nhà khoa học vĩ đại."
+      }
+    ],
+    "tips": "Dùng cho người/thành tựu lớn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "偉い",
+    "furigana": "えらい",
+    "romaji": "erai",
+    "meaning_vi": "Tuyệt vời, giỏi, vĩ đại",
+    "examples": [
+      {
+        "jp": "よく頑張ったね、偉いよ。",
+        "furigana": "よくがんばったね、えらいよ。",
+        "vi": "Cố gắng giỏi lắm, tuyệt vời."
+      }
+    ],
+    "tips": "Khẩu ngữ khen ngợi."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "独特な",
+    "furigana": "どくとくな",
+    "romaji": "dokutokuna",
+    "meaning_vi": "Riêng biệt, đặc biệt, độc đáo",
+    "examples": [
+      {
+        "jp": "独特な雰囲気の店だ。",
+        "furigana": "どくとくなふんいきのみせだ。",
+        "vi": "Quán có bầu không khí rất riêng."
+      }
+    ],
+    "tips": "Đặc trưng riêng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "特殊な",
+    "furigana": "とくしゅな",
+    "romaji": "tokushuna",
+    "meaning_vi": "Đặc biệt, đặc thù",
+    "examples": [
+      {
+        "jp": "特殊な技術が必要だ。",
+        "furigana": "とくしゅなぎじゅつがひつようだ。",
+        "vi": "Cần kỹ thuật đặc biệt."
+      }
+    ],
+    "tips": "Khác thường."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "奇妙な",
+    "furigana": "きみょうな",
+    "romaji": "kimyouna",
+    "meaning_vi": "Kỳ lạ, lạ lùng",
+    "examples": [
+      {
+        "jp": "奇妙な音が聞こえる。",
+        "furigana": "きみょうなおとがきこえる。",
+        "vi": "Nghe thấy tiếng động kỳ lạ."
+      }
+    ],
+    "tips": "Cảm giác khó hiểu."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "妙な",
+    "furigana": "みょうな",
+    "romaji": "myouna",
+    "meaning_vi": "Lạ thường",
+    "examples": [
+      {
+        "jp": "妙なことが起きた。",
+        "furigana": "みょうなことがおきた。",
+        "vi": "Đã xảy ra chuyện lạ."
+      }
+    ],
+    "tips": "Giống 変な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "怪しい",
+    "furigana": "あやしい",
+    "romaji": "ayashii",
+    "meaning_vi": "Đáng nghi, nghi ngờ",
+    "examples": [
+      {
+        "jp": "怪しい人を見かけた。",
+        "furigana": "あやしいひとをみかけた。",
+        "vi": "Tôi thấy một người đáng nghi."
+      }
+    ],
+    "tips": "Có thể: 'sắp mưa' (雲行きが怪しい)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "異常な",
+    "furigana": "いじょうな",
+    "romaji": "ijouna",
+    "meaning_vi": "Khác thường, bất thường",
+    "examples": [
+      {
+        "jp": "今年は異常な暑さだ。",
+        "furigana": "ことしはいじょうなあつさだ。",
+        "vi": "Năm nay nóng bất thường."
+      }
+    ],
+    "tips": "Đối nghĩa: 正常な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "高度な",
+    "furigana": "こうどな",
+    "romaji": "koudona",
+    "meaning_vi": "Độ cao, tiên tiến",
+    "examples": [
+      {
+        "jp": "高度な技術を持っている。",
+        "furigana": "こうどなぎじゅつをもっている。",
+        "vi": "Anh ấy có kỹ thuật cao."
+      }
+    ],
+    "tips": "Cũng: độ cao (danh từ)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "新たな",
+    "furigana": "あらたな",
+    "romaji": "aratana",
+    "meaning_vi": "Thay mới, làm mới",
+    "examples": [
+      {
+        "jp": "新たな問題が発生した。",
+        "furigana": "あらたなもんだいがはっせいした。",
+        "vi": "Một vấn đề mới đã phát sinh."
+      }
+    ],
+    "tips": "Trang trọng hơn 新しい."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "合理的な",
+    "furigana": "ごうりてきな",
+    "romaji": "gouritekina",
+    "meaning_vi": "Hợp lý, tính logic",
+    "examples": [
+      {
+        "jp": "合理的な考え方をする。",
+        "furigana": "ごうりてきなかんがえかたをする。",
+        "vi": "Suy nghĩ theo cách hợp lý."
+      }
+    ],
+    "tips": "Đối nghĩa: 非合理的."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "器用な",
+    "furigana": "きような",
+    "romaji": "kiyouna",
+    "meaning_vi": "Tinh xảo, tài giỏi, khéo léo",
+    "examples": [
+      {
+        "jp": "彼は手先が器用だ。",
+        "furigana": "かれはてさきがきようだ。",
+        "vi": "Anh ấy khéo tay."
+      }
+    ],
+    "tips": "Đối nghĩa: 不器用な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "手軽な",
+    "furigana": "てがるな",
+    "romaji": "tegaruna",
+    "meaning_vi": "Nhẹ nhàng, đơn giản",
+    "examples": [
+      {
+        "jp": "手軽な食事で済ませた。",
+        "furigana": "てがるなしょくじですませた。",
+        "vi": "Tôi ăn qua loa cho nhanh gọn."
+      }
+    ],
+    "tips": "Dễ làm, ít tốn công."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "手ごろな",
+    "furigana": "てごろな",
+    "romaji": "tegorona",
+    "meaning_vi": "Hợp lý, phù hợp, vừa phải",
+    "examples": [
+      {
+        "jp": "手ごろな値段の服を探す。",
+        "furigana": "てごろなねだんのふくをさがす。",
+        "vi": "Tôi tìm quần áo có giá vừa phải."
+      }
+    ],
+    "tips": "Giá/kích cỡ vừa tầm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "高価な",
+    "furigana": "こうかな",
+    "romaji": "koukana",
+    "meaning_vi": "Đắt",
+    "examples": [
+      {
+        "jp": "高価な指輪を買った。",
+        "furigana": "こうかなゆびわをかった。",
+        "vi": "Tôi mua chiếc nhẫn đắt tiền."
+      }
+    ],
+    "tips": "Đối nghĩa: 安価な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "ぜいたくな",
+    "furigana": "ぜいたくな",
+    "romaji": "zeitakuna",
+    "meaning_vi": "Sang chảnh, xa hoa, phung phí (phong cách sống)",
+    "examples": [
+      {
+        "jp": "ぜいたくな暮らしをしている。",
+        "furigana": "ぜいたくなくらしをしている。",
+        "vi": "Anh ta sống một cuộc sống xa hoa."
+      }
+    ],
+    "tips": "Kanji: 贅沢な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "豪華な",
+    "furigana": "ごうかな",
+    "romaji": "goukana",
+    "meaning_vi": "Hào hoa, lộng lẫy, rực rỡ",
+    "examples": [
+      {
+        "jp": "豪華なホテルに泊まった。",
+        "furigana": "ごうかなホテルにとまった。",
+        "vi": "Tôi ở khách sạn lộng lẫy."
+      }
+    ],
+    "tips": "Danh từ: 豪華さ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "高級な",
+    "furigana": "こうきゅうな",
+    "romaji": "koukyuuna",
+    "meaning_vi": "Chất lượng cao, hàng hiệu",
+    "examples": [
+      {
+        "jp": "高級なレストランで食事をする。",
+        "furigana": "こうきゅうなレストランでしょくじをする。",
+        "vi": "Dùng bữa ở nhà hàng cao cấp."
+      }
+    ],
+    "tips": "Cao cấp, đắt tiền."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "上等な",
+    "furigana": "じょうとうな",
+    "romaji": "joutouna",
+    "meaning_vi": "Cao cấp, xịn sò",
+    "examples": [
+      {
+        "jp": "上等な肉を食べた。",
+        "furigana": "じょうとうなにくをたべた。",
+        "vi": "Tôi đã ăn thịt loại thượng hạng."
+      }
+    ],
+    "tips": "Chất lượng tốt."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "上品な",
+    "furigana": "じょうひんな",
+    "romaji": "joubinna",
+    "meaning_vi": "Quý phái, lịch thiệp",
+    "examples": [
+      {
+        "jp": "彼女は上品な話し方をする。",
+        "furigana": "かのじょはじょうひんなはなしかたをする。",
+        "vi": "Cô ấy ăn nói rất lịch thiệp."
+      }
+    ],
+    "tips": "Đối nghĩa: 下品な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "適度な",
+    "furigana": "てきどな",
+    "romaji": "tekidona",
+    "meaning_vi": "Mức độ thích hợp, điều độ",
+    "examples": [
+      {
+        "jp": "適度な運動は健康にいい。",
+        "furigana": "てきどなうんどうはけんこうにいい。",
+        "vi": "Vận động vừa phải tốt cho sức khỏe."
+      }
+    ],
+    "tips": "Không quá nhiều, không quá ít."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "快適な",
+    "furigana": "かいてきな",
+    "romaji": "kaitekina",
+    "meaning_vi": "Dễ chịu, sảng khoái",
+    "examples": [
+      {
+        "jp": "この部屋は快適だ。",
+        "furigana": "このへやはかいてきだ。",
+        "vi": "Căn phòng này rất dễ chịu."
+      }
+    ],
+    "tips": "Danh từ: 快適さ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "快い",
+    "furigana": "こころよい",
+    "romaji": "kokoroyoi",
+    "meaning_vi": "Hài lòng, dễ chịu, sẵn lòng",
+    "examples": [
+      {
+        "jp": "快く引き受けてくれた。",
+        "furigana": "こころよくひきうけてくれた。",
+        "vi": "Anh ấy vui vẻ nhận lời giúp."
+      }
+    ],
+    "tips": "Trạng từ: 快く."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "順調な",
+    "furigana": "じゅんちょうな",
+    "romaji": "junchouna",
+    "meaning_vi": "Thuận lợi, tốt; trôi chảy",
+    "examples": [
+      {
+        "jp": "仕事は順調に進んでいる。",
+        "furigana": "しごとはじゅんちょうにすすんでいる。",
+        "vi": "Công việc đang tiến triển thuận lợi."
+      }
+    ],
+    "tips": "Thường: 順調に + động từ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "活発な",
+    "furigana": "かっぱつな",
+    "romaji": "kappatsuna",
+    "meaning_vi": "Hoạt bát, sôi nổi, nhanh nhẹn, linh hoạt",
+    "examples": [
+      {
+        "jp": "活発な議論が行われた。",
+        "furigana": "かっぱつなぎろんがおこなわれた。",
+        "vi": "Đã có cuộc thảo luận sôi nổi."
+      }
+    ],
+    "tips": "Chỉ người hoặc hoạt động."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "的確な",
+    "furigana": "てきかくな",
+    "romaji": "tekikakuna",
+    "meaning_vi": "Chính xác, rõ ràng",
+    "examples": [
+      {
+        "jp": "的確な判断をする。",
+        "furigana": "てきかくなはんだんをする。",
+        "vi": "Đưa ra phán đoán chính xác."
+      }
+    ],
+    "tips": "Trúng đích."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "確実な",
+    "furigana": "かくじつな",
+    "romaji": "kakujitsuna",
+    "meaning_vi": "Xác thực, chắc chắn",
+    "examples": [
+      {
+        "jp": "確実な方法を選ぶ。",
+        "furigana": "かくじつなほうほうをえらぶ。",
+        "vi": "Chọn phương pháp chắc chắn."
+      }
+    ],
+    "tips": "Danh từ: 確実さ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "明らかな",
+    "furigana": "あきらかな",
+    "romaji": "akirakana",
+    "meaning_vi": "Rõ ràng, sáng tỏ",
+    "examples": [
+      {
+        "jp": "彼が犯人であることは明らかだ。",
+        "furigana": "かれがはんにんであることはあきらかだ。",
+        "vi": "Rõ ràng anh ta là thủ phạm."
+      }
+    ],
+    "tips": "Trạng từ: 明らかに."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "あいまいな",
+    "furigana": "あいまいな",
+    "romaji": "aimaina",
+    "meaning_vi": "Mơ hồ, không rõ ràng",
+    "examples": [
+      {
+        "jp": "あいまいな返事をした。",
+        "furigana": "あいまいなへんじをした。",
+        "vi": "Anh ấy trả lời mơ hồ."
+      }
+    ],
+    "tips": "Kanji: 曖昧な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "具体的な",
+    "furigana": "ぐたいてきな",
+    "romaji": "gutaitekina",
+    "meaning_vi": "Cụ thể, rõ ràng",
+    "examples": [
+      {
+        "jp": "具体的な例を挙げてください。",
+        "furigana": "ぐたいてきなれいをあげてください。",
+        "vi": "Hãy nêu ví dụ cụ thể."
+      }
+    ],
+    "tips": "Đối nghĩa: 抽象的な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "抽象的な",
+    "furigana": "ちゅうしょうてきな",
+    "romaji": "chuushoutekina",
+    "meaning_vi": "Trừu tượng, viển vông",
+    "examples": [
+      {
+        "jp": "話が抽象的で分かりにくい。",
+        "furigana": "はなしがちゅうしょうてきでわかりにくい。",
+        "vi": "Câu chuyện trừu tượng nên khó hiểu."
+      }
+    ],
+    "tips": "Đối nghĩa: 具体的な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "等しい",
+    "furigana": "ひとしい",
+    "romaji": "hitoshii",
+    "meaning_vi": "Giống nhau, đều đặn",
+    "examples": [
+      {
+        "jp": "二つの長さは等しい。",
+        "furigana": "ふたつのながさはひとしい。",
+        "vi": "Hai độ dài bằng nhau."
+      }
+    ],
+    "tips": "A は B に等しい."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "平等な",
+    "furigana": "びょうどうな",
+    "romaji": "byoudouna",
+    "meaning_vi": "Bình đẳng, công bằng",
+    "examples": [
+      {
+        "jp": "男女は平等であるべきだ。",
+        "furigana": "だんじょはびょうどうであるべきだ。",
+        "vi": "Nam nữ nên được bình đẳng."
+      }
+    ],
+    "tips": "Quyền lợi như nhau."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 10",
+    "type": "vocabulary",
+    "word": "公平な",
+    "furigana": "こうへいな",
+    "romaji": "kouheina",
+    "meaning_vi": "Công bằng",
+    "examples": [
+      {
+        "jp": "公平な判断をする。",
+        "furigana": "こうへいなはんだんをする。",
+        "vi": "Đưa ra phán đoán công bằng."
+      }
+    ],
+    "tips": "Không thiên vị."
+  }
+]

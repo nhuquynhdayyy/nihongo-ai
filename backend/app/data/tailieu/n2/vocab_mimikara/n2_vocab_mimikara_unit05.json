@@ -1,0 +1,852 @@
+[
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "アンテナ",
+    "furigana": "アンテナ",
+    "romaji": "antena",
+    "meaning_vi": "Ăng ten, anten; (nghĩa bóng) mạng lưới thu thập thông tin",
+    "examples": [
+      {
+        "jp": "このアンテナは電波をよく受信する。",
+        "furigana": "このアンテナはでんぱをよくじゅしんする。",
+        "vi": "Cái ăng ten này bắt sóng rất tốt."
+      }
+    ],
+    "tips": "Tiếng Anh: antenna."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "イヤホン",
+    "furigana": "イヤホン",
+    "romaji": "iyahon",
+    "meaning_vi": "Tai nghe",
+    "examples": [
+      {
+        "jp": "電車の中ではイヤホンで音楽を聞く。",
+        "furigana": "でんしゃのなかではイヤホンでおんがくをきく。",
+        "vi": "Trên tàu điện tôi nghe nhạc bằng tai nghe."
+      }
+    ],
+    "tips": "Tiếng Anh: earphone."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "サイレン",
+    "furigana": "サイレン",
+    "romaji": "sairen",
+    "meaning_vi": "Còi báo động, tiếng còi hú (xe cứu thương, báo cháy)",
+    "examples": [
+      {
+        "jp": "遠くで救急車のサイレンが聞こえた。",
+        "furigana": "とおくできゅうきゅうしゃのサイレンがきこえた。",
+        "vi": "Tôi nghe thấy tiếng còi xe cứu thương từ xa."
+      }
+    ],
+    "tips": "Tiếng Anh: siren."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "コード",
+    "furigana": "コード",
+    "romaji": "koodo",
+    "meaning_vi": "Dây điện; mã số; hợp âm",
+    "examples": [
+      {
+        "jp": "コードが短くてコンセントに届かない。",
+        "furigana": "コードがみじかくてコンセントにとどかない。",
+        "vi": "Dây điện ngắn quá nên không với tới ổ cắm."
+      }
+    ],
+    "tips": "Nhiều nghĩa: dây điện (cord), mã (code), hợp âm (chord)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "モニター",
+    "furigana": "モニター",
+    "romaji": "monitaa",
+    "meaning_vi": "Màn hình; người khảo sát, người dùng thử",
+    "examples": [
+      {
+        "jp": "新製品のモニターに応募した。",
+        "furigana": "しんせいひんのモニターにおうぼした。",
+        "vi": "Tôi đã đăng ký làm người dùng thử sản phẩm mới."
+      }
+    ],
+    "tips": "Tiếng Anh: monitor."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "メーター",
+    "furigana": "メーター",
+    "romaji": "meetaa",
+    "meaning_vi": "Đồng hồ đo (công tơ điện, đồng hồ taxi...)",
+    "examples": [
+      {
+        "jp": "タクシーのメーターが上がっていく。",
+        "furigana": "タクシーのメーターがあがっていく。",
+        "vi": "Đồng hồ taxi cứ nhảy số liên tục."
+      }
+    ],
+    "tips": "Không nhầm với メートル (mét - đơn vị độ dài)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "ペア",
+    "furigana": "ペア",
+    "romaji": "pea",
+    "meaning_vi": "Một cặp, một đôi, ghép đôi",
+    "examples": [
+      {
+        "jp": "ペアで練習してください。",
+        "furigana": "ペアでれんしゅうしてください。",
+        "vi": "Hãy luyện tập theo cặp."
+      }
+    ],
+    "tips": "Tiếng Anh: pair."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "リズム",
+    "furigana": "リズム",
+    "romaji": "rizumu",
+    "meaning_vi": "Giai điệu, nhịp điệu",
+    "examples": [
+      {
+        "jp": "音楽のリズムに合わせて踊る。",
+        "furigana": "おんがくのリズムにあわせておどる。",
+        "vi": "Nhảy theo nhịp điệu của bản nhạc."
+      }
+    ],
+    "tips": "Cũng dùng cho nhịp sống: 生活のリズム."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "アクセント",
+    "furigana": "アクセント",
+    "romaji": "akusento",
+    "meaning_vi": "Trọng âm; điểm nhấn",
+    "examples": [
+      {
+        "jp": "「箸」と「橋」はアクセントが違う。",
+        "furigana": "「はし」と「はし」はアクセントがちがう。",
+        "vi": "「箸」và「橋」khác nhau về trọng âm."
+      }
+    ],
+    "tips": "Tiếng Nhật dùng trọng âm cao thấp (pitch accent)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "アルファベット",
+    "furigana": "アルファベット",
+    "romaji": "arufabetto",
+    "meaning_vi": "Bảng chữ cái (Latinh)",
+    "examples": [
+      {
+        "jp": "名前をアルファベットで書いてください。",
+        "furigana": "なまえをアルファベットでかいてください。",
+        "vi": "Hãy viết tên bằng chữ cái Latinh."
+      }
+    ],
+    "tips": "Tiếng Anh: alphabet."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "アドレス",
+    "furigana": "アドレス",
+    "romaji": "adoresu",
+    "meaning_vi": "Địa chỉ (email, web)",
+    "examples": [
+      {
+        "jp": "メールアドレスを教えてください。",
+        "furigana": "メールアドレスをおしえてください。",
+        "vi": "Cho tôi biết địa chỉ email với."
+      }
+    ],
+    "tips": "Địa chỉ nhà thường dùng 住所."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "メモ",
+    "furigana": "メモ",
+    "romaji": "memo",
+    "meaning_vi": "Ghi chú, ghi nhớ",
+    "examples": [
+      {
+        "jp": "大事なことはメモしておく。",
+        "furigana": "だいじなことはメモしておく。",
+        "vi": "Việc quan trọng thì tôi ghi chú lại."
+      }
+    ],
+    "tips": "Động từ: メモする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "マーク",
+    "furigana": "マーク",
+    "romaji": "maaku",
+    "meaning_vi": "Đánh dấu, ký hiệu, nhãn hiệu",
+    "examples": [
+      {
+        "jp": "間違えた所にマークをつけた。",
+        "furigana": "まちがえたところにマークをつけた。",
+        "vi": "Tôi đánh dấu chỗ làm sai."
+      }
+    ],
+    "tips": "Động từ: マークする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "イラスト",
+    "furigana": "イラスト",
+    "romaji": "irasuto",
+    "meaning_vi": "Hình minh họa, tranh minh họa",
+    "examples": [
+      {
+        "jp": "この本はイラストが多くて分かりやすい。",
+        "furigana": "このほんはイラストがおおくてわかりやすい。",
+        "vi": "Cuốn sách này nhiều hình minh họa nên dễ hiểu."
+      }
+    ],
+    "tips": "Viết tắt của イラストレーション."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "サイン",
+    "furigana": "サイン",
+    "romaji": "sain",
+    "meaning_vi": "Chữ ký; dấu hiệu, tín hiệu",
+    "examples": [
+      {
+        "jp": "ここにサインをお願いします。",
+        "furigana": "ここにサインをおねがいします。",
+        "vi": "Xin hãy ký vào đây."
+      }
+    ],
+    "tips": "Nghĩa 'dấu hiệu': 合図 cũng được dùng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "スター",
+    "furigana": "スター",
+    "romaji": "sutaa",
+    "meaning_vi": "Ngôi sao nổi tiếng, thần tượng",
+    "examples": [
+      {
+        "jp": "彼は映画界のスターだ。",
+        "furigana": "かれはえいがかいのスターだ。",
+        "vi": "Anh ấy là ngôi sao của giới điện ảnh."
+      }
+    ],
+    "tips": "Tiếng Anh: star."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "アンコール",
+    "furigana": "アンコール",
+    "romaji": "ankooru",
+    "meaning_vi": "Yêu cầu của khán giả, diễn thêm tặng khán giả",
+    "examples": [
+      {
+        "jp": "観客のアンコールに応えて、もう一曲歌った。",
+        "furigana": "かんきゃくのアンコールにこたえて、もういっきょくうたった。",
+        "vi": "Đáp lại lời yêu cầu của khán giả, anh ấy hát thêm một bài."
+      }
+    ],
+    "tips": "Tiếng Pháp: encore."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "モデル",
+    "furigana": "モデル",
+    "romaji": "moderu",
+    "meaning_vi": "Người mẫu; mô hình, mẫu",
+    "examples": [
+      {
+        "jp": "彼女はファッションモデルをしている。",
+        "furigana": "かのじょはファッションモデルをしている。",
+        "vi": "Cô ấy làm người mẫu thời trang."
+      }
+    ],
+    "tips": "Cũng là 'mẫu xe, đời máy'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "サンプル",
+    "furigana": "サンプル",
+    "romaji": "sanpuru",
+    "meaning_vi": "Hàng mẫu, mẫu thử",
+    "examples": [
+      {
+        "jp": "化粧品のサンプルをもらった。",
+        "furigana": "けしょうひんのサンプルをもらった。",
+        "vi": "Tôi nhận được mẫu thử mỹ phẩm."
+      }
+    ],
+    "tips": "Tiếng Anh: sample."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "スタイル",
+    "furigana": "スタイル",
+    "romaji": "sutairu",
+    "meaning_vi": "Kiểu cách, phong cách; dáng người",
+    "examples": [
+      {
+        "jp": "彼女はスタイルがいい。",
+        "furigana": "かのじょはスタイルがいい。",
+        "vi": "Cô ấy có dáng người đẹp."
+      }
+    ],
+    "tips": "Tiếng Anh: style."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "ウエスト",
+    "furigana": "ウエスト",
+    "romaji": "uesuto",
+    "meaning_vi": "Eo, vòng eo",
+    "examples": [
+      {
+        "jp": "ウエストが細くなった。",
+        "furigana": "ウエストがほそくなった。",
+        "vi": "Vòng eo của tôi đã thon lại."
+      }
+    ],
+    "tips": "Cũng viết ウェスト."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "カロリー",
+    "furigana": "カロリー",
+    "romaji": "karorii",
+    "meaning_vi": "Calo",
+    "examples": [
+      {
+        "jp": "ケーキはカロリーが高い。",
+        "furigana": "ケーキはカロリーがたかい。",
+        "vi": "Bánh kem có lượng calo cao."
+      }
+    ],
+    "tips": "Tiếng Anh: calorie."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "オーバー",
+    "furigana": "オーバー",
+    "romaji": "oobaa",
+    "meaning_vi": "Quá, vượt quá; áo khoác ngoài",
+    "examples": [
+      {
+        "jp": "予算をオーバーしてしまった。",
+        "furigana": "よさんをオーバーしてしまった。",
+        "vi": "Tôi đã vượt quá ngân sách."
+      }
+    ],
+    "tips": "Động từ: オーバーする; còn nghĩa 'áo khoác' (overcoat)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "コントロール",
+    "furigana": "コントロール",
+    "romaji": "kontorooru",
+    "meaning_vi": "Kiểm soát, điều khiển",
+    "examples": [
+      {
+        "jp": "感情をコントロールするのは難しい。",
+        "furigana": "かんじょうをコントロールするのはむずかしい。",
+        "vi": "Kiểm soát cảm xúc thật khó."
+      }
+    ],
+    "tips": "Động từ: コントロールする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "カーブ",
+    "furigana": "カーブ",
+    "romaji": "kaabu",
+    "meaning_vi": "Khúc cua, đường cong",
+    "examples": [
+      {
+        "jp": "この先は急なカーブになっている。",
+        "furigana": "このさきはきゅうなカーブになっている。",
+        "vi": "Phía trước là khúc cua gấp."
+      }
+    ],
+    "tips": "Tiếng Anh: curve."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "コース",
+    "furigana": "コース",
+    "romaji": "koosu",
+    "meaning_vi": "Khóa học, phần ăn (set), đường chạy (marathon)",
+    "examples": [
+      {
+        "jp": "フランス料理のコースを予約した。",
+        "furigana": "フランスりょうりのコースをよやくした。",
+        "vi": "Tôi đã đặt phần ăn set món Pháp."
+      }
+    ],
+    "tips": "Nhiều nghĩa: khóa học, set ăn, lộ trình, đường đua."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "レース",
+    "furigana": "レース",
+    "romaji": "reesu",
+    "meaning_vi": "Cuộc đua; ren (viền áo, quần)",
+    "examples": [
+      {
+        "jp": "明日は大事なレースがある。",
+        "furigana": "あしたはだいじなレースがある。",
+        "vi": "Ngày mai có cuộc đua quan trọng."
+      }
+    ],
+    "tips": "Nghĩa 'ren': レースのカーテン."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "リード",
+    "furigana": "リード",
+    "romaji": "riido",
+    "meaning_vi": "Dẫn đầu",
+    "examples": [
+      {
+        "jp": "うちのチームが三点リードしている。",
+        "furigana": "うちのチームがさんてんリードしている。",
+        "vi": "Đội chúng tôi đang dẫn trước ba điểm."
+      }
+    ],
+    "tips": "Động từ: リードする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "トップ",
+    "furigana": "トップ",
+    "romaji": "toppu",
+    "meaning_vi": "Đứng đầu, đầu bảng",
+    "examples": [
+      {
+        "jp": "彼はクラスでトップの成績だ。",
+        "furigana": "かれはクラスでトップのせいせきだ。",
+        "vi": "Anh ấy có thành tích đứng đầu lớp."
+      }
+    ],
+    "tips": "Tiếng Anh: top."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "ゴール",
+    "furigana": "ゴール",
+    "romaji": "gooru",
+    "meaning_vi": "Về đích, kết thúc, điểm đích; khung thành, bàn thắng",
+    "examples": [
+      {
+        "jp": "ランナーが次々とゴールした。",
+        "furigana": "ランナーがつぎつぎとゴールした。",
+        "vi": "Các vận động viên lần lượt về đích."
+      }
+    ],
+    "tips": "Động từ: ゴールする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "パス",
+    "furigana": "パス",
+    "romaji": "pasu",
+    "meaning_vi": "Vượt qua (kỳ thi); đường chuyền; thẻ, vé",
+    "examples": [
+      {
+        "jp": "試験にパスした。",
+        "furigana": "しけんにパスした。",
+        "vi": "Tôi đã vượt qua kỳ thi."
+      }
+    ],
+    "tips": "Động từ: パスする; còn là 'chuyền bóng'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "ベスト",
+    "furigana": "ベスト",
+    "romaji": "besuto",
+    "meaning_vi": "Tốt nhất; áo gile",
+    "examples": [
+      {
+        "jp": "ベストを尽くして頑張ります。",
+        "furigana": "ベストをつくしてがんばります。",
+        "vi": "Tôi sẽ cố gắng hết sức mình."
+      }
+    ],
+    "tips": "ベストを尽くす = làm hết sức. Đối nghĩa: ワースト."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "レギュラー",
+    "furigana": "レギュラー",
+    "romaji": "regyuraa",
+    "meaning_vi": "Thông thường, chính thức, cầu thủ chính thức",
+    "examples": [
+      {
+        "jp": "彼は野球部のレギュラーになった。",
+        "furigana": "かれはやきゅうぶのレギュラーになった。",
+        "vi": "Anh ấy đã trở thành thành viên chính thức của đội bóng chày."
+      }
+    ],
+    "tips": "Tiếng Anh: regular."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "コーチ",
+    "furigana": "コーチ",
+    "romaji": "koochi",
+    "meaning_vi": "Huấn luyện viên",
+    "examples": [
+      {
+        "jp": "サッカーのコーチに教わる。",
+        "furigana": "サッカーのコーチにおそわる。",
+        "vi": "Tôi được huấn luyện viên bóng đá chỉ dạy."
+      }
+    ],
+    "tips": "Động từ: コーチする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "キャプテン",
+    "furigana": "キャプテン",
+    "romaji": "kyaputen",
+    "meaning_vi": "Đội trưởng",
+    "examples": [
+      {
+        "jp": "彼はチームのキャプテンを務めている。",
+        "furigana": "かれはチームのキャプテンをつとめている。",
+        "vi": "Anh ấy đảm nhiệm vai trò đội trưởng của đội."
+      }
+    ],
+    "tips": "Tiếng Anh: captain."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "サークル",
+    "furigana": "サークル",
+    "romaji": "saakuru",
+    "meaning_vi": "Câu lạc bộ, hội nhóm (thường ở đại học)",
+    "examples": [
+      {
+        "jp": "大学でテニスのサークルに入った。",
+        "furigana": "だいがくでテニスのサークルにはいった。",
+        "vi": "Ở đại học tôi đã vào câu lạc bộ tennis."
+      }
+    ],
+    "tips": "Nghĩa gốc: hình tròn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "キャンパス",
+    "furigana": "キャンパス",
+    "romaji": "kyanpasu",
+    "meaning_vi": "Khuôn viên, sân bãi trường học",
+    "examples": [
+      {
+        "jp": "この大学のキャンパスはとても広い。",
+        "furigana": "このだいがくのキャンパスはとてもひろい。",
+        "vi": "Khuôn viên của trường đại học này rất rộng."
+      }
+    ],
+    "tips": "Tiếng Anh: campus."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "オリエンテーション",
+    "furigana": "オリエンテーション",
+    "romaji": "orienteeshon",
+    "meaning_vi": "Định hướng, buổi giới thiệu",
+    "examples": [
+      {
+        "jp": "新入生のオリエンテーションが行われた。",
+        "furigana": "しんにゅうせいのオリエンテーションがおこなわれた。",
+        "vi": "Buổi định hướng cho tân sinh viên đã được tổ chức."
+      }
+    ],
+    "tips": "Thường viết tắt: オリエン."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "カリキュラム",
+    "furigana": "カリキュラム",
+    "romaji": "karikyuramu",
+    "meaning_vi": "Giáo án, chương trình giảng dạy",
+    "examples": [
+      {
+        "jp": "新しいカリキュラムが導入された。",
+        "furigana": "あたらしいカリキュラムがどうにゅうされた。",
+        "vi": "Chương trình giảng dạy mới đã được đưa vào áp dụng."
+      }
+    ],
+    "tips": "Tiếng Anh: curriculum."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "プログラム",
+    "furigana": "プログラム",
+    "romaji": "puroguramu",
+    "meaning_vi": "Chương trình, lập trình",
+    "examples": [
+      {
+        "jp": "コンサートのプログラムを見る。",
+        "furigana": "コンサートのプログラムをみる。",
+        "vi": "Xem chương trình của buổi hòa nhạc."
+      }
+    ],
+    "tips": "Cũng là 'chương trình máy tính'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "レッスン",
+    "furigana": "レッスン",
+    "romaji": "ressun",
+    "meaning_vi": "Bài học, buổi học",
+    "examples": [
+      {
+        "jp": "週に一回ピアノのレッスンに通っている。",
+        "furigana": "しゅうにいっかいピアノのレッスンにかよっている。",
+        "vi": "Mỗi tuần tôi đi học đàn piano một buổi."
+      }
+    ],
+    "tips": "Tiếng Anh: lesson."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "レクリエーション",
+    "furigana": "レクリエーション",
+    "romaji": "rekurieeshon",
+    "meaning_vi": "Giải trí, nghỉ giải lao",
+    "examples": [
+      {
+        "jp": "社員のレクリエーションで旅行に行く。",
+        "furigana": "しゃいんのレクリエーションでりょこうにいく。",
+        "vi": "Chúng tôi đi du lịch trong hoạt động giải trí của nhân viên."
+      }
+    ],
+    "tips": "Viết tắt: レク."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "レジャー",
+    "furigana": "レジャー",
+    "romaji": "rejaa",
+    "meaning_vi": "Vui chơi, rảnh rỗi, giải trí",
+    "examples": [
+      {
+        "jp": "週末はレジャーを楽しむ人が多い。",
+        "furigana": "しゅうまつはレジャーをたのしむひとがおおい。",
+        "vi": "Cuối tuần có nhiều người đi vui chơi giải trí."
+      }
+    ],
+    "tips": "Tiếng Anh: leisure."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "ガイド",
+    "furigana": "ガイド",
+    "romaji": "gaido",
+    "meaning_vi": "Hướng dẫn, hướng dẫn viên",
+    "examples": [
+      {
+        "jp": "京都でガイドを頼んだ。",
+        "furigana": "きょうとでガイドをたのんだ。",
+        "vi": "Tôi đã nhờ hướng dẫn viên ở Kyoto."
+      }
+    ],
+    "tips": "Động từ: ガイドする; ガイドブック = sách hướng dẫn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "シーズン",
+    "furigana": "シーズン",
+    "romaji": "shiizun",
+    "meaning_vi": "Mùa",
+    "examples": [
+      {
+        "jp": "今はスキーのシーズンだ。",
+        "furigana": "いまはスキーのシーズンだ。",
+        "vi": "Bây giờ là mùa trượt tuyết."
+      }
+    ],
+    "tips": "Mùa du lịch: 観光シーズン."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "ダイヤ(グラフ)",
+    "furigana": "ダイヤ(グラフ)",
+    "romaji": "daiya (gurafu)",
+    "meaning_vi": "Bảng giờ tàu chạy, kim cương",
+    "examples": [
+      {
+        "jp": "大雪で電車のダイヤが乱れている。",
+        "furigana": "おおゆきででんしゃのダイヤがみだれている。",
+        "vi": "Do tuyết lớn nên lịch tàu bị rối loạn."
+      }
+    ],
+    "tips": "Viết tắt của ダイヤグラム (diagram) hoặc ダイヤモンド (kim cương)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "ウイークデー",
+    "furigana": "ウイークデー",
+    "romaji": "uiikudee",
+    "meaning_vi": "Ngày trong tuần (thứ Hai - thứ Sáu)",
+    "examples": [
+      {
+        "jp": "ウイークデーは仕事で忙しい。",
+        "furigana": "ウイークデーはしごとでいそがしい。",
+        "vi": "Các ngày trong tuần tôi bận công việc."
+      }
+    ],
+    "tips": "Đồng nghĩa: 平日. Đối nghĩa: 週末."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "サービス",
+    "furigana": "サービス",
+    "romaji": "saabisu",
+    "meaning_vi": "Dịch vụ; (nghĩa khẩu ngữ) giảm giá, tặng thêm",
+    "examples": [
+      {
+        "jp": "この店はサービスがとてもいい。",
+        "furigana": "このみせはサービスがとてもいい。",
+        "vi": "Cửa hàng này phục vụ rất tốt."
+      }
+    ],
+    "tips": "Động từ: サービスする (giảm giá, tặng thêm)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "アルコール",
+    "furigana": "アルコール",
+    "romaji": "arukooru",
+    "meaning_vi": "Cồn, rượu",
+    "examples": [
+      {
+        "jp": "運転する前にアルコールを飲んではいけない。",
+        "furigana": "うんてんするまえにアルコールをのんではいけない。",
+        "vi": "Không được uống rượu trước khi lái xe."
+      }
+    ],
+    "tips": "Hay dùng: アルコール飲料."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 05",
+    "type": "vocabulary",
+    "word": "デコレーション",
+    "furigana": "デコレーション",
+    "romaji": "dekoreeshon",
+    "meaning_vi": "Trang trí",
+    "examples": [
+      {
+        "jp": "ケーキをデコレーションする。",
+        "furigana": "ケーキをデコレーションする。",
+        "vi": "Trang trí bánh kem."
+      }
+    ],
+    "tips": "Viết tắt: デコ."
+  }
+]

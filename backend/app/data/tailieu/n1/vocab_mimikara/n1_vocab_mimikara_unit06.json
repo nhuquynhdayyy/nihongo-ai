@@ -1,0 +1,902 @@
+[
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 481,
+    "type": "vocabulary",
+    "word": "パネル",
+    "furigana": "パネル",
+    "romaji": "paneru",
+    "meaning_vi": "Bảng, tấm, khung",
+    "examples": [
+      {
+        "jp": "壁にソーラーパネルを取り付けた。",
+        "furigana": "かべにそーらーぱねるをとりつけた。",
+        "vi": "Tôi đã lắp tấm pin mặt trời lên tường."
+      }
+    ],
+    "tips": "Panel. Hay gặp: ソーラーパネル (pin mặt trời)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 482,
+    "type": "vocabulary",
+    "word": "センサー",
+    "furigana": "センサー",
+    "romaji": "sensaa",
+    "meaning_vi": "Cảm biến",
+    "examples": [
+      {
+        "jp": "このライトは人を感知するセンサーが付いている。",
+        "furigana": "このらいとはにんをかんちするせんさーがついている。",
+        "vi": "Chiếc đèn này có gắn cảm biến phát hiện người."
+      }
+    ],
+    "tips": "Sensor."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 483,
+    "type": "vocabulary",
+    "word": "ディスプレイ",
+    "furigana": "ディスプレイ",
+    "romaji": "disupurei",
+    "meaning_vi": "Màn hình, trưng bày",
+    "examples": [
+      {
+        "jp": "新しい商品を店のディスプレイに飾った。",
+        "furigana": "あたらしいしょうひんをみせのでぃすぷれいにかざった。",
+        "vi": "Tôi trưng bày sản phẩm mới ở khu trưng bày của cửa hàng."
+      }
+    ],
+    "tips": "Display: vừa là màn hình máy tính, vừa là việc trưng bày hàng."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 484,
+    "type": "vocabulary",
+    "word": "グッズ",
+    "furigana": "グッズ",
+    "romaji": "guzzu",
+    "meaning_vi": "Đồ, vật phẩm, hàng lưu niệm",
+    "examples": [
+      {
+        "jp": "好きな歌手のグッズを集めている。",
+        "furigana": "すきなかしゅのぐっずをあつめている。",
+        "vi": "Tôi đang sưu tầm đồ lưu niệm của ca sĩ yêu thích."
+      }
+    ],
+    "tips": "Goods. Hay dùng: キャラクターグッズ, アウトドアグッズ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 485,
+    "type": "vocabulary",
+    "word": "パック",
+    "furigana": "パック",
+    "romaji": "pakku",
+    "meaning_vi": "Gói, vỉ, hộp",
+    "examples": [
+      {
+        "jp": "卵を一パック買ってきてください。",
+        "furigana": "たまごをひとぱっくかってきてください。",
+        "vi": "Hãy mua giúp tôi một vỉ trứng."
+      }
+    ],
+    "tips": "Pack. Cũng có nghĩa là đắp mặt nạ (顔のパック)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 486,
+    "type": "vocabulary",
+    "word": "シングル",
+    "furigana": "シングル",
+    "romaji": "shinguru",
+    "meaning_vi": "Đơn, lẻ, phòng đơn",
+    "examples": [
+      {
+        "jp": "ホテルでシングルの部屋を予約した。",
+        "furigana": "ほてるでしんぐるのへやをよやくした。",
+        "vi": "Tôi đã đặt một phòng đơn ở khách sạn."
+      }
+    ],
+    "tips": "Single. Đối lập: ダブル."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 487,
+    "type": "vocabulary",
+    "word": "ダブル",
+    "furigana": "ダブル",
+    "romaji": "daburu",
+    "meaning_vi": "Đôi, gấp đôi, phòng đôi",
+    "examples": [
+      {
+        "jp": "コーヒーをダブルで注文した。",
+        "furigana": "こーひーをだぶるでちゅうもんした。",
+        "vi": "Tôi gọi cà phê loại đôi (gấp đôi liều)."
+      }
+    ],
+    "tips": "Double. Đối lập: シングル."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 488,
+    "type": "vocabulary",
+    "word": "カタログ",
+    "furigana": "カタログ",
+    "romaji": "katarogu",
+    "meaning_vi": "Catalog, danh mục hàng",
+    "examples": [
+      {
+        "jp": "カタログを見て、ほしい家具を選んだ。",
+        "furigana": "かたろぐをみて、ほしいかぐをえらんだ。",
+        "vi": "Tôi xem catalog rồi chọn món đồ nội thất mình muốn."
+      }
+    ],
+    "tips": "Catalog."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 489,
+    "type": "vocabulary",
+    "word": "ブランド",
+    "furigana": "ブランド",
+    "romaji": "burando",
+    "meaning_vi": "Thương hiệu, hàng hiệu",
+    "examples": [
+      {
+        "jp": "彼女は有名なブランドのバッグを持っている。",
+        "furigana": "かのじょはゆうめいなぶらんどのばっぐをもっている。",
+        "vi": "Cô ấy có chiếc túi của một thương hiệu nổi tiếng."
+      }
+    ],
+    "tips": "Brand. Hay gặp: ブランド品 (hàng hiệu)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 490,
+    "type": "vocabulary",
+    "word": "フリーマーケット",
+    "furigana": "フリーマーケット",
+    "romaji": "furiimaaketto",
+    "meaning_vi": "Chợ trời, chợ đồ cũ",
+    "examples": [
+      {
+        "jp": "不用品をフリーマーケットで売った。",
+        "furigana": "ふようひんをふりーまーけっとでうった。",
+        "vi": "Tôi đã bán những món đồ không dùng đến ở chợ đồ cũ."
+      }
+    ],
+    "tips": "Free market (flea market). Viết tắt: フリマ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 491,
+    "type": "vocabulary",
+    "word": "スポンサー",
+    "furigana": "スポンサー",
+    "romaji": "suponsaa",
+    "meaning_vi": "Nhà tài trợ",
+    "examples": [
+      {
+        "jp": "この番組はいくつかの会社がスポンサーになっている。",
+        "furigana": "このばんぐみはいくつかのかいしゃがすぽんさーになっている。",
+        "vi": "Chương trình này có vài công ty làm nhà tài trợ."
+      }
+    ],
+    "tips": "Sponsor."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 492,
+    "type": "vocabulary",
+    "word": "キャンペーン",
+    "furigana": "キャンペーン",
+    "romaji": "kyanpeen",
+    "meaning_vi": "Chương trình, chiến dịch (khuyến mãi)",
+    "examples": [
+      {
+        "jp": "今、割引キャンペーンを行っている。",
+        "furigana": "いま、わりびききゃんぺーんをいっている。",
+        "vi": "Hiện đang có chương trình khuyến mãi giảm giá."
+      }
+    ],
+    "tips": "Campaign."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 493,
+    "type": "vocabulary",
+    "word": "イベント",
+    "furigana": "イベント",
+    "romaji": "ibento",
+    "meaning_vi": "Sự kiện",
+    "examples": [
+      {
+        "jp": "週末に駅前で大きなイベントがある。",
+        "furigana": "しゅうまつにえきまえでおおきないべんとがある。",
+        "vi": "Cuối tuần có một sự kiện lớn trước ga."
+      }
+    ],
+    "tips": "Event."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 494,
+    "type": "vocabulary",
+    "word": "フェスティバル",
+    "furigana": "フェスティバル",
+    "romaji": "fesuteibaru",
+    "meaning_vi": "Lễ hội",
+    "examples": [
+      {
+        "jp": "毎年夏に音楽フェスティバルが開かれる。",
+        "furigana": "まいとしなつにおんがくふぇすてぃばるがひらかれる。",
+        "vi": "Mỗi năm vào mùa hè có tổ chức lễ hội âm nhạc."
+      }
+    ],
+    "tips": "Festival. Viết tắt: フェス."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 495,
+    "type": "vocabulary",
+    "word": "パレードする",
+    "furigana": "パレードする",
+    "romaji": "pareedo suru",
+    "meaning_vi": "Diễu hành",
+    "examples": [
+      {
+        "jp": "優勝したチームが町をパレードした。",
+        "furigana": "ゆうしょうしたちーむがまちをぱれーどした。",
+        "vi": "Đội vô địch đã diễu hành quanh thành phố."
+      }
+    ],
+    "tips": "Parade. Là danh từ + する."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 496,
+    "type": "vocabulary",
+    "word": "ライブ",
+    "furigana": "ライブ",
+    "romaji": "raibu",
+    "meaning_vi": "Trình diễn trực tiếp, buổi biểu diễn live",
+    "examples": [
+      {
+        "jp": "週末に友達とライブに行く。",
+        "furigana": "しゅうまつにともだちとらいぶにいく。",
+        "vi": "Cuối tuần tôi đi xem biểu diễn trực tiếp với bạn."
+      }
+    ],
+    "tips": "Live. Cũng là 'phát sóng trực tiếp' (ライブ中継)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 497,
+    "type": "vocabulary",
+    "word": "アウトドア",
+    "furigana": "アウトドア",
+    "romaji": "autodoa",
+    "meaning_vi": "Ngoài trời",
+    "examples": [
+      {
+        "jp": "休日はアウトドアを楽しむことが多い。",
+        "furigana": "きゅうじつはあうとどあをたのしむことがおおい。",
+        "vi": "Vào ngày nghỉ tôi thường tận hưởng các hoạt động ngoài trời."
+      }
+    ],
+    "tips": "Outdoor. Đối lập: インドア."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 498,
+    "type": "vocabulary",
+    "word": "リゾート",
+    "furigana": "リゾート",
+    "romaji": "rizooto",
+    "meaning_vi": "Khu nghỉ dưỡng",
+    "examples": [
+      {
+        "jp": "夏休みにリゾートホテルに泊まった。",
+        "furigana": "なつやすみにりぞーとほてるにとまった。",
+        "vi": "Kỳ nghỉ hè tôi đã ở một khách sạn nghỉ dưỡng."
+      }
+    ],
+    "tips": "Resort."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 499,
+    "type": "vocabulary",
+    "word": "スリル",
+    "furigana": "スリル",
+    "romaji": "suriru",
+    "meaning_vi": "Cảm giác mạnh, hồi hộp, mạo hiểm",
+    "examples": [
+      {
+        "jp": "ジェットコースターのスリルがたまらない。",
+        "furigana": "じぇっとこーすたーのすりるがたまらない。",
+        "vi": "Cảm giác mạnh của tàu lượn siêu tốc thật khó cưỡng."
+      }
+    ],
+    "tips": "Thrill. Hay dùng: スリルを味わう."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 500,
+    "type": "vocabulary",
+    "word": "ミステリー",
+    "furigana": "ミステリー",
+    "romaji": "misuterii",
+    "meaning_vi": "Bí ẩn, huyền bí, truyện trinh thám",
+    "examples": [
+      {
+        "jp": "私はミステリー小説が大好きだ。",
+        "furigana": "わたしはみすてりーしょうせつがだいすきだ。",
+        "vi": "Tôi rất thích tiểu thuyết trinh thám bí ẩn."
+      }
+    ],
+    "tips": "Mystery."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 501,
+    "type": "vocabulary",
+    "word": "フィクション",
+    "furigana": "フィクション",
+    "romaji": "fikushon",
+    "meaning_vi": "Viễn tưởng, hư cấu",
+    "examples": [
+      {
+        "jp": "この映画はフィクションで、実話ではない。",
+        "furigana": "このえいがはふぃくしょんで、じつわではない。",
+        "vi": "Bộ phim này là hư cấu, không phải chuyện có thật."
+      }
+    ],
+    "tips": "Fiction. Đối lập: ノンフィクション."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 502,
+    "type": "vocabulary",
+    "word": "ヒーロー",
+    "furigana": "ヒーロー",
+    "romaji": "hiiroo",
+    "meaning_vi": "Anh hùng, nam chính",
+    "examples": [
+      {
+        "jp": "子どもの頃、ヒーローに憧れていた。",
+        "furigana": "こどものごろ、ひーろーにあこがれていた。",
+        "vi": "Hồi nhỏ tôi từng ngưỡng mộ các anh hùng."
+      }
+    ],
+    "tips": "Hero. Nữ: ヒロイン."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 503,
+    "type": "vocabulary",
+    "word": "ファン",
+    "furigana": "ファン",
+    "romaji": "fan",
+    "meaning_vi": "Người hâm mộ, fan",
+    "examples": [
+      {
+        "jp": "彼は世界中に多くのファンがいる。",
+        "furigana": "かれはせかいじゅうにおおくのふぁんがいる。",
+        "vi": "Anh ấy có rất nhiều người hâm mộ trên khắp thế giới."
+      }
+    ],
+    "tips": "Fan. Chú ý: cùng cách viết ファン còn có thể là 'quạt' (fan) trong ngữ cảnh khác."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 504,
+    "type": "vocabulary",
+    "word": "デビュー",
+    "furigana": "デビュー",
+    "romaji": "debyuu",
+    "meaning_vi": "Ra mắt, xuất hiện lần đầu",
+    "examples": [
+      {
+        "jp": "彼女は十八歳で歌手としてデビューした。",
+        "furigana": "かのじょはじゅうろくさいでかしゅとしてでびゅーした。",
+        "vi": "Cô ấy ra mắt với tư cách ca sĩ năm 18 tuổi."
+      }
+    ],
+    "tips": "Debut. Hay dùng: ～としてデビューする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 505,
+    "type": "vocabulary",
+    "word": "プロフィール",
+    "furigana": "プロフィール",
+    "romaji": "purofiiru",
+    "meaning_vi": "Hồ sơ cá nhân, thông tin cá nhân",
+    "examples": [
+      {
+        "jp": "ホームページに自分のプロフィールを載せた。",
+        "furigana": "ほーむぺーじにじぶんのぷろふぃーるをのせた。",
+        "vi": "Tôi đã đăng thông tin cá nhân lên trang web."
+      }
+    ],
+    "tips": "Profile."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 506,
+    "type": "vocabulary",
+    "word": "イニシャル",
+    "furigana": "イニシャル",
+    "romaji": "inisharu",
+    "meaning_vi": "Chữ cái đầu, viết tắt tên",
+    "examples": [
+      {
+        "jp": "名前のイニシャルをかばんに入れた。",
+        "furigana": "なまえのいにしゃるをかばんにいれた。",
+        "vi": "Tôi đã thêu chữ cái đầu của tên mình lên chiếc cặp."
+      }
+    ],
+    "tips": "Initial. Trong sách viết イニシァル."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 507,
+    "type": "vocabulary",
+    "word": "ポピュラーな",
+    "furigana": "ポピュラーな",
+    "romaji": "popyuraa na",
+    "meaning_vi": "Phổ biến, thông dụng",
+    "examples": [
+      {
+        "jp": "これは若者の間でポピュラーな音楽だ。",
+        "furigana": "これはわかもののかんでぽぴゅらーなおんがくだ。",
+        "vi": "Đây là thể loại nhạc phổ biến trong giới trẻ."
+      }
+    ],
+    "tips": "Popular. Tính từ -na."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 508,
+    "type": "vocabulary",
+    "word": "ヘルシーな",
+    "furigana": "ヘルシーな",
+    "romaji": "herushii na",
+    "meaning_vi": "Tốt cho sức khỏe",
+    "examples": [
+      {
+        "jp": "ヘルシーな食事を心がけている。",
+        "furigana": "へるしーなしょくじをこころがけている。",
+        "vi": "Tôi luôn cố gắng ăn uống tốt cho sức khỏe."
+      }
+    ],
+    "tips": "Healthy. Tính từ -na."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 509,
+    "type": "vocabulary",
+    "word": "レシピ",
+    "furigana": "レシピ",
+    "romaji": "reshipi",
+    "meaning_vi": "Công thức nấu ăn, hướng dẫn",
+    "examples": [
+      {
+        "jp": "母からこの料理のレシピを教えてもらった。",
+        "furigana": "ははからこのりょうりのれしぴをおしえてもらった。",
+        "vi": "Tôi được mẹ chỉ cho công thức món ăn này."
+      }
+    ],
+    "tips": "Recipe."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 510,
+    "type": "vocabulary",
+    "word": "スパイス",
+    "furigana": "スパイス",
+    "romaji": "supaisu",
+    "meaning_vi": "Gia vị (cay, hương liệu)",
+    "examples": [
+      {
+        "jp": "カレーにはいろいろなスパイスが使われている。",
+        "furigana": "かれーにはいろいろなすぱいすがつかわれている。",
+        "vi": "Món cà ri được dùng rất nhiều loại gia vị."
+      }
+    ],
+    "tips": "Spice."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 511,
+    "type": "vocabulary",
+    "word": "ボリューム",
+    "furigana": "ボリューム",
+    "romaji": "boryuumu",
+    "meaning_vi": "Số lượng, khối lượng, âm lượng",
+    "examples": [
+      {
+        "jp": "この店のランチはボリュームがある。",
+        "furigana": "このみせのらんちはぼりゅーむがある。",
+        "vi": "Bữa trưa của quán này có phần ăn rất nhiều."
+      }
+    ],
+    "tips": "Volume. Cũng là âm lượng: ボリュームを上げる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 512,
+    "type": "vocabulary",
+    "word": "トライ",
+    "furigana": "トライ",
+    "romaji": "torai",
+    "meaning_vi": "Thử, cố gắng",
+    "examples": [
+      {
+        "jp": "難しいが、もう一度トライしてみよう。",
+        "furigana": "むずかしいが、もういちどとらいしてみよう。",
+        "vi": "Tuy khó nhưng hãy thử thêm một lần nữa."
+      }
+    ],
+    "tips": "Try. Dạng động từ: トライする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 513,
+    "type": "vocabulary",
+    "word": "チャレンジ",
+    "furigana": "チャレンジ",
+    "romaji": "charenji",
+    "meaning_vi": "Thử thách, thử sức",
+    "examples": [
+      {
+        "jp": "新しい仕事にチャレンジしたい。",
+        "furigana": "あたらしいしごとにちゃれんじしたい。",
+        "vi": "Tôi muốn thử sức với công việc mới."
+      }
+    ],
+    "tips": "Challenge. Dạng động từ: チャレンジする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 514,
+    "type": "vocabulary",
+    "word": "マイペースな",
+    "furigana": "マイペースな",
+    "romaji": "maipeesu na",
+    "meaning_vi": "Làm theo nhịp độ của mình, theo ý mình",
+    "examples": [
+      {
+        "jp": "彼はいつもマイペースで仕事をする。",
+        "furigana": "かれはいつもまいぺーすでしごとをする。",
+        "vi": "Anh ấy lúc nào cũng làm việc theo nhịp độ của riêng mình."
+      }
+    ],
+    "tips": "My pace. Có thể mang sắc thái hơi ích kỷ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 515,
+    "type": "vocabulary",
+    "word": "チームワーク",
+    "furigana": "チームワーク",
+    "romaji": "chiimuwaaku",
+    "meaning_vi": "Làm việc nhóm, tinh thần đồng đội",
+    "examples": [
+      {
+        "jp": "このチームはチームワークがとてもいい。",
+        "furigana": "このちーむはちーむわーくがとてもいい。",
+        "vi": "Đội này có tinh thần đồng đội rất tốt."
+      }
+    ],
+    "tips": "Teamwork."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 516,
+    "type": "vocabulary",
+    "word": "プロジェクト",
+    "furigana": "プロジェクト",
+    "romaji": "purojiekuto",
+    "meaning_vi": "Dự án",
+    "examples": [
+      {
+        "jp": "新しいプロジェクトが来月から始まる。",
+        "furigana": "あたらしいぷろじぇくとがらいげつからはじまる。",
+        "vi": "Dự án mới sẽ bắt đầu từ tháng sau."
+      }
+    ],
+    "tips": "Project."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 517,
+    "type": "vocabulary",
+    "word": "パートナー",
+    "furigana": "パートナー",
+    "romaji": "paatonaa",
+    "meaning_vi": "Đối tác, cộng sự, bạn đời",
+    "examples": [
+      {
+        "jp": "彼は私の仕事のパートナーだ。",
+        "furigana": "かれはわたしのしごとのぱーとなーだ。",
+        "vi": "Anh ấy là cộng sự trong công việc của tôi."
+      }
+    ],
+    "tips": "Partner."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 518,
+    "type": "vocabulary",
+    "word": "セミナー",
+    "furigana": "セミナー",
+    "romaji": "seminaa",
+    "meaning_vi": "Hội thảo, buổi chuyên đề",
+    "examples": [
+      {
+        "jp": "週末に経営のセミナーに参加した。",
+        "furigana": "しゅうまつにけいえいのせみなーにさんかした。",
+        "vi": "Cuối tuần tôi đã tham dự một hội thảo về quản trị."
+      }
+    ],
+    "tips": "Seminar."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 519,
+    "type": "vocabulary",
+    "word": "シンポジウム",
+    "furigana": "シンポジウム",
+    "romaji": "shinpojiumu",
+    "meaning_vi": "Hội nghị chuyên đề, tọa đàm",
+    "examples": [
+      {
+        "jp": "環境問題のシンポジウムが開かれた。",
+        "furigana": "かんきょうもんだいのしんぽじうむがひらかれた。",
+        "vi": "Hội nghị chuyên đề về vấn đề môi trường đã được tổ chức."
+      }
+    ],
+    "tips": "Symposium."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 520,
+    "type": "vocabulary",
+    "word": "ゼミナール",
+    "furigana": "ゼミナール",
+    "romaji": "zeminaaru",
+    "meaning_vi": "Hội thảo, lớp seminar (đại học)",
+    "examples": [
+      {
+        "jp": "大学のゼミナールで研究発表をした。",
+        "furigana": "だいがくのぜみなーるでけんきゅうはっぴょうをした。",
+        "vi": "Tôi đã thuyết trình nghiên cứu ở lớp seminar của đại học."
+      }
+    ],
+    "tips": "Seminar (tiếng Đức). Viết tắt: ゼミ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 521,
+    "type": "vocabulary",
+    "word": "レジュメ",
+    "furigana": "レジュメ",
+    "romaji": "rejume",
+    "meaning_vi": "Tóm tắt, bản tóm lược",
+    "examples": [
+      {
+        "jp": "発表のレジュメを参加者に配った。",
+        "furigana": "はっぴょうのれじゅめをさんかしゃにくばった。",
+        "vi": "Tôi đã phát bản tóm tắt bài thuyết trình cho người tham dự."
+      }
+    ],
+    "tips": "Résumé (Pháp). Ở Nhật là bản tóm tắt nội dung bài phát biểu."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 522,
+    "type": "vocabulary",
+    "word": "リスト",
+    "furigana": "リスト",
+    "romaji": "risuto",
+    "meaning_vi": "Danh sách",
+    "examples": [
+      {
+        "jp": "買い物のリストを作ってから出かけた。",
+        "furigana": "かいもののりすとをつくってからでかけた。",
+        "vi": "Tôi lập danh sách mua sắm rồi mới ra ngoài."
+      }
+    ],
+    "tips": "List."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 523,
+    "type": "vocabulary",
+    "word": "ランク",
+    "furigana": "ランク",
+    "romaji": "ranku",
+    "meaning_vi": "Cấp bậc, thứ hạng",
+    "examples": [
+      {
+        "jp": "この大学は世界のトップランクに入っている。",
+        "furigana": "このだいがくはせかいのとっぷらんくにいっっている。",
+        "vi": "Trường đại học này nằm trong top đầu thế giới."
+      }
+    ],
+    "tips": "Rank. Dạng động từ: ランクする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 524,
+    "type": "vocabulary",
+    "word": "インターンシップ",
+    "furigana": "インターンシップ",
+    "romaji": "intaanshippu",
+    "meaning_vi": "Thực tập (sinh viên thực tập)",
+    "examples": [
+      {
+        "jp": "夏休みに会社でインターンシップをした。",
+        "furigana": "なつやすみにかいしゃでいんたーんしっぷをした。",
+        "vi": "Kỳ nghỉ hè tôi đã thực tập tại công ty."
+      }
+    ],
+    "tips": "Internship. Viết tắt: インターン."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 525,
+    "type": "vocabulary",
+    "word": "リストラ",
+    "furigana": "リストラ",
+    "romaji": "risutora",
+    "meaning_vi": "Tái cơ cấu, sa thải nhân viên",
+    "examples": [
+      {
+        "jp": "会社の業績が悪くなり、リストラが行われた。",
+        "furigana": "かいしゃのぎょうせきがわるくなり、りすとらがおこなわれた。",
+        "vi": "Do kết quả kinh doanh xấu, công ty đã cắt giảm nhân sự."
+      }
+    ],
+    "tips": "Restructuring. Ở Nhật chủ yếu mang nghĩa sa thải/cắt giảm nhân sự."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 526,
+    "type": "vocabulary",
+    "word": "フリーター",
+    "furigana": "フリーター",
+    "romaji": "furiitaa",
+    "meaning_vi": "Người làm việc tự do (làm thêm, không có việc cố định)",
+    "examples": [
+      {
+        "jp": "彼は大学を出てからフリーターをしている。",
+        "furigana": "かれはだいがくをでてからふりーたーをしている。",
+        "vi": "Anh ấy sau khi tốt nghiệp đại học thì làm việc tự do (làm thêm)."
+      }
+    ],
+    "tips": "Từ tiếng Nhật ghép: free + Arbeiter."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 527,
+    "type": "vocabulary",
+    "word": "セクハラ",
+    "furigana": "セクハラ",
+    "romaji": "sekuhara",
+    "meaning_vi": "Quấy rối tình dục",
+    "examples": [
+      {
+        "jp": "職場でのセクハラは許されない。",
+        "furigana": "しょくばでのせくはらはゆるされない。",
+        "vi": "Quấy rối tình dục ở nơi làm việc là không thể chấp nhận."
+      }
+    ],
+    "tips": "Viết tắt của セクシャルハラスメント."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 528,
+    "type": "vocabulary",
+    "word": "フェアな",
+    "furigana": "フェアな",
+    "romaji": "fea na",
+    "meaning_vi": "Công bằng, hội chợ",
+    "examples": [
+      {
+        "jp": "フェアな態度で試合に臨んだ。",
+        "furigana": "ふぇあなたいどでしあいにのぞんだ。",
+        "vi": "Anh ấy bước vào trận đấu với thái độ công bằng."
+      }
+    ],
+    "tips": "Fair. Cũng có nghĩa 'hội chợ' khi dùng danh từ フェア (ブックフェア)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 529,
+    "type": "vocabulary",
+    "word": "ボイコット",
+    "furigana": "ボイコット",
+    "romaji": "boikotto",
+    "meaning_vi": "Tẩy chay",
+    "examples": [
+      {
+        "jp": "市民はその会社の商品をボイコットした。",
+        "furigana": "しみんはそのかいしゃのしょうひんをぼいこっとした。",
+        "vi": "Người dân đã tẩy chay sản phẩm của công ty đó."
+      }
+    ],
+    "tips": "Boycott. Dạng động từ: ボイコットする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 06",
+    "id": 530,
+    "type": "vocabulary",
+    "word": "アレルギー",
+    "furigana": "アレルギー",
+    "romaji": "arerugii",
+    "meaning_vi": "Dị ứng",
+    "examples": [
+      {
+        "jp": "私は卵にアレルギーがある。",
+        "furigana": "わたしはたまごにあれるぎーがある。",
+        "vi": "Tôi bị dị ứng với trứng."
+      }
+    ],
+    "tips": "Allergie (Đức). Hay dùng: アレルギー体質, 花粉アレルギー."
+  }
+]

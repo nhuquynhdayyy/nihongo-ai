@@ -1,0 +1,1277 @@
+[
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "食料",
+    "furigana": "しょくりょう",
+    "romaji": "shokuryou",
+    "meaning_vi": "Đồ ăn, thực phẩm",
+    "examples": [
+      {
+        "jp": "災害に備えて食料を買っておく。",
+        "furigana": "さいがいにそなえてしょくりょうをかっておく。",
+        "vi": "Tôi mua sẵn thực phẩm để phòng thiên tai."
+      }
+    ],
+    "tips": "Gần nghĩa: 食べ物; 食料品 = hàng thực phẩm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "粒",
+    "furigana": "つぶ",
+    "romaji": "tsubu",
+    "meaning_vi": "Hạt, viên, giọt",
+    "examples": [
+      {
+        "jp": "米の粒が大きい。",
+        "furigana": "こめのつぶがおおきい。",
+        "vi": "Hạt gạo to."
+      }
+    ],
+    "tips": "Đếm bằng 〜粒."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "くず",
+    "furigana": "くず",
+    "romaji": "kuzu",
+    "meaning_vi": "Vụn rác, đồ cặn bã, đồ thừa",
+    "examples": [
+      {
+        "jp": "机の上に消しゴムのくずが落ちている。",
+        "furigana": "つくえのうえにけしゴムのくずがおちている。",
+        "vi": "Trên bàn có vụn cục tẩy rơi vãi."
+      }
+    ],
+    "tips": "Kanji: 屑. Ví dụ: パンくず, ごみくず."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "栽培",
+    "furigana": "さいばい",
+    "romaji": "saibai",
+    "meaning_vi": "Nuôi trồng, trồng trọt",
+    "examples": [
+      {
+        "jp": "この地域では野菜を栽培している。",
+        "furigana": "このちいきではやさいをさいばいしている。",
+        "vi": "Vùng này đang trồng rau."
+      }
+    ],
+    "tips": "Động từ: 栽培する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "収穫",
+    "furigana": "しゅうかく",
+    "romaji": "shuukaku",
+    "meaning_vi": "Thu hoạch, lĩnh hội, gặt hái",
+    "examples": [
+      {
+        "jp": "秋になると米を収穫する。",
+        "furigana": "あきになるとこめをしゅうかくする。",
+        "vi": "Đến mùa thu thì thu hoạch lúa."
+      }
+    ],
+    "tips": "Nghĩa bóng: thu hoạch được điều gì đó."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "産地",
+    "furigana": "さんち",
+    "romaji": "sanchi",
+    "meaning_vi": "Nơi sản xuất",
+    "examples": [
+      {
+        "jp": "このみかんは愛媛が産地だ。",
+        "furigana": "このみかんはえひめがさんちだ。",
+        "vi": "Quýt này có nơi sản xuất là Ehime."
+      }
+    ],
+    "tips": "産地直送 = giao trực tiếp từ nơi sản xuất."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "土地",
+    "furigana": "とち",
+    "romaji": "tochi",
+    "meaning_vi": "Đất đai",
+    "examples": [
+      {
+        "jp": "この土地は農業に向いている。",
+        "furigana": "このとちはのうぎょうにむいている。",
+        "vi": "Vùng đất này thích hợp cho nông nghiệp."
+      }
+    ],
+    "tips": "Còn nghĩa 'vùng, địa phương'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "倉庫",
+    "furigana": "そうこ",
+    "romaji": "souko",
+    "meaning_vi": "Kho bãi",
+    "examples": [
+      {
+        "jp": "荷物を倉庫に保管する。",
+        "furigana": "にもつをそうこにほかんする。",
+        "vi": "Hàng hóa được cất giữ trong kho."
+      }
+    ],
+    "tips": "Từ ghép: 冷凍倉庫."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "所有",
+    "furigana": "しょゆう",
+    "romaji": "shoyuu",
+    "meaning_vi": "Sở hữu",
+    "examples": [
+      {
+        "jp": "彼は広い土地を所有している。",
+        "furigana": "かれはひろいとちをしょゆうしている。",
+        "vi": "Anh ấy sở hữu một mảnh đất rộng."
+      }
+    ],
+    "tips": "所有者 = người sở hữu."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "収集",
+    "furigana": "しゅうしゅう",
+    "romaji": "shuushuu",
+    "meaning_vi": "Thu thập, thu gom",
+    "examples": [
+      {
+        "jp": "切手を収集するのが趣味だ。",
+        "furigana": "きってをしゅうしゅうするのがしゅみだ。",
+        "vi": "Sở thích của tôi là sưu tầm tem."
+      }
+    ],
+    "tips": "Cũng: ごみ収集 = thu gom rác."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "滞在",
+    "furigana": "たいざい",
+    "romaji": "taizai",
+    "meaning_vi": "Ở, lưu trú",
+    "examples": [
+      {
+        "jp": "東京に一週間滞在する予定だ。",
+        "furigana": "とうきょうにいっしゅうかんたいざいするよていだ。",
+        "vi": "Tôi dự định lưu trú ở Tokyo một tuần."
+      }
+    ],
+    "tips": "Động từ: 滞在する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "便",
+    "furigana": "べん",
+    "romaji": "ben",
+    "meaning_vi": "Thuận tiện",
+    "examples": [
+      {
+        "jp": "この辺りは交通の便がいい。",
+        "furigana": "このあたりはこうつうのべんがいい。",
+        "vi": "Khu này giao thông thuận tiện."
+      }
+    ],
+    "tips": "Đọc べん = tiện lợi (便利). Đọc びん = chuyến, tuyến."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "便",
+    "furigana": "びん",
+    "romaji": "bin",
+    "meaning_vi": "Chuyến, tuyến",
+    "examples": [
+      {
+        "jp": "朝一番の便で東京へ行く。",
+        "furigana": "あさいちばんのびんでとうきょうへいく。",
+        "vi": "Tôi đi Tokyo bằng chuyến sớm nhất buổi sáng."
+      }
+    ],
+    "tips": "Ví dụ: 航空便, 午前便."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "設備",
+    "furigana": "せつび",
+    "romaji": "setsubi",
+    "meaning_vi": "Thiết bị",
+    "examples": [
+      {
+        "jp": "この工場は新しい設備を導入した。",
+        "furigana": "このこうじょうはあたらしいせつびをどうにゅうした。",
+        "vi": "Nhà máy này đã đưa vào thiết bị mới."
+      }
+    ],
+    "tips": "Thiết bị cố định (cơ sở vật chất)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "設計",
+    "furigana": "せっけい",
+    "romaji": "sekkei",
+    "meaning_vi": "Thiết kế",
+    "examples": [
+      {
+        "jp": "彼は家の設計をしている。",
+        "furigana": "かれはいえのせっけいをしている。",
+        "vi": "Anh ấy làm thiết kế nhà."
+      }
+    ],
+    "tips": "Thiết kế kỹ thuật/kiến trúc."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "制作・製作",
+    "furigana": "せいさく",
+    "romaji": "seisaku",
+    "meaning_vi": "Chế tạo, sáng tác",
+    "examples": [
+      {
+        "jp": "映画の制作に参加した。",
+        "furigana": "えいがのせいさくにさんかした。",
+        "vi": "Tôi đã tham gia sản xuất bộ phim."
+      }
+    ],
+    "tips": "制作: tác phẩm nghệ thuật; 製作: đồ vật."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "製造",
+    "furigana": "せいぞう",
+    "romaji": "seizou",
+    "meaning_vi": "Chế tạo, sản xuất",
+    "examples": [
+      {
+        "jp": "この工場では車を製造している。",
+        "furigana": "このこうじょうではくるまをせいぞうしている。",
+        "vi": "Nhà máy này sản xuất ô tô."
+      }
+    ],
+    "tips": "Sản xuất công nghiệp quy mô lớn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "建築",
+    "furigana": "けんちく",
+    "romaji": "kenchiku",
+    "meaning_vi": "Kiến thiết, xây dựng",
+    "examples": [
+      {
+        "jp": "古い建築を守る。",
+        "furigana": "ふるいけんちくをまもる。",
+        "vi": "Bảo tồn các công trình kiến trúc cổ."
+      }
+    ],
+    "tips": "建築家 = kiến trúc sư."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "人工",
+    "furigana": "じんこう",
+    "romaji": "jinkou",
+    "meaning_vi": "Nhân tạo, nhân công",
+    "examples": [
+      {
+        "jp": "人工の湖が作られた。",
+        "furigana": "じんこうのみずうみがつくられた。",
+        "vi": "Một hồ nhân tạo đã được xây dựng."
+      }
+    ],
+    "tips": "Đối nghĩa: 自然. 人工知能 = AI."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "圧力",
+    "furigana": "あつりょく",
+    "romaji": "atsuryoku",
+    "meaning_vi": "Áp lực, sức ép",
+    "examples": [
+      {
+        "jp": "周りから圧力をかけられた。",
+        "furigana": "まわりからあつりょくをかけられた。",
+        "vi": "Tôi bị những người xung quanh gây áp lực."
+      }
+    ],
+    "tips": "Cũng là 'áp suất' trong khoa học."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "刺激",
+    "furigana": "しげき",
+    "romaji": "shigeki",
+    "meaning_vi": "Kích thích, khiêu khích",
+    "examples": [
+      {
+        "jp": "新しい環境は刺激になる。",
+        "furigana": "あたらしいかんきょうはしげきになる。",
+        "vi": "Môi trường mới là một sự kích thích."
+      }
+    ],
+    "tips": "Động từ: 刺激する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "摩擦",
+    "furigana": "まさつ",
+    "romaji": "masatsu",
+    "meaning_vi": "Ma sát, mâu thuẫn",
+    "examples": [
+      {
+        "jp": "両国の間に貿易摩擦が起きている。",
+        "furigana": "りょうこくのあいだにぼうえきまさつがおきている。",
+        "vi": "Giữa hai nước đang xảy ra xung đột thương mại."
+      }
+    ],
+    "tips": "Nghĩa bóng: va chạm, xích mích."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "立場",
+    "furigana": "たちば",
+    "romaji": "tachiba",
+    "meaning_vi": "Lập trường, quan điểm",
+    "examples": [
+      {
+        "jp": "相手の立場に立って考える。",
+        "furigana": "あいてのたちばにたってかんがえる。",
+        "vi": "Hãy đứng trên lập trường của đối phương mà suy nghĩ."
+      }
+    ],
+    "tips": "立場に立つ: đứng ở vị trí."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "役割",
+    "furigana": "やくわり",
+    "romaji": "yakuwari",
+    "meaning_vi": "Vai trò, phận sự",
+    "examples": [
+      {
+        "jp": "チームの中での役割を果たす。",
+        "furigana": "チームのなかでのやくわりをはたす。",
+        "vi": "Hoàn thành vai trò của mình trong đội."
+      }
+    ],
+    "tips": "役割を果たす: làm tròn vai trò."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "分担",
+    "furigana": "ぶんたん",
+    "romaji": "buntan",
+    "meaning_vi": "Chia sẻ, gánh vác",
+    "examples": [
+      {
+        "jp": "家事を家族で分担する。",
+        "furigana": "かじをかぞくでぶんたんする。",
+        "vi": "Cả nhà cùng chia nhau việc nhà."
+      }
+    ],
+    "tips": "Động từ: 分担する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "担当",
+    "furigana": "たんとう",
+    "romaji": "tantou",
+    "meaning_vi": "Chịu trách nhiệm, đảm đương",
+    "examples": [
+      {
+        "jp": "この件は私が担当します。",
+        "furigana": "このけんはわたしがたんとうします。",
+        "vi": "Việc này do tôi phụ trách."
+      }
+    ],
+    "tips": "担当者 = người phụ trách."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "交代・交替",
+    "furigana": "こうたい",
+    "romaji": "koutai",
+    "meaning_vi": "Luân phiên, thay đổi",
+    "examples": [
+      {
+        "jp": "運転を交代しましょう。",
+        "furigana": "うんてんをこうたいしましょう。",
+        "vi": "Chúng ta thay phiên nhau lái xe nhé."
+      }
+    ],
+    "tips": "Động từ: 交代する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "代理",
+    "furigana": "だいり",
+    "romaji": "dairi",
+    "meaning_vi": "Đại diện, thay thế",
+    "examples": [
+      {
+        "jp": "部長の代理で会議に出る。",
+        "furigana": "ぶちょうのだいりでかいぎにでる。",
+        "vi": "Tôi thay mặt trưởng phòng tham dự cuộc họp."
+      }
+    ],
+    "tips": "代理店 = đại lý."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "審判",
+    "furigana": "しんぱん",
+    "romaji": "shinpan",
+    "meaning_vi": "Thẩm phán, trọng tài",
+    "examples": [
+      {
+        "jp": "審判の判定に従う。",
+        "furigana": "しんぱんのはんていにしたがう。",
+        "vi": "Tuân theo phán quyết của trọng tài."
+      }
+    ],
+    "tips": "Dùng trong thể thao."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "監督",
+    "furigana": "かんとく",
+    "romaji": "kantoku",
+    "meaning_vi": "Đạo diễn, giám sát, huấn luyện viên",
+    "examples": [
+      {
+        "jp": "彼は映画監督として有名だ。",
+        "furigana": "かれはえいがかんとくとしてゆうめいだ。",
+        "vi": "Anh ấy nổi tiếng là đạo diễn phim."
+      }
+    ],
+    "tips": "Cũng là động từ 監督する (giám sát)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "予測",
+    "furigana": "よそく",
+    "romaji": "yosoku",
+    "meaning_vi": "Dự đoán",
+    "examples": [
+      {
+        "jp": "天気を予測するのは難しい。",
+        "furigana": "てんきをよそくするのはむずかしい。",
+        "vi": "Dự đoán thời tiết rất khó."
+      }
+    ],
+    "tips": "Dựa trên dữ liệu."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "予期",
+    "furigana": "よき",
+    "romaji": "yoki",
+    "meaning_vi": "Mong đợi",
+    "examples": [
+      {
+        "jp": "予期しない出来事が起きた。",
+        "furigana": "よきしないできごとがおきた。",
+        "vi": "Đã xảy ra một sự việc không lường trước."
+      }
+    ],
+    "tips": "予期せぬ = không ngờ tới."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "判断",
+    "furigana": "はんだん",
+    "romaji": "handan",
+    "meaning_vi": "Suy xét, xem xét, phán đoán",
+    "examples": [
+      {
+        "jp": "正しい判断をしてください。",
+        "furigana": "ただしいはんだんをしてください。",
+        "vi": "Hãy đưa ra phán đoán đúng đắn."
+      }
+    ],
+    "tips": "Động từ: 判断する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "評価",
+    "furigana": "ひょうか",
+    "romaji": "hyouka",
+    "meaning_vi": "Đánh giá, bình phẩm",
+    "examples": [
+      {
+        "jp": "彼の仕事は高く評価されている。",
+        "furigana": "かれのしごとはたかくひょうかされている。",
+        "vi": "Công việc của anh ấy được đánh giá cao."
+      }
+    ],
+    "tips": "評価が高い/低い."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "指示",
+    "furigana": "しじ",
+    "romaji": "shiji",
+    "meaning_vi": "Chỉ dẫn, chỉ thị",
+    "examples": [
+      {
+        "jp": "上司の指示に従う。",
+        "furigana": "じょうしのしじにしたがう。",
+        "vi": "Làm theo chỉ thị của cấp trên."
+      }
+    ],
+    "tips": "Động từ: 指示する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "無視",
+    "furigana": "むし",
+    "romaji": "mushi",
+    "meaning_vi": "Bỏ qua, ngó ngơ",
+    "examples": [
+      {
+        "jp": "信号を無視してはいけない。",
+        "furigana": "しんごうをむしてはいけない。",
+        "vi": "Không được phớt lờ đèn tín hiệu."
+      }
+    ],
+    "tips": "Động từ: 無視する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "無断",
+    "furigana": "むだん",
+    "romaji": "mudan",
+    "meaning_vi": "Tự ý tự tiện",
+    "examples": [
+      {
+        "jp": "無断で欠席してはいけない。",
+        "furigana": "むだんでけっせきしてはいけない。",
+        "vi": "Không được tự ý vắng mặt khi chưa xin phép."
+      }
+    ],
+    "tips": "無断欠勤 = nghỉ làm không phép."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "承知",
+    "furigana": "しょうち",
+    "romaji": "shouchi",
+    "meaning_vi": "Hiểu rõ, thừa nhận, thấu hiểu",
+    "examples": [
+      {
+        "jp": "お話は承知しました。",
+        "furigana": "おはなしはしょうちしました。",
+        "vi": "Tôi đã hiểu rõ câu chuyện."
+      }
+    ],
+    "tips": "Kính ngữ của 分かる: 承知しました."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "納得",
+    "furigana": "なっとく",
+    "romaji": "nattoku",
+    "meaning_vi": "Tiếp thu, lĩnh hội, nắm bắt, đồng tình",
+    "examples": [
+      {
+        "jp": "その説明では納得できない。",
+        "furigana": "そのせつめいではなっとくできない。",
+        "vi": "Với lời giải thích đó thì tôi không thể chấp nhận."
+      }
+    ],
+    "tips": "Động từ: 納得する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "疑問",
+    "furigana": "ぎもん",
+    "romaji": "gimon",
+    "meaning_vi": "Nghi vấn, thắc mắc",
+    "examples": [
+      {
+        "jp": "疑問に思うことを質問する。",
+        "furigana": "ぎもんにおもうことをしつもんする。",
+        "vi": "Tôi hỏi về những điều thắc mắc."
+      }
+    ],
+    "tips": "疑問に思う: cảm thấy nghi vấn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "推測",
+    "furigana": "すいそく",
+    "romaji": "suisoku",
+    "meaning_vi": "Phỏng đoán, dự đoán",
+    "examples": [
+      {
+        "jp": "事実ではなく推測にすぎない。",
+        "furigana": "じじつではなくすいそくにすぎない。",
+        "vi": "Đó chỉ là phỏng đoán chứ không phải sự thật."
+      }
+    ],
+    "tips": "Động từ: 推測する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "肯定",
+    "furigana": "こうてい",
+    "romaji": "koutei",
+    "meaning_vi": "Khẳng định",
+    "examples": [
+      {
+        "jp": "彼は噂を肯定も否定もしなかった。",
+        "furigana": "かれはうわさをこうていもひていもしなかった。",
+        "vi": "Anh ấy không khẳng định cũng không phủ nhận tin đồn."
+      }
+    ],
+    "tips": "Đối nghĩa: 否定."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "参考",
+    "furigana": "さんこう",
+    "romaji": "sankou",
+    "meaning_vi": "Tham khảo",
+    "examples": [
+      {
+        "jp": "この本を参考にしてください。",
+        "furigana": "このほんをさんこうにしてください。",
+        "vi": "Hãy tham khảo cuốn sách này."
+      }
+    ],
+    "tips": "参考書 = sách tham khảo."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "程度",
+    "furigana": "ていど",
+    "romaji": "teido",
+    "meaning_vi": "Mức độ, trình độ",
+    "examples": [
+      {
+        "jp": "どの程度の被害があったのですか。",
+        "furigana": "どのていどのひがいがあったのですか。",
+        "vi": "Thiệt hại ở mức độ nào vậy?"
+      }
+    ],
+    "tips": "Cũng là 'khoảng' (3 割程度)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "評判",
+    "furigana": "ひょうばん",
+    "romaji": "hyouban",
+    "meaning_vi": "Đánh giá, có tiếng là",
+    "examples": [
+      {
+        "jp": "あの店はとても評判がいい。",
+        "furigana": "あのみせはとてもひょうばんがいい。",
+        "vi": "Quán đó rất được đánh giá tốt."
+      }
+    ],
+    "tips": "評判がいい/悪い."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "批評",
+    "furigana": "ひひょう",
+    "romaji": "hihyou",
+    "meaning_vi": "Bình luận, đánh giá",
+    "examples": [
+      {
+        "jp": "映画を批評する。",
+        "furigana": "えいがをひひょうする。",
+        "vi": "Bình luận về bộ phim."
+      }
+    ],
+    "tips": "Có thể mang tính phê phán."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "推薦",
+    "furigana": "すいせん",
+    "romaji": "suisen",
+    "meaning_vi": "Tiến cử, giới thiệu",
+    "examples": [
+      {
+        "jp": "先生に推薦状を書いてもらった。",
+        "furigana": "せんせいにすいせんじょうをかいてもらった。",
+        "vi": "Tôi nhờ thầy viết thư giới thiệu."
+      }
+    ],
+    "tips": "推薦状 = thư giới thiệu."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "信用",
+    "furigana": "しんよう",
+    "romaji": "shinyou",
+    "meaning_vi": "Tín nhiệm, sự tin tưởng",
+    "examples": [
+      {
+        "jp": "彼は信用できる人だ。",
+        "furigana": "かれはしんようできるひとだ。",
+        "vi": "Anh ấy là người đáng tin."
+      }
+    ],
+    "tips": "Gần: 信頼, nhưng 信用 thiên về tin cậy qua thực tế."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "信頼",
+    "furigana": "しんらい",
+    "romaji": "shinrai",
+    "meaning_vi": "Tin cậy, tín nhiệm",
+    "examples": [
+      {
+        "jp": "お互いの信頼が大切だ。",
+        "furigana": "おたがいのしんらいがたいせつだ。",
+        "vi": "Sự tin cậy lẫn nhau rất quan trọng."
+      }
+    ],
+    "tips": "Động từ: 信頼する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "尊重",
+    "furigana": "そんちょう",
+    "romaji": "sonchou",
+    "meaning_vi": "Tôn trọng, coi trọng",
+    "examples": [
+      {
+        "jp": "相手の意見を尊重する。",
+        "furigana": "あいてのいけんをそんちょうする。",
+        "vi": "Tôn trọng ý kiến của đối phương."
+      }
+    ],
+    "tips": "Động từ: 尊重する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "作業",
+    "furigana": "さぎょう",
+    "romaji": "sagyou",
+    "meaning_vi": "Công việc, thao tác",
+    "examples": [
+      {
+        "jp": "作業は明日までに終わらせる。",
+        "furigana": "さぎょうはあしたまでにおわらせる。",
+        "vi": "Công việc sẽ hoàn thành trước ngày mai."
+      }
+    ],
+    "tips": "作業員 = công nhân thao tác."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "工夫",
+    "furigana": "くふう",
+    "romaji": "kufuu",
+    "meaning_vi": "Sáng kiến, phát minh, đào sâu nghiên cứu",
+    "examples": [
+      {
+        "jp": "使いやすいように工夫した。",
+        "furigana": "つかいやすいようにくふうした。",
+        "vi": "Tôi đã nghĩ cách cải tiến để dễ sử dụng."
+      }
+    ],
+    "tips": "Động từ: 工夫する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "消化",
+    "furigana": "しょうか",
+    "romaji": "shouka",
+    "meaning_vi": "Tiêu hóa, tiêu thụ, thực hiện xong, đạt được",
+    "examples": [
+      {
+        "jp": "宿題を消化するのに時間がかかる。",
+        "furigana": "しゅくだいをしょうかするのにじかんがかかる。",
+        "vi": "Tôi mất thời gian để làm xong bài tập."
+      }
+    ],
+    "tips": "Nghĩa bóng: giải quyết xong lượng công việc."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "吸収",
+    "furigana": "きゅうしゅう",
+    "romaji": "kyuushuu",
+    "meaning_vi": "Hấp thụ, thấm",
+    "examples": [
+      {
+        "jp": "スポンジが水を吸収する。",
+        "furigana": "スポンジがみずをきゅうしゅうする。",
+        "vi": "Miếng bọt biển hút nước."
+      }
+    ],
+    "tips": "Nghĩa bóng: tiếp thu kiến thức."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "設置",
+    "furigana": "せっち",
+    "romaji": "setchi",
+    "meaning_vi": "Lắp đặt, bố trí",
+    "examples": [
+      {
+        "jp": "駅にエレベーターを設置した。",
+        "furigana": "えきにエレベーターをせっちした。",
+        "vi": "Đã lắp đặt thang máy ở nhà ga."
+      }
+    ],
+    "tips": "Động từ: 設置する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "設定",
+    "furigana": "せってい",
+    "romaji": "settei",
+    "meaning_vi": "Thiết lập, cài đặt",
+    "examples": [
+      {
+        "jp": "パソコンの設定を変更する。",
+        "furigana": "パソコンのせっていをへんこうする。",
+        "vi": "Thay đổi cài đặt của máy tính."
+      }
+    ],
+    "tips": "Động từ: 設定する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "調節",
+    "furigana": "ちょうせつ",
+    "romaji": "chousetsu",
+    "meaning_vi": "Điều chỉnh (âm lượng, nhiệt độ)",
+    "examples": [
+      {
+        "jp": "エアコンの温度を調節する。",
+        "furigana": "エアコンのおんどをちょうせつする。",
+        "vi": "Điều chỉnh nhiệt độ điều hòa."
+      }
+    ],
+    "tips": "Điều chỉnh mức độ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "調整",
+    "furigana": "ちょうせい",
+    "romaji": "chousei",
+    "meaning_vi": "Điều chỉnh, sắp xếp, bố trí",
+    "examples": [
+      {
+        "jp": "スケジュールを調整する。",
+        "furigana": "スケジュールをちょうせいする。",
+        "vi": "Sắp xếp lại lịch trình."
+      }
+    ],
+    "tips": "調節: máy móc; 調整: lịch, ý kiến."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "解放",
+    "furigana": "かいほう",
+    "romaji": "kaihou",
+    "meaning_vi": "Giải phóng, giải thoát",
+    "examples": [
+      {
+        "jp": "人質が解放された。",
+        "furigana": "ひとじちがかいほうされた。",
+        "vi": "Con tin đã được giải thoát."
+      }
+    ],
+    "tips": "Khác 開放 (mở cửa)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "総合",
+    "furigana": "そうごう",
+    "romaji": "sougou",
+    "meaning_vi": "Tổng hợp, cùng nhau",
+    "examples": [
+      {
+        "jp": "総合的に判断する。",
+        "furigana": "そうごうてきにはんだんする。",
+        "vi": "Phán đoán một cách tổng hợp."
+      }
+    ],
+    "tips": "Động từ: 総合する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "連続",
+    "furigana": "れんぞく",
+    "romaji": "renzoku",
+    "meaning_vi": "Liên tục, dài tập",
+    "examples": [
+      {
+        "jp": "三日連続で雨が降っている。",
+        "furigana": "みっかれんぞくであめがふっている。",
+        "vi": "Trời mưa liên tục ba ngày."
+      }
+    ],
+    "tips": "Động từ: 連続する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "持続",
+    "furigana": "じぞく",
+    "romaji": "jizoku",
+    "meaning_vi": "Duy trì, tiếp tục",
+    "examples": [
+      {
+        "jp": "この効果は長く持続する。",
+        "furigana": "このこうかはながくじぞくする。",
+        "vi": "Hiệu quả này kéo dài lâu."
+      }
+    ],
+    "tips": "持続可能 = bền vững."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "中断",
+    "furigana": "ちゅうだん",
+    "romaji": "chuudan",
+    "meaning_vi": "Gián đoạn, tạm dừng",
+    "examples": [
+      {
+        "jp": "雨で試合が中断した。",
+        "furigana": "あめでしあいがちゅうだんした。",
+        "vi": "Trận đấu bị gián đoạn vì mưa."
+      }
+    ],
+    "tips": "Động từ: 中断する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "安定",
+    "furigana": "あんてい",
+    "romaji": "antei",
+    "meaning_vi": "Ổn định",
+    "examples": [
+      {
+        "jp": "物価が安定している。",
+        "furigana": "ぶっかがあんていしている。",
+        "vi": "Giá cả đang ổn định."
+      }
+    ],
+    "tips": "Động từ: 安定する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "混乱",
+    "furigana": "こんらん",
+    "romaji": "konran",
+    "meaning_vi": "Lúng túng, hỗn loạn",
+    "examples": [
+      {
+        "jp": "事故で駅が混乱した。",
+        "furigana": "じこでえきがこんらんした。",
+        "vi": "Nhà ga trở nên hỗn loạn vì tai nạn."
+      }
+    ],
+    "tips": "Động từ: 混乱する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "上昇",
+    "furigana": "じょうしょう",
+    "romaji": "joushou",
+    "meaning_vi": "Tiến lên, tăng lên, bốc lên",
+    "examples": [
+      {
+        "jp": "気温が急に上昇した。",
+        "furigana": "きおんがきゅうにじょうしょうした。",
+        "vi": "Nhiệt độ tăng đột ngột."
+      }
+    ],
+    "tips": "Đối nghĩa: 下降."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "達成",
+    "furigana": "たっせい",
+    "romaji": "tassei",
+    "meaning_vi": "Đạt được, hoàn thành",
+    "examples": [
+      {
+        "jp": "目標を達成した。",
+        "furigana": "もくひょうをたっせいした。",
+        "vi": "Tôi đã đạt được mục tiêu."
+      }
+    ],
+    "tips": "Động từ: 達成する."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "事情",
+    "furigana": "じじょう",
+    "romaji": "jijou",
+    "meaning_vi": "Tình hình, điều kiện",
+    "examples": [
+      {
+        "jp": "家庭の事情で会社を辞めた。",
+        "furigana": "かていのじじょうでかいしゃをやめた。",
+        "vi": "Tôi nghỉ việc vì hoàn cảnh gia đình."
+      }
+    ],
+    "tips": "Hay dùng để nói lý do riêng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "事態",
+    "furigana": "じたい",
+    "romaji": "jitai",
+    "meaning_vi": "Tình thế, tình trạng, sự tình",
+    "examples": [
+      {
+        "jp": "事態は深刻だ。",
+        "furigana": "じたいはしんこくだ。",
+        "vi": "Tình hình rất nghiêm trọng."
+      }
+    ],
+    "tips": "Thường dùng với tình huống nghiêm trọng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "障害",
+    "furigana": "しょうがい",
+    "romaji": "shougai",
+    "meaning_vi": "Khuyết tật, tàn tật; chướng ngại",
+    "examples": [
+      {
+        "jp": "彼女は障害を乗り越えた。",
+        "furigana": "かのじょはしょうがいをのりこえた。",
+        "vi": "Cô ấy đã vượt qua chướng ngại."
+      }
+    ],
+    "tips": "Cũng: khuyết tật; 障害物 = vật cản."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "福祉",
+    "furigana": "ふくし",
+    "romaji": "fukushi",
+    "meaning_vi": "Phúc lợi",
+    "examples": [
+      {
+        "jp": "福祉の充実が求められている。",
+        "furigana": "ふくしのじゅうじつがもとめられている。",
+        "vi": "Người ta đòi hỏi phúc lợi phải được cải thiện."
+      }
+    ],
+    "tips": "社会福祉 = phúc lợi xã hội."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "社会",
+    "furigana": "しゃかい",
+    "romaji": "shakai",
+    "meaning_vi": "Xã hội",
+    "examples": [
+      {
+        "jp": "社会のルールを守る。",
+        "furigana": "しゃかいのルールをまもる。",
+        "vi": "Tuân thủ quy tắc của xã hội."
+      }
+    ],
+    "tips": "社会人 = người đi làm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "都会",
+    "furigana": "とかい",
+    "romaji": "tokai",
+    "meaning_vi": "Thành phố, thành thị",
+    "examples": [
+      {
+        "jp": "都会の生活に疲れた。",
+        "furigana": "とかいのせいかつにつかれた。",
+        "vi": "Tôi mệt mỏi với cuộc sống thành thị."
+      }
+    ],
+    "tips": "Đối nghĩa: 田舎."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "世論",
+    "furigana": "よろん",
+    "romaji": "yoron",
+    "meaning_vi": "Dư luận",
+    "examples": [
+      {
+        "jp": "世論調査の結果が発表された。",
+        "furigana": "よろんちょうさのけっかがはっぴょうされた。",
+        "vi": "Kết quả khảo sát dư luận đã được công bố."
+      }
+    ],
+    "tips": "Còn đọc せろん."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 07",
+    "type": "vocabulary",
+    "word": "民族",
+    "furigana": "みんぞく",
+    "romaji": "minzoku",
+    "meaning_vi": "Dân tộc",
+    "examples": [
+      {
+        "jp": "日本は単一民族の国ではない。",
+        "furigana": "にほんはたんいつみんぞくのくにではない。",
+        "vi": "Nhật Bản không phải là nước đơn dân tộc."
+      }
+    ],
+    "tips": "少数民族 = dân tộc thiểu số."
+  }
+]
