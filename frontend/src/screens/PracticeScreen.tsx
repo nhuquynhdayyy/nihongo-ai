@@ -641,16 +641,6 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
         </>
       )}
 
-      {/* TẠO ĐỀ: Hộp Trạng Thái Loading */}
-      {mutation.isPending && (
-        <div role="status" className="flex flex-col items-center justify-center gap-3 rounded-none border-4 border-bauhaus-foreground bg-white p-12 text-center text-bauhaus-foreground shadow-hard-lg">
-          <span className="h-8 w-8 animate-spin rounded-full border-4 border-bauhaus-blue border-t-transparent" aria-hidden="true" />
-          <p className="text-base font-bold uppercase tracking-wide">
-            Đang biên soạn câu hỏi {level} ({practiceType === 'grammar' ? 'Ngữ pháp' : practiceType === 'vocab' ? 'Từ vựng' : 'Đọc hiểu'})...
-          </p>
-        </div>
-      )}
-
       {mutation.isError && <Toast message="Không thể tải câu hỏi. Vui lòng thử lại." />}
       {testError && <Toast message={testError} onClose={() => setTestError('')} />}
 
