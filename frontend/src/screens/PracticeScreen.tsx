@@ -591,11 +591,24 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 </label>
               )}
 
-              {/* Số lượng câu hỏi */}
-              <label className="practice-step practice-count-step grid gap-2 text-sm font-bold text-bauhaus-foreground">
-                <span className="practice-step-title"><i>5</i>Làm bao nhiêu câu?</span>
-                <div className="practice-count-control"><output>{questionCount} <small>câu</small></output><input type="range" min={5} max={15} step={5} value={questionCount} aria-label="Số lượng câu" onChange={(event) => { setQuestionCount(Number(event.target.value)); resetPractice() }} /></div>
-              </label>
+              {/* Chỉ hiển thị chọn số câu nếu không phải là Đọc hiểu */}
+              {practiceType !== 'reading' && (
+                <label className="practice-step practice-count-step grid gap-2 text-sm font-bold text-bauhaus-foreground">
+                  <span className="practice-step-title"><i>5</i>Làm bao nhiêu câu?</span>
+                  <div className="practice-count-control">
+                    <output>{questionCount} <small>câu</small></output>
+                    <input
+                      type="range"
+                      min={5}
+                      max={15}
+                      step={5}
+                      value={questionCount}
+                      aria-label="Số lượng câu"
+                      onChange={(event) => { setQuestionCount(Number(event.target.value)); resetPractice() }}
+                    />
+                  </div>
+                </label>
+              )}
 
             </div>
 
@@ -606,8 +619,9 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 <div><span>Cấp độ</span><strong className="practice-summary-level">{level}</strong></div>
                 <div><span>Phần</span><strong>{practiceType === 'grammar' ? 'Ngữ pháp' : practiceType === 'vocab' ? 'Từ vựng' : 'Đọc hiểu'}</strong></div>
                 <div><span>Dạng bài</span><strong>{summaryQuestionType}</strong></div>
-                <div><span>Số câu</span><strong>{questionCount} câu</strong></div>
-                <div><span>Thời gian</span><strong>~{effectiveTimerMinutes} phút</strong></div>
+                {practiceType !== 'reading' && (
+                  <div><span>Số câu</span><strong>{questionCount} câu</strong></div>
+                )}
               </div>
               <div>
                 <strong>{level} · {practiceType === 'grammar' ? 'Ngữ pháp' : practiceType === 'vocab' ? 'Từ vựng' : 'Đọc hiểu'} · {questionCount} câu</strong>
