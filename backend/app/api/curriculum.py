@@ -62,7 +62,13 @@ def get_games(level: str, kind: str, group_id: str | None = None):
         if not rows:
             return []
         if kind == "vocab":
-            distinct = [r for r in rows if r.get("word") and r.get("meaning_vi")]
+            distinct = []
+            for row in rows:
+                if not (row.get("word") and row.get("furigana") and row.get("meaning_vi")):
+                    continue
+                if any(old.get("word") == row.get("word") or old.get("furigana") == row.get("furigana") for old in distinct):
+                    continue
+                distinct.append(row)
             blank = [r for r in rows if r.get("blank_ok")]
             pairs = len({(r.get("word"), r.get("furigana")) for r in distinct})
             specs = [(1, "Flashcard lật thẻ", len(distinct) >= 1, len(distinct)),
@@ -70,8 +76,7 @@ def get_games(level: str, kind: str, group_id: str | None = None):
                      (3, "Điền từ", len(blank) >= 5, len(blank)),
                      (4, "Nối cặp", pairs >= 4, pairs),
                      (5, "Chạy đua 60 giây có combo", pairs >= 4, pairs),
-                     (10, "Đoán từ kana (Wordle)", len(distinct) >= 5, len(distinct)),
-                     (11, "Đập từ vựng", pairs >= 4, pairs),
+                     (11, "Gấu trúc hái tre", len(distinct) >= 4, len(distinct)),
                      (13, "Đua với bot", pairs >= 4, pairs),
                      (14, "Truyện điền từ", len(blank) >= 6, len(blank))]
         else:

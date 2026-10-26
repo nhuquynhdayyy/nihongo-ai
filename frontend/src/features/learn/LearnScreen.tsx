@@ -19,6 +19,8 @@ import { setProgress } from '../../shared/progressStore'
 import { useLesson } from './useLesson'
 import { useKanaAudio } from './useKanaAudio'
 import { AudioButton } from '../../shared/AudioButton'
+import { BambooPandaEntry } from '../games/BambooPandaEntry'
+import { hasBambooData } from '../games/BambooPandaGame'
 import type {
   AlphabetType,
   CurriculumGroup,
@@ -223,6 +225,7 @@ export default function LearnScreen() {
   const [quizOpen, setQuizOpen] = useState(false)
   const [blankOpen, setBlankOpen] = useState(false)
   const [memoryOpen, setMemoryOpen] = useState(false)
+  const [bambooOpen, setBambooOpen] = useState(false)
   const [activeGrammarGame, setActiveGrammarGame] = useState<6 | 8 | 9 | null>(null)
   const grammarGameStageRef = useRef<HTMLDivElement>(null)
   const [reviewIds, setReviewIds] = useState<string[] | null>(null)
@@ -267,6 +270,8 @@ export default function LearnScreen() {
   const blankHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabBlankData(itemsQuery.data)
   const memoryAvailable = gamesQuery.data?.some((game) => game.id === 4 && game.available) ?? false
   const memoryHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabMemoryData(itemsQuery.data)
+  const bambooAvailable = gamesQuery.data?.some((game) => game.id === 11 && game.available) ?? false
+  const bambooHasData = kind === 'vocab' && itemsQuery.isSuccess && hasBambooData(itemsQuery.data)
   const raceAvailable = gamesQuery.data?.some((game) => game.id === 5 && game.available) ?? false
   const raceHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabularyQuizData(itemsQuery.data)
   const detectiveAvailable = gamesQuery.data?.some((game) => game.id === 6 && game.available) ?? false
@@ -288,7 +293,13 @@ export default function LearnScreen() {
   const visibleGroups = groups.filter((group) =>
     `${group.title}`.toLocaleLowerCase().includes(groupSearch.toLocaleLowerCase()),
   )
-  const completedCount = groups.filter((group) => getProgress<{ passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${group.id}`, {}).passedBoss).length
+  const isGroupComplete = (group: CurriculumGroup) => {
+    const progressKey = `${level.toLowerCase()}:${kind}:${group.id}`
+    const passedBoss = getProgress<{ passedBoss?: boolean }>(progressKey, {}).passedBoss
+    const learnedCount = getProgress<string[]>(`${progressKey}:learned`, []).length
+    return Boolean(passedBoss) || (group.count > 0 && learnedCount >= group.count)
+  }
+  const completedCount = groups.filter(isGroupComplete).length
 
   const chooseKind = (nextKind: CurriculumKind | 'kana') => {
     setKind(nextKind)
@@ -298,6 +309,7 @@ export default function LearnScreen() {
     setQuizOpen(false)
     setBlankOpen(false)
     setMemoryOpen(false)
+    setBambooOpen(false)
     setActiveGrammarGame(null)
   }
 
@@ -389,10 +401,17 @@ export default function LearnScreen() {
                   const selected = (selectedGroup?.id ?? '') === group.id
                   const index = groups.findIndex((candidate) => candidate.id === group.id)
                   const savedStatus = getProgress<{ stars?: number; passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${group.id}`, {})
-                  const grammarLearnedCount = getProgress<string[]>(`${level.toLowerCase()}:grammar:${group.id}:learned`, []).length
-                  const previousStatus = getProgress<{ passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${groups[index - 1]?.id}`, {})
+                  const learnedCount = getProgress<string[]>(`${level.toLowerCase()}:${kind}:${group.id}:learned`, []).length
+                  const previousGroup = groups[index - 1]
+                  const previousStatus = getProgress<{ passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${previousGroup?.id}`, {})
+                  const previousLearnedCount = previousGroup
+                    ? getProgress<string[]>(`${level.toLowerCase()}:${kind}:${previousGroup.id}:learned`, []).length
+                    : 0
+                  const groupLearnedCount = Math.min(group.count, learnedCount)
                   const stars = savedStatus.stars ?? 0
+                  const complete = Boolean(savedStatus.passedBoss) || (group.count > 0 && groupLearnedCount >= group.count)
                   const previousPassed = index === 0 || Boolean(previousStatus.passedBoss)
+                    || ((previousGroup?.count ?? 0) > 0 && previousLearnedCount / (previousGroup?.count ?? 1) >= 0.8)
                   const locked = index > 0 && !previousPassed && !savedStatus.passedBoss
                   return (
                     <button
@@ -401,12 +420,11 @@ export default function LearnScreen() {
                       type="button"
                       aria-pressed={selected}
                       disabled={locked}
-                      onClick={() => { setSelectedGroupId(group.id); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setActiveGrammarGame(null);  }}
+                      onClick={() => { setSelectedGroupId(group.id); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setActiveGrammarGame(null);  }}
                     >
                       <span className="learn-group-title">{group.title}</span>
                       <span className="learn-group-count">{group.count}</span>
-                      <small>{savedStatus.passedBoss ? `Hoàn thành ${'★'.repeat(stars || 1)}` : locked ? '🔒 Khóa' : 'Đang học'}</small>
-                      {kind === 'grammar' && <small>{Math.min(group.count, grammarLearnedCount)}/{group.count} mẫu</small>}
+                      <small>{complete ? `Hoàn thành${savedStatus.passedBoss ? ` ${'★'.repeat(stars || 1)}` : ''} · ${kind === 'vocab' ? 'Đã thuộc' : 'Đã học'} ${groupLearnedCount}/${group.count}` : locked ? '🔒 Khóa' : kind === 'vocab' ? `Đã thuộc ${groupLearnedCount}/${group.count}` : `Đã học ${groupLearnedCount}/${group.count}`}</small>
                     </button>
                   )
                 })}
@@ -435,11 +453,12 @@ export default function LearnScreen() {
                 {kind === 'vocab' && gamesQuery.isError && <ErrorState onRetry={() => void gamesQuery.refetch()} />}
                 {kind === 'vocab' && (
                   <div className="learn-activity-bar" role="group" aria-label="Chọn hoạt động học">
-                    <button type="button" className={`learn-activity-option ${flashcardsOpen ? 'is-active' : ''}`} disabled={!flashcardsAvailable || !flashcardsHaveData} onClick={() => { setFlashcardsOpen(!flashcardsOpen); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }}>① Flashcard</button>
-                    <button type="button" className={`learn-activity-option ${quizOpen ? 'is-active' : ''}`} disabled={!quizAvailable || !quizHasData} onClick={() => { setQuizOpen(!quizOpen); setFlashcardsOpen(false); setBlankOpen(false); setMemoryOpen(false) }}>② Trắc nghiệm</button>
-                    <button type="button" className={`learn-activity-option ${blankOpen ? 'is-active' : ''}`} disabled={!blankAvailable || !blankHasData} onClick={() => { setBlankOpen(!blankOpen); setFlashcardsOpen(false); setQuizOpen(false); setMemoryOpen(false) }}>③ Điền từ</button>
-                    <button type="button" className={`learn-activity-option ${memoryOpen ? 'is-active' : ''}`} disabled={!memoryAvailable || !memoryHasData} onClick={() => { setMemoryOpen(!memoryOpen); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false) }}>④ Nối cặp</button>
-                    <button type="button" className="learn-activity-option is-coming" disabled>⑤ Boss · sắp có</button>
+                    <button type="button" className={`learn-activity-option ${flashcardsOpen ? 'is-active' : ''}`} disabled={!flashcardsAvailable || !flashcardsHaveData} onClick={() => { setFlashcardsOpen(!flashcardsOpen); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Flashcard</button>
+                    <button type="button" className={`learn-activity-option ${quizOpen ? 'is-active' : ''}`} disabled={!quizAvailable || !quizHasData} onClick={() => { setQuizOpen(!quizOpen); setFlashcardsOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Trắc nghiệm</button>
+                    <button type="button" className={`learn-activity-option ${blankOpen ? 'is-active' : ''}`} disabled={!blankAvailable || !blankHasData} onClick={() => { setBlankOpen(!blankOpen); setFlashcardsOpen(false); setQuizOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Điền từ</button>
+                    <button type="button" className={`learn-activity-option ${memoryOpen ? 'is-active' : ''}`} disabled={!memoryAvailable || !memoryHasData} onClick={() => { setMemoryOpen(!memoryOpen); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setBambooOpen(false) }}>Nối cặp</button>
+                    {bambooAvailable && bambooHasData && <button type="button" className={`learn-activity-option ${bambooOpen ? 'is-active' : ''}`} aria-pressed={bambooOpen} onClick={() => { setBambooOpen((open) => !open); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }}>Gấu trúc hái tre</button>}
+                    <button type="button" className="learn-activity-option is-coming" disabled>Boss · sắp có</button>
                   </div>
                 )}
                 {kind === 'grammar' && gamesQuery.isPending && <LoadState label="Đang kiểm tra trò chơi ngữ pháp khả dụng..." />}
@@ -499,6 +518,15 @@ export default function LearnScreen() {
                     <button type="button" className="learn-action-button bauhaus-focus" onClick={() => setMemoryOpen(!memoryOpen)}>{memoryOpen ? 'Đóng game' : 'Chơi nối cặp'}</button>
                   </section>
                 )}
+                {bambooOpen && kind === 'vocab' && bambooAvailable && bambooHasData && (
+                  <section className="learn-grammar-game-stage" aria-label="Gấu trúc hái tre">
+                    <BambooPandaEntry key={`bamboo:${level}:${selectedGroup?.id}`} items={itemsQuery.data} level={level} groupId={selectedGroup?.id ?? ''} onFinish={(result) => {
+                      const key = `${level.toLowerCase()}:vocab:${selectedGroup?.id}`
+                      const previous = getProgress<Record<string, unknown>>(key, {})
+                      setProgress(key, { ...previous, bambooPandaStars: Math.max(Number(previous.bambooPandaStars ?? 0), result.stars), bambooPandaScore: Math.max(Number(previous.bambooPandaScore ?? 0), result.score), bambooPandaWrongItemIds: result.wrongItemIds })
+                    }} />
+                  </section>
+                )}
                 {flashcardsOpen && kind === 'vocab' && flashcardsAvailable && flashcardsHaveData && (
                   <FlashcardGame
                     key={`${level}:${selectedGroup?.id}`}
@@ -548,9 +576,9 @@ export default function LearnScreen() {
                   />
                 )}
                 <LessonShell title={selectedGroup?.title ?? 'Bài học'}><p>Các trạm nội dung sẽ xuất hiện tại đây.</p></LessonShell>
-                {!(flashcardsOpen || quizOpen || blankOpen || memoryOpen || activeGrammarGame !== null) && (
+                {!(flashcardsOpen || quizOpen || blankOpen || memoryOpen || bambooOpen || activeGrammarGame !== null) && (
                   kind === 'vocab'
-                    ? <VocabList items={itemsQuery.data} level={level} groupId={selectedGroup?.id ?? ''} onReview={(ids) => { setReviewIds(ids); setFlashcardsOpen(true); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }} />
+                    ? <VocabList items={itemsQuery.data} level={level} groupId={selectedGroup?.id ?? ''} onReview={(ids) => { setReviewIds(ids); setFlashcardsOpen(true); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false) }} />
                     : <GrammarList items={itemsQuery.data} level={level} groupId={selectedGroup?.id ?? ''} />
                 )}
               </>
