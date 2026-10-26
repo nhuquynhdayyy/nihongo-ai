@@ -200,7 +200,6 @@ function App() {
             </div>
             <div>
               <h1 className="text-2xl font-black tracking-tight">NihonGo AI</h1>
-              <p className="text-xs font-medium text-slate-500">Luyện JLPT cùng gia sư AI</p>
             </div>
           </div>
           <div className="app-header-status flex flex-wrap items-center gap-2">

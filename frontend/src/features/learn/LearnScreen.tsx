@@ -4,9 +4,12 @@ import {
   fetchKana,
 } from './curriculumApi'
 import { useQuery } from '@tanstack/react-query'
-import { getProgress } from '../../shared/progressStore'
+import { getProgress, useLearnedWords } from '../../shared/progressStore'
 import { LessonShell } from '../games/LessonShell'
-import { FlashcardGame } from '../games/FlashcardGame'
+import { FlashcardGame, hasFlashcardData } from '../games/FlashcardGame'
+import { hasVocabularyQuizData, VocabularyQuizGame } from '../games/VocabularyQuizGame'
+import { hasVocabBlankData, VocabBlankGame } from '../games/VocabBlankGame'
+import { hasVocabMemoryData, VocabMemoryMatchGame } from '../games/VocabMemoryMatchGame'
 import { fetchCurriculumGames } from './curriculumApi'
 import { setProgress } from '../../shared/progressStore'
 import { useLesson } from './useLesson'
@@ -22,7 +25,6 @@ import type {
 } from './types'
 
 const levels: CurriculumLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1']
-const levelLabels = ['Nhập môn kana', ...levels]
 const kinds: { id: CurriculumKind; label: string }[] = [
   { id: 'vocab', label: 'Từ vựng' },
   { id: 'grammar', label: 'Ngữ pháp' },
@@ -63,42 +65,96 @@ function Examples({ examples }: { examples?: CurriculumItem['examples'] }) {
   )
 }
 
-function VocabCard({ item }: { item: CurriculumItem }) {
+function VocabCard({ item, learned, toggleLearned, selectMode, selected, toggleSelected, accordionName }: {
+  item: CurriculumItem; learned: boolean; toggleLearned: () => void; selectMode: boolean
+  selected: boolean; toggleSelected: () => void; accordionName: string
+}) {
   return (
-    <article className="learn-item-card learn-vocab-card" data-item-id={item.id}>
+    <details name={accordionName} className={`learn-item-card learn-vocab-card learn-vocab-row ${learned ? 'is-learned' : ''}`} data-item-id={item.id}>
+      <summary onClick={(event) => {
+        const target = event.target as HTMLElement
+        if (target.closest('button,input,label')) event.preventDefault()
+      }}>
+      <span className="vocab-row-check-wrap" onClick={(event) => event.stopPropagation()}>
+        <input className="vocab-row-check" aria-label={`${learned ? 'Bỏ đánh dấu' : 'Đánh dấu'} ${item.word} đã thuộc`} type="checkbox" checked={learned} onChange={toggleLearned} />
+      </span>
+      {selectMode && <span className="vocab-row-check-wrap vocab-select-check-wrap" onClick={(event) => event.stopPropagation()}><input className="vocab-row-check" aria-label={`Chọn ${item.word}`} type="checkbox" checked={selected} onChange={toggleSelected} /></span>}
       <div className="learn-item-heading">
         <div>
-          <p className="learn-kicker">{item.lesson}</p>
           <h3 className="learn-japanese learn-word">{item.word}</h3>
-          {item.furigana && <p className="learn-furigana">{item.furigana}</p>}
-          {item.romaji && <p className="learn-romaji">{item.romaji}</p>}
-          {item.furigana && <AudioButton id={item.id} text={item.furigana} kind="vocab" audioUrl={item.audio_url} />}
-          <a className="learn-action-button bauhaus-focus mt-2 inline-block" href={`/lookup?q=${encodeURIComponent(item.word)}`}>Tra cứu</a>
+          <p className="learn-vocab-meta">{item.furigana}{item.romaji && <> · {item.romaji}</>}</p>
+          {item.meaning_vi && <p className="learn-meaning learn-row-meaning">{item.meaning_vi}</p>}
         </div>
-        <span className="learn-card-stamp" aria-hidden="true">語</span>
       </div>
-      {item.meaning_vi && <p className="learn-meaning">{item.meaning_vi}</p>}
+      {item.furigana && <span className="vocab-row-audio" onClick={(event) => event.stopPropagation()}><AudioButton id={item.id} text={item.furigana} kind="vocab" audioUrl={item.audio_url} compact /></span>}
+      </summary>
       <Examples examples={item.examples} />
       {item.tips && <p className="learn-tip"><strong>Mẹo:</strong> {item.tips}</p>}
-    </article>
+      <div className="learn-row-actions">
+        <a className="learn-action-button bauhaus-focus" href={`/lookup?q=${encodeURIComponent(item.word ?? '')}`}>Tra cứu</a>
+        <button type="button" className="learn-action-button bauhaus-focus" aria-pressed={learned} onClick={toggleLearned}>{learned ? '✓ Đã thuộc' : 'Đã thuộc'}</button>
+        {selectMode && <button type="button" className="learn-action-button bauhaus-focus" aria-pressed={selected} onClick={toggleSelected}>{selected ? 'Đã chọn' : 'Chọn từ'}</button>}
+      </div>
+    </details>
   )
 }
 
-function GrammarCard({ item }: { item: CurriculumItem }) {
-  return (
-    <article className="learn-item-card learn-grammar-card" data-item-id={item.id}>
-      <div className="learn-item-heading">
-        <div>
-          <p className="learn-kicker">{item.lesson}</p>
-          <h3 className="learn-japanese learn-grammar-point">{item.grammar_point}</h3>
-        </div>
-        <span className="learn-card-stamp" aria-hidden="true">文</span>
+function VocabList({ items, level, groupId, onReview }: { items: CurriculumItem[]; level: CurriculumLevel; groupId: string; onReview: (ids: string[]) => void }) {
+  const learned = useLearnedWords(level, groupId, items.length)
+  const filterKey = `${level.toLowerCase()}:vocab:${groupId}:filter`
+  const [filter, setFilter] = useState<'all' | 'unlearned' | 'learned'>(() => getProgress(filterKey, 'all'))
+  const [selectMode, setSelectMode] = useState(false)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const counts = { all: items.length, learned: items.filter((item) => learned.isLearned(item.id)).length }
+  const shown = items.filter((item) => filter === 'all' || learned.isLearned(item.id) === (filter === 'learned'))
+  const setFilterValue = (value: 'all' | 'unlearned' | 'learned') => { setFilter(value); setProgress(filterKey, value) }
+  const shownIds = shown.map((item) => item.id)
+  const updateSelected = (id: string) => setSelectedIds((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id])
+  const bulkSetLearned = (value: boolean) => { learned.setMany(selectedIds, value); setSelectedIds([]) }
+  return <>
+    <div className="vocab-list-toolbar">
+      <div className="vocab-filter-tabs" role="group" aria-label="Lọc từ vựng">
+        <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilterValue('all')}>Tất cả ({counts.all})</button>
+        <button type="button" aria-pressed={filter === 'unlearned'} onClick={() => setFilterValue('unlearned')}>Chưa thuộc ({counts.all - counts.learned})</button>
+        <button type="button" aria-pressed={filter === 'learned'} onClick={() => setFilterValue('learned')}>Đã thuộc ({counts.learned})</button>
       </div>
-      {item.meaning_vi && <p className="learn-meaning">{item.meaning_vi}</p>}
-      {item.structure && <p className="learn-structure"><strong>Cấu trúc:</strong> <span className="learn-japanese">{item.structure}</span></p>}
-      <Examples examples={item.examples} />
-      {item.tips && <p className="learn-tip"><strong>Giải thích:</strong> {item.tips}</p>}
-    </article>
+      <button className="learn-action-button bauhaus-focus" type="button" aria-pressed={selectMode} onClick={() => { setSelectMode(!selectMode); setSelectedIds([]) }}>{selectMode ? 'Xong' : 'Chọn'}</button>
+      {selectMode && <div className="vocab-bulk-tools">
+        <button type="button" onClick={() => setSelectedIds((current) => [...new Set([...current, ...shownIds])])}>Chọn tất cả (theo bộ lọc hiện tại)</button>
+        <button type="button" onClick={() => setSelectedIds([])}>Bỏ chọn</button>
+      </div>}
+    </div>
+    {selectMode && selectedIds.length > 0 && <div className="vocab-selection-bar" role="region" aria-label="Thao tác với từ đã chọn">
+      <span>Đã chọn {selectedIds.length} từ</span>
+      <button type="button" onClick={() => bulkSetLearned(true)}>Đánh dấu đã thuộc</button>
+      <button type="button" onClick={() => bulkSetLearned(false)}>Bỏ đánh dấu</button>
+      <button type="button" onClick={() => onReview(selectedIds)}>Ôn các từ đã chọn</button>
+    </div>}
+    {shown.length === 0 ? <div className="learn-empty-state">{filter === 'learned' ? 'Chưa có từ nào được đánh dấu đã thuộc.' : 'Bạn đã thuộc hết từ trong bài này.'} <button className="learn-action-button bauhaus-focus" type="button" onClick={() => setFilterValue('all')}>Xem tất cả</button></div> :
+      <div className="learn-item-grid vocab-compact-list">{shown.map((item) => <VocabCard key={item.id} item={item} learned={learned.isLearned(item.id)} toggleLearned={() => learned.toggle(item.id)} selectMode={selectMode} selected={selectedIds.includes(item.id)} toggleSelected={() => updateSelected(item.id)} accordionName={`vocab-${level}-${groupId}`} />)}</div>}
+  </>
+}
+
+function GrammarCard({ item, accordionName }: { item: CurriculumItem; accordionName: string }) {
+  return (
+    <details name={accordionName} className="learn-item-card learn-grammar-card learn-grammar-row" data-item-id={item.id}>
+      <summary>
+        <div className="learn-grammar-summary-copy">
+          <div className="learn-item-heading">
+            <div>
+              <h3 className="learn-japanese learn-grammar-point">{item.grammar_point}</h3>
+            </div>
+          </div>
+          {item.meaning_vi && <p className="learn-meaning learn-grammar-summary-meaning">{item.meaning_vi}</p>}
+        </div>
+        <span className="learn-grammar-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div className="learn-grammar-expanded">
+        {item.structure && <p className="learn-structure"><strong>Cấu trúc:</strong> <span className="learn-japanese">{item.structure}</span></p>}
+        <Examples examples={item.examples} />
+        {item.tips && <p className="learn-tip"><strong>Giải thích:</strong> {item.tips}</p>}
+      </div>
+    </details>
   )
 }
 
@@ -151,11 +207,21 @@ export default function LearnScreen() {
   const [selectedGroupId, setSelectedGroupId] = useState('')
   const [groupSearch, setGroupSearch] = useState('')
   const [flashcardsOpen, setFlashcardsOpen] = useState(false)
+  const [quizOpen, setQuizOpen] = useState(false)
+  const [blankOpen, setBlankOpen] = useState(false)
+  const [memoryOpen, setMemoryOpen] = useState(false)
+  const [viewMode, setViewMode] = useState<'list' | 'cards'>('list')
+  const [reviewIds, setReviewIds] = useState<string[] | null>(null)
 
   const groupId = selectedGroupId
   const { groups: groupsQuery, items: itemsQuery } = useLesson(level, kind === 'kana' ? 'vocab' : kind, groupId, kind !== 'kana')
   const groups = groupsQuery.data ?? []
   const selectedGroup = groups.find((group) => group.id === selectedGroupId) ?? groups[0]
+  const learnedProgress = useLearnedWords(level, selectedGroup?.id ?? '', selectedGroup?.count ?? 0)
+  const nextProgressCount = kind === 'vocab'
+    ? learnedProgress.count
+    : getProgress<{ passedItems?: string[] }>(`${level.toLowerCase()}:${kind}:${selectedGroup?.id}`, {}).passedItems?.length ?? 0
+  const nextProgressPercent = selectedGroup?.count ? Math.min(100, Math.round(nextProgressCount / selectedGroup.count * 100)) : 0
   useEffect(() => {
     if (kind !== 'kana' && groups.length && !groups.some((group) => group.id === selectedGroupId)) {
       setSelectedGroupId(groups[0].id)
@@ -174,6 +240,15 @@ export default function LearnScreen() {
     retry: 1,
   })
   const flashcardsAvailable = gamesQuery.data?.some((game) => game.id === 1 && game.available) ?? false
+  const flashcardsHaveData = kind === 'vocab' && itemsQuery.isSuccess && hasFlashcardData(itemsQuery.data)
+  const quizAvailable = gamesQuery.data?.some((game) => game.id === 2 && game.available) ?? false
+  const quizHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabularyQuizData(itemsQuery.data)
+  const blankAvailable = gamesQuery.data?.some((game) => game.id === 3 && game.available) ?? false
+  const blankHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabBlankData(itemsQuery.data)
+  const memoryAvailable = gamesQuery.data?.some((game) => game.id === 4 && game.available) ?? false
+  const memoryHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabMemoryData(itemsQuery.data)
+  const raceAvailable = gamesQuery.data?.some((game) => game.id === 5 && game.available) ?? false
+  const raceHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabularyQuizData(itemsQuery.data)
   const visibleGroups = groups.filter((group) =>
     `${group.title}`.toLocaleLowerCase().includes(groupSearch.toLocaleLowerCase()),
   )
@@ -183,6 +258,10 @@ export default function LearnScreen() {
     setKind(nextKind)
     setSelectedGroupId('')
     setGroupSearch('')
+    setFlashcardsOpen(false)
+    setQuizOpen(false)
+    setBlankOpen(false)
+    setMemoryOpen(false)
   }
 
   return (
@@ -197,37 +276,34 @@ export default function LearnScreen() {
       </header>
 
       <section className="learn-controls" aria-label="Chọn nội dung học">
-        <div className="learn-control-group">
-          <span className="learn-control-label">Cấp độ</span>
-          <div className="learn-choice-row">
-            {levelLabels.map((item, index) => (
-              <button
-                className={`learn-choice bauhaus-focus ${(index === 0 ? kind === 'kana' : level === item) ? 'is-active' : ''}`}
-                key={item}
-                type="button"
-                aria-pressed={index === 0 ? kind === 'kana' : level === item}
-                onClick={() => { if (index === 0) chooseKind('kana'); else { setLevel(item as CurriculumLevel); setSelectedGroupId('') } }}
-              >{item}</button>
+        <div className="learn-segmented-control learn-mode-switch" role="group" aria-label="Lộ trình">
+          <button className={`learn-choice bauhaus-focus ${kind === 'kana' ? 'is-active' : ''}`} type="button" aria-pressed={kind === 'kana'} onClick={() => chooseKind('kana')}>Nhập môn kana</button>
+          <button className={`learn-choice bauhaus-focus ${kind !== 'kana' ? 'is-active' : ''}`} type="button" aria-pressed={kind !== 'kana'} onClick={() => { if (kind === 'kana') chooseKind('vocab') }}>N5 – N1</button>
+        </div>
+        <span className="learn-controls-divider" aria-hidden="true">›</span>
+        {kind === 'kana' ? (
+          <div className="learn-segmented-control learn-script-switch" role="group" aria-label="Bảng chữ cái">
+            {scripts.map((item) => (
+              <button className={`learn-choice bauhaus-focus ${alphabetType === item ? 'is-active' : ''}`} key={item} type="button" aria-pressed={alphabetType === item} onClick={() => setAlphabetType(item)}>{item}</button>
             ))}
           </div>
-        </div>
-        <div className="learn-control-group">
-          <span className="learn-control-label">Nội dung</span>
-          <div className="learn-choice-row">
+        ) : <>
+          <div className="learn-choice-row learn-level-switch" role="group" aria-label="Cấp độ JLPT">
+            {levels.map((item) => (
+              <button className={`learn-choice bauhaus-focus ${level === item ? 'is-active' : ''}`} key={item} type="button" aria-pressed={level === item} onClick={() => { setLevel(item); setSelectedGroupId('') }}>{item}</button>
+            ))}
+          </div>
+          <div className="learn-segmented-control learn-content-switch" role="group" aria-label="Loại nội dung">
             {kinds.map((item) => (
-              <button className={`learn-choice learn-choice-wide bauhaus-focus ${kind === item.id ? 'is-active' : ''}`} key={item.id} type="button" aria-pressed={kind === item.id} onClick={() => chooseKind(item.id)}>{item.label}</button>
+              <button className={`learn-choice bauhaus-focus ${kind === item.id ? 'is-active' : ''}`} key={item.id} type="button" aria-pressed={kind === item.id} onClick={() => chooseKind(item.id)}>{item.label}</button>
             ))}
           </div>
-        </div>
-        {kind === 'kana' && (
-          <div className="learn-control-group">
-            <span className="learn-control-label">Bảng chữ</span>
-            <div className="learn-choice-row">
-              {scripts.map((item) => (
-                <button className={`learn-choice learn-choice-wide bauhaus-focus ${alphabetType === item ? 'is-active' : ''}`} key={item} type="button" aria-pressed={alphabetType === item} onClick={() => setAlphabetType(item)}>{item}</button>
-              ))}
-            </div>
-          </div>
+        </>}
+        {kind !== 'kana' && groups.length > 0 && (
+          <label className="learn-search-label learn-search-top">
+            <span className="sr-only">Tìm bài hoặc mẫu</span>
+            <input value={groupSearch} onChange={(event) => setGroupSearch(event.target.value)} placeholder="Tìm bài / unit / chặng..." />
+          </label>
         )}
       </section>
 
@@ -246,13 +322,19 @@ export default function LearnScreen() {
         </section>
       ) : (
         <div className="learn-journey">
+          <section className="learn-next-lesson">
+            <div>
+              <p className="learn-eyebrow">HỌC TIẾP TỪ CHỖ BẠN ĐANG DỞ</p>
+              <h2>{selectedGroup?.title ?? `Bắt đầu ${level}`} · {kind === 'vocab' ? 'Từ vựng' : 'Ngữ pháp'} {level}</h2>
+              {kind === 'vocab' && <p className="learn-next-progress-label">Đã thuộc {nextProgressCount}/{selectedGroup?.count ?? 0} từ</p>}
+              <div className="learn-next-progress" role="progressbar" aria-label={kind === 'vocab' ? 'Tiến độ từ đã thuộc' : 'Tiến độ bài học'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={nextProgressPercent}><span style={{ width: `${nextProgressPercent}%` }} /></div>
+            </div>
+            <button type="button" className="learn-next-button bauhaus-focus" onClick={() => document.getElementById('learn-lesson-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Tiếp tục học <span aria-hidden="true">→</span></button>
+          </section>
           <section className="learn-catalog" aria-label="Lưới bài học">
             <div className="learn-catalog-heading">
               <div><p className="learn-eyebrow">{sourceLabel(level, kind)}</p><h2>Đang học {level}</h2><p>{completedCount}/{groups.length} hoàn thành</p></div>
               {groupsQuery.data && <span className="learn-count-badge">{groups.length} bài</span>}
-            </div>
-            <div className="learn-choice-row mb-4">
-              {kinds.map((item) => <button className={`learn-choice learn-choice-wide bauhaus-focus ${kind === item.id ? 'is-active' : ''}`} key={item.id} type="button" aria-pressed={kind === item.id} onClick={() => chooseKind(item.id)}>{item.label}</button>)}
             </div>
             {groups.length > 8 && <label className="learn-search-label"><span className="sr-only">Tìm bài hoặc mẫu</span><input value={groupSearch} onChange={(event) => setGroupSearch(event.target.value)} placeholder="Tìm bài / unit / chặng..." /></label>}
             {groupsQuery.isPending && <LoadState label="Đang tải danh sách bài..." />}
@@ -280,7 +362,7 @@ export default function LearnScreen() {
                       type="button"
                       aria-pressed={selected}
                       disabled={locked}
-                      onClick={() => setSelectedGroupId(group.id)}
+                      onClick={() => { setSelectedGroupId(group.id); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false);  }}
                     >
                       <span className="learn-group-title">{group.title}</span>
                       <span className="learn-group-count">{group.count}</span>
@@ -293,7 +375,7 @@ export default function LearnScreen() {
             )}
           </section>
 
-          <section className="learn-content" aria-live="polite">
+          <section className="learn-content" id="learn-lesson-content" aria-live="polite">
             <div className="learn-content-title">
               <div>
                 <p className="learn-eyebrow">{level} · {kind === 'vocab' ? 'TỪ VỰNG' : 'NGỮ PHÁP'}</p>
@@ -301,7 +383,11 @@ export default function LearnScreen() {
               </div>
               <span className="learn-source-pill">{selectedGroup?.count ?? 0} mục</span>
             </div>
-            {!selectedGroup && <LessonShell title="Bản đồ trạm học" onFinish={() => undefined}><p>Chọn một bài để xem nội dung và điều hướng.</p></LessonShell>}
+            {kind !== 'vocab' && <div className="learn-view-switch" role="group" aria-label="Kiểu hiển thị">
+              <button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')}>Danh sách</button>
+              <button type="button" className={viewMode === 'cards' ? 'is-active' : ''} aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')}>Thẻ</button>
+            </div>}
+            {!selectedGroup && <LessonShell title="Bản đồ trạm học"><p>Chọn một bài để xem nội dung và điều hướng.</p></LessonShell>}
             {itemsQuery.isPending && selectedGroup && <LoadState label="Đang tải nội dung bài..." />}
             {itemsQuery.isError && <ErrorState onRetry={() => void itemsQuery.refetch()} />}
             {itemsQuery.isSuccess && itemsQuery.data.length === 0 && (
@@ -310,36 +396,111 @@ export default function LearnScreen() {
             {itemsQuery.isSuccess && itemsQuery.data.length > 0 && (
               <>
                 <p className="learn-results-count">Đang xem {itemsQuery.data.length} mục trong {selectedGroup?.title}.</p>
+                {kind === 'vocab' && gamesQuery.isPending && <LoadState label="Đang kiểm tra trò chơi khả dụng..." />}
+                {kind === 'vocab' && gamesQuery.isError && <ErrorState onRetry={() => void gamesQuery.refetch()} />}
                 {kind === 'vocab' && (
+                  <div className="learn-activity-bar" role="group" aria-label="Chọn hoạt động học">
+                    <button type="button" className={`learn-activity-option ${flashcardsOpen ? 'is-active' : ''}`} disabled={!flashcardsAvailable || !flashcardsHaveData} onClick={() => { setFlashcardsOpen(!flashcardsOpen); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }}>① Flashcard</button>
+                    <button type="button" className={`learn-activity-option ${quizOpen ? 'is-active' : ''}`} disabled={!quizAvailable || !quizHasData} onClick={() => { setQuizOpen(!quizOpen); setFlashcardsOpen(false); setBlankOpen(false); setMemoryOpen(false) }}>② Trắc nghiệm</button>
+                    <button type="button" className={`learn-activity-option ${blankOpen ? 'is-active' : ''}`} disabled={!blankAvailable || !blankHasData} onClick={() => { setBlankOpen(!blankOpen); setFlashcardsOpen(false); setQuizOpen(false); setMemoryOpen(false) }}>③ Điền từ</button>
+                    <button type="button" className={`learn-activity-option ${memoryOpen ? 'is-active' : ''}`} disabled={!memoryAvailable || !memoryHasData} onClick={() => { setMemoryOpen(!memoryOpen); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false) }}>④ Nối cặp</button>
+                    <button type="button" className="learn-activity-option is-coming" disabled>⑤ Boss · sắp có</button>
+                  </div>
+                )}
+                {kind === 'vocab' && gamesQuery.isSuccess && flashcardsAvailable && flashcardsHaveData && (
                   <section className="learn-game-entry" aria-label="Trò chơi từ vựng">
                     <div>
                       <p className="learn-eyebrow">TRẠM TRÒ CHƠI</p>
                       <h3>1 · Flashcard lật thẻ</h3>
                       <p>Ôn từ trong {selectedGroup?.title} bằng cách tự đánh giá mức độ ghi nhớ.</p>
                     </div>
-                    {gamesQuery.isPending && <LoadState label="Đang kiểm tra game khả dụng..." />}
-                    {gamesQuery.isError && <ErrorState onRetry={() => void gamesQuery.refetch()} />}
-                    {gamesQuery.isSuccess && flashcardsAvailable && <button type="button" className="learn-action-button bauhaus-focus" onClick={() => setFlashcardsOpen(!flashcardsOpen)}>{flashcardsOpen ? 'Đóng game' : 'Chơi flashcard'}</button>}
-                    {gamesQuery.isSuccess && !flashcardsAvailable && <span className="learn-muted">Game chưa đủ dữ liệu cho bài này.</span>}
+                    <button type="button" className="learn-action-button bauhaus-focus" onClick={() => setFlashcardsOpen(!flashcardsOpen)}>{flashcardsOpen ? 'Đóng game' : 'Chơi flashcard'}</button>
                   </section>
                 )}
-                {flashcardsOpen && kind === 'vocab' && flashcardsAvailable && (
+                {kind === 'vocab' && quizAvailable && quizHasData && (
+                  <section className="learn-game-entry" aria-label="Trắc nghiệm từ vựng">
+                    <div>
+                      <p className="learn-eyebrow">TRẠM TRÒ CHƠI</p>
+                      <h3>2 · Trắc nghiệm</h3>
+                      <p>Chọn nghĩa, từ hoặc cách đọc đúng; xem giải thích sau mỗi câu.</p>
+                    </div>
+                    <button type="button" className="learn-action-button bauhaus-focus" onClick={() => setQuizOpen(!quizOpen)}>{quizOpen ? 'Đóng game' : 'Chơi trắc nghiệm'}</button>
+                  </section>
+                )}
+                {kind === 'vocab' && blankAvailable && blankHasData && (
+                  <section className="learn-game-entry" aria-label="Điền từ vào chỗ trống">
+                    <div>
+                      <p className="learn-eyebrow">TRẠM TRÒ CHƠI</p>
+                      <h3>3 · Điền từ vào chỗ trống</h3>
+                      <p>Gõ romaji, xem câu chuyển sang kana rồi kiểm tra đáp án.</p>
+                    </div>
+                    <button type="button" className="learn-action-button bauhaus-focus" onClick={() => setBlankOpen(!blankOpen)}>{blankOpen ? 'Đóng game' : 'Chơi điền từ'}</button>
+                  </section>
+                )}
+                {kind === 'vocab' && memoryAvailable && memoryHasData && (
+                  <section className="learn-game-entry" aria-label="Nối cặp từ vựng">
+                    <div>
+                      <p className="learn-eyebrow">TRẠM TRÒ CHƠI</p>
+                      <h3>4 · Nối cặp</h3>
+                      <p>Ghép từ với nghĩa trước khi đồng hồ chạy quá lâu.</p>
+                    </div>
+                    <button type="button" className="learn-action-button bauhaus-focus" onClick={() => setMemoryOpen(!memoryOpen)}>{memoryOpen ? 'Đóng game' : 'Chơi nối cặp'}</button>
+                  </section>
+                )}
+                {flashcardsOpen && kind === 'vocab' && flashcardsAvailable && flashcardsHaveData && (
                   <FlashcardGame
                     key={`${level}:${selectedGroup?.id}`}
-                    items={itemsQuery.data}
+                    items={reviewIds ? itemsQuery.data.filter((item) => reviewIds.includes(item.id)) : itemsQuery.data}
+                    level={level}
+                    groupId={selectedGroup?.id ?? ''}
                     onFinish={(result) => setProgress(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {
+                      ...getProgress<Record<string, unknown>>(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {}),
                       flashcardStars: result.stars,
                       flashcardWrongItemIds: result.wrongItemIds,
                       flashcardRememberedItemIds: result.rememberedItemIds,
                     })}
                   />
                 )}
+                {quizOpen && kind === 'vocab' && quizAvailable && quizHasData && (
+                  <VocabularyQuizGame
+                    key={`quiz:${level}:${selectedGroup?.id}`}
+                    items={itemsQuery.data}
+                    timedAvailable={raceAvailable && raceHasData}
+                    onFinish={(result) => setProgress(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {
+                      ...getProgress<Record<string, unknown>>(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {}),
+                      quizStars: result.stars,
+                      quizWrongItemIds: [...new Set(result.wrongItemIds)],
+                    })}
+                  />
+                )}
+                {blankOpen && kind === 'vocab' && blankAvailable && blankHasData && (
+                  <VocabBlankGame
+                    key={`blank:${level}:${selectedGroup?.id}`}
+                    items={itemsQuery.data}
+                    onFinish={(result) => setProgress(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {
+                      ...getProgress<Record<string, unknown>>(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {}),
+                      blankStars: result.stars,
+                      blankWrongItemIds: result.wrongItemIds,
+                    })}
+                  />
+                )}
+                {memoryOpen && kind === 'vocab' && memoryAvailable && memoryHasData && (
+                  <VocabMemoryMatchGame
+                    key={`memory:${level}:${selectedGroup?.id}`}
+                    items={itemsQuery.data}
+                    onFinish={(result) => setProgress(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {
+                      ...getProgress<Record<string, unknown>>(`${level.toLowerCase()}:vocab:${selectedGroup?.id}`, {}),
+                      memoryStars: result.stars,
+                      memoryWrongItemIds: result.wrongItemIds,
+                    })}
+                  />
+                )}
                 <LessonShell title={selectedGroup?.title ?? 'Bài học'}><p>Các trạm nội dung sẽ xuất hiện tại đây.</p></LessonShell>
-                <div className="learn-item-grid">
-                  {itemsQuery.data.map((item: CurriculumItem) => kind === 'vocab'
-                    ? <VocabCard item={item} key={item.id} />
-                    : <GrammarCard item={item} key={item.id} />)}
-                </div>
+                {!(flashcardsOpen || quizOpen || blankOpen || memoryOpen) && (
+                  kind === 'vocab'
+                    ? <VocabList items={itemsQuery.data} level={level} groupId={selectedGroup?.id ?? ''} onReview={(ids) => { setReviewIds(ids); setFlashcardsOpen(true); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }} />
+                    : <div className={`learn-item-grid learn-grammar-list ${viewMode === 'cards' ? 'is-card-view' : ''}`}>{itemsQuery.data.map((item: CurriculumItem) => <GrammarCard item={item} key={item.id} accordionName={`grammar-${level}-${selectedGroup?.id ?? ''}`} />)}</div>
+                )}
               </>
             )}
           </section>

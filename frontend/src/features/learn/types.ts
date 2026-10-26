@@ -32,6 +32,10 @@ export interface CurriculumItem {
   structure?: string
   examples?: CurriculumExample[]
   tips?: string
+  homograph_group?: string
+  siblings?: string[]
+  blank_ok?: boolean
+  blank_sentence_indices?: number[]
 }
 
 export interface CurriculumGame {
