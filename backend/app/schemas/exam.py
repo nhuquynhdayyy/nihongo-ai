@@ -18,8 +18,9 @@ class ReadingPassageOut(BaseModel):
 class ExamGenerateRequest(BaseModel):
     jlpt_level: str = Field(..., pattern="^N[1-5]$", examples=["N3"])
     skill_type: str = Field(..., examples=["VOCAB", "GRAMMAR", "READING", "MIXED"])
-    num_questions: int = Field(default=5, ge=1, le=20)
+    num_questions: int = Field(default=5, ge=1, le=100)
     topic: str | None = Field(default=None, examples=["Văn hóa công sở"])
+    preset: Literal["mini", "half", "full"] | None = None
 
 
 class ExamGenerateResponse(BaseModel):
@@ -40,7 +41,9 @@ class ExamAnswerIn(BaseModel):
 
 class ExamSubmitRequest(BaseModel):
     exam_id: UUID
-    exam_type: Literal["vocab", "grammar", "reading", "mixed"]
+    exam_type: Literal[
+        "vocab", "grammar", "reading", "mixed", "VOCAB", "GRAMMAR", "READING", "MIXED"
+    ]
     answers: list[ExamAnswerIn] = Field(default_factory=list)
     started_at: Optional[datetime] = None
 

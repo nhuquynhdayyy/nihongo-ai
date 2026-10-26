@@ -29,12 +29,36 @@ def _local_date(utc_naive: datetime):
     return utc_naive.replace(tzinfo=timezone.utc).astimezone(LOCAL_TZ).date()
 
 
+def _weakness_type(question_type: str | None, exam_type: str) -> str:
+    qt = (question_type or "").upper()
+    if "KANJI" in qt:
+        return "KANJI"
+    if qt.startswith("VOCAB"):
+        return "VOCAB"
+    if qt.startswith("GRAMMAR") or qt == "SENTENCE_ORDER":
+        return "GRAMMAR"
+    if qt.startswith("READING"):
+        return "READING"
+    return {"reading": "READING", "grammar": "GRAMMAR", "vocab": "VOCAB"}.get(
+        exam_type, "VOCAB"
+    )
+
+
+def _short_label(text: str | None) -> str:
+    # Chỉ giữ phần câu hỏi, bỏ đoạn văn, cắt cho an toàn
+    return (text or "").split("【Câu hỏi】:")[-1].strip()[:250]
+
+
 @router.post("/generate", response_model=ExamGenerateResponse)
 async def generate_exam(request: ExamGenerateRequest, db: Session = Depends(get_db)):
     return await compose_exam(db, request)
 
 
-@router.post("/submit-practice", response_model=PracticeSubmitResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/submit-practice",
+    response_model=PracticeSubmitResponse,
+    status_code=status.HTTP_201_CREATED,
+)
 def submit_practice(
     request: PracticeSubmitRequest,
     db: Session = Depends(get_db),
@@ -42,11 +66,15 @@ def submit_practice(
 ):
     """Persist a completed ad-hoc grammar or vocabulary practice session."""
     if request.correct_count > request.total_questions:
-        raise HTTPException(status_code=422, detail="correct_count không được lớn hơn total_questions.")
+        raise HTTPException(
+            status_code=422, detail="correct_count không được lớn hơn total_questions."
+        )
 
     calculated_score = round(request.correct_count / request.total_questions * 100, 2)
     if abs(request.score_percentage - calculated_score) > 0.01:
-        raise HTTPException(status_code=422, detail="score_percentage không khớp với kết quả bài làm.")
+        raise HTTPException(
+            status_code=422, detail="score_percentage không khớp với kết quả bài làm."
+        )
 
     practice_exam = Exam(
         title=f"Luyện {request.exam_type} {request.level}",
@@ -60,7 +88,7 @@ def submit_practice(
     submission = ExamSubmission(
         user_id=current_user.id,
         exam_id=practice_exam.id,
-        exam_type=request.exam_type,
+        exam_type=request.exam_type.lower(),
         total_questions=request.total_questions,
         correct_count=request.correct_count,
         score=calculated_score,
@@ -68,7 +96,13 @@ def submit_practice(
         submitted_at=datetime.utcnow(),
     )
     db.add(submission)
-    record_daily_task(db, current_user.id, "practice", target=1, task_date=_local_date(submission.submitted_at))
+    record_daily_task(
+        db,
+        current_user.id,
+        "practice",
+        target=1,
+        task_date=_local_date(submission.submitted_at),
+    )
     db.commit()
     db.refresh(submission)
 
@@ -83,24 +117,29 @@ def submit_practice(
     }
 
 
-@router.post("/submit", response_model=ExamSubmitResponse, status_code=status.HTTP_200_OK)
+@router.post(
+    "/submit", response_model=ExamSubmitResponse, status_code=status.HTTP_200_OK
+)
 def submit_exam(
     request: ExamSubmitRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Grade an exam from database truth and persist one immutable submission."""
     exam = (
         db.query(Exam)
-        .options(joinedload(Exam.passage), joinedload(Exam.questions).joinedload(Question.options))
+        .options(
+            joinedload(Exam.passage),
+            joinedload(Exam.questions).joinedload(Question.options),
+        )
         .filter(Exam.id == request.exam_id)
         .first()
     )
     if exam is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy đề thi.")
 
-    expected_exam_type = exam.skill_type.lower()
-    if expected_exam_type != request.exam_type:
+    # 👈 Chuẩn hóa về chữ thường xuyên suốt
+    exam_type = request.exam_type.lower()
+    if exam.skill_type.lower() != exam_type:
         raise HTTPException(
             status_code=400,
             detail="exam_type không khớp với loại đề thi.",
@@ -108,17 +147,23 @@ def submit_exam(
 
     answer_ids = [answer.question_id for answer in request.answers]
     if len(answer_ids) != len(set(answer_ids)):
-        raise HTTPException(status_code=400, detail="Mỗi câu hỏi chỉ được gửi một đáp án.")
+        raise HTTPException(
+            status_code=400, detail="Mỗi câu hỏi chỉ được gửi một đáp án."
+        )
 
     questions_by_id = {question.id: question for question in exam.questions}
-    invalid_ids = [question_id for question_id in answer_ids if question_id not in questions_by_id]
+    invalid_ids = [
+        question_id for question_id in answer_ids if question_id not in questions_by_id
+    ]
     if invalid_ids:
         raise HTTPException(
             status_code=400,
             detail="Có answer_id không thuộc đề thi này hoặc không tồn tại.",
         )
 
-    answers_by_id = {answer.question_id: answer.selected_option for answer in request.answers}
+    answers_by_id = {
+        answer.question_id: answer.selected_option for answer in request.answers
+    }
     submitted_at = datetime.utcnow()
     duration_seconds = 0
     if request.started_at is not None:
@@ -126,7 +171,9 @@ def submit_exam(
         if started_at.tzinfo is not None:
             started_at = started_at.astimezone(timezone.utc).replace(tzinfo=None)
         if started_at > submitted_at:
-            raise HTTPException(status_code=400, detail="started_at không được ở tương lai.")
+            raise HTTPException(
+                status_code=400, detail="started_at không được ở tương lai."
+            )
         duration_seconds = max(0, int((submitted_at - started_at).total_seconds()))
 
     passage_content = ""
@@ -161,8 +208,7 @@ def submit_exam(
         )
 
         evidence_spans_list = []
-        # Chạy trích xuất dẫn chứng bằng mô hình BERT nếu là bài đọc hiểu
-        if request.exam_type == "reading" and passage_content:
+        if exam_type == "reading" and passage_content:
             try:
                 bert_res = ranker_instance.rank_evidence(
                     context=passage_content,
@@ -195,27 +241,26 @@ def submit_exam(
                 "evidence_spans": evidence_spans_list,
             }
         )
-        question_type = (question.question_type or "").upper()
-        weakness_type = "KANJI" if "KANJI" in question_type else {
-            "reading": "READING",
-            "grammar": "GRAMMAR",
-            "vocab": "VOCAB",
-        }.get(request.exam_type, "VOCAB")
+
+        # 👈 Phân loại điểm yếu chuẩn từng câu trong đề MIXED
+        weakness_type = _weakness_type(question.question_type, exam_type)
         record_item_result(
             db=db,
             user_id=current_user.id,
             item_type=weakness_type,
             item_id=question.id,
-            item_label=question.question_text,
+            item_label=_short_label(question.question_text),
             is_correct=is_correct,
         )
 
     total_questions = len(results)
     score = round(correct_count / total_questions * 100, 2) if total_questions else 0.0
+
+    # 👈 Lưu chữ thường exam_type ('mixed')
     submission = ExamSubmission(
         user_id=current_user.id,
         exam_id=exam.id,
-        exam_type=request.exam_type,
+        exam_type=exam_type,
         total_questions=total_questions,
         correct_count=correct_count,
         score=score,
@@ -223,10 +268,24 @@ def submit_exam(
         submitted_at=submitted_at,
     )
     db.add(submission)
-    if request.exam_type == "reading":
-        record_daily_task(db, current_user.id, "reading", target=1, task_date=_local_date(submitted_at))
-    elif request.exam_type in {"grammar", "vocab"}:
-        record_daily_task(db, current_user.id, "practice", target=1, task_date=_local_date(submitted_at))
+
+    if exam_type == "reading":
+        record_daily_task(
+            db,
+            current_user.id,
+            "reading",
+            target=1,
+            task_date=_local_date(submitted_at),
+        )
+    elif exam_type in {"grammar", "vocab", "mixed"}:
+        record_daily_task(
+            db,
+            current_user.id,
+            "practice",
+            target=1,
+            task_date=_local_date(submitted_at),
+        )
+
     db.commit()
     db.refresh(submission)
 

@@ -4,7 +4,6 @@ import { AI_LOADING_DONE, AI_LOADING_START } from '../components/aiLoadingEvents
 
 const AI_ENDPOINTS = [
   '/api/vocab/ai-enrich',
-  '/api/exams/generate',
   '/api/translation/challenge',
   '/api/translation/grade',
   '/api/reading/generate-questions',

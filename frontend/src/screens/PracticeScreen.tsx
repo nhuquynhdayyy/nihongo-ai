@@ -34,8 +34,8 @@ type ReadingQuestionType = 'ALL' | 'READING_SHORT' | 'READING_MEDIUM' | 'READING
 
 const MOCK_EXAM_PRESETS: MockExamPreset[] = [
   { id: 'mini', title: 'Mini 20 câu', durationMinutes: 25, detail: 'Ngữ pháp + Từ vựng', questionCount: 20 },
-  { id: 'half', title: 'Nửa đề N2', durationMinutes: 60, detail: '3 phần đầu', questionCount: 20 },
-  { id: 'full', title: 'Đề đầy đủ N2', durationMinutes: 105, detail: 'như đề thật', questionCount: 20 },
+  { id: 'half', title: 'Nửa đề N2', durationMinutes: 60, detail: '3 phần đầu', questionCount: 40 },
+  { id: 'full', title: 'Đề đầy đủ N2', durationMinutes: 105, detail: 'như đề thật', questionCount: 60 },
 ]
 
 type GrammarQuestionType =
@@ -229,7 +229,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
     if (!selectedMockExam) return
     resetPractice()
     mutation.mutate(
-      { jlpt_level: level, skill_type: 'MIXED', num_questions: selectedMockExam.questionCount },
+      { jlpt_level: level, skill_type: 'MIXED', num_questions: selectedMockExam.questionCount, preset: selectedMockExam.id },
       {
         onSuccess: (data) => {
           setStartedAt(Date.now())
@@ -270,9 +270,10 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
           exam_id: generatedExamId,
           exam_type: 'mixed',
           started_at: startedAt ? new Date(startedAt).toISOString() : undefined,
-          answers: questions
-            .filter((question) => testSelections[question.id])
-            .map((question) => ({ question_id: question.id, selected_option: testSelections[question.id] })),
+          answers: questions.map((question) => ({
+            question_id: question.id,
+            selected_option: testSelections[question.id] || undefined, 
+          })),
         })
         const resultsMap = Object.fromEntries(
           (response.data.results ?? []).map((result: GrammarAnswerResult & { question_id: string }) => [result.question_id, result]),
