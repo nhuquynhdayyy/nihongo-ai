@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   fetchKana,
+  fetchCurriculumItems,
 } from './curriculumApi'
 import { useQuery } from '@tanstack/react-query'
 import { getProgress, useLearnedWords } from '../../shared/progressStore'
@@ -10,6 +11,9 @@ import { FlashcardGame, hasFlashcardData } from '../games/FlashcardGame'
 import { hasVocabularyQuizData, VocabularyQuizGame } from '../games/VocabularyQuizGame'
 import { hasVocabBlankData, VocabBlankGame } from '../games/VocabBlankGame'
 import { hasVocabMemoryData, VocabMemoryMatchGame } from '../games/VocabMemoryMatchGame'
+import { GrammarDetectiveGame, buildGrammarDetectiveQuestions } from '../games/GrammarDetectiveGame'
+import { GrammarSentenceOrderGame, buildSentenceOrderQuestions } from '../games/GrammarSentenceOrderGame'
+import { GrammarTranslationGame, buildGrammarTranslationQuestions } from '../games/GrammarTranslationGame'
 import { fetchCurriculumGames } from './curriculumApi'
 import { setProgress } from '../../shared/progressStore'
 import { useLesson } from './useLesson'
@@ -32,7 +36,8 @@ const kinds: { id: CurriculumKind; label: string }[] = [
 const scripts: AlphabetType[] = ['Hiragana', 'Katakana']
 
 function sourceLabel(level: CurriculumLevel, kind: CurriculumKind) {
-  if (kind === 'grammar') return Number(level.slice(1)) >= 4 ? 'Minna no Nihongo' : 'Ngữ pháp tự soạn'
+  if (kind === 'grammar' && Number(level.slice(1)) < 4) return ''
+  if (kind === 'grammar') return 'Minna no Nihongo'
   return Number(level.slice(1)) >= 4 ? 'Minna no Nihongo' : 'Mimikara Oboeru'
 }
 
@@ -135,9 +140,9 @@ function VocabList({ items, level, groupId, onReview }: { items: CurriculumItem[
   </>
 }
 
-function GrammarCard({ item, accordionName }: { item: CurriculumItem; accordionName: string }) {
+function GrammarCard({ item, accordionName, learned, toggleLearned }: { item: CurriculumItem; accordionName: string; learned: boolean; toggleLearned: () => void }) {
   return (
-    <details name={accordionName} className="learn-item-card learn-grammar-card learn-grammar-row" data-item-id={item.id}>
+    <details name={accordionName} className={`learn-item-card learn-grammar-card learn-grammar-row ${learned ? 'is-learned' : ''}`} data-item-id={item.id}>
       <summary>
         <div className="learn-grammar-summary-copy">
           <div className="learn-item-heading">
@@ -153,9 +158,17 @@ function GrammarCard({ item, accordionName }: { item: CurriculumItem; accordionN
         {item.structure && <p className="learn-structure"><strong>Cấu trúc:</strong> <span className="learn-japanese">{item.structure}</span></p>}
         <Examples examples={item.examples} />
         {item.tips && <p className="learn-tip"><strong>Giải thích:</strong> {item.tips}</p>}
+        <div className="learn-row-actions learn-grammar-progress-action">
+          <button type="button" className="learn-action-button bauhaus-focus" aria-pressed={learned} onClick={toggleLearned}>{learned ? '✓ Đã học' : 'Đã học'}</button>
+        </div>
       </div>
     </details>
   )
+}
+
+function GrammarList({ items, level, groupId }: { items: CurriculumItem[]; level: CurriculumLevel; groupId: string }) {
+  const learned = useLearnedWords(level, groupId, items.length, 'grammar')
+  return <div className="learn-item-grid learn-grammar-list">{items.map((item) => <GrammarCard key={item.id} item={item} accordionName={`grammar-${level}-${groupId}`} learned={learned.isLearned(item.id)} toggleLearned={() => learned.toggle(item.id)} />)}</div>
 }
 
 function KanaCard({ item }: { item: KanaItem }) {
@@ -210,17 +223,18 @@ export default function LearnScreen() {
   const [quizOpen, setQuizOpen] = useState(false)
   const [blankOpen, setBlankOpen] = useState(false)
   const [memoryOpen, setMemoryOpen] = useState(false)
-  const [viewMode, setViewMode] = useState<'list' | 'cards'>('list')
+  const [activeGrammarGame, setActiveGrammarGame] = useState<6 | 8 | 9 | null>(null)
+  const grammarGameStageRef = useRef<HTMLDivElement>(null)
   const [reviewIds, setReviewIds] = useState<string[] | null>(null)
 
   const groupId = selectedGroupId
   const { groups: groupsQuery, items: itemsQuery } = useLesson(level, kind === 'kana' ? 'vocab' : kind, groupId, kind !== 'kana')
   const groups = groupsQuery.data ?? []
   const selectedGroup = groups.find((group) => group.id === selectedGroupId) ?? groups[0]
-  const learnedProgress = useLearnedWords(level, selectedGroup?.id ?? '', selectedGroup?.count ?? 0)
+  const learnedProgress = useLearnedWords(level, selectedGroup?.id ?? '', selectedGroup?.count ?? 0, kind)
   const nextProgressCount = kind === 'vocab'
     ? learnedProgress.count
-    : getProgress<{ passedItems?: string[] }>(`${level.toLowerCase()}:${kind}:${selectedGroup?.id}`, {}).passedItems?.length ?? 0
+    : learnedProgress.count
   const nextProgressPercent = selectedGroup?.count ? Math.min(100, Math.round(nextProgressCount / selectedGroup.count * 100)) : 0
   useEffect(() => {
     if (kind !== 'kana' && groups.length && !groups.some((group) => group.id === selectedGroupId)) {
@@ -239,6 +253,12 @@ export default function LearnScreen() {
     enabled: kind !== 'kana' && Boolean(selectedGroupId),
     retry: 1,
   })
+  const grammarLevelItemsQuery = useQuery({
+    queryKey: ['curriculum-grammar-level-items', level],
+    queryFn: () => fetchCurriculumItems(level, 'grammar', ''),
+    enabled: kind === 'grammar' && Boolean(selectedGroupId),
+    retry: 1,
+  })
   const flashcardsAvailable = gamesQuery.data?.some((game) => game.id === 1 && game.available) ?? false
   const flashcardsHaveData = kind === 'vocab' && itemsQuery.isSuccess && hasFlashcardData(itemsQuery.data)
   const quizAvailable = gamesQuery.data?.some((game) => game.id === 2 && game.available) ?? false
@@ -249,6 +269,22 @@ export default function LearnScreen() {
   const memoryHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabMemoryData(itemsQuery.data)
   const raceAvailable = gamesQuery.data?.some((game) => game.id === 5 && game.available) ?? false
   const raceHasData = kind === 'vocab' && itemsQuery.isSuccess && hasVocabularyQuizData(itemsQuery.data)
+  const detectiveAvailable = gamesQuery.data?.some((game) => game.id === 6 && game.available) ?? false
+  const detectiveHasData = kind === 'grammar' && itemsQuery.isSuccess && grammarLevelItemsQuery.isSuccess
+    && buildGrammarDetectiveQuestions(itemsQuery.data, grammarLevelItemsQuery.data).length >= 3
+  const orderAvailable = gamesQuery.data?.some((game) => game.id === 8 && game.available) ?? false
+  const orderHasData = kind === 'grammar' && itemsQuery.isSuccess && buildSentenceOrderQuestions(itemsQuery.data).length >= 3
+  const translationAvailable = gamesQuery.data?.some((game) => game.id === 9 && game.available) ?? false
+  const translationHasData = kind === 'grammar' && itemsQuery.isSuccess && grammarLevelItemsQuery.isSuccess
+    && buildGrammarTranslationQuestions(itemsQuery.data, grammarLevelItemsQuery.data).length >= 3
+  useEffect(() => {
+    if (activeGrammarGame === null) return
+    const frame = window.requestAnimationFrame(() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      grammarGameStageRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [activeGrammarGame])
   const visibleGroups = groups.filter((group) =>
     `${group.title}`.toLocaleLowerCase().includes(groupSearch.toLocaleLowerCase()),
   )
@@ -262,6 +298,7 @@ export default function LearnScreen() {
     setQuizOpen(false)
     setBlankOpen(false)
     setMemoryOpen(false)
+    setActiveGrammarGame(null)
   }
 
   return (
@@ -327,13 +364,14 @@ export default function LearnScreen() {
               <p className="learn-eyebrow">HỌC TIẾP TỪ CHỖ BẠN ĐANG DỞ</p>
               <h2>{selectedGroup?.title ?? `Bắt đầu ${level}`} · {kind === 'vocab' ? 'Từ vựng' : 'Ngữ pháp'} {level}</h2>
               {kind === 'vocab' && <p className="learn-next-progress-label">Đã thuộc {nextProgressCount}/{selectedGroup?.count ?? 0} từ</p>}
+              {kind === 'grammar' && <p className="learn-next-progress-label">Đã học {Math.min(nextProgressCount, selectedGroup?.count ?? 0)}/{selectedGroup?.count ?? 0} mẫu</p>}
               <div className="learn-next-progress" role="progressbar" aria-label={kind === 'vocab' ? 'Tiến độ từ đã thuộc' : 'Tiến độ bài học'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={nextProgressPercent}><span style={{ width: `${nextProgressPercent}%` }} /></div>
             </div>
             <button type="button" className="learn-next-button bauhaus-focus" onClick={() => document.getElementById('learn-lesson-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Tiếp tục học <span aria-hidden="true">→</span></button>
           </section>
           <section className="learn-catalog" aria-label="Lưới bài học">
             <div className="learn-catalog-heading">
-              <div><p className="learn-eyebrow">{sourceLabel(level, kind)}</p><h2>Đang học {level}</h2><p>{completedCount}/{groups.length} hoàn thành</p></div>
+              <div>{sourceLabel(level, kind) && <p className="learn-eyebrow">{sourceLabel(level, kind)}</p>}<h2>Đang học {level}</h2><p>{completedCount}/{groups.length} hoàn thành</p></div>
               {groupsQuery.data && <span className="learn-count-badge">{groups.length} bài</span>}
             </div>
             {groups.length > 8 && <label className="learn-search-label"><span className="sr-only">Tìm bài hoặc mẫu</span><input value={groupSearch} onChange={(event) => setGroupSearch(event.target.value)} placeholder="Tìm bài / unit / chặng..." /></label>}
@@ -350,7 +388,8 @@ export default function LearnScreen() {
                 {visibleGroups.map((group: CurriculumGroup) => {
                   const selected = (selectedGroup?.id ?? '') === group.id
                   const index = groups.findIndex((candidate) => candidate.id === group.id)
-                  const savedStatus = getProgress<{ stars?: number; passedItems?: string[]; passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${group.id}`, {})
+                  const savedStatus = getProgress<{ stars?: number; passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${group.id}`, {})
+                  const grammarLearnedCount = getProgress<string[]>(`${level.toLowerCase()}:grammar:${group.id}:learned`, []).length
                   const previousStatus = getProgress<{ passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${groups[index - 1]?.id}`, {})
                   const stars = savedStatus.stars ?? 0
                   const previousPassed = index === 0 || Boolean(previousStatus.passedBoss)
@@ -362,12 +401,12 @@ export default function LearnScreen() {
                       type="button"
                       aria-pressed={selected}
                       disabled={locked}
-                      onClick={() => { setSelectedGroupId(group.id); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false);  }}
+                      onClick={() => { setSelectedGroupId(group.id); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setActiveGrammarGame(null);  }}
                     >
                       <span className="learn-group-title">{group.title}</span>
                       <span className="learn-group-count">{group.count}</span>
                       <small>{savedStatus.passedBoss ? `Hoàn thành ${'★'.repeat(stars || 1)}` : locked ? '🔒 Khóa' : 'Đang học'}</small>
-                      {kind === 'grammar' && Number(level.slice(1)) <= 3 && <small>{Math.min(group.count, savedStatus.passedItems?.length ?? 0)}/{group.count} mẫu</small>}
+                      {kind === 'grammar' && <small>{Math.min(group.count, grammarLearnedCount)}/{group.count} mẫu</small>}
                     </button>
                   )
                 })}
@@ -383,10 +422,6 @@ export default function LearnScreen() {
               </div>
               <span className="learn-source-pill">{selectedGroup?.count ?? 0} mục</span>
             </div>
-            {kind !== 'vocab' && <div className="learn-view-switch" role="group" aria-label="Kiểu hiển thị">
-              <button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')}>Danh sách</button>
-              <button type="button" className={viewMode === 'cards' ? 'is-active' : ''} aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')}>Thẻ</button>
-            </div>}
             {!selectedGroup && <LessonShell title="Bản đồ trạm học"><p>Chọn một bài để xem nội dung và điều hướng.</p></LessonShell>}
             {itemsQuery.isPending && selectedGroup && <LoadState label="Đang tải nội dung bài..." />}
             {itemsQuery.isError && <ErrorState onRetry={() => void itemsQuery.refetch()} />}
@@ -407,6 +442,23 @@ export default function LearnScreen() {
                     <button type="button" className="learn-activity-option is-coming" disabled>⑤ Boss · sắp có</button>
                   </div>
                 )}
+                {kind === 'grammar' && gamesQuery.isPending && <LoadState label="Đang kiểm tra trò chơi ngữ pháp khả dụng..." />}
+                {kind === 'grammar' && gamesQuery.isError && <ErrorState onRetry={() => void gamesQuery.refetch()} />}
+                {kind === 'grammar' && (detectiveAvailable && detectiveHasData || orderAvailable && orderHasData || translationAvailable && translationHasData) && (
+                  <section className="learn-grammar-game-picker" aria-label="Trạm trò chơi ngữ pháp">
+                    <div className="learn-grammar-game-options" role="group" aria-label="Chọn trò chơi ngữ pháp">
+                      {detectiveAvailable && detectiveHasData && <button type="button" className={`learn-activity-option ${activeGrammarGame === 6 ? 'is-active' : ''}`} aria-pressed={activeGrammarGame === 6} onClick={() => setActiveGrammarGame((current) => current === 6 ? null : 6)}>Thám tử</button>}
+                      {orderAvailable && orderHasData && <button type="button" className={`learn-activity-option ${activeGrammarGame === 8 ? 'is-active' : ''}`} aria-pressed={activeGrammarGame === 8} onClick={() => setActiveGrammarGame((current) => current === 8 ? null : 8)}>Ghép câu</button>}
+                      {translationAvailable && translationHasData && <button type="button" className={`learn-activity-option ${activeGrammarGame === 9 ? 'is-active' : ''}`} aria-pressed={activeGrammarGame === 9} onClick={() => setActiveGrammarGame((current) => current === 9 ? null : 9)}>Dịch câu</button>}
+                    </div>
+                  </section>
+                )}
+                {activeGrammarGame !== null && <div ref={grammarGameStageRef} className="learn-grammar-game-stage" aria-live="polite">
+                  <div className="learn-grammar-game-stage-heading"><h3>{activeGrammarGame === 6 ? 'Thám tử' : activeGrammarGame === 8 ? 'Ghép câu kéo thả' : 'Dịch câu chọn đáp án Nhật ↔ Việt'}</h3><button type="button" className="learn-action-button bauhaus-focus" onClick={() => setActiveGrammarGame(null)}>Đóng game</button></div>
+                  {activeGrammarGame === 6 && detectiveAvailable && detectiveHasData && itemsQuery.isSuccess && grammarLevelItemsQuery.isSuccess && <GrammarDetectiveGame key={`detective:${level}:${selectedGroup?.id}`} items={itemsQuery.data} levelItems={grammarLevelItemsQuery.data} onFinish={(result) => setProgress(`${level.toLowerCase()}:grammar:${selectedGroup?.id}`, { ...getProgress<Record<string, unknown>>(`${level.toLowerCase()}:grammar:${selectedGroup?.id}`, {}), detectiveStars: result.stars, detectiveWrongItemIds: result.wrongItemIds })} />}
+                  {activeGrammarGame === 8 && orderAvailable && orderHasData && itemsQuery.isSuccess && <GrammarSentenceOrderGame key={`sentence-order:${level}:${selectedGroup?.id}`} items={itemsQuery.data} onFinish={(result) => setProgress(`${level.toLowerCase()}:grammar:${selectedGroup?.id}`, { ...getProgress<Record<string, unknown>>(`${level.toLowerCase()}:grammar:${selectedGroup?.id}`, {}), sentenceOrderStars: result.stars, sentenceOrderWrongItemIds: result.wrongItemIds })} />}
+                  {activeGrammarGame === 9 && translationAvailable && translationHasData && itemsQuery.isSuccess && grammarLevelItemsQuery.isSuccess && <GrammarTranslationGame key={`grammar-translation:${level}:${selectedGroup?.id}`} items={itemsQuery.data} levelItems={grammarLevelItemsQuery.data} onFinish={(result) => setProgress(`${level.toLowerCase()}:grammar:${selectedGroup?.id}`, { ...getProgress<Record<string, unknown>>(`${level.toLowerCase()}:grammar:${selectedGroup?.id}`, {}), translationStars: result.stars, translationWrongItemIds: result.wrongItemIds })} />}
+                </div>}
                 {kind === 'vocab' && gamesQuery.isSuccess && flashcardsAvailable && flashcardsHaveData && (
                   <section className="learn-game-entry" aria-label="Trò chơi từ vựng">
                     <div>
@@ -496,10 +548,10 @@ export default function LearnScreen() {
                   />
                 )}
                 <LessonShell title={selectedGroup?.title ?? 'Bài học'}><p>Các trạm nội dung sẽ xuất hiện tại đây.</p></LessonShell>
-                {!(flashcardsOpen || quizOpen || blankOpen || memoryOpen) && (
+                {!(flashcardsOpen || quizOpen || blankOpen || memoryOpen || activeGrammarGame !== null) && (
                   kind === 'vocab'
                     ? <VocabList items={itemsQuery.data} level={level} groupId={selectedGroup?.id ?? ''} onReview={(ids) => { setReviewIds(ids); setFlashcardsOpen(true); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }} />
-                    : <div className={`learn-item-grid learn-grammar-list ${viewMode === 'cards' ? 'is-card-view' : ''}`}>{itemsQuery.data.map((item: CurriculumItem) => <GrammarCard item={item} key={item.id} accordionName={`grammar-${level}-${selectedGroup?.id ?? ''}`} />)}</div>
+                    : <GrammarList items={itemsQuery.data} level={level} groupId={selectedGroup?.id ?? ''} />
                 )}
               </>
             )}

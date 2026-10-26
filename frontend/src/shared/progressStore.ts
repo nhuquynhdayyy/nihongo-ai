@@ -34,8 +34,8 @@ export function updateProgress<T>(key: string, updater: (current: T) => T, fallb
 
 const emptyIds: string[] = []
 
-export function useLearnedWords(level: string, groupId: string, total = 0) {
-  const key = `${level.toLowerCase()}:vocab:${groupId}:learned`
+export function useLearnedWords(level: string, groupId: string, total = 0, kind = 'vocab') {
+  const key = `${level.toLowerCase()}:${kind}:${groupId}:learned`
   const subscribe = useCallback((listener: () => void) => {
     const current = listeners.get(key) ?? new Set<() => void>()
     current.add(listener)

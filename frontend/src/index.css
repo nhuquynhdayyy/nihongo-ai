@@ -3114,7 +3114,7 @@ textarea {
 .learn-next-progress-label { margin: -.3rem 0 .25rem; color: var(--sample-muted); font-size: .72rem; font-weight: 900; }
 .learn-next-button { display: inline-flex; min-height: 2.5rem; flex: 0 0 auto; align-items: center; gap: .7rem; padding: .5rem .85rem; border: 2px solid var(--sample-ink); border-radius: .6rem; background: var(--sample-ink); color: white; font-size: .82rem; font-weight: 900; box-shadow: 2px 3px 0 color-mix(in srgb, var(--sample-ink) 65%, transparent); }
 .learn-grammar-list { display: flex; flex-direction: column; gap: .45rem; }
-.learn-grammar-row { padding: 0; overflow: clip; border-radius: .7rem; background: color-mix(in srgb, var(--sample-matcha) 26%, var(--sample-card)); }
+.learn-grammar-row { padding: 0; overflow: clip; border-radius: .7rem; background: var(--sample-card); }
 .learn-grammar-row > summary { display: grid; min-height: 4.5rem; grid-template-columns: minmax(0, 1fr) 2rem; align-items: center; gap: .45rem; padding: .65rem .85rem; cursor: pointer; list-style: none; }
 .learn-grammar-row > summary::-webkit-details-marker { display: none; }
 .learn-grammar-row > summary::marker { content: ''; }
@@ -3129,6 +3129,13 @@ textarea {
 .learn-grammar-expanded .learn-structure { margin: .5rem 0; }
 .learn-grammar-expanded .learn-examples { margin-top: .5rem; }
 .learn-grammar-expanded .learn-tip { margin: .65rem 0 0; }
+.learn-grammar-progress-action { display: flex; justify-content: flex-end; margin-top: .9rem; padding-top: .75rem; border-top: 1px dashed color-mix(in srgb, var(--sample-ink) 35%, transparent); }
+.learn-grammar-progress-action .learn-action-button { min-width: 7rem; }
+.learn-grammar-row.is-learned { border-left: 4px solid #54b68a; background: color-mix(in srgb, #a9e8c5 48%, var(--sample-card)); }
+.learn-grammar-row.is-learned > summary { background: color-mix(in srgb, #a9e8c5 55%, var(--sample-card)); }
+.learn-grammar-row.is-learned[open] { background: color-mix(in srgb, #a9e8c5 55%, var(--sample-card)); }
+.learn-grammar-row.is-learned[open] > summary { background: color-mix(in srgb, #a9e8c5 62%, var(--sample-card)); }
+.learn-grammar-progress-action .learn-action-button[aria-pressed="true"] { background: var(--sample-green, #a9e8c5); }
 .learn-catalog { top: .75rem; padding: .65rem; }
 .learn-catalog .learn-search-label { display: none; }
 .learn-catalog .learn-count-badge { min-height: 1.7rem; font-size: .72rem; }
@@ -3212,6 +3219,45 @@ textarea {
 .dark .learn-vocab-row.is-learned, [data-theme="dark"] .learn-vocab-row.is-learned { background: color-mix(in srgb, #267447 34%, var(--sample-card, #222)); }
 .dark .learn-vocab-row.is-learned[open], [data-theme="dark"] .learn-vocab-row.is-learned[open] { background: color-mix(in srgb, #267447 46%, var(--sample-card, #222)); }
 .dark .vocab-row-audio button, [data-theme="dark"] .vocab-row-audio button { border-color: #d2a84d; background: #594719; color: #fff4cb; }
+
+.grammar-order-game { display: grid; gap: .8rem; padding: 1rem; border: 2px solid var(--sample-ink); background: var(--sample-card); box-shadow: 3px 3px 0 var(--sample-ink); }
+.flashcard-game,
+.vocab-quiz,
+.vocab-blank-game,
+.vocab-memory,
+.grammar-order-game,
+.lesson-result { font-family: 'Nunito', 'Noto Sans JP', sans-serif; }
+.flashcard-game button,
+.vocab-quiz button,
+.vocab-blank-game :is(button, input, select),
+.vocab-memory button,
+.grammar-order-game button,
+.lesson-result button { font: inherit; }
+.learn-grammar-game-picker { margin: .5rem 0 .65rem; }
+.learn-grammar-game-options { display: flex; gap: .4rem; overflow-x: auto; padding: .1rem .15rem .25rem; scrollbar-width: thin; }
+.learn-grammar-game-options .learn-activity-option { min-height: 2rem; padding: .35rem .65rem; font-size: .73rem; }
+.learn-grammar-game-stage { display: grid; gap: .8rem; margin: 1rem 0; padding: 1rem; scroll-margin-top: 1rem; border: 3px solid var(--sample-ink); background: var(--sample-card); box-shadow: 4px 4px 0 var(--sample-ink); }
+.learn-grammar-game-stage-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; }
+.learn-grammar-game-stage-heading h3 { margin: 0; font-size: 1.15rem; }
+.grammar-order-board, .grammar-order-bank { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 3.5rem; padding: .65rem; border: 2px dashed var(--sample-ink); border-radius: .6rem; }
+.grammar-order-board { background: var(--sample-soft); }
+.grammar-order-bank { background: var(--sample-card); }
+.grammar-order-progress { display: flex; align-items: center; gap: .65rem; }
+.grammar-order-progress .flashcard-progress { flex: 1; }
+.grammar-order-hint { display: grid; width: 2.9rem; height: 2.9rem; place-items: center; border: 2px solid var(--sample-ink); border-radius: 50%; background: var(--sample-sun); color: var(--sample-ink); box-shadow: 2px 2px 0 var(--sample-ink); cursor: pointer; }
+.grammar-order-hint svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.grammar-order-hint:disabled { opacity: .5; cursor: not-allowed; }
+.grammar-order-piece { min-height: 2.9rem; border: 2px solid var(--sample-ink); border-radius: .55rem; color: var(--sample-ink); font-weight: 800; touch-action: manipulation; padding: .55rem .8rem; background: var(--sample-card); box-shadow: 2px 2px 0 var(--sample-ink); cursor: grab; animation: grammar-order-hop .22s ease-out both; }
+.grammar-order-piece.is-placed { background: var(--sample-sun); }
+.grammar-order-piece:disabled { opacity: .7; cursor: default; }
+.grammar-order-empty-hint { padding: .5rem; color: var(--sample-muted); font-weight: 800; }
+.grammar-blank { background: transparent !important; color: inherit; }
+@keyframes grammar-order-hop { 0% { transform: translateY(12px) scale(.92); } 65% { transform: translateY(-4px) scale(1.02); } 100% { transform: none; } }
+.grammar-order-check { justify-self: start; min-height: 2.9rem; }
+.grammar-order-check:disabled { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .grammar-order-piece { transition: none !important; animation: none !important; } }
+@media (max-width: 600px) { .grammar-order-game { padding: .65rem; } .grammar-order-piece { min-height: 2.9rem; } .grammar-order-board, .grammar-order-bank { gap: .4rem; } }
+@media (max-width: 600px) { .learn-grammar-game-stage { padding: .7rem; } }
 
 @media (max-width: 900px) {
   .learn-controls { flex-wrap: wrap; }

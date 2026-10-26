@@ -19,10 +19,10 @@ export async function fetchCurriculumGroups(level: CurriculumLevel, kind: Curric
 export async function fetchCurriculumItems(
   level: CurriculumLevel,
   kind: CurriculumKind,
-  groupId: string,
+  groupId?: string,
 ) {
   const response = await apiClient.get<CurriculumItem[]>(`/api/curriculum/${level}/${kind}/items`, {
-    params: { group_id: groupId, limit: 2000 },
+    params: { ...(groupId ? { group_id: groupId } : {}), limit: 2000 },
   })
   if (!Array.isArray(response.data)) throw new Error('Curriculum items response must be an array')
   return response.data
