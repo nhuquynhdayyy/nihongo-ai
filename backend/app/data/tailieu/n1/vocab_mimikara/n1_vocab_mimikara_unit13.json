@@ -1,0 +1,1622 @@
+[
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1021,
+    "type": "vocabulary",
+    "word": "吊る",
+    "furigana": "つる",
+    "romaji": "tsuru",
+    "meaning_vi": "Treo, đưa lên (bằng dây)",
+    "examples": [
+      {
+        "jp": "天井からランプを吊った。",
+        "furigana": "てんじょうかららんぷをつるった。",
+        "vi": "Tôi treo chiếc đèn lên trần nhà."
+      }
+    ],
+    "tips": "Cũng 吊る/釣る. Tự động từ: 吊れる. Hay dùng: 首を吊る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1022,
+    "type": "vocabulary",
+    "word": "吊るす",
+    "furigana": "つるす",
+    "romaji": "tsurusu",
+    "meaning_vi": "Treo, mắc lên",
+    "examples": [
+      {
+        "jp": "洗濯物をベランダに吊るした。",
+        "furigana": "せんたくものをべらんだにつるした。",
+        "vi": "Tôi treo đồ giặt ngoài ban công."
+      }
+    ],
+    "tips": "Tha động từ (を). Gần nghĩa 吊る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1023,
+    "type": "vocabulary",
+    "word": "研ぐ",
+    "furigana": "とぐ",
+    "romaji": "togu",
+    "meaning_vi": "Mài, làm sắc; vo (gạo)",
+    "examples": [
+      {
+        "jp": "包丁を研いで、切れ味がよくなった。",
+        "furigana": "ほうちょうをといで、きれあじがよくなった。",
+        "vi": "Tôi mài dao nên nó cắt ngọt hơn."
+      }
+    ],
+    "tips": "Hán Việt: NGHIÊN. Hay dùng: 米を研ぐ (vo gạo)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1024,
+    "type": "vocabulary",
+    "word": "揉む",
+    "furigana": "もむ",
+    "romaji": "momu",
+    "meaning_vi": "Bóp, xoa bóp, mát xa",
+    "examples": [
+      {
+        "jp": "肩を揉んでもらった。",
+        "furigana": "かたをじゅうんでもらった。",
+        "vi": "Tôi được xoa bóp vai."
+      }
+    ],
+    "tips": "Hay dùng: 肩を揉む. Cũng nghĩa bóng: 気を揉む (lo lắng)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1025,
+    "type": "vocabulary",
+    "word": "揺さぶる",
+    "furigana": "ゆさぶる",
+    "romaji": "yusaburu",
+    "meaning_vi": "Lay chuyển, lay động, rung lắc",
+    "examples": [
+      {
+        "jp": "母は寝ている子どもを揺さぶって起こした。",
+        "furigana": "はははねているこどもをゆさぶっておこした。",
+        "vi": "Mẹ lay đứa trẻ đang ngủ để đánh thức."
+      }
+    ],
+    "tips": "Hán Việt: DAO. Hay dùng: 心を揺さぶる (lay động trái tim)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1026,
+    "type": "vocabulary",
+    "word": "もたれる",
+    "furigana": "もたれる",
+    "romaji": "motareru",
+    "meaning_vi": "Khó tiêu, tựa vào",
+    "examples": [
+      {
+        "jp": "彼は壁にもたれて立っていた。",
+        "furigana": "かれはかべにもたれてたっていた。",
+        "vi": "Anh ấy đứng tựa vào tường."
+      }
+    ],
+    "tips": "Còn nghĩa 'khó tiêu': 胃がもたれる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1027,
+    "type": "vocabulary",
+    "word": "しがみつく",
+    "furigana": "しがみつく",
+    "romaji": "shigamitsuku",
+    "meaning_vi": "Dính, bám chặt lấy",
+    "examples": [
+      {
+        "jp": "子どもは母親にしがみついて離れなかった。",
+        "furigana": "こどもはははおやにしがみついてはなれなかった。",
+        "vi": "Đứa bé bám chặt lấy mẹ không rời."
+      }
+    ],
+    "tips": "Nghĩa bóng: bám víu (権力にしがみつく)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1028,
+    "type": "vocabulary",
+    "word": "付きまとう",
+    "furigana": "つきまとう",
+    "romaji": "tsukimatou",
+    "meaning_vi": "Bám theo, đeo bám",
+    "examples": [
+      {
+        "jp": "知らない男につきまとわれて怖かった。",
+        "furigana": "しらないおとこにつきまとわれてこわかった。",
+        "vi": "Tôi sợ vì bị một người đàn ông lạ bám theo."
+      }
+    ],
+    "tips": "Hán Việt: PHÓ. Dùng cả cho ‘nguy hiểm đi kèm’."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1029,
+    "type": "vocabulary",
+    "word": "懐く",
+    "furigana": "なつく",
+    "romaji": "natsuku",
+    "meaning_vi": "Bị bám lấy, theo đuổi, thân thiết",
+    "examples": [
+      {
+        "jp": "この犬は私によくなついている。",
+        "furigana": "このいぬはわたしによくなついている。",
+        "vi": "Con chó này rất quấn quýt tôi."
+      }
+    ],
+    "tips": "Hán Việt: HOÀI. Chủ yếu dùng cho động vật, trẻ nhỏ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1030,
+    "type": "vocabulary",
+    "word": "構う",
+    "furigana": "かまう",
+    "romaji": "kamau",
+    "meaning_vi": "Quan tâm, để tâm",
+    "examples": [
+      {
+        "jp": "私のことは構わないでください。",
+        "furigana": "わたしのことはかまわないでください。",
+        "vi": "Xin đừng bận tâm đến tôi."
+      }
+    ],
+    "tips": "Hán Việt: CẤU. Hay dùng: 構わない (không sao), 構わず (mặc kệ)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1031,
+    "type": "vocabulary",
+    "word": "見せびらかす",
+    "furigana": "みせびらかす",
+    "romaji": "misebirakasu",
+    "meaning_vi": "Khoe khoang, thể hiện",
+    "examples": [
+      {
+        "jp": "彼は新しい時計を友達に見せびらかした。",
+        "furigana": "かれはあたらしいとけいをともだちにみせびらかした。",
+        "vi": "Anh ấy khoe chiếc đồng hồ mới với bạn bè."
+      }
+    ],
+    "tips": "Hán Việt: KIẾN. Mang sắc thái tiêu cực: khoe mẽ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1032,
+    "type": "vocabulary",
+    "word": "ねだる",
+    "furigana": "ねだる",
+    "romaji": "nedaru",
+    "meaning_vi": "Nài nỉ, vòi vĩnh, đòi",
+    "examples": [
+      {
+        "jp": "子どもがおもちゃをねだっている。",
+        "furigana": "こどもがおもちゃをねだっている。",
+        "vi": "Đứa trẻ đang nài nỉ đòi đồ chơi."
+      }
+    ],
+    "tips": "Hay dùng: ねだる (vòi), 甘えてねだる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1033,
+    "type": "vocabulary",
+    "word": "なだめる",
+    "furigana": "なだめる",
+    "romaji": "nadameru",
+    "meaning_vi": "An ủi, dỗ dành, xoa dịu",
+    "examples": [
+      {
+        "jp": "母は泣いている子どもをなだめた。",
+        "furigana": "はははないているこどもをなだめた。",
+        "vi": "Mẹ dỗ dành đứa trẻ đang khóc."
+      }
+    ],
+    "tips": "Tha động từ (を)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1034,
+    "type": "vocabulary",
+    "word": "いたわる",
+    "furigana": "いたわる",
+    "romaji": "itawaru",
+    "meaning_vi": "Chăm sóc, quan tâm",
+    "examples": [
+      {
+        "jp": "お年寄りをいたわる気持ちが大切だ。",
+        "furigana": "おとしよりをいたわるきもちがたいせつだ。",
+        "vi": "Tấm lòng quan tâm chăm sóc người già là điều quan trọng."
+      }
+    ],
+    "tips": "Hay dùng: 体をいたわる (giữ gìn sức khỏe)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1035,
+    "type": "vocabulary",
+    "word": "触れ合う",
+    "furigana": "ふれあう",
+    "romaji": "fureau",
+    "meaning_vi": "Chạm, tiếp xúc, thấu hiểu nhau",
+    "examples": [
+      {
+        "jp": "子どもたちが動物とふれ合っている。",
+        "furigana": "こどもたちがどうぶつとふれあっている。",
+        "vi": "Bọn trẻ đang tiếp xúc, vui đùa cùng động vật."
+      }
+    ],
+    "tips": "Hán Việt: XÚC HỢP. Danh từ: ふれあい."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1036,
+    "type": "vocabulary",
+    "word": "とぼける",
+    "furigana": "とぼける",
+    "romaji": "tobokeru",
+    "meaning_vi": "Giả vờ, giả nai, giả ngốc",
+    "examples": [
+      {
+        "jp": "彼はとぼけて、知らないふりをした。",
+        "furigana": "かれはとぼけて、しらないふりをした。",
+        "vi": "Anh ta giả vờ như không biết gì."
+      }
+    ],
+    "tips": "Hay dùng: とぼけたことを言う."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1037,
+    "type": "vocabulary",
+    "word": "ごまかす",
+    "furigana": "ごまかす",
+    "romaji": "gomakasu",
+    "meaning_vi": "Lừa dối, đánh trống lảng, che đậy",
+    "examples": [
+      {
+        "jp": "彼は笑ってごまかそうとした。",
+        "furigana": "かれはわらってごまかそうとした。",
+        "vi": "Anh ta cố gắng cười cho qua chuyện."
+      }
+    ],
+    "tips": "Hay dùng: 年齢をごまかす, ごまかしがきかない."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1038,
+    "type": "vocabulary",
+    "word": "脅かす",
+    "furigana": "おびやかす",
+    "romaji": "obiyakasu",
+    "meaning_vi": "Đe dọa, uy hiếp",
+    "examples": [
+      {
+        "jp": "新しい技術が従来の産業を脅かしている。",
+        "furigana": "あたらしいぎじゅつがじゅうらいのさんぎょうをきょうかしている。",
+        "vi": "Công nghệ mới đang đe dọa các ngành công nghiệp truyền thống."
+      }
+    ],
+    "tips": "Hán Việt: HIẾP. Phân biệt với 驚かす (làm giật mình)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1039,
+    "type": "vocabulary",
+    "word": "おびえる",
+    "furigana": "おびえる",
+    "romaji": "obieru",
+    "meaning_vi": "Bị dọa, bị giật mình, sợ hãi",
+    "examples": [
+      {
+        "jp": "子どもは雷におびえて泣き出した。",
+        "furigana": "こどもはかみなりにおびえてなきだした。",
+        "vi": "Đứa trẻ sợ tiếng sấm nên bật khóc."
+      }
+    ],
+    "tips": "Hay dùng: ～におびえる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1040,
+    "type": "vocabulary",
+    "word": "戸惑う",
+    "furigana": "とまどう",
+    "romaji": "tomadou",
+    "meaning_vi": "Hoang mang, lúng túng, bối rối",
+    "examples": [
+      {
+        "jp": "新しい環境に戸惑っている。",
+        "furigana": "あたらしいかんきょうにとまどっている。",
+        "vi": "Tôi đang bối rối trước môi trường mới."
+      }
+    ],
+    "tips": "Hán Việt: HỘ HOẶC. Danh từ: 戸惑い."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1041,
+    "type": "vocabulary",
+    "word": "慎む",
+    "furigana": "つつしむ",
+    "romaji": "tsutsushimu",
+    "meaning_vi": "Cẩn thận, thận trọng, hạn chế",
+    "examples": [
+      {
+        "jp": "公共の場では、大声で話すのを慎んでください。",
+        "furigana": "こうきょうのばでは、おおごえではなすのをつつしんでください。",
+        "vi": "Nơi công cộng, xin hãy hạn chế nói to."
+      }
+    ],
+    "tips": "Hán Việt: THẬN. Hay dùng: 言葉を慎む."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1042,
+    "type": "vocabulary",
+    "word": "わきまえる",
+    "furigana": "わきまえる",
+    "romaji": "wakimaeru",
+    "meaning_vi": "Nhận thức rõ, biết rõ đạo lý",
+    "examples": [
+      {
+        "jp": "彼は常識をわきまえている。",
+        "furigana": "かれはじょうしきをわきまえている。",
+        "vi": "Anh ấy biết rõ lẽ thường."
+      }
+    ],
+    "tips": "Hay dùng: 立場をわきまえる, 礼儀をわきまえる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1043,
+    "type": "vocabulary",
+    "word": "惜しむ",
+    "furigana": "おしむ",
+    "romaji": "oshimu",
+    "meaning_vi": "Tiếc nuối, tận dụng, trân trọng",
+    "examples": [
+      {
+        "jp": "時間を惜しんで勉強した。",
+        "furigana": "じかんをおしんでべんきょうした。",
+        "vi": "Anh ấy tiếc thời gian nên đã học hành chăm chỉ."
+      }
+    ],
+    "tips": "Hán Việt: TÍCH. Hay dùng: 努力を惜しまない, 別れを惜しむ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1044,
+    "type": "vocabulary",
+    "word": "はばかる",
+    "furigana": "はばかる",
+    "romaji": "habakaru",
+    "meaning_vi": "Ngần ngại, ngập ngừng, e dè",
+    "examples": [
+      {
+        "jp": "人目をはばかって、小声で話した。",
+        "furigana": "ひとめをはばかって、こごえではなした。",
+        "vi": "Vì ngại người khác nhìn nên tôi nói nhỏ."
+      }
+    ],
+    "tips": "Hay dùng: 人目をはばかる, 世にはばかる (hoành hành)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1045,
+    "type": "vocabulary",
+    "word": "手こずる",
+    "furigana": "てこずる",
+    "romaji": "tekozuru",
+    "meaning_vi": "Bó tay, bất trị, lì lợm, bế tắc",
+    "examples": [
+      {
+        "jp": "この問題には手こずっている。",
+        "furigana": "このもんだいにはてこずっている。",
+        "vi": "Tôi đang vất vả với vấn đề này."
+      }
+    ],
+    "tips": "Hán Việt: THỦ. Hay dùng: ～に手こずる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1046,
+    "type": "vocabulary",
+    "word": "懲りる",
+    "furigana": "こりる",
+    "romaji": "koriru",
+    "meaning_vi": "Nản lòng, sáng mắt ra (sau thất bại)",
+    "examples": [
+      {
+        "jp": "彼は失敗に懲りて、もう二度としなかった。",
+        "furigana": "かれはしっぱいにこりて、もうにどとしなかった。",
+        "vi": "Sau thất bại, anh ấy đã chừa và không làm nữa."
+      }
+    ],
+    "tips": "Hán Việt: TRỪNG. Hay dùng: 懲りずに (không chừa)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1047,
+    "type": "vocabulary",
+    "word": "とがめる",
+    "furigana": "とがめる",
+    "romaji": "togameru",
+    "meaning_vi": "Cắn rứt, khiển trách",
+    "examples": [
+      {
+        "jp": "良心がとがめて、本当のことを話した。",
+        "furigana": "りょうしんがとがめて、ほんとうのことをはなした。",
+        "vi": "Vì lương tâm cắn rứt nên tôi đã nói ra sự thật."
+      }
+    ],
+    "tips": "Hay dùng: 気がとがめる (áy náy), 人をとがめる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1048,
+    "type": "vocabulary",
+    "word": "償う",
+    "furigana": "つぐなう",
+    "romaji": "tsugunau",
+    "meaning_vi": "Bù lại, chuộc lỗi",
+    "examples": [
+      {
+        "jp": "自分の罪を償うために働いている。",
+        "furigana": "じぶんのつみをつぐなうためにはたらいている。",
+        "vi": "Anh ấy làm việc để chuộc lỗi lầm của mình."
+      }
+    ],
+    "tips": "Hán Việt: THƯỜNG. Danh từ: 償い."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1049,
+    "type": "vocabulary",
+    "word": "凝る",
+    "furigana": "こる",
+    "romaji": "koru",
+    "meaning_vi": "Say mê, tinh tế, trau chuốt; cứng (vai)",
+    "examples": [
+      {
+        "jp": "彼は最近、写真に凝っている。",
+        "furigana": "かれはさいきん、しゃしんにこっている。",
+        "vi": "Dạo này anh ấy đang say mê nhiếp ảnh."
+      }
+    ],
+    "tips": "Hán Việt: NGƯNG. Cũng 'cứng đờ': 肩が凝る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1050,
+    "type": "vocabulary",
+    "word": "凝らす",
+    "furigana": "こらす",
+    "romaji": "korasu",
+    "meaning_vi": "Tập trung, tìm tòi, dồn sức",
+    "examples": [
+      {
+        "jp": "工夫を凝らして料理を作った。",
+        "furigana": "くふうをこらしてりょうりをつくった。",
+        "vi": "Tôi đã dồn công sức sáng tạo để nấu món ăn."
+      }
+    ],
+    "tips": "Hán Việt: NGƯNG. Hay dùng: 工夫を凝らす, 目を凝らす."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1051,
+    "type": "vocabulary",
+    "word": "こだわる",
+    "furigana": "こだわる",
+    "romaji": "kodawaru",
+    "meaning_vi": "Chọn lọc kĩ, để ý kĩ, câu nệ",
+    "examples": [
+      {
+        "jp": "彼は味にこだわっている。",
+        "furigana": "かれはあじにこだわっている。",
+        "vi": "Anh ấy rất kỹ tính về hương vị."
+      }
+    ],
+    "tips": "Có thể tích cực (kỹ tính) hoặc tiêu cực (câu nệ)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1052,
+    "type": "vocabulary",
+    "word": "徹する",
+    "furigana": "てっする",
+    "romaji": "tessuru",
+    "meaning_vi": "Nhất quán, kiên định đến cùng",
+    "examples": [
+      {
+        "jp": "彼は裏方に徹した。",
+        "furigana": "かれはうらかたにてっした。",
+        "vi": "Anh ấy kiên định đảm nhận vai trò hậu trường đến cùng."
+      }
+    ],
+    "tips": "Hán Việt: TRIỆT. Hay dùng: ～に徹する."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1053,
+    "type": "vocabulary",
+    "word": "極める",
+    "furigana": "きわめる",
+    "romaji": "kiwameru",
+    "meaning_vi": "Cực kì, cùng cực, tận cùng",
+    "examples": [
+      {
+        "jp": "彼は登山の道を極めた。",
+        "furigana": "かれはとざんのみちをきわめた。",
+        "vi": "Ông ấy đã đạt đến cùng cực con đường leo núi."
+      }
+    ],
+    "tips": "Hán Việt: CỰC. Hay dùng: 困難を極める (cực kỳ khó khăn)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1054,
+    "type": "vocabulary",
+    "word": "遂げる",
+    "furigana": "とげる",
+    "romaji": "togeru",
+    "meaning_vi": "Đạt được, trải qua, làm tới cùng",
+    "examples": [
+      {
+        "jp": "彼は目的を遂げた。",
+        "furigana": "かれはもくてきをとげた。",
+        "vi": "Anh ấy đã đạt được mục đích."
+      }
+    ],
+    "tips": "Hán Việt: TOẠI. Hay dùng: 成長を遂げる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1055,
+    "type": "vocabulary",
+    "word": "掲げる",
+    "furigana": "かかげる",
+    "romaji": "kakageru",
+    "meaning_vi": "Treo lên, nêu lên, đăng lên",
+    "examples": [
+      {
+        "jp": "新しい目標を掲げた。",
+        "furigana": "あたらしいもくひょうをかかげた。",
+        "vi": "Chúng tôi đã đề ra mục tiêu mới."
+      }
+    ],
+    "tips": "Hán Việt: YẾT. Hay dùng: 目標を掲げる, 旗を掲げる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1056,
+    "type": "vocabulary",
+    "word": "図る",
+    "furigana": "はかる",
+    "romaji": "hakaru",
+    "meaning_vi": "Tiến hành, lên kế hoạch, mưu tính",
+    "examples": [
+      {
+        "jp": "問題の解決を図る。",
+        "furigana": "もんだいのかいけつをはかる。",
+        "vi": "Tôi tìm cách giải quyết vấn đề."
+      }
+    ],
+    "tips": "Hán Việt: ĐỒ. Hay dùng: 便宜を図る, 自殺を図る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1057,
+    "type": "vocabulary",
+    "word": "操る",
+    "furigana": "あやつる",
+    "romaji": "ayatsuru",
+    "meaning_vi": "Vận hành, thông thạo, điều khiển",
+    "examples": [
+      {
+        "jp": "彼は五か国語を操る。",
+        "furigana": "かれはごかこくごをあやつる。",
+        "vi": "Anh ấy sử dụng thành thạo năm ngoại ngữ."
+      }
+    ],
+    "tips": "Hán Việt: THAO. Hay dùng: 機械を操る, 言葉を操る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1058,
+    "type": "vocabulary",
+    "word": "仕切る",
+    "furigana": "しきる",
+    "romaji": "shikiru",
+    "meaning_vi": "Phân vùng, quản lý, điều hành",
+    "examples": [
+      {
+        "jp": "彼がその会議を仕切っている。",
+        "furigana": "かれがそのかいぎをしきっている。",
+        "vi": "Anh ấy đang điều hành cuộc họp đó."
+      }
+    ],
+    "tips": "Hán Việt: SĨ THIẾT. Danh từ: 仕切り (vách ngăn)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1059,
+    "type": "vocabulary",
+    "word": "施す",
+    "furigana": "ほどこす",
+    "romaji": "hodokosu",
+    "meaning_vi": "Ban phát, tiến hành, thêm vào",
+    "examples": [
+      {
+        "jp": "傷口に応急処置を施した。",
+        "furigana": "きずぐちにおうきゅうしょちをほどこした。",
+        "vi": "Tôi đã sơ cứu cho vết thương."
+      }
+    ],
+    "tips": "Hán Việt: THI. Hay dùng: 工夫を施す, 治療を施す."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1060,
+    "type": "vocabulary",
+    "word": "間に合う",
+    "furigana": "まにあう",
+    "romaji": "maniau",
+    "meaning_vi": "Kịp, vừa đủ",
+    "examples": [
+      {
+        "jp": "急げば電車に間に合う。",
+        "furigana": "いそげばでんしゃにまにあう。",
+        "vi": "Nếu nhanh lên thì kịp tàu."
+      }
+    ],
+    "tips": "Hán Việt: GIAN HỢP. Hay dùng: 間に合わせる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1061,
+    "type": "vocabulary",
+    "word": "こなす",
+    "furigana": "こなす",
+    "romaji": "konasu",
+    "meaning_vi": "Nắm vững, tiếp thu; giải quyết",
+    "examples": [
+      {
+        "jp": "彼は一日に十件の仕事をこなす。",
+        "furigana": "かれはついたちにじゅうけんのしごとをこなす。",
+        "vi": "Anh ấy giải quyết được mười việc trong một ngày."
+      }
+    ],
+    "tips": "Hay dùng: 仕事をこなす, 使いこなす."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1062,
+    "type": "vocabulary",
+    "word": "はかどる",
+    "furigana": "はかどる",
+    "romaji": "hakadoru",
+    "meaning_vi": "Tiến bộ, tiến triển, có hiệu quả",
+    "examples": [
+      {
+        "jp": "涼しい部屋では、仕事がはかどる。",
+        "furigana": "すずしいへやでは、しごとがはかどる。",
+        "vi": "Ở trong phòng mát, công việc tiến triển suôn sẻ."
+      }
+    ],
+    "tips": "Tự động từ (が). Hay dùng: 仕事がはかどる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1063,
+    "type": "vocabulary",
+    "word": "行き詰まる",
+    "furigana": "いきづまる",
+    "romaji": "ikizumaru",
+    "meaning_vi": "Tới đường cùng, gặp bế tắc",
+    "examples": [
+      {
+        "jp": "交渉は行き詰まってしまった。",
+        "furigana": "こうしょうはいきつまってしまった。",
+        "vi": "Cuộc đàm phán đã đi vào bế tắc."
+      }
+    ],
+    "tips": "Hán Việt: HÀNH CẬT. Danh từ: 行き詰まり."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1064,
+    "type": "vocabulary",
+    "word": "滞る",
+    "furigana": "とどこおる",
+    "romaji": "todokooru",
+    "meaning_vi": "Đình trệ, tồn đọng, bị chậm",
+    "examples": [
+      {
+        "jp": "家賃の支払いが滞っている。",
+        "furigana": "やちんのしはらいがとどこおっている。",
+        "vi": "Việc trả tiền nhà đang bị chậm trễ."
+      }
+    ],
+    "tips": "Hán Việt: TRỆ. Hay dùng: 支払いが滞る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1065,
+    "type": "vocabulary",
+    "word": "据え置く",
+    "furigana": "すえおく",
+    "romaji": "sueoku",
+    "meaning_vi": "Dựng đứng, hoãn lại, để nguyên",
+    "examples": [
+      {
+        "jp": "金利は来年まで据え置かれる。",
+        "furigana": "きんりはらいねんまですえおかれる。",
+        "vi": "Lãi suất sẽ được giữ nguyên đến năm sau."
+      }
+    ],
+    "tips": "Hán Việt: CƯ TRÍ. Hay dùng: 据え置き期間."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1066,
+    "type": "vocabulary",
+    "word": "携わる",
+    "furigana": "たずさわる",
+    "romaji": "tazusawaru",
+    "meaning_vi": "Tham gia vào, liên quan đến",
+    "examples": [
+      {
+        "jp": "彼は教育に携わっている。",
+        "furigana": "かれはきょういくにたずさわっている。",
+        "vi": "Anh ấy làm việc trong lĩnh vực giáo dục."
+      }
+    ],
+    "tips": "Hán Việt: HUỀ. Hay dùng: ～に携わる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1067,
+    "type": "vocabulary",
+    "word": "携える",
+    "furigana": "たずさえる",
+    "romaji": "tazusaeru",
+    "meaning_vi": "Mang theo, chung tay, hợp tác",
+    "examples": [
+      {
+        "jp": "彼は手みやげを携えて訪れた。",
+        "furigana": "かれはてみやげをたずさえておとずれた。",
+        "vi": "Anh ấy mang theo quà đến thăm."
+      }
+    ],
+    "tips": "Hán Việt: HUỀ. Cũng 'cùng nhau': 手を携えて."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1068,
+    "type": "vocabulary",
+    "word": "募る",
+    "furigana": "つのる",
+    "romaji": "tsunoru",
+    "meaning_vi": "Chiêu mộ, thu hút; ngày càng mạnh",
+    "examples": [
+      {
+        "jp": "ボランティアを募っている。",
+        "furigana": "ぼらんてぃあをつのっている。",
+        "vi": "Họ đang tuyển tình nguyện viên."
+      }
+    ],
+    "tips": "Hán Việt: MỘ. Cũng 'ngày càng tăng' (不安が募る)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1069,
+    "type": "vocabulary",
+    "word": "押し寄せる",
+    "furigana": "おしよせる",
+    "romaji": "oshiyoseru",
+    "meaning_vi": "Chen chúc, ập đến, bao vây",
+    "examples": [
+      {
+        "jp": "観光客が一度に押し寄せた。",
+        "furigana": "かんこうきゃくがいちどにおしよせた。",
+        "vi": "Khách du lịch ùa đến cùng một lúc."
+      }
+    ],
+    "tips": "Hán Việt: ÁP KÍ. Hay dùng: 波が押し寄せる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1070,
+    "type": "vocabulary",
+    "word": "たどる",
+    "furigana": "たどる",
+    "romaji": "tadoru",
+    "meaning_vi": "Rơi vào, lần theo, trải qua",
+    "examples": [
+      {
+        "jp": "彼は記憶をたどって、昔の家を探した。",
+        "furigana": "かれはきおくをたどって、むかしのいえをさがした。",
+        "vi": "Anh ấy lần theo ký ức để tìm ngôi nhà ngày xưa."
+      }
+    ],
+    "tips": "Hay dùng: 道をたどる, 記憶をたどる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1071,
+    "type": "vocabulary",
+    "word": "探る",
+    "furigana": "さぐる",
+    "romaji": "saguru",
+    "meaning_vi": "Thăm dò, tìm ra, làm sáng tỏ",
+    "examples": [
+      {
+        "jp": "相手の気持ちを探ってみた。",
+        "furigana": "あいてのきもちをさがってみた。",
+        "vi": "Tôi thử thăm dò tâm trạng của đối phương."
+      }
+    ],
+    "tips": "Hán Việt: THAM. Hay dùng: 原因を探る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1072,
+    "type": "vocabulary",
+    "word": "裏付ける",
+    "furigana": "うらづける",
+    "romaji": "urazukeru",
+    "meaning_vi": "Xác thực, chứng minh",
+    "examples": [
+      {
+        "jp": "データがその説を裏付けている。",
+        "furigana": "でーたがそのせつをうらづけている。",
+        "vi": "Dữ liệu chứng minh cho giả thuyết đó."
+      }
+    ],
+    "tips": "Hán Việt: LÍ PHÓ. Danh từ: 裏付け."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1073,
+    "type": "vocabulary",
+    "word": "うかがう",
+    "furigana": "うかがう",
+    "romaji": "ukagau",
+    "meaning_vi": "Lén lút, thăm dò, nhòm, dòm",
+    "examples": [
+      {
+        "jp": "彼は相手の顔色をうかがった。",
+        "furigana": "かれはあいてのかおいろをうかがった。",
+        "vi": "Anh ta dò xét sắc mặt của đối phương."
+      }
+    ],
+    "tips": "Còn viết 窺う. Phân biệt với 伺う (khiêm nhường: hỏi, đến thăm)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1074,
+    "type": "vocabulary",
+    "word": "謀る",
+    "furigana": "はかる",
+    "romaji": "hakaru",
+    "meaning_vi": "Âm mưu, mưu tính",
+    "examples": [
+      {
+        "jp": "犯人たちは銀行強盗を謀った。",
+        "furigana": "はんにんたちはぎんこうごうとうをぼうった。",
+        "vi": "Bọn tội phạm đã mưu tính cướp ngân hàng."
+      }
+    ],
+    "tips": "Hán Việt: MƯU. Hay dùng: 暗殺を謀る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1075,
+    "type": "vocabulary",
+    "word": "欺く",
+    "furigana": "あざむく",
+    "romaji": "azamuku",
+    "meaning_vi": "Đánh lừa, lừa dối",
+    "examples": [
+      {
+        "jp": "彼は人々を欺いて金を集めた。",
+        "furigana": "かれはひとびとをぎいてきんをあつめた。",
+        "vi": "Hắn đã lừa người ta để gom tiền."
+      }
+    ],
+    "tips": "Hán Việt: KHI. Hay dùng: 敵を欺く."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1076,
+    "type": "vocabulary",
+    "word": "阻む",
+    "furigana": "はばむ",
+    "romaji": "habamu",
+    "meaning_vi": "Cản trở, ngăn cản, chặn",
+    "examples": [
+      {
+        "jp": "大雪が私たちの行く手を阻んだ。",
+        "furigana": "おおゆきがわたしたちのいくてをそんだ。",
+        "vi": "Tuyết lớn đã cản trở đường đi của chúng tôi."
+      }
+    ],
+    "tips": "Hán Việt: TRỞ. Hay dùng: 行く手を阻む."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1077,
+    "type": "vocabulary",
+    "word": "遮る",
+    "furigana": "さえぎる",
+    "romaji": "saegiru",
+    "meaning_vi": "Cắt lời, chắn ngang, che khuất",
+    "examples": [
+      {
+        "jp": "彼は私の話を遮って、反論した。",
+        "furigana": "かれはわたしのはなしをしゃって、はんろんした。",
+        "vi": "Anh ấy cắt lời tôi rồi phản bác."
+      }
+    ],
+    "tips": "Hán Việt: GIÀ. Hay dùng: 話を遮る, 光を遮る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1078,
+    "type": "vocabulary",
+    "word": "障る",
+    "furigana": "さわる",
+    "romaji": "sawaru",
+    "meaning_vi": "Ảnh hưởng đến, làm hại",
+    "examples": [
+      {
+        "jp": "夜更かしは体に障る。",
+        "furigana": "よふかしはからだにさわる。",
+        "vi": "Thức khuya có hại cho cơ thể."
+      }
+    ],
+    "tips": "Hán Việt: CHƯỚNG. Hay dùng: 気に障る (làm phật ý)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1079,
+    "type": "vocabulary",
+    "word": "蝕む",
+    "furigana": "むしばむ",
+    "romaji": "mushibamu",
+    "meaning_vi": "Hủy hoại, ăn mòn",
+    "examples": [
+      {
+        "jp": "過労が彼の健康を蝕んだ。",
+        "furigana": "かろうがかのけんこうをしょくんだ。",
+        "vi": "Làm việc quá sức đã hủy hoại sức khỏe của anh ấy."
+      }
+    ],
+    "tips": "Hán Việt: THỰC. Hay dùng: 体を蝕む."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1080,
+    "type": "vocabulary",
+    "word": "こもる",
+    "furigana": "こもる",
+    "romaji": "komoru",
+    "meaning_vi": "Tràn đầy, giam mình, ở lì",
+    "examples": [
+      {
+        "jp": "彼は一日中部屋にこもっている。",
+        "furigana": "かれはいちにちじゅうへやにこもっている。",
+        "vi": "Anh ấy ở lì trong phòng suốt cả ngày."
+      }
+    ],
+    "tips": "Hay dùng: 熱がこもる, 気持ちがこもる, 引きこもる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1081,
+    "type": "vocabulary",
+    "word": "潜む",
+    "furigana": "ひそむ",
+    "romaji": "hisomu",
+    "meaning_vi": "Tiềm ẩn, ẩn nấp, núp, trốn",
+    "examples": [
+      {
+        "jp": "この海には危険が潜んでいる。",
+        "furigana": "このうみにはきけんがひそんでいる。",
+        "vi": "Vùng biển này tiềm ẩn nguy hiểm."
+      }
+    ],
+    "tips": "Hán Việt: TIỀM. Hay dùng: 危険が潜む."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1082,
+    "type": "vocabulary",
+    "word": "潜める",
+    "furigana": "ひそめる",
+    "romaji": "hisomeru",
+    "meaning_vi": "Ẩn giấu, che giấu",
+    "examples": [
+      {
+        "jp": "彼は物陰に身を潜めた。",
+        "furigana": "かれはものかげにみをひそめた。",
+        "vi": "Anh ấy nấp mình sau vật che."
+      }
+    ],
+    "tips": "Tha động từ. Hay dùng: 声を潜める, 眉を潜める."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1083,
+    "type": "vocabulary",
+    "word": "揺らぐ",
+    "furigana": "ゆらぐ",
+    "romaji": "yuragu",
+    "meaning_vi": "Lung lay, lay động, rung lắc",
+    "examples": [
+      {
+        "jp": "彼の決心は揺らがなかった。",
+        "furigana": "かのけっしんはゆらがなかった。",
+        "vi": "Quyết tâm của anh ấy không hề lung lay."
+      }
+    ],
+    "tips": "Hán Việt: DAO. Hay dùng: 決心が揺らぐ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1084,
+    "type": "vocabulary",
+    "word": "もめる",
+    "furigana": "もめる",
+    "romaji": "momeru",
+    "meaning_vi": "Xích mích, tranh cãi, mâu thuẫn",
+    "examples": [
+      {
+        "jp": "遺産をめぐって兄弟がもめている。",
+        "furigana": "いさんをめぐってきょうだいがもめている。",
+        "vi": "Anh em đang tranh cãi xoay quanh tài sản thừa kế."
+      }
+    ],
+    "tips": "Hay dùng: もめ事 (rắc rối), もめ事を起こす."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1085,
+    "type": "vocabulary",
+    "word": "翻る",
+    "furigana": "ひるがえる",
+    "romaji": "hirugaeru",
+    "meaning_vi": "Bay phấp phới; đột ngột thay đổi",
+    "examples": [
+      {
+        "jp": "旗が風に翻っている。",
+        "furigana": "はたがかぜにひるがえっている。",
+        "vi": "Lá cờ đang phấp phới trong gió."
+      }
+    ],
+    "tips": "Hán Việt: PHIÊN. Còn nghĩa: bất chợt thay đổi (態度が翻る)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1086,
+    "type": "vocabulary",
+    "word": "翻す",
+    "furigana": "ひるがえす",
+    "romaji": "hirugaesu",
+    "meaning_vi": "Lật lại, thay đổi ý nghĩ, vẫy",
+    "examples": [
+      {
+        "jp": "彼は一度決めた意見を翻した。",
+        "furigana": "かれはいちどきめたいけんをひるがえした。",
+        "vi": "Anh ấy đã thay đổi ý kiến đã quyết trước đó."
+      }
+    ],
+    "tips": "Hay dùng: 態度を翻す, 身を翻す."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1087,
+    "type": "vocabulary",
+    "word": "覆る",
+    "furigana": "くつがえる",
+    "romaji": "kutsugaeru",
+    "meaning_vi": "Bị bác bỏ, bị lật ngược",
+    "examples": [
+      {
+        "jp": "一審の判決が二審で覆った。",
+        "furigana": "いっしんのはんけつがにしんでおおった。",
+        "vi": "Bản án sơ thẩm đã bị lật ngược ở phiên phúc thẩm."
+      }
+    ],
+    "tips": "Hán Việt: PHÚC. Tha động từ: 覆す."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1088,
+    "type": "vocabulary",
+    "word": "覆す",
+    "furigana": "くつがえす",
+    "romaji": "kutsugaesu",
+    "meaning_vi": "Đảo ngược, lật ngược, lật đổ",
+    "examples": [
+      {
+        "jp": "その発見は従来の学説を覆した。",
+        "furigana": "そのはっけんはじゅうらいのがくせつをくつがえした。",
+        "vi": "Phát hiện đó đã lật đổ học thuyết trước đây."
+      }
+    ],
+    "tips": "Hay dùng: 定説を覆す, 判決を覆す."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1089,
+    "type": "vocabulary",
+    "word": "歪む",
+    "furigana": "ゆがむ",
+    "romaji": "yugamu",
+    "meaning_vi": "Cong, vênh, méo, lệch lạc",
+    "examples": [
+      {
+        "jp": "地震で建物が歪んでしまった。",
+        "furigana": "じしんでたてものがひずんでしまった。",
+        "vi": "Tòa nhà bị méo vì động đất."
+      }
+    ],
+    "tips": "Hán Việt: OAI. Hay dùng: 顔が歪む."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1090,
+    "type": "vocabulary",
+    "word": "こじれる",
+    "furigana": "こじれる",
+    "romaji": "kojireru",
+    "meaning_vi": "Phức tạp, chuyển biến xấu",
+    "examples": [
+      {
+        "jp": "話がこじれて、解決が難しくなった。",
+        "furigana": "はなしがこじれて、かいけつがむずかしくなった。",
+        "vi": "Câu chuyện trở nên phức tạp nên khó giải quyết."
+      }
+    ],
+    "tips": "Hay dùng: 関係がこじれる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1091,
+    "type": "vocabulary",
+    "word": "食い違う",
+    "furigana": "くいちがう",
+    "romaji": "kuichigau",
+    "meaning_vi": "Không thống nhất, không khớp",
+    "examples": [
+      {
+        "jp": "二人の意見が食い違っている。",
+        "furigana": "ふたりのいけんがくいちがっている。",
+        "vi": "Ý kiến của hai người không thống nhất."
+      }
+    ],
+    "tips": "Hán Việt: THỰC VI. Hay dùng: 話が食い違う."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1092,
+    "type": "vocabulary",
+    "word": "隔たる",
+    "furigana": "へだたる",
+    "romaji": "hedataru",
+    "meaning_vi": "Xa cách, khác biệt",
+    "examples": [
+      {
+        "jp": "二人の考え方は大きく隔たっている。",
+        "furigana": "ふたりのかんがえかたはおおきくへだたっている。",
+        "vi": "Cách suy nghĩ của hai người khác nhau rất xa."
+      }
+    ],
+    "tips": "Hán Việt: CÁCH. Tha động từ: 隔てる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1093,
+    "type": "vocabulary",
+    "word": "隔てる",
+    "furigana": "へだてる",
+    "romaji": "hedateru",
+    "meaning_vi": "Chia, tách rời",
+    "examples": [
+      {
+        "jp": "川を隔てて、向こう側に町がある。",
+        "furigana": "かわをへだてて、むこうがわにまちがある。",
+        "vi": "Bên kia sông có một thị trấn."
+      }
+    ],
+    "tips": "Hay dùng: ～を隔てて."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1094,
+    "type": "vocabulary",
+    "word": "釣り合う",
+    "furigana": "つりあう",
+    "romaji": "tsuriau",
+    "meaning_vi": "Cân đối, hợp lý, xứng với",
+    "examples": [
+      {
+        "jp": "収入と支出が釣り合っている。",
+        "furigana": "しゅうにゅうとししゅつがつりあっている。",
+        "vi": "Thu và chi đang cân đối."
+      }
+    ],
+    "tips": "Hán Việt: ĐIỀU HỢP. Hay dùng: 釣り合いが取れる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1095,
+    "type": "vocabulary",
+    "word": "絡む",
+    "furigana": "からむ",
+    "romaji": "karamu",
+    "meaning_vi": "Vướng mắc, liên quan, bị dính vào",
+    "examples": [
+      {
+        "jp": "この事件には複雑な利害が絡んでいる。",
+        "furigana": "このじけんにはふくざつなりがいがからんでいる。",
+        "vi": "Vụ việc này có liên quan đến lợi ích phức tạp."
+      }
+    ],
+    "tips": "Hán Việt: LẠC. Cũng 'gây sự' (酔って絡む)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1096,
+    "type": "vocabulary",
+    "word": "絡まる",
+    "furigana": "からまる",
+    "romaji": "karamaru",
+    "meaning_vi": "Bị rối, vướng mắc, bị xoắn",
+    "examples": [
+      {
+        "jp": "イヤホンのコードが絡まっている。",
+        "furigana": "いやほんのこーどがからまっている。",
+        "vi": "Dây tai nghe đang bị rối."
+      }
+    ],
+    "tips": "Hán Việt: LẠC. Tha: 絡める."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1097,
+    "type": "vocabulary",
+    "word": "絡める",
+    "furigana": "からめる",
+    "romaji": "karameru",
+    "meaning_vi": "Bám lấy, quấn lấy, trộn lẫn",
+    "examples": [
+      {
+        "jp": "彼は私の腕に自分の腕を絡めた。",
+        "furigana": "かれはわたしのうでにじぶんのうでをからめた。",
+        "vi": "Anh ấy quấn tay mình vào tay tôi."
+      }
+    ],
+    "tips": "Hay dùng: 腕を絡める, 話を絡める."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1098,
+    "type": "vocabulary",
+    "word": "紛れる",
+    "furigana": "まぎれる",
+    "romaji": "magireru",
+    "meaning_vi": "Bị phân tâm, không phân biệt được, lẫn vào",
+    "examples": [
+      {
+        "jp": "彼は人ごみに紛れて姿を消した。",
+        "furigana": "かれはにんごみにまぎれてすがたをけした。",
+        "vi": "Anh ta lẫn vào đám đông rồi biến mất."
+      }
+    ],
+    "tips": "Hán Việt: PHÂN. Hay dùng: 気が紛れる (khuây khỏa)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1099,
+    "type": "vocabulary",
+    "word": "紛らす",
+    "furigana": "まぎらす",
+    "romaji": "magirasu",
+    "meaning_vi": "Làm khuây khỏa, lảng tránh",
+    "examples": [
+      {
+        "jp": "音楽を聴いて、寂しさを紛らした。",
+        "furigana": "おんがくをきいて、さびしさをまぎらした。",
+        "vi": "Tôi nghe nhạc để khuây khỏa nỗi cô đơn."
+      }
+    ],
+    "tips": "Hay dùng: 気を紛らす."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1100,
+    "type": "vocabulary",
+    "word": "かさばる",
+    "furigana": "かさばる",
+    "romaji": "kasabaru",
+    "meaning_vi": "Cồng kềnh",
+    "examples": [
+      {
+        "jp": "この荷物はかさばって運びにくい。",
+        "furigana": "このにもつはかさばってはこびにくい。",
+        "vi": "Hành lý này cồng kềnh nên khó mang."
+      }
+    ],
+    "tips": "Tính chất: thể tích lớn."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1101,
+    "type": "vocabulary",
+    "word": "かさむ",
+    "furigana": "かさむ",
+    "romaji": "kasamu",
+    "meaning_vi": "Tăng lên (chi phí, khối lượng)",
+    "examples": [
+      {
+        "jp": "旅行の費用がかさんで、困っている。",
+        "furigana": "りょこうのひようがかさんで、こまっている。",
+        "vi": "Chi phí du lịch tăng lên nên tôi gặp khó khăn."
+      }
+    ],
+    "tips": "Hay dùng: 費用がかさむ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1102,
+    "type": "vocabulary",
+    "word": "しなびる",
+    "furigana": "しなびる",
+    "romaji": "shinabiru",
+    "meaning_vi": "Héo, nhăn nheo",
+    "examples": [
+      {
+        "jp": "野菜がしなびてしまった。",
+        "furigana": "やさいがしなびてしまった。",
+        "vi": "Rau đã bị héo rồi."
+      }
+    ],
+    "tips": "Chỉ rau quả héo, nhăn nheo mất nước."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1103,
+    "type": "vocabulary",
+    "word": "廃れる",
+    "furigana": "すたれる",
+    "romaji": "sutareru",
+    "meaning_vi": "Lỗi mốt, lỗi thời, suy tàn",
+    "examples": [
+      {
+        "jp": "この習慣は次第に廃れてきた。",
+        "furigana": "このしゅうかんはしだいにすたれてきた。",
+        "vi": "Phong tục này dần dần bị mai một."
+      }
+    ],
+    "tips": "Hán Việt: PHẾ. Hay dùng: 廃れた町."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1104,
+    "type": "vocabulary",
+    "word": "よみがえる",
+    "furigana": "よみがえる",
+    "romaji": "yomigaeru",
+    "meaning_vi": "Được hồi sinh, được tái hiện",
+    "examples": [
+      {
+        "jp": "古い記憶がよみがえってきた。",
+        "furigana": "ふるいきおくがよみがえってきた。",
+        "vi": "Những ký ức xưa đã sống lại."
+      }
+    ],
+    "tips": "Còn viết 蘇る. Hay dùng: 記憶がよみがえる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1105,
+    "type": "vocabulary",
+    "word": "もたらす",
+    "furigana": "もたらす",
+    "romaji": "motarasu",
+    "meaning_vi": "Mang lại, gây ra",
+    "examples": [
+      {
+        "jp": "台風は大きな被害をもたらした。",
+        "furigana": "たいふうはおおきなひがいをもたらした。",
+        "vi": "Cơn bão đã gây ra thiệt hại lớn."
+      }
+    ],
+    "tips": "Hay dùng: 利益をもたらす, 変化をもたらす."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1106,
+    "type": "vocabulary",
+    "word": "潤う",
+    "furigana": "うるおう",
+    "romaji": "uruou",
+    "meaning_vi": "Ẩm ướt, hưởng lợi, dư dả",
+    "examples": [
+      {
+        "jp": "雨が降って、大地が潤った。",
+        "furigana": "あめがふって、だいちがじゅんった。",
+        "vi": "Mưa rơi nên mặt đất được thấm ẩm."
+      }
+    ],
+    "tips": "Hán Việt: NHUẬN. Hay dùng: 生活が潤う."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1107,
+    "type": "vocabulary",
+    "word": "潤す",
+    "furigana": "うるおす",
+    "romaji": "uruosu",
+    "meaning_vi": "Giải khát, mang lại lợi ích",
+    "examples": [
+      {
+        "jp": "水を飲んで、のどを潤した。",
+        "furigana": "みずをのんで、のどをじゅんした。",
+        "vi": "Tôi uống nước để làm dịu cổ họng."
+      }
+    ],
+    "tips": "Hay dùng: のどを潤す, 経済を潤す."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1108,
+    "type": "vocabulary",
+    "word": "和らぐ",
+    "furigana": "やわらぐ",
+    "romaji": "yawaragu",
+    "meaning_vi": "Thả lòng, làm giảm bớt",
+    "examples": [
+      {
+        "jp": "薬のおかげで痛みが和らいだ。",
+        "furigana": "くすりのおかげでいたみがやわらいだ。",
+        "vi": "Nhờ thuốc mà cơn đau đã dịu bớt."
+      }
+    ],
+    "tips": "Hán Việt: HÒA. Hay dùng: 痛みが和らぐ."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1109,
+    "type": "vocabulary",
+    "word": "とろける",
+    "furigana": "とろける",
+    "romaji": "torokeru",
+    "meaning_vi": "Tan chảy ra",
+    "examples": [
+      {
+        "jp": "チョコレートが口の中でとろけた。",
+        "furigana": "ちょこれーとがくちのなかでとろけた。",
+        "vi": "Sô-cô-la tan chảy trong miệng."
+      }
+    ],
+    "tips": "Hay dùng: とろけるような味."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 13",
+    "id": 1110,
+    "type": "vocabulary",
+    "word": "くつろぐ",
+    "furigana": "くつろぐ",
+    "romaji": "kutsurogu",
+    "meaning_vi": "Thư giãn",
+    "examples": [
+      {
+        "jp": "家でゆっくりくつろいでください。",
+        "furigana": "いえでゆっくりくつろいでください。",
+        "vi": "Xin hãy thư giãn thoải mái ở nhà."
+      }
+    ],
+    "tips": "Danh từ: くつろぎ."
+  }
+]

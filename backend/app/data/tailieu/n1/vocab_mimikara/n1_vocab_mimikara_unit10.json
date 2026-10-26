@@ -1,0 +1,902 @@
+[
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 801,
+    "type": "vocabulary",
+    "word": "ソフトな",
+    "furigana": "ソフトな",
+    "romaji": "sofuto na",
+    "meaning_vi": "Mềm mại, nhẹ nhàng",
+    "examples": [
+      {
+        "jp": "彼はソフトな話し方をする人だ。",
+        "furigana": "かれはそふとなはなしかたをするにんだ。",
+        "vi": "Anh ấy là người có cách nói chuyện nhẹ nhàng."
+      }
+    ],
+    "tips": "Soft. Đối lập: ハードな."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 802,
+    "type": "vocabulary",
+    "word": "ハードな",
+    "furigana": "ハードな",
+    "romaji": "haado na",
+    "meaning_vi": "Cứng, khó, vất vả, nặng nhọc",
+    "examples": [
+      {
+        "jp": "最近はハードなスケジュールが続いている。",
+        "furigana": "さいきんははーどなすけじゅーるがつづいている。",
+        "vi": "Dạo này lịch trình dày đặc, vất vả liên tục."
+      }
+    ],
+    "tips": "Hard. Đối lập: ソフトな."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 803,
+    "type": "vocabulary",
+    "word": "フォーマルな",
+    "furigana": "フォーマルな",
+    "romaji": "foomaru na",
+    "meaning_vi": "Trang trọng, lễ nghi",
+    "examples": [
+      {
+        "jp": "結婚式にはフォーマルな服装で行った。",
+        "furigana": "けっこんしきにはふぉーまるなふくそうでいった。",
+        "vi": "Tôi đã mặc trang phục trang trọng đi dự đám cưới."
+      }
+    ],
+    "tips": "Formal. Đối lập: カジュアルな."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 804,
+    "type": "vocabulary",
+    "word": "カジュアルな",
+    "furigana": "カジュアルな",
+    "romaji": "kajuaru na",
+    "meaning_vi": "Xuề xòa, bình dị, thoải mái",
+    "examples": [
+      {
+        "jp": "今日はカジュアルな服装で出勤した。",
+        "furigana": "きょうはかじゅあるなふくそうでしゅっきんした。",
+        "vi": "Hôm nay tôi mặc đồ giản dị đi làm."
+      }
+    ],
+    "tips": "Casual. Đối lập: フォーマルな."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 805,
+    "type": "vocabulary",
+    "word": "シンプルな",
+    "furigana": "シンプルな",
+    "romaji": "shinpuru na",
+    "meaning_vi": "Đơn giản",
+    "examples": [
+      {
+        "jp": "このデザインはシンプルで使いやすい。",
+        "furigana": "このでざいんはしんぷるでつかいやすい。",
+        "vi": "Thiết kế này đơn giản và dễ sử dụng."
+      }
+    ],
+    "tips": "Simple."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 806,
+    "type": "vocabulary",
+    "word": "ドライ",
+    "furigana": "ドライ",
+    "romaji": "dorai",
+    "meaning_vi": "Khô khan, lạnh lùng, thực tế",
+    "examples": [
+      {
+        "jp": "彼は人間関係についてとてもドライだ。",
+        "furigana": "かれはにんげんかんけいについてとてもどらいだ。",
+        "vi": "Anh ấy rất thực tế (lạnh lùng) trong các mối quan hệ."
+      }
+    ],
+    "tips": "Dry. Cũng: ドライヤー (máy sấy), ドライな性格."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 807,
+    "type": "vocabulary",
+    "word": "シビアな",
+    "furigana": "シビアな",
+    "romaji": "shibia na",
+    "meaning_vi": "Gay gắt, khắt khe, khắc nghiệt",
+    "examples": [
+      {
+        "jp": "この業界の競争はシビアだ。",
+        "furigana": "このぎょうかいのきょうそうはしびあだ。",
+        "vi": "Cạnh tranh trong ngành này rất khắc nghiệt."
+      }
+    ],
+    "tips": "Severe. Hay dùng: シビアな目で見る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 808,
+    "type": "vocabulary",
+    "word": "ピンチ",
+    "furigana": "ピンチ",
+    "romaji": "pinchi",
+    "meaning_vi": "Khủng hoảng, nguy cấp, khó khăn",
+    "examples": [
+      {
+        "jp": "チームは最大のピンチを迎えた。",
+        "furigana": "ちーむはさいだいのぴんちをむかえた。",
+        "vi": "Đội đã gặp phải tình thế nguy cấp nhất."
+      }
+    ],
+    "tips": "Pinch. Hay dùng: ピンチを切り抜ける."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 809,
+    "type": "vocabulary",
+    "word": "セーフ",
+    "furigana": "セーフ",
+    "romaji": "seefu",
+    "meaning_vi": "An toàn, vừa kịp",
+    "examples": [
+      {
+        "jp": "電車に間に合うかと思ったが、ぎりぎりセーフだった。",
+        "furigana": "でんしゃにまにあうかとおもったが、ぎりぎりせーふだった。",
+        "vi": "Tôi tưởng không kịp chuyến tàu nhưng vừa kịp sát nút."
+      }
+    ],
+    "tips": "Safe. Đối lập: アウト."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 810,
+    "type": "vocabulary",
+    "word": "マンネリズム",
+    "furigana": "マンネリズム",
+    "romaji": "mannerizumu",
+    "meaning_vi": "Lặp đi lặp lại, nhàm chán, không có sáng tạo",
+    "examples": [
+      {
+        "jp": "毎日同じ仕事でマンネリになっている。",
+        "furigana": "まいにちおなじしごとでまんねりになっている。",
+        "vi": "Ngày nào cũng làm một việc nên tôi thấy nhàm chán, đơn điệu."
+      }
+    ],
+    "tips": "Mannerism. Thường nói tắt: マンネリ (化)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 811,
+    "type": "vocabulary",
+    "word": "バラエティー",
+    "furigana": "バラエティー",
+    "romaji": "baraeteii",
+    "meaning_vi": "Đa dạng, rất nhiều loại, chương trình tạp kỹ",
+    "examples": [
+      {
+        "jp": "このスーパーは商品のバラエティーが豊富だ。",
+        "furigana": "このすーぱーはしょうひんのばらえてぃーがほうふだ。",
+        "vi": "Siêu thị này có rất nhiều loại hàng hóa."
+      }
+    ],
+    "tips": "Variety. Cũng: バラエティー番組 (chương trình tạp kỹ)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 812,
+    "type": "vocabulary",
+    "word": "パワー",
+    "furigana": "パワー",
+    "romaji": "pawaa",
+    "meaning_vi": "Năng lượng, sức mạnh",
+    "examples": [
+      {
+        "jp": "このエンジンは強いパワーを持っている。",
+        "furigana": "このえんじんはつよいぱわーをもっている。",
+        "vi": "Động cơ này có sức mạnh rất lớn."
+      }
+    ],
+    "tips": "Power. Hay dùng: パワフルな (mạnh mẽ)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 813,
+    "type": "vocabulary",
+    "word": "バイタリティー",
+    "furigana": "バイタリティー",
+    "romaji": "baitariteii",
+    "meaning_vi": "Sức sống, khả năng tồn tại lâu dài, năng lượng",
+    "examples": [
+      {
+        "jp": "彼女はバイタリティーにあふれている。",
+        "furigana": "かのじょはばいたりてぃーにあふれている。",
+        "vi": "Cô ấy tràn đầy sức sống."
+      }
+    ],
+    "tips": "Vitality."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 814,
+    "type": "vocabulary",
+    "word": "ダイナミックな",
+    "furigana": "ダイナミックな",
+    "romaji": "dainamikku na",
+    "meaning_vi": "Năng động, sinh động, mạnh mẽ",
+    "examples": [
+      {
+        "jp": "ダイナミックな演技に観客は魅了された。",
+        "furigana": "だいなみっくなえんぎにかんきゃくはみりょうされた。",
+        "vi": "Khán giả bị thu hút bởi màn trình diễn mạnh mẽ."
+      }
+    ],
+    "tips": "Dynamic."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 815,
+    "type": "vocabulary",
+    "word": "スタミナ",
+    "furigana": "スタミナ",
+    "romaji": "sutamina",
+    "meaning_vi": "Thể lực, sức bền",
+    "examples": [
+      {
+        "jp": "マラソンにはスタミナが必要だ。",
+        "furigana": "まらそんにはすたみながひつようだ。",
+        "vi": "Chạy marathon cần có sức bền."
+      }
+    ],
+    "tips": "Stamina. Hay dùng: スタミナがある/ない, スタミナをつける."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 816,
+    "type": "vocabulary",
+    "word": "ピーク",
+    "furigana": "ピーク",
+    "romaji": "piiku",
+    "meaning_vi": "Đỉnh, đỉnh cao, cao điểm",
+    "examples": [
+      {
+        "jp": "桜は来週ピークを迎える。",
+        "furigana": "さくらはらいしゅうぴーくをむかえる。",
+        "vi": "Hoa anh đào sẽ đạt cao điểm vào tuần sau."
+      }
+    ],
+    "tips": "Peak. Hay dùng: ピークを迎える/過ぎる."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 817,
+    "type": "vocabulary",
+    "word": "クライマックス",
+    "furigana": "クライマックス",
+    "romaji": "kuraimakkusu",
+    "meaning_vi": "Đỉnh cao, cao trào",
+    "examples": [
+      {
+        "jp": "物語はいよいよクライマックスに入った。",
+        "furigana": "ものがたりはいよいよくらいまっくすにいっった。",
+        "vi": "Câu chuyện cuối cùng cũng bước vào cao trào."
+      }
+    ],
+    "tips": "Climax."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 818,
+    "type": "vocabulary",
+    "word": "インパクト",
+    "furigana": "インパクト",
+    "romaji": "inpakuto",
+    "meaning_vi": "Ảnh hưởng, ấn tượng, tác động",
+    "examples": [
+      {
+        "jp": "そのCMは強いインパクトがあった。",
+        "furigana": "そのCMはつよいいんぱくとがあった。",
+        "vi": "Quảng cáo đó có sức tác động rất mạnh."
+      }
+    ],
+    "tips": "Impact. Hay dùng: インパクトがある/強い."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 819,
+    "type": "vocabulary",
+    "word": "コントラスト",
+    "furigana": "コントラスト",
+    "romaji": "kontorasuto",
+    "meaning_vi": "Đối lập, tương phản",
+    "examples": [
+      {
+        "jp": "白と黒のコントラストが美しい。",
+        "furigana": "しろとくろのこんとらすとがうつくしい。",
+        "vi": "Sự tương phản giữa trắng và đen thật đẹp."
+      }
+    ],
+    "tips": "Contrast. Hay dùng: コントラストをつける."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 820,
+    "type": "vocabulary",
+    "word": "クリア",
+    "furigana": "クリア",
+    "romaji": "kuria",
+    "meaning_vi": "Rõ ràng, trong; vượt qua, xóa",
+    "examples": [
+      {
+        "jp": "このゲームをやっと最後までクリアした。",
+        "furigana": "このげーむをやっとさいごまでくりあした。",
+        "vi": "Cuối cùng tôi đã vượt qua hết trò chơi này."
+      }
+    ],
+    "tips": "Clear. Dạng động từ: クリアする (vượt qua, xóa), クリアな (rõ ràng)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 821,
+    "type": "vocabulary",
+    "word": "トーン",
+    "furigana": "トーン",
+    "romaji": "toon",
+    "meaning_vi": "Âm điệu, tông, giọng",
+    "examples": [
+      {
+        "jp": "彼女は声のトーンを落として話した。",
+        "furigana": "かのじょはこえのとーんをおとしてはなした。",
+        "vi": "Cô ấy hạ giọng nói chuyện."
+      }
+    ],
+    "tips": "Tone. Hay dùng: トーンを上げる/落とす."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 822,
+    "type": "vocabulary",
+    "word": "ニュアンス",
+    "furigana": "ニュアンス",
+    "romaji": "nyuansu",
+    "meaning_vi": "Sắc thái, vẻ, cảm nhận",
+    "examples": [
+      {
+        "jp": "この言葉は微妙なニュアンスを持っている。",
+        "furigana": "このことばはびみょうなにゅあんすをもっている。",
+        "vi": "Từ này có sắc thái tinh tế."
+      }
+    ],
+    "tips": "Nuance. Hay dùng: ニュアンスが違う."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 823,
+    "type": "vocabulary",
+    "word": "フィーリング",
+    "furigana": "フィーリング",
+    "romaji": "fiiringu",
+    "meaning_vi": "Cảm xúc, nhạy cảm, cảm giác",
+    "examples": [
+      {
+        "jp": "彼とはフィーリングが合う。",
+        "furigana": "かれとはふぃーりんぐがあう。",
+        "vi": "Tôi hợp với anh ấy về cảm nhận."
+      }
+    ],
+    "tips": "Feeling. Hay dùng: フィーリングが合う."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 824,
+    "type": "vocabulary",
+    "word": "ギャップ",
+    "furigana": "ギャップ",
+    "romaji": "gyappu",
+    "meaning_vi": "Khoảng cách, chênh lệch, sự khác biệt",
+    "examples": [
+      {
+        "jp": "理想と現実のギャップに悩んでいる。",
+        "furigana": "りそうとげんじつのぎゃっぷになやんでいる。",
+        "vi": "Tôi đang trăn trở vì khoảng cách giữa lý tưởng và thực tế."
+      }
+    ],
+    "tips": "Gap. Hay dùng: ギャップを感じる / ギャップを埋める."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 825,
+    "type": "vocabulary",
+    "word": "ステレオタイプな",
+    "furigana": "ステレオタイプな",
+    "romaji": "sutereotaipu na",
+    "meaning_vi": "Rập khuôn, định kiến",
+    "examples": [
+      {
+        "jp": "ステレオタイプな考え方は変えるべきだ。",
+        "furigana": "すてれおたいぷなかんがえかたはかえるべきだ。",
+        "vi": "Cần thay đổi lối suy nghĩ rập khuôn."
+      }
+    ],
+    "tips": "Stereotype."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 826,
+    "type": "vocabulary",
+    "word": "レッテル",
+    "furigana": "レッテル",
+    "romaji": "retteru",
+    "meaning_vi": "Phán xét, nhãn mác, đánh giá",
+    "examples": [
+      {
+        "jp": "一度失敗すると、ダメな人というレッテルを貼られる。",
+        "furigana": "いちどしっぱいすると、だめなにんというれってるをはられる。",
+        "vi": "Chỉ một lần thất bại là bị gán mác là người vô dụng."
+      }
+    ],
+    "tips": "Letter (nhãn). Hay dùng: レッテルを貼る."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 827,
+    "type": "vocabulary",
+    "word": "フィルター",
+    "furigana": "フィルター",
+    "romaji": "firutaa",
+    "meaning_vi": "Lọc, bộ lọc",
+    "examples": [
+      {
+        "jp": "この機械にはフィルターがついている。",
+        "furigana": "このきかいにはふぃるたーがついている。",
+        "vi": "Chiếc máy này có gắn bộ lọc."
+      }
+    ],
+    "tips": "Filter."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 828,
+    "type": "vocabulary",
+    "word": "ベース",
+    "furigana": "ベース",
+    "romaji": "beesu",
+    "meaning_vi": "Cơ bản, cơ sở, nền",
+    "examples": [
+      {
+        "jp": "この料理は鶏肉をベースにしている。",
+        "furigana": "このりょうりはとりにくをべーすにしている。",
+        "vi": "Món ăn này lấy thịt gà làm nền."
+      }
+    ],
+    "tips": "Base. Hay dùng: ～をベースに. Cũng là bass (đàn bass), base (bóng chày)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 829,
+    "type": "vocabulary",
+    "word": "インフラ",
+    "furigana": "インフラ",
+    "romaji": "infura",
+    "meaning_vi": "Cơ sở hạ tầng",
+    "examples": [
+      {
+        "jp": "発展途上国ではインフラの整備が課題だ。",
+        "furigana": "はってんとじょうこくではいんふらのせいびがかだいだ。",
+        "vi": "Ở các nước đang phát triển, hoàn thiện hạ tầng là một vấn đề."
+      }
+    ],
+    "tips": "Viết tắt của インフラストラクチャー (infrastructure)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 830,
+    "type": "vocabulary",
+    "word": "ネットワーク",
+    "furigana": "ネットワーク",
+    "romaji": "nettowaaku",
+    "meaning_vi": "Mạng lưới",
+    "examples": [
+      {
+        "jp": "世界中にネットワークを広げている。",
+        "furigana": "せかいじゅうにねっとわーくをひろげている。",
+        "vi": "Họ đang mở rộng mạng lưới ra khắp thế giới."
+      }
+    ],
+    "tips": "Network."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 831,
+    "type": "vocabulary",
+    "word": "テクノロジー",
+    "furigana": "テクノロジー",
+    "romaji": "tekunorojii",
+    "meaning_vi": "Công nghệ",
+    "examples": [
+      {
+        "jp": "最新のテクノロジーを使った製品が人気だ。",
+        "furigana": "さいしんのてくのろじーをつかったせいひんがにんきだ。",
+        "vi": "Sản phẩm sử dụng công nghệ mới nhất rất được ưa chuộng."
+      }
+    ],
+    "tips": "Technology."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 832,
+    "type": "vocabulary",
+    "word": "テクニック",
+    "furigana": "テクニック",
+    "romaji": "tekunikku",
+    "meaning_vi": "Kỹ thuật, tiểu xảo",
+    "examples": [
+      {
+        "jp": "彼のピアノのテクニックはすばらしい。",
+        "furigana": "かのぴあののてくにっくはすばらしい。",
+        "vi": "Kỹ thuật chơi piano của anh ấy thật tuyệt vời."
+      }
+    ],
+    "tips": "Technique."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 833,
+    "type": "vocabulary",
+    "word": "メカニズム",
+    "furigana": "メカニズム",
+    "romaji": "mekanizumu",
+    "meaning_vi": "Cơ chế",
+    "examples": [
+      {
+        "jp": "このメカニズムはまだ解明されていない。",
+        "furigana": "このめかにずむはまだかいめいされていない。",
+        "vi": "Cơ chế này vẫn chưa được làm sáng tỏ."
+      }
+    ],
+    "tips": "Mechanism."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 834,
+    "type": "vocabulary",
+    "word": "プロセス",
+    "furigana": "プロセス",
+    "romaji": "purosesu",
+    "meaning_vi": "Quá trình, gia công",
+    "examples": [
+      {
+        "jp": "結果よりもプロセスを大切にしたい。",
+        "furigana": "けっかよりもぷろせすをたいせつにしたい。",
+        "vi": "Tôi muốn coi trọng quá trình hơn là kết quả."
+      }
+    ],
+    "tips": "Process."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 835,
+    "type": "vocabulary",
+    "word": "フィードバック",
+    "furigana": "フィードバック",
+    "romaji": "fiidobakku",
+    "meaning_vi": "Phản hồi",
+    "examples": [
+      {
+        "jp": "お客様からのフィードバックを集めている。",
+        "furigana": "おきゃくさまからのふぃーどばっくをあつめている。",
+        "vi": "Chúng tôi đang thu thập phản hồi từ khách hàng."
+      }
+    ],
+    "tips": "Feedback. Dạng động từ: フィードバックする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 836,
+    "type": "vocabulary",
+    "word": "コンセプト",
+    "furigana": "コンセプト",
+    "romaji": "konseputo",
+    "meaning_vi": "Khái niệm, ý tưởng chủ đạo",
+    "examples": [
+      {
+        "jp": "この店のコンセプトは「大人の隠れ家」だ。",
+        "furigana": "このみせのこんせぷとは「おとなのかくれいえ」だ。",
+        "vi": "Ý tưởng chủ đạo của quán này là 'nơi ẩn náu của người lớn'."
+      }
+    ],
+    "tips": "Concept."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 837,
+    "type": "vocabulary",
+    "word": "ポリシー",
+    "furigana": "ポリシー",
+    "romaji": "porishii",
+    "meaning_vi": "Chính sách, quan điểm, phương châm",
+    "examples": [
+      {
+        "jp": "私は自分のポリシーを曲げない。",
+        "furigana": "わたしはじぶんのぽりしーをまげない。",
+        "vi": "Tôi không thay đổi phương châm của mình."
+      }
+    ],
+    "tips": "Policy. Hay dùng: 経営ポリシー."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 838,
+    "type": "vocabulary",
+    "word": "アピール",
+    "furigana": "アピール",
+    "romaji": "apiiru",
+    "meaning_vi": "Thu hút, hấp dẫn; thể hiện bản thân",
+    "examples": [
+      {
+        "jp": "面接で自分の長所をアピールした。",
+        "furigana": "めんせつでじぶんのちょうしょをあぴーるした。",
+        "vi": "Tôi đã thể hiện điểm mạnh của bản thân trong buổi phỏng vấn."
+      }
+    ],
+    "tips": "Appeal. Dạng động từ: アピールする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 839,
+    "type": "vocabulary",
+    "word": "シミュレーション",
+    "furigana": "シミュレーション",
+    "romaji": "shimyureeshon",
+    "meaning_vi": "Mô phỏng",
+    "examples": [
+      {
+        "jp": "地震のシミュレーションを行った。",
+        "furigana": "じしんのしみゅれーしょんをいった。",
+        "vi": "Chúng tôi đã tiến hành mô phỏng động đất."
+      }
+    ],
+    "tips": "Simulation."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 840,
+    "type": "vocabulary",
+    "word": "アクセス",
+    "furigana": "アクセス",
+    "romaji": "akusesu",
+    "meaning_vi": "Truy cập, kết nối, đường đi đến",
+    "examples": [
+      {
+        "jp": "このホテルは駅からのアクセスがいい。",
+        "furigana": "このほてるはえきからのあくせすがいい。",
+        "vi": "Khách sạn này đi lại từ ga rất thuận tiện."
+      }
+    ],
+    "tips": "Access. Dạng động từ: アクセスする."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 841,
+    "type": "vocabulary",
+    "word": "ターンする",
+    "furigana": "ターンする",
+    "romaji": "taan suru",
+    "meaning_vi": "Quay đầu, quay trở lại",
+    "examples": [
+      {
+        "jp": "車は交差点でUターンした。",
+        "furigana": "くるまはこうさてんでUたーんした。",
+        "vi": "Chiếc xe quay đầu ở ngã tư."
+      }
+    ],
+    "tips": "Turn. Hay gặp: Uターン."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 842,
+    "type": "vocabulary",
+    "word": "シフトする",
+    "furigana": "シフトする",
+    "romaji": "shifuto suru",
+    "meaning_vi": "Chuyển dịch, ca làm",
+    "examples": [
+      {
+        "jp": "今月は夜のシフトに入っている。",
+        "furigana": "こんげつはよるのしふとにいっっている。",
+        "vi": "Tháng này tôi làm ca đêm."
+      }
+    ],
+    "tips": "Shift. Danh từ シフト = ca làm (シフト制)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 843,
+    "type": "vocabulary",
+    "word": "チェンジする",
+    "furigana": "チェンジする",
+    "romaji": "chenji suru",
+    "meaning_vi": "Thay đổi, đổi",
+    "examples": [
+      {
+        "jp": "電車を乗り換えるため、ここでチェンジする。",
+        "furigana": "でんしゃをのりかえるため、ここでちぇんじする。",
+        "vi": "Tôi đổi tàu ở đây."
+      }
+    ],
+    "tips": "Change."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 844,
+    "type": "vocabulary",
+    "word": "フォーム",
+    "furigana": "フォーム",
+    "romaji": "foomu",
+    "meaning_vi": "Khuôn mẫu, tư thế, dáng",
+    "examples": [
+      {
+        "jp": "彼のフォームは美しい。",
+        "furigana": "かのふぉーむはうつくしい。",
+        "vi": "Tư thế của anh ấy rất đẹp."
+      }
+    ],
+    "tips": "Form. Cũng là mẫu điền (入力フォーム)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 845,
+    "type": "vocabulary",
+    "word": "ポーズ",
+    "furigana": "ポーズ",
+    "romaji": "poozu",
+    "meaning_vi": "Làm mẫu, tạo dáng, ngắt nhịp",
+    "examples": [
+      {
+        "jp": "写真を撮るために、ポーズをとった。",
+        "furigana": "しゃしんをとるために、ぽーずをとった。",
+        "vi": "Tôi đã tạo dáng để chụp ảnh."
+      }
+    ],
+    "tips": "Pose. Hay dùng: ポーズをとる. Cũng 'tạm dừng' (pause)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 846,
+    "type": "vocabulary",
+    "word": "タイミング",
+    "furigana": "タイミング",
+    "romaji": "taimingu",
+    "meaning_vi": "Thời điểm",
+    "examples": [
+      {
+        "jp": "話しかけるタイミングを探している。",
+        "furigana": "はなしかけるたいみんぐをさがしている。",
+        "vi": "Tôi đang tìm thời điểm thích hợp để bắt chuyện."
+      }
+    ],
+    "tips": "Timing. Hay dùng: タイミングがいい/悪い."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 847,
+    "type": "vocabulary",
+    "word": "ラスト",
+    "furigana": "ラスト",
+    "romaji": "rasuto",
+    "meaning_vi": "Cuối cùng",
+    "examples": [
+      {
+        "jp": "ラストのシーンがとても感動的だった。",
+        "furigana": "らすとのしーんがとてもかんどうてきだった。",
+        "vi": "Cảnh cuối cùng rất cảm động."
+      }
+    ],
+    "tips": "Last. Hay dùng: ラストスパート (nước rút cuối)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 848,
+    "type": "vocabulary",
+    "word": "スムーズな",
+    "furigana": "スムーズな",
+    "romaji": "sumuuzu na",
+    "meaning_vi": "Trôi chảy, thuận lợi",
+    "examples": [
+      {
+        "jp": "工事はスムーズに進んでいる。",
+        "furigana": "こうじはすむーずにすすんでいる。",
+        "vi": "Công trình đang tiến triển trôi chảy."
+      }
+    ],
+    "tips": "Smooth. Thường: スムーズに."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 849,
+    "type": "vocabulary",
+    "word": "サイクル",
+    "furigana": "サイクル",
+    "romaji": "saikuru",
+    "meaning_vi": "Tuần hoàn, chu kỳ",
+    "examples": [
+      {
+        "jp": "生活のサイクルが乱れている。",
+        "furigana": "せいかつのさいくるがみだれている。",
+        "vi": "Nhịp sinh hoạt của tôi đang bị rối loạn."
+      }
+    ],
+    "tips": "Cycle. Cũng là xe đạp (サイクリング)."
+  },
+  {
+    "level": "N1",
+    "lesson": "Unit 10",
+    "id": 850,
+    "type": "vocabulary",
+    "word": "ジェンダー",
+    "furigana": "ジェンダー",
+    "romaji": "jiendaa",
+    "meaning_vi": "Giới tính (xã hội)",
+    "examples": [
+      {
+        "jp": "ジェンダーの平等を求める声が高まっている。",
+        "furigana": "じぇんだーのびょうどうをもとめるこえがたかまっている。",
+        "vi": "Tiếng nói đòi bình đẳng giới đang ngày càng tăng."
+      }
+    ],
+    "tips": "Gender. Phân biệt với 性別 (giới tính sinh học)."
+  }
+]

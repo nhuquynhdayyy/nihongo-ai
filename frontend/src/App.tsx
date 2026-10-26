@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import PracticeScreen from './screens/PracticeScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
 import VocabLookupScreen from './screens/VocabLookupScreen'
+import LearnScreen from './features/learn/LearnScreen'
 import NotebookScreen from './screens/NotebookScreen'
 import AdminPage from './screens/AdminPage'
 import ProfileScreen from './screens/ProfileScreen'
@@ -21,6 +22,7 @@ interface DashboardHeaderData {
 }
 
 const studyTabs = [
+  { id: 'learn', path: '/learn', label: 'Học' },
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
   { id: 'notebook', path: '/notebook', label: 'Sổ tay' },
   { id: 'practice', path: '/practice', label: 'Luyện tập' },
@@ -31,7 +33,8 @@ const studyTabs = [
 
 const shellTabs = [
   { id: 'today', label: 'Hôm nay', glyph: '今', color: 'bg-bauhaus-red' },
-  { id: 'lookup', label: 'Học', glyph: '学', color: 'bg-bauhaus-blue' },
+  { id: 'learn', label: 'Học', glyph: '学', color: 'bg-bauhaus-blue' },
+  { id: 'lookup', label: 'Tra cứu', glyph: '調', color: 'bg-emerald-400', path: '/lookup' },
   { id: 'practice', label: 'Luyện', glyph: '練', color: 'bg-bauhaus-yellow' },
   { id: 'reading', label: 'Đọc hiểu', glyph: '読', color: 'bg-orange-400' },
   { id: 'translation', label: 'Luyện dịch', glyph: '訳', color: 'bg-bauhaus-blue' },
@@ -109,6 +112,8 @@ function App() {
         ? '/account'
         : activeTab === 'reset-password'
         ? window.location.pathname + window.location.search
+        : activeTab === 'lookup'
+        ? `/lookup${window.location.search}`
         : studyTabs.find((tab) => tab.id === activeTab)?.path
 
     if (currentPath && currentPath !== (window.location.pathname + window.location.search)) {
@@ -195,15 +200,14 @@ function App() {
             </div>
             <div>
               <h1 className="text-2xl font-black tracking-tight">NihonGo AI</h1>
-              <p className="text-xs font-medium text-slate-500">Luyện JLPT cùng gia sư AI</p>
             </div>
           </div>
           <div className="app-header-status flex flex-wrap items-center gap-2">
             <span className="app-status-badge app-status-streak border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-1 text-sm font-black shadow-hard">
-              {currentUser ? `${dashboardHeader.data?.streak_count ?? 0} ngày liền` : '— ngày liền'}
+              {`${dashboardHeader.data?.streak_count ?? 0} ngày liền`}
             </span>
             <span className="app-status-badge app-status-level border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
-              {currentUser?.target_level ?? '—'}
+              {currentUser?.target_level ? `Mục tiêu ${currentUser.target_level}` : 'Chưa đặt mục tiêu'}
             </span>
             <span className="app-status-badge app-status-theme border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
               ◐
@@ -237,6 +241,7 @@ function App() {
         {activeTab === 'today' && (
           <DailyDashboardScreen onNavigate={(path) => navigateTo(getTabFromPathForPath(path), path)} />
         )}
+        {activeTab === 'learn' && <LearnScreen />}
         {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}

@@ -1,92 +1,64 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import ResultPanel from '../components/VocabLookup/ResultPanel'
 import SearchBar, { type VocabLookupResult } from '../components/VocabLookup/SearchBar'
-import { apiClient } from '../lib/apiClient'
+import { getProgress, updateProgress } from '../shared/progressStore'
 
-type StudyVocab = VocabLookupResult & {
-  id: string
-  jlpt_level: string
-  meaning: string
-  examples: Array<{ jp: string; vi: string }>
-}
+const historyKey = 'lookup:recent'
 
 export default function VocabLookupScreen() {
-  const [vocabularies, setVocabularies] = useState<StudyVocab[]>([])
   const [selectedVocab, setSelectedVocab] = useState<VocabLookupResult | null>(null)
-  const [activeWord, setActiveWord] = useState<string | null>(null)
-  const [level, setLevel] = useState(() => new URLSearchParams(window.location.search).get('level') || 'N2')
-  const [lessonId, setLessonId] = useState(() => new URLSearchParams(window.location.search).get('lesson_id') || '1')
-  const [isLoading, setIsLoading] = useState(true)
-  const [loadError, setLoadError] = useState<string | null>(null)
+  const [recent, setRecent] = useState<string[]>(() => getProgress<string[]>(historyKey, []))
+  const [searchVersion, setSearchVersion] = useState(0)
+  const [searchTerm, setSearchTerm] = useState(() => new URLSearchParams(window.location.search).get('q') || '')
 
-  const loadStudyVocab = async () => {
-    setIsLoading(true)
-    setLoadError(null)
-    try {
-      const { data } = await apiClient.get<StudyVocab[]>('/api/study/vocab', {
-        params: { level, lesson_id: lessonId },
-      })
-      setVocabularies(data)
-      setSelectedVocab(data[0] ?? null)
-      setActiveWord(data[0]?.word ?? null)
-    } catch {
-      setVocabularies([])
-      setSelectedVocab(null)
-      setActiveWord(null)
-      setLoadError('Không tải được danh sách từ của bài học. Vui lòng thử lại.')
-    } finally {
-      setIsLoading(false)
-    }
+  const handleSelect = (item: VocabLookupResult) => {
+    setSelectedVocab(item)
+    setRecent(updateProgress<string[]>(historyKey, (items) => [item.word, ...items.filter((word) => word !== item.word)].slice(0, 10), []))
   }
 
-  useEffect(() => {
-    void loadStudyVocab()
-  }, [level, lessonId])
+  const searchRecent = (word: string) => {
+    setSelectedVocab(null)
+    const url = new URL(window.location.href)
+    url.searchParams.set('q', word)
+    window.history.replaceState({}, '', url)
+    setSearchTerm(word)
+    setSearchVersion((version) => version + 1)
+  }
 
   return (
-    <section className="nihongo-vocab-page space-y-4">
-      <div className="nihongo-lesson-strip">
-        <span className="nihongo-lesson-label">Từ trong bài:</span>
-        <label className="flex items-center gap-2 text-sm font-bold">
-          Level
-          <select value={level} onChange={(event) => setLevel(event.target.value)} className="border-2 border-bauhaus-foreground bg-white px-2 py-1">
-            {['N1', 'N2', 'N3', 'N4', 'N5'].map((item) => <option key={item}>{item}</option>)}
-          </select>
-        </label>
-        <label className="flex items-center gap-2 text-sm font-bold">
-          Bài
-          <input value={lessonId} onChange={(event) => setLessonId(event.target.value)} className="w-20 border-2 border-bauhaus-foreground px-2 py-1" />
-        </label>
-        {isLoading && <span role="status">Đang tải danh sách từ...</span>}
-        {loadError && (
-          <div className="flex items-center gap-3" role="alert">
-            <span>{loadError}</span>
-            <button type="button" className="border-2 border-bauhaus-foreground px-2 py-1 font-bold" onClick={() => void loadStudyVocab()}>
-              Thử lại
-            </button>
+    <section className="nihongo-vocab-page space-y-5">
+      <header className="nihongo-lookup-heading">
+        <div>
+          <p className="text-sm font-black uppercase tracking-wide text-slate-500">TỪ ĐIỂN NHẬT–VIỆT</p>
+          <h1 className="text-3xl font-black">Tra cứu từ vựng</h1>
+          <p className="mt-1 text-sm text-slate-600">Tra nghĩa, cách dùng, Hán tự và ví dụ của từ tiếng Nhật.</p>
+        </div>
+        <span className="nihongo-lookup-mark" aria-hidden="true">辞</span>
+      </header>
+
+      <div className="nihongo-search-panel">
+        <SearchBar key={searchVersion} initialQuery={searchTerm} onSelect={handleSelect} placeholder="Nhập kana, kanji, romaji hoặc nghĩa tiếng Việt..." />
+      </div>
+
+      {recent.length > 0 && (
+        <section className="nihongo-recent-searches" aria-label="Các từ đã tra gần đây">
+          <div className="nihongo-recent-heading">
+            <div>
+              <p className="nihongo-lookup-eyebrow">LỊCH SỬ TRA CỨU</p>
+              <h2>Tra gần đây</h2>
+            </div>
+            <span>{recent.length} từ</span>
           </div>
-        )}
-        {!isLoading && !loadError && vocabularies.length === 0 && <span>Chưa có từ trong bài học này.</span>}
-        {!isLoading && !loadError && vocabularies.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {vocabularies.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`nihongo-word-chip ${activeWord === item.word ? 'nihongo-word-chip-active' : ''}`}
-                onClick={() => { setActiveWord(item.word); setSelectedVocab(item) }}
-              >
-                {item.word}
+          <div className="nihongo-recent-list">
+            {recent.map((word) => (
+              <button key={word} type="button" className="nihongo-recent-chip bauhaus-focus" onClick={() => searchRecent(word)}>
+                <span lang="ja">{word}</span><span aria-hidden="true">↗</span>
               </button>
             ))}
           </div>
-        )}
-      </div>
-
-      <div className="nihongo-search-panel">
-        <SearchBar onSelect={(item) => { setActiveWord(item.word); setSelectedVocab(item) }} />
-      </div>
+        </section>
+      )}
 
       <ResultPanel vocab={selectedVocab} />
     </section>

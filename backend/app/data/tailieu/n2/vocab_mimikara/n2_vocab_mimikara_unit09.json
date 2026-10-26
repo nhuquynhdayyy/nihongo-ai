@@ -1,0 +1,852 @@
+[
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "インテリア",
+    "furigana": "インテリア",
+    "romaji": "interia",
+    "meaning_vi": "Nội thất, trang trí",
+    "examples": [
+      {
+        "jp": "インテリアにこだわって部屋を選んだ。",
+        "furigana": "インテリアにこだわってへやをえらんだ。",
+        "vi": "Tôi chọn phòng vì chú trọng nội thất."
+      }
+    ],
+    "tips": "Tiếng Anh: interior."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "コーナー",
+    "furigana": "コーナー",
+    "romaji": "koonaa",
+    "meaning_vi": "Góc, quầy, chuyên mục",
+    "examples": [
+      {
+        "jp": "本屋で料理のコーナーを探す。",
+        "furigana": "ほんやでりょうりのコーナーをさがす。",
+        "vi": "Tìm quầy sách nấu ăn ở hiệu sách."
+      }
+    ],
+    "tips": "Cũng là khúc cua, mục của chương trình."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "カウンター",
+    "furigana": "カウンター",
+    "romaji": "kauntaa",
+    "meaning_vi": "Quầy tính tiền, máy đếm",
+    "examples": [
+      {
+        "jp": "受付のカウンターで名前を書く。",
+        "furigana": "うけつけのカウンターでなまえをかく。",
+        "vi": "Viết tên ở quầy lễ tân."
+      }
+    ],
+    "tips": "Cũng: ghế ngồi quầy bar."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "スペース",
+    "furigana": "スペース",
+    "romaji": "supeesu",
+    "meaning_vi": "Khoảng trống, không gian",
+    "examples": [
+      {
+        "jp": "部屋にはもうスペースがない。",
+        "furigana": "へやにはもうスペースがない。",
+        "vi": "Phòng không còn chỗ trống nữa."
+      }
+    ],
+    "tips": "Tiếng Anh: space."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "オープン",
+    "furigana": "オープン",
+    "romaji": "oopun",
+    "meaning_vi": "Mở, mở cửa",
+    "examples": [
+      {
+        "jp": "新しいデパートがオープンした。",
+        "furigana": "あたらしいデパートがオープンした。",
+        "vi": "Trung tâm thương mại mới đã mở cửa."
+      }
+    ],
+    "tips": "Động từ: オープンする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "センター",
+    "furigana": "センター",
+    "romaji": "sentaa",
+    "meaning_vi": "Trung tâm, ở giữa",
+    "examples": [
+      {
+        "jp": "駅前のショッピングセンターに行く。",
+        "furigana": "えきまえのショッピングセンターにいく。",
+        "vi": "Tôi đến trung tâm mua sắm trước ga."
+      }
+    ],
+    "tips": "Cũng: vị trí giữa sân (bóng chày)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "カルチャー",
+    "furigana": "カルチャー",
+    "romaji": "karuchaa",
+    "meaning_vi": "Văn hóa",
+    "examples": [
+      {
+        "jp": "日本のポップカルチャーが好きだ。",
+        "furigana": "にほんのポップカルチャーがすきだ。",
+        "vi": "Tôi thích văn hóa đại chúng của Nhật."
+      }
+    ],
+    "tips": "カルチャーショック = sốc văn hóa."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ブーム",
+    "furigana": "ブーム",
+    "romaji": "buumu",
+    "meaning_vi": "Bùng nổ, trở nên phổ biến",
+    "examples": [
+      {
+        "jp": "今、タピオカがブームになっている。",
+        "furigana": "いま、タピオカがブームになっている。",
+        "vi": "Hiện giờ trà sữa trân châu đang thành trào lưu."
+      }
+    ],
+    "tips": "Tiếng Anh: boom."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "インフォメーション",
+    "furigana": "インフォメーション",
+    "romaji": "infoomeeshon",
+    "meaning_vi": "Thông tin",
+    "examples": [
+      {
+        "jp": "駅のインフォメーションで聞いた。",
+        "furigana": "えきのインフォメーションできいた。",
+        "vi": "Tôi hỏi ở quầy thông tin nhà ga."
+      }
+    ],
+    "tips": "Cũng: quầy hướng dẫn."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "キャッチ",
+    "furigana": "キャッチ",
+    "romaji": "kyatchi",
+    "meaning_vi": "Bắt lấy, chộp",
+    "examples": [
+      {
+        "jp": "ボールをキャッチする。",
+        "furigana": "ボールをキャッチする。",
+        "vi": "Bắt quả bóng."
+      }
+    ],
+    "tips": "Cũng: nắm bắt thông tin."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "メディア",
+    "furigana": "メディア",
+    "romaji": "media",
+    "meaning_vi": "Truyền thông, mạng xã hội",
+    "examples": [
+      {
+        "jp": "メディアが事件を大きく報道した。",
+        "furigana": "メディアがじけんをおおきくほうどうした。",
+        "vi": "Truyền thông đưa tin lớn về vụ việc."
+      }
+    ],
+    "tips": "Tiếng Anh: media."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "コメント",
+    "furigana": "コメント",
+    "romaji": "komento",
+    "meaning_vi": "Bình luận",
+    "examples": [
+      {
+        "jp": "記事にコメントを書き込んだ。",
+        "furigana": "きじにコメントをかきこんだ。",
+        "vi": "Tôi viết bình luận vào bài báo."
+      }
+    ],
+    "tips": "Động từ: コメントする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "コラム",
+    "furigana": "コラム",
+    "romaji": "koramu",
+    "meaning_vi": "Cột, mục",
+    "examples": [
+      {
+        "jp": "新聞のコラムを読む。",
+        "furigana": "しんぶんのコラムをよむ。",
+        "vi": "Đọc mục chuyên mục trên báo."
+      }
+    ],
+    "tips": "Tiếng Anh: column."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "エピソード",
+    "furigana": "エピソード",
+    "romaji": "episoodo",
+    "meaning_vi": "Chương; phần; giai thoại",
+    "examples": [
+      {
+        "jp": "彼の面白いエピソードを聞いた。",
+        "furigana": "かれのおもしろいエピソードをきいた。",
+        "vi": "Tôi nghe một giai thoại thú vị về anh ấy."
+      }
+    ],
+    "tips": "Cũng: một tập phim."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "アリバイ",
+    "furigana": "アリバイ",
+    "romaji": "aribai",
+    "meaning_vi": "Chứng cứ ngoại phạm",
+    "examples": [
+      {
+        "jp": "彼にはアリバイがある。",
+        "furigana": "かれにはアリバイがある。",
+        "vi": "Anh ta có chứng cứ ngoại phạm."
+      }
+    ],
+    "tips": "Tiếng Anh: alibi."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "シリーズ",
+    "furigana": "シリーズ",
+    "romaji": "shiriizu",
+    "meaning_vi": "Loạt, chuỗi",
+    "examples": [
+      {
+        "jp": "このシリーズは全部で十巻ある。",
+        "furigana": "このシリーズはぜんぶでじっかんある。",
+        "vi": "Loạt sách này có tất cả mười tập."
+      }
+    ],
+    "tips": "Tiếng Anh: series."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ポイント",
+    "furigana": "ポイント",
+    "romaji": "pointo",
+    "meaning_vi": "Điểm mấu chốt, lưu ý",
+    "examples": [
+      {
+        "jp": "話のポイントをまとめる。",
+        "furigana": "はなしのポイントをまとめる。",
+        "vi": "Tóm tắt những điểm chính của câu chuyện."
+      }
+    ],
+    "tips": "Cũng: điểm tích lũy."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "キー",
+    "furigana": "キー",
+    "romaji": "kii",
+    "meaning_vi": "Chìa khóa, phím",
+    "examples": [
+      {
+        "jp": "パソコンのキーを押す。",
+        "furigana": "パソコンのキーをおす。",
+        "vi": "Nhấn phím máy tính."
+      }
+    ],
+    "tips": "キーポイント = điểm then chốt."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "マスター",
+    "furigana": "マスター",
+    "romaji": "masutaa",
+    "meaning_vi": "Thuần thục, bậc thầy, nắm vững",
+    "examples": [
+      {
+        "jp": "日本語をマスターしたい。",
+        "furigana": "にほんごをマスターしたい。",
+        "vi": "Tôi muốn thành thạo tiếng Nhật."
+      }
+    ],
+    "tips": "Cũng: chủ quán."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ビジネス",
+    "furigana": "ビジネス",
+    "romaji": "bijinesu",
+    "meaning_vi": "Business, kinh doanh",
+    "examples": [
+      {
+        "jp": "ビジネスで海外へ行く。",
+        "furigana": "ビジネスでかいがいへいく。",
+        "vi": "Tôi đi nước ngoài vì công việc kinh doanh."
+      }
+    ],
+    "tips": "ビジネスマン = người làm kinh doanh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "キャリア",
+    "furigana": "キャリア",
+    "romaji": "kyaria",
+    "meaning_vi": "Kinh nghiệm",
+    "examples": [
+      {
+        "jp": "彼女は十年のキャリアがある。",
+        "furigana": "かのじょはじゅうねんのキャリアがある。",
+        "vi": "Cô ấy có mười năm kinh nghiệm."
+      }
+    ],
+    "tips": "キャリアアップ = thăng tiến."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ベテラン",
+    "furigana": "ベテラン",
+    "romaji": "beteran",
+    "meaning_vi": "Chuyên gia, có kinh nghiệm",
+    "examples": [
+      {
+        "jp": "彼はベテランの運転手だ。",
+        "furigana": "かれはベテランのうんてんしゅだ。",
+        "vi": "Anh ấy là tài xế dày dạn kinh nghiệm."
+      }
+    ],
+    "tips": "Tiếng Anh: veteran."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "フリー",
+    "furigana": "フリー",
+    "romaji": "furii",
+    "meaning_vi": "Tự do, miễn phí",
+    "examples": [
+      {
+        "jp": "彼はフリーで仕事をしている。",
+        "furigana": "かれはフリーでしごとをしている。",
+        "vi": "Anh ấy làm nghề tự do."
+      }
+    ],
+    "tips": "Cũng: フリーダイヤル = số gọi miễn phí."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "エコノミー",
+    "furigana": "エコノミー",
+    "romaji": "ekonomii",
+    "meaning_vi": "Kinh tế",
+    "examples": [
+      {
+        "jp": "エコノミークラスで旅行する。",
+        "furigana": "エコノミークラスでりょこうする。",
+        "vi": "Tôi đi du lịch bằng hạng phổ thông."
+      }
+    ],
+    "tips": "Cũng: tiết kiệm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "キャッシュ",
+    "furigana": "キャッシュ",
+    "romaji": "kyasshu",
+    "meaning_vi": "Tiền mặt",
+    "examples": [
+      {
+        "jp": "キャッシュで払います。",
+        "furigana": "キャッシュではらいます。",
+        "vi": "Tôi sẽ trả bằng tiền mặt."
+      }
+    ],
+    "tips": "Tiếng Anh: cash."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "インフレ",
+    "furigana": "インフレ",
+    "romaji": "infure",
+    "meaning_vi": "Lạm phát",
+    "examples": [
+      {
+        "jp": "インフレで物価が上がった。",
+        "furigana": "インフレでぶっかがあがった。",
+        "vi": "Giá cả tăng vì lạm phát."
+      }
+    ],
+    "tips": "Viết tắt của インフレーション. Đối nghĩa: デフレ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "デモ",
+    "furigana": "デモ",
+    "romaji": "demo",
+    "meaning_vi": "Cuộc biểu tình, thuyết minh",
+    "examples": [
+      {
+        "jp": "駅前でデモが行われた。",
+        "furigana": "えきまえでデモがおこなわれた。",
+        "vi": "Cuộc biểu tình diễn ra trước ga."
+      }
+    ],
+    "tips": "Viết tắt của デモンストレーション."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "メーカー",
+    "furigana": "メーカー",
+    "romaji": "meekaa",
+    "meaning_vi": "Nhà chế tạo, nhà sản xuất",
+    "examples": [
+      {
+        "jp": "電気製品のメーカーに就職した。",
+        "furigana": "でんきせいひんのメーカーにしゅうしょくした。",
+        "vi": "Tôi xin vào làm tại nhà sản xuất đồ điện."
+      }
+    ],
+    "tips": "Tiếng Anh: maker."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "システム",
+    "furigana": "システム",
+    "romaji": "shisutemu",
+    "meaning_vi": "Hệ thống",
+    "examples": [
+      {
+        "jp": "新しいシステムを導入する。",
+        "furigana": "あたらしいシステムをどうにゅうする。",
+        "vi": "Đưa vào hệ thống mới."
+      }
+    ],
+    "tips": "Tiếng Anh: system."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ケース",
+    "furigana": "ケース",
+    "romaji": "keesu",
+    "meaning_vi": "Trường hợp",
+    "examples": [
+      {
+        "jp": "これは特別なケースだ。",
+        "furigana": "これはとくべつなケースだ。",
+        "vi": "Đây là trường hợp đặc biệt."
+      }
+    ],
+    "tips": "Cũng: hộp, vỏ (スマホケース)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "パターン",
+    "furigana": "パターン",
+    "romaji": "paataan",
+    "meaning_vi": "Mẫu, kiểu",
+    "examples": [
+      {
+        "jp": "行動のパターンが決まっている。",
+        "furigana": "こうどうのパターンがきまっている。",
+        "vi": "Mẫu hành vi đã được định sẵn."
+      }
+    ],
+    "tips": "Tiếng Anh: pattern."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "プラン",
+    "furigana": "プラン",
+    "romaji": "puran",
+    "meaning_vi": "Kế hoạch",
+    "examples": [
+      {
+        "jp": "旅行のプランを立てる。",
+        "furigana": "りょこうのプランをたてる。",
+        "vi": "Lập kế hoạch du lịch."
+      }
+    ],
+    "tips": "Đồng nghĩa: 計画."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "トラブル",
+    "furigana": "トラブル",
+    "romaji": "toraburu",
+    "meaning_vi": "Rắc rối, sự cố",
+    "examples": [
+      {
+        "jp": "機械にトラブルが起きた。",
+        "furigana": "きかいにトラブルがおきた。",
+        "vi": "Máy móc xảy ra sự cố."
+      }
+    ],
+    "tips": "Tiếng Anh: trouble."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "エラー",
+    "furigana": "エラー",
+    "romaji": "eraa",
+    "meaning_vi": "Lỗi",
+    "examples": [
+      {
+        "jp": "画面にエラーが表示された。",
+        "furigana": "がめんにエラーがひょうじされた。",
+        "vi": "Màn hình hiện thông báo lỗi."
+      }
+    ],
+    "tips": "Tiếng Anh: error."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "クレーム",
+    "furigana": "クレーム",
+    "romaji": "kureemu",
+    "meaning_vi": "Phản nàn, phản đối",
+    "examples": [
+      {
+        "jp": "お客様からクレームが来た。",
+        "furigana": "おきゃくさまからクレームがきた。",
+        "vi": "Khách hàng đã gửi khiếu nại."
+      }
+    ],
+    "tips": "Lưu ý: nghĩa 'khiếu nại', không phải 'claim'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "キャンセル",
+    "furigana": "キャンセル",
+    "romaji": "kyanseru",
+    "meaning_vi": "Hủy bỏ",
+    "examples": [
+      {
+        "jp": "予約をキャンセルした。",
+        "furigana": "よやくをキャンセルした。",
+        "vi": "Tôi đã hủy đặt chỗ."
+      }
+    ],
+    "tips": "Động từ: キャンセルする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ストップ",
+    "furigana": "ストップ",
+    "romaji": "sutoppu",
+    "meaning_vi": "Dừng lại",
+    "examples": [
+      {
+        "jp": "工事で電車がストップした。",
+        "furigana": "こうじででんしゃがストップした。",
+        "vi": "Tàu dừng chạy do thi công."
+      }
+    ],
+    "tips": "Động từ: ストップする."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "カット",
+    "furigana": "カット",
+    "romaji": "katto",
+    "meaning_vi": "Cắt bớt, giảm bớt",
+    "examples": [
+      {
+        "jp": "髪をカットしてもらった。",
+        "furigana": "かみをカットしてもらった。",
+        "vi": "Tôi đã cắt tóc."
+      }
+    ],
+    "tips": "Cũng: cắt giảm (経費カット)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "カバー",
+    "furigana": "カバー",
+    "romaji": "kabaa",
+    "meaning_vi": "Bao bọc, che",
+    "examples": [
+      {
+        "jp": "本にカバーをかける。",
+        "furigana": "ほんにカバーをかける。",
+        "vi": "Bọc bìa cho sách."
+      }
+    ],
+    "tips": "Cũng: bù đắp."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "リハビリ",
+    "furigana": "リハビリ",
+    "romaji": "rihabiri",
+    "meaning_vi": "Hồi phục chức năng",
+    "examples": [
+      {
+        "jp": "けがのリハビリを続けている。",
+        "furigana": "けがのリハビリをつづけている。",
+        "vi": "Tôi đang tiếp tục phục hồi chức năng sau chấn thương."
+      }
+    ],
+    "tips": "Viết tắt của リハビリテーション."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "プレッシャー",
+    "furigana": "プレッシャー",
+    "romaji": "puresshaa",
+    "meaning_vi": "Sức ép",
+    "examples": [
+      {
+        "jp": "試合前はプレッシャーを感じる。",
+        "furigana": "しあいまえはプレッシャーをかんじる。",
+        "vi": "Trước trận đấu tôi cảm thấy áp lực."
+      }
+    ],
+    "tips": "Đồng nghĩa: 圧力."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "カウンセリング",
+    "furigana": "カウンセリング",
+    "romaji": "kaunseringu",
+    "meaning_vi": "Tư vấn tâm lý",
+    "examples": [
+      {
+        "jp": "学校でカウンセリングを受ける。",
+        "furigana": "がっこうでカウンセリングをうける。",
+        "vi": "Nhận tư vấn tâm lý ở trường."
+      }
+    ],
+    "tips": "Người tư vấn: カウンセラー."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "キャラクター",
+    "furigana": "キャラクター",
+    "romaji": "kyarakutaa",
+    "meaning_vi": "Nhân vật, tính cách",
+    "examples": [
+      {
+        "jp": "彼は面白いキャラクターだ。",
+        "furigana": "かれはおもしろいキャラクターだ。",
+        "vi": "Anh ấy là người có tính cách thú vị."
+      }
+    ],
+    "tips": "Cũng: nhân vật hoạt hình."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ユニークな",
+    "furigana": "ユニークな",
+    "romaji": "yuniiku na",
+    "meaning_vi": "Độc nhất",
+    "examples": [
+      {
+        "jp": "彼はユニークな発想の持ち主だ。",
+        "furigana": "かれはユニークなはっそうのもちぬしだ。",
+        "vi": "Anh ấy có cách nghĩ độc đáo."
+      }
+    ],
+    "tips": "Tính từ な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ルーズな",
+    "furigana": "ルーズな",
+    "romaji": "ruuzu na",
+    "meaning_vi": "Lơ đễnh, cẩu thả, hời hợt",
+    "examples": [
+      {
+        "jp": "彼は時間にルーズだ。",
+        "furigana": "かれはじかんにルーズだ。",
+        "vi": "Anh ta cẩu thả về thời gian."
+      }
+    ],
+    "tips": "Tiếng Anh: loose."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ロマンチックな",
+    "furigana": "ロマンチックな",
+    "romaji": "romanchikku na",
+    "meaning_vi": "Lãng mạn, mơ mộng",
+    "examples": [
+      {
+        "jp": "ロマンチックな映画を見た。",
+        "furigana": "ロマンチックなえいがをみた。",
+        "vi": "Tôi đã xem một bộ phim lãng mạn."
+      }
+    ],
+    "tips": "Tính từ な."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "センス",
+    "furigana": "センス",
+    "romaji": "sensu",
+    "meaning_vi": "Giác quan, cảm nhận",
+    "examples": [
+      {
+        "jp": "彼女は服のセンスがいい。",
+        "furigana": "かのじょはふくのセンスがいい。",
+        "vi": "Cô ấy có gu ăn mặc tốt."
+      }
+    ],
+    "tips": "センスがいい/悪い."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "エコロジー",
+    "furigana": "エコロジー",
+    "romaji": "ekorojii",
+    "meaning_vi": "Sinh thái học",
+    "examples": [
+      {
+        "jp": "エコロジーを考えた生活をする。",
+        "furigana": "エコロジーをかんがえたせいかつをする。",
+        "vi": "Sống với ý thức về sinh thái."
+      }
+    ],
+    "tips": "Gần: エコ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "ダム",
+    "furigana": "ダム",
+    "romaji": "damu",
+    "meaning_vi": "Đê, đập",
+    "examples": [
+      {
+        "jp": "ダムの水が不足している。",
+        "furigana": "ダムのみずがふそくしている。",
+        "vi": "Nước trong đập đang thiếu."
+      }
+    ],
+    "tips": "Tiếng Anh: dam."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 09",
+    "type": "vocabulary",
+    "word": "コンクリート",
+    "furigana": "コンクリート",
+    "romaji": "konkuriito",
+    "meaning_vi": "Bê tông",
+    "examples": [
+      {
+        "jp": "コンクリートの建物が増えた。",
+        "furigana": "コンクリートのたてものがふえた。",
+        "vi": "Các tòa nhà bê tông đã tăng lên."
+      }
+    ],
+    "tips": "Tiếng Anh: concrete."
+  }
+]

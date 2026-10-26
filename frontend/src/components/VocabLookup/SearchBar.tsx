@@ -92,18 +92,28 @@ function formatPartOfSpeech(pos?: string | null) {
 interface SearchBarProps {
   onSelect: (item: VocabLookupResult) => void
   placeholder?: string
+  initialQuery?: string
 }
 
 export default function SearchBar({
   onSelect,
   placeholder = 'Tra từ vựng tiếng Nhật...',
+  initialQuery = '',
 }: SearchBarProps) {
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState(initialQuery)
   const [isOpen, setIsOpen] = useState(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
+  const autoSelectedQueryRef = useRef('')
 
   // Giảm debounce xuống 180ms để phản hồi gần như tức thì khi dừng tay
   const [searchQuery, setSearchQuery] = useState('')
+
+  useEffect(() => {
+    if (!initialQuery.trim()) return
+    setInputValue(initialQuery)
+    setSearchQuery(initialQuery.trim())
+    setIsOpen(true)
+  }, [initialQuery])
 
   useEffect(() => {
     const trimmed = inputValue.trim()
@@ -120,8 +130,9 @@ export default function SearchBar({
   const lookupQuery = useQuery({
     queryKey: ['vocab-lookup', searchQuery],
     queryFn: async () => {
-      const { data } = await apiClient.get('/api/vocab/lookup', {
-        params: { q: searchQuery },
+      // The words endpoint searches both Japanese headwords and Vietnamese meanings.
+      const { data } = await apiClient.get('/api/lookup/words', {
+        params: { q: searchQuery, limit: 20 },
       })
       return data
     },
@@ -132,6 +143,13 @@ export default function SearchBar({
   })
 
   const suggestions: VocabLookupResult[] = useMemo(() => lookupQuery.data ?? [], [lookupQuery.data])
+
+  useEffect(() => {
+    if (initialQuery.trim() && autoSelectedQueryRef.current !== initialQuery.trim() && lookupQuery.isSuccess && suggestions[0]) {
+      autoSelectedQueryRef.current = initialQuery.trim()
+      onSelect(suggestions[0])
+    }
+  }, [initialQuery, lookupQuery.isSuccess, suggestions, onSelect])
 
   // Xử lý click ra ngoài để đóng dropdown tự nhiên, không dùng blur timeout dễ lỗi IME
   useEffect(() => {

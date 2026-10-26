@@ -1,0 +1,1984 @@
+[
+  {
+    "level": "N4",
+    "lesson": "Bài 26",
+    "type": "grammar",
+    "grammar_point": "～んです / ～んですか",
+    "meaning_vi": "Là vì... đấy / Là... à? (hỏi hoặc giải thích lý do, hoàn cảnh)",
+    "structure": "[Động từ / Tính từ い thể thông thường] + んです；[Tính từ な] + な + んです；[Danh từ] + な + んです",
+    "examples": [
+      {
+        "jp": "どうして遅れたんですか。",
+        "vi": "Tại sao anh/chị đến muộn?"
+      },
+      {
+        "jp": "バスが来なかったんです。",
+        "vi": "Vì xe buýt không đến."
+      },
+      {
+        "jp": "どうしたんですか。",
+        "vi": "Anh/chị bị sao thế?"
+      }
+    ],
+    "tips": "Dùng khi muốn xác nhận/nhờ giải thích điều vừa thấy, nghe được hoặc muốn trình bày lý do. Văn viết dùng ～のです. Bẫy: chỉ trình bày sự thật thuần túy (ví dụ giới thiệu bản thân) thì KHÔNG dùng んです (×私はマイク・ミラーなんです). Tính từ な/danh từ ở thì hiện tại khẳng định phải thêm な (元気なんです), phủ định dùng ～じゃないんです. Hỏi bằng んですか có sắc thái quan tâm/ép giải thích nên dùng bừa có thể gây khó chịu."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 26",
+    "type": "grammar",
+    "grammar_point": "～んですが、～ (mở đầu câu chuyện)",
+    "meaning_vi": "Là... ấy mà, (nên) ... (dẫn dắt trước khi nhờ vả, mời, xin phép)",
+    "structure": "[Thể thông thường] + んですが、～てもいいですか / ～ませんか / ～ていただけませんか",
+    "examples": [
+      {
+        "jp": "頭が痛いんですが、帰ってもいいですか。",
+        "vi": "Tôi đau đầu quá, tôi về có được không?"
+      },
+      {
+        "jp": "来週友達とスキーに行くんですが、ミラーさんもいっしょに行きませんか。",
+        "vi": "Tuần sau tôi đi trượt tuyết với bạn, anh Miller có đi cùng không?"
+      },
+      {
+        "jp": "お湯が出ないんですが……。",
+        "vi": "Nước nóng không chảy ra ấy mà..."
+      }
+    ],
+    "tips": "「が」ở đây chỉ làm nhiệm vụ mở đầu nhẹ nhàng, không mang nghĩa đối lập 'nhưng'. Vế sau thường bị lược khi người nghe tự hiểu (お湯が出ないんですが……). Thường xuất hiện trong hội thoại nhờ vả, xin phép, mời mọc."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 26",
+    "type": "grammar",
+    "grammar_point": "～ていただけませんか",
+    "meaning_vi": "Anh/chị làm ơn ... cho tôi được không? (nhờ vả lịch sự)",
+    "structure": "[Động từ thể TE] + いただけませんか",
+    "examples": [
+      {
+        "jp": "いい先生を紹介していただけませんか。",
+        "vi": "Anh/chị giới thiệu cho tôi một giáo viên tốt được không?"
+      },
+      {
+        "jp": "ちょっと手伝っていただけませんか。",
+        "vi": "Anh/chị giúp tôi một chút được không?"
+      }
+    ],
+    "tips": "Lịch sự hơn ～てください. Thứ tự mức độ lịch sự: ～てください < ～ていただけませんか. Chủ thể nhờ là mình, người được nhờ là cấp trên/người lạ. Dạng đầy đủ thường gặp: ～んですが、～ていただけませんか."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 26",
+    "type": "grammar",
+    "grammar_point": "～たらいいですか",
+    "meaning_vi": "Tôi nên / phải làm thế nào? (xin lời khuyên, chỉ dẫn)",
+    "structure": "[Từ nghi vấn] + [Động từ thể TA] + らいいですか",
+    "examples": [
+      {
+        "jp": "どこでカメラを買ったらいいですか。",
+        "vi": "Tôi nên mua máy ảnh ở đâu thì được?"
+      },
+      {
+        "jp": "国会議事堂を見学したいんですが、どうしたらいいですか。",
+        "vi": "Tôi muốn tham quan tòa nhà quốc hội, tôi phải làm thế nào?"
+      }
+    ],
+    "tips": "Dùng khi người nói muốn được khuyên bảo hoặc hướng dẫn. Câu trả lời thường là lời đề nghị: ～たらいいですよ / ～てください. Đừng nhầm với ～たら (nếu) ở Bài 25: ở đây là 'nên làm gì'."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 26",
+    "type": "grammar",
+    "grammar_point": "[Danh từ] は ～ (tân ngữ làm chủ đề)",
+    "meaning_vi": "Nói về N thì... (đưa tân ngữ lên làm chủ đề câu)",
+    "structure": "[Danh từ (tân ngữ)] は + 好きです / 嫌いです / 上手です / 下手です / あります, v.v.",
+    "examples": [
+      {
+        "jp": "よくカラオケに行きますか。……いいえ、あまり行きません。カラオケは好きじゃないんです。",
+        "vi": "Anh/chị có hay đi karaoke không? …Không, tôi ít đi. Tôi không thích karaoke."
+      },
+      {
+        "jp": "日本語の新聞は読めません。",
+        "vi": "Tôi không đọc được báo tiếng Nhật."
+      }
+    ],
+    "tips": "Trợ từ「が」/「を」của tân ngữ được thay bằng「は」khi muốn lấy tân ngữ làm chủ đề. Thường dùng khi đối chiếu hoặc khi đã nhắc ở câu trước. Với を, chỉ đổi thành は (không đi cùng を nữa)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 27",
+    "type": "grammar",
+    "grammar_point": "Động từ thể khả năng (可能動詞)",
+    "meaning_vi": "Có thể, làm được...",
+    "structure": "Nhóm I: đuôi う→え + る (書く→書ける)；Nhóm II: 語幹 + られる (食べる→食べられる)；Nhóm III: する→できる, 来る→来られる",
+    "examples": [
+      {
+        "jp": "ミラーさんは漢字が読めます。",
+        "vi": "Anh Miller đọc được chữ Hán."
+      },
+      {
+        "jp": "わたしは日本語で手紙が書けます。",
+        "vi": "Tôi viết được thư bằng tiếng Nhật."
+      },
+      {
+        "jp": "この銀行ではドルが両替できます。",
+        "vi": "Ở ngân hàng này có thể đổi đô la."
+      }
+    ],
+    "tips": "Tân ngữ của thể khả năng thường dùng が thay cho を (có thể giữ を nhưng ít tự nhiên hơn). Thể khả năng chia như động từ nhóm II. Khả năng 2 nghĩa: năng lực của chủ thể / điều kiện hoàn cảnh cho phép (この部屋で食べられます). Bẫy JLPT: ～ことができます đồng nghĩa nhưng trang trọng hơn; thể khả năng không diễn tả hành động mà là trạng thái nên nó không có thể ý chí, ví dụ không dùng ×食べられましょう."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 27",
+    "type": "grammar",
+    "grammar_point": "見えます / 聞こえます",
+    "meaning_vi": "Nhìn thấy / nghe thấy (một cách tự nhiên, không chủ ý)",
+    "structure": "[Danh từ] + が + 見えます / 聞こえます",
+    "examples": [
+      {
+        "jp": "新しいビルが見えます。",
+        "vi": "Có thể nhìn thấy tòa nhà mới."
+      },
+      {
+        "jp": "鳥の声が聞こえます。",
+        "vi": "Nghe thấy tiếng chim hót."
+      }
+    ],
+    "tips": "見えます/聞こえます: vật tự đập vào mắt/tai, không cần ý chí. Khác với 見られます/聞けます (thể khả năng: có điều kiện nên mới nhìn/nghe được, như 見られます = có thể xem được vì được phép/có cơ hội). Ví dụ phân biệt: 山が見えます (thấy núi) vs 映画が見られます (xem được phim)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 27",
+    "type": "grammar",
+    "grammar_point": "できます (hoàn thành / xuất hiện)",
+    "meaning_vi": "Được làm xong; được xây dựng; xuất hiện, hình thành",
+    "structure": "[Danh từ] + が + できます",
+    "examples": [
+      {
+        "jp": "駅の前に大きいスーパーができました。",
+        "vi": "Trước nhà ga đã mở một siêu thị lớn."
+      },
+      {
+        "jp": "料理ができました。",
+        "vi": "Đồ ăn đã xong rồi."
+      }
+    ],
+    "tips": "できます ngoài nghĩa 'có thể' còn có nghĩa 'được làm ra, hoàn thành, xuất hiện'. Dễ nhầm với nghĩa khả năng nên cần dựa vào ngữ cảnh."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 27",
+    "type": "grammar",
+    "grammar_point": "～は / ～も / ～しか (trợ từ đi kèm)",
+    "meaning_vi": "は: đối chiếu; も: cũng; しか + phủ định: chỉ có",
+    "structure": "[Danh từ] + は / も / しか + [Vị ngữ phủ định]",
+    "examples": [
+      {
+        "jp": "ひらがなは書けますが、漢字は書けません。",
+        "vi": "Chữ hiragana thì tôi viết được, còn chữ Hán thì không."
+      },
+      {
+        "jp": "日本の新聞が読めますか。……いいえ、ぜんぜん読めません。",
+        "vi": "Anh đọc được báo Nhật không? …Không, hoàn toàn không đọc được."
+      },
+      {
+        "jp": "わたしはひらがなしか書けません。",
+        "vi": "Tôi chỉ viết được hiragana thôi."
+      }
+    ],
+    "tips": "「は」ở đây mang nghĩa đối chiếu: nhấn mạnh phần này khác phần kia (có ngầm ý 'nhưng cái khác thì không'). 「しか」luôn đi với vị ngữ phủ định, diễn tả 'chỉ (ít hơn mong đợi)'. Khác với だけ: だけ là trung tính (chỉ), còn しか～ない mang sắc thái nuối tiếc/ít. Cặp trợ từ に/へ/で/から/まで kết hợp は/も thành にも/へも/でも (không bỏ trợ từ gốc)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 28",
+    "type": "grammar",
+    "grammar_point": "～ながら",
+    "meaning_vi": "Vừa ... vừa ... (hai hành động đồng thời của cùng một chủ thể)",
+    "structure": "[Động từ bỏ ます] + ながら + [Động từ 2]",
+    "examples": [
+      {
+        "jp": "音楽を聞きながら食事します。",
+        "vi": "Vừa nghe nhạc vừa ăn."
+      },
+      {
+        "jp": "働きながら日本語を勉強しています。",
+        "vi": "Tôi vừa làm việc vừa học tiếng Nhật."
+      }
+    ],
+    "tips": "Hành động chính ở vế SAU (V2), vế trước là hành động phụ. Hai hành động phải cùng chủ thể. Không dùng cho hai hành động diễn ra tuần tự (×食べながら、行きます). Bẫy: ～ながら chỉ đi với động từ kéo dài (không dùng với 'chết', 'đến'...). Mẫu ～ながら ở N3 còn có nghĩa 'tuy... nhưng'."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 28",
+    "type": "grammar",
+    "grammar_point": "～ています (thói quen, hành động lặp lại)",
+    "meaning_vi": "Thường xuyên làm / đang làm (một công việc thường kỳ)",
+    "structure": "[Động từ thể TE] + います",
+    "examples": [
+      {
+        "jp": "わたしは毎朝ジョギングをしています。",
+        "vi": "Tôi chạy bộ mỗi sáng."
+      },
+      {
+        "jp": "ミラーさんは大学で日本語を教えています。",
+        "vi": "Anh Miller đang dạy tiếng Nhật ở trường đại học."
+      }
+    ],
+    "tips": "ています ở đây diễn đạt hành động lặp lại trong thời gian dài hoặc nghề nghiệp/việc thường xuyên. Phân biệt với ています (đang diễn ra) và ています (trạng thái kết quả) - xem Bài 29 (自動詞ています)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 28",
+    "type": "grammar",
+    "grammar_point": "～し、～し",
+    "meaning_vi": "Vừa..., lại vừa... (liệt kê lý do/ưu điểm/nhược điểm)",
+    "structure": "[Thể thông thường] + し、[Thể thông thường] + し、～",
+    "examples": [
+      {
+        "jp": "ワット先生は親切だし、おもしろいし、いい先生です。",
+        "vi": "Thầy Watt vừa tốt bụng, vừa hài hước, là một giáo viên tốt."
+      },
+      {
+        "jp": "この店は料理がおいしいし、値段も安いし、よく来ます。",
+        "vi": "Quán này đồ ăn ngon, giá cũng rẻ nên tôi hay đến."
+      }
+    ],
+    "tips": "Dùng để liệt kê nhiều lý do/đặc điểm cùng hướng (đều tốt hoặc đều xấu). Cũng dùng như lý do nhẹ nhàng, khiêm tốn: ～し、～から (vì...). Đi cùng も, それに ở vế sau. Khác ～て (chỉ liệt kê tuần tự) và ～から (nêu một lý do rõ ràng)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 28",
+    "type": "grammar",
+    "grammar_point": "それで",
+    "meaning_vi": "Vì vậy, do đó",
+    "structure": "[Câu 1]。それで、[Câu 2 (kết quả)]",
+    "examples": [
+      {
+        "jp": "日本の物価は高いです。それで、生活は大変です。",
+        "vi": "Giá cả ở Nhật cao. Vì vậy cuộc sống vất vả."
+      },
+      {
+        "jp": "きのうは風邪をひきました。それで、会社を休みました。",
+        "vi": "Hôm qua tôi bị cảm, vì vậy đã nghỉ làm."
+      }
+    ],
+    "tips": "それで dùng để nối nguyên nhân dẫn đến kết quả tự nhiên, kết quả không thể là mệnh lệnh/ý chí của người nói (×それで、早く寝てください). Khác だから: だから mạnh, chủ quan; それで khách quan hơn."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 29",
+    "type": "grammar",
+    "grammar_point": "[Tự động từ thể TE] + います (trạng thái)",
+    "meaning_vi": "Đang ở trạng thái ... (kết quả của một thay đổi)",
+    "structure": "[Tự động từ thể TE] + います",
+    "examples": [
+      {
+        "jp": "窓が割れています。",
+        "vi": "Cửa sổ đang bị vỡ."
+      },
+      {
+        "jp": "電気がついています。",
+        "vi": "Đèn đang sáng."
+      },
+      {
+        "jp": "ドアが開いています。",
+        "vi": "Cửa đang mở."
+      }
+    ],
+    "tips": "Tự động từ + ています diễn tả TRẠNG THÁI kết quả của hành động đã xảy ra (không phải 'đang làm'). Ví dụ 開いています = ở trạng thái mở; 開けています (tha động từ) = đang mở/đang làm hành động mở. Bẫy JLPT: phân biệt cặp tự/tha động từ (開く/開ける, つく/つける, 消える/消す, 壊れる/壊す...)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 29",
+    "type": "grammar",
+    "grammar_point": "～てしまいました / ～ちゃいました",
+    "meaning_vi": "Đã ... mất rồi (hoàn thành) / lỡ ... mất (tiếc nuối)",
+    "structure": "[Động từ thể TE] + しまいました (văn nói: ～ちゃいました / ～じゃいました)",
+    "examples": [
+      {
+        "jp": "パスポートをなくしてしまいました。",
+        "vi": "Tôi lỡ làm mất hộ chiếu rồi."
+      },
+      {
+        "jp": "宿題を忘れてしまいました。",
+        "vi": "Tôi lỡ quên bài tập rồi."
+      },
+      {
+        "jp": "レポートはもう書いてしまいました。",
+        "vi": "Báo cáo thì tôi đã viết xong rồi."
+      }
+    ],
+    "tips": "2 nghĩa: (1) hoàn thành hẳn một việc (もう～てしまいました); (2) diễn tả sự tiếc nuối, hối hận, kết quả không mong muốn. Văn nói: ～てしまう→～ちゃう, ～でしまう→～じゃう. Khi nghĩa tiếc nuối, hay đi cùng 動詞 ngoài ý muốn (忘れる, なくす, 壊す, 間違える)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 29",
+    "type": "grammar",
+    "grammar_point": "～ありました (tìm thấy/đã có)",
+    "meaning_vi": "Thấy rồi, có rồi (khi tìm thấy vật đã mất)",
+    "structure": "[Danh từ] + が + ありました",
+    "examples": [
+      {
+        "jp": "財布が見つかりました。電車の中にありました。",
+        "vi": "Đã tìm thấy ví rồi. Nó ở trên tàu."
+      },
+      {
+        "jp": "かぎがありましたか。……ええ、ありました。",
+        "vi": "Tìm thấy chìa khóa chưa? …Vâng, tìm thấy rồi."
+      }
+    ],
+    "tips": "Dùng 'ありました' khi vật được tìm thấy (quá khứ thể hiện kết quả sau khi tìm). Cặp động từ liên quan: 見つかります (tự), 見つけます (tha)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 29",
+    "type": "grammar",
+    "grammar_point": "どこかで / どこかに",
+    "meaning_vi": "Ở đâu đó... / Đến đâu đó...",
+    "structure": "どこか + で / に + [Động từ]",
+    "examples": [
+      {
+        "jp": "どこかで財布を忘れました。",
+        "vi": "Tôi đã quên ví ở đâu đó."
+      },
+      {
+        "jp": "どこかに時計を落としてしまいました。",
+        "vi": "Tôi đánh rơi đồng hồ ở đâu đó mất rồi."
+      }
+    ],
+    "tips": "どこか chỉ nơi không xác định. Trợ từ で/に vẫn giữ để chỉ rõ chức năng. Không dùng 'どこでも' (nơi nào cũng) trong ngữ cảnh này."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 29",
+    "type": "grammar",
+    "grammar_point": "～てしまいました / ～ちゃった (nói tắt) & ～ています so sánh",
+    "meaning_vi": "Cách nói tắt ở văn nói thân mật",
+    "structure": "～てしまった → ～ちゃった；～でしまった → ～じゃった",
+    "examples": [
+      {
+        "jp": "電車に乗り遅れちゃった。",
+        "vi": "Tôi lỡ chuyến tàu mất rồi."
+      },
+      {
+        "jp": "財布を忘れちゃった。",
+        "vi": "Tôi lỡ quên ví rồi."
+      }
+    ],
+    "tips": "Chỉ dùng trong hội thoại thân mật, không dùng trong văn viết/khi nói với người trên. Trong đề thi thường cho dạng ～ちゃった rồi hỏi dạng đầy đủ là ～てしまった."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 30",
+    "type": "grammar",
+    "grammar_point": "[Tha động từ thể TE] + あります",
+    "meaning_vi": "... đã được làm sẵn (trạng thái kết quả của hành động có chủ ý)",
+    "structure": "[Danh từ 1] に [Danh từ 2] が + [Tha động từ thể TE] + あります / [Danh từ 2] は [Danh từ 1] に + ～てあります",
+    "examples": [
+      {
+        "jp": "机の上にメモが置いてあります。",
+        "vi": "Trên bàn có đặt sẵn một tờ ghi chú."
+      },
+      {
+        "jp": "カレンダーに予定が書いてあります。",
+        "vi": "Lịch hẹn được ghi sẵn trên lịch."
+      },
+      {
+        "jp": "壁に絵が掛けてあります。",
+        "vi": "Tranh được treo sẵn trên tường."
+      }
+    ],
+    "tips": "Diễn tả kết quả của hành động có người chủ ý làm (có mục đích). Dùng tha động từ + てあります (chủ ngữ là vật chịu tác động, trợ từ が). Phân biệt: 自動詞+ています (trạng thái tự nhiên: ドアが開いています) vs 他動詞+てあります (có người cố ý làm: ドアが開けてあります)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 30",
+    "type": "grammar",
+    "grammar_point": "～ておきます",
+    "meaning_vi": "Làm sẵn... (chuẩn bị) / Cứ để nguyên... (giữ trạng thái)",
+    "structure": "[Động từ thể TE] + おきます",
+    "examples": [
+      {
+        "jp": "旅行の前に、切符を予約しておきます。",
+        "vi": "Trước khi đi du lịch, tôi đặt vé sẵn."
+      },
+      {
+        "jp": "はさみを使ったら、元の所に戻しておいてください。",
+        "vi": "Dùng kéo xong thì để lại chỗ cũ nhé."
+      },
+      {
+        "jp": "ビールを冷蔵庫に入れておきます。",
+        "vi": "Tôi để sẵn bia trong tủ lạnh."
+      }
+    ],
+    "tips": "3 nghĩa: (1) hoàn thành sẵn việc cần thiết trước; (2) chuẩn bị cho lần sau; (3) giữ nguyên trạng thái. Văn nói: ～ておく→～とく. Phân biệt: ～ておきます (làm trước) vs ～てあります (kết quả còn thấy được)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 30",
+    "type": "grammar",
+    "grammar_point": "まだ + Động từ ～ています / ～てあります",
+    "meaning_vi": "Vẫn còn đang... / vẫn còn (chưa xong)",
+    "structure": "まだ + [Động từ thể TE] + います / あります",
+    "examples": [
+      {
+        "jp": "まだ仕事が残っています。",
+        "vi": "Công việc vẫn còn tồn đọng."
+      },
+      {
+        "jp": "ビールはまだ冷蔵庫に入れてあります。",
+        "vi": "Bia vẫn đang để trong tủ lạnh."
+      }
+    ],
+    "tips": "まだ + khẳng định = 'vẫn còn'. Khác với まだ + phủ định (chưa) ở Bài 31 (まだ～ていません). Tránh nhầm giữa 'vẫn còn làm' và 'chưa làm'."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 30",
+    "type": "grammar",
+    "grammar_point": "～とか / ～ましょう, ～でしょう (Vm, Vmasu + か)",
+    "meaning_vi": "Dạng gợi ý nhẹ nhàng, nhắc lại",
+    "structure": "[Danh từ] + とか + [Danh từ]",
+    "examples": [
+      {
+        "jp": "果物とか野菜とかをたくさん食べます。",
+        "vi": "Tôi ăn nhiều thứ như trái cây, rau củ..."
+      },
+      {
+        "jp": "スポーツとか音楽とかが好きです。",
+        "vi": "Tôi thích những thứ như thể thao, âm nhạc..."
+      }
+    ],
+    "tips": "とか dùng để liệt kê ví dụ (không đầy đủ), thân mật hơn や. Khác や: や thường dùng văn viết/trang trọng."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 31",
+    "type": "grammar",
+    "grammar_point": "Thể ý chí (意向形)",
+    "meaning_vi": "Chúng ta hãy... (rủ rê thân mật) / Định... ",
+    "structure": "Nhóm I: đuôi う→お + う (書く→書こう)；Nhóm II: 語幹 + よう (食べる→食べよう)；Nhóm III: する→しよう, 来る→来よう",
+    "examples": [
+      {
+        "jp": "ちょっと休もう。",
+        "vi": "Nghỉ một chút nào."
+      },
+      {
+        "jp": "いっしょに食べよう。",
+        "vi": "Cùng ăn nào."
+      },
+      {
+        "jp": "次の日曜日に京都へ行こう。",
+        "vi": "Chủ nhật tới đi Kyoto nhé."
+      }
+    ],
+    "tips": "Thể ý chí là dạng thông thường của ～ましょう (rủ rê/đề xuất) và ～ましょうか. Thể ý chí đơn thuần dùng cho bạn bè, người ngang hàng/dưới; không dùng cho người trên. Rất hay xuất hiện trước ～と思っています."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 31",
+    "type": "grammar",
+    "grammar_point": "～ようと思っています",
+    "meaning_vi": "Tôi định... (ý định đã hình thành, đang cân nhắc)",
+    "structure": "[Động từ thể ý chí] + と思っています",
+    "examples": [
+      {
+        "jp": "週末は海に行こうと思っています。",
+        "vi": "Cuối tuần tôi định đi biển."
+      },
+      {
+        "jp": "来年会社をやめて留学しようと思っています。",
+        "vi": "Sang năm tôi định nghỉ công ty để đi du học."
+      }
+    ],
+    "tips": "Diễn tả ý định cá nhân của người nói (ngôi thứ nhất) hoặc người được hỏi. Khi nói về người khác dùng ～ようと思っている (văn miêu tả) hoặc ～そうです. Khác ～と思います (cho rằng); và khác ～つもりです (ý định chắc chắn hơn)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 31",
+    "type": "grammar",
+    "grammar_point": "～つもりです",
+    "meaning_vi": "Dự định... (ý định chắc chắn) / Không có ý định... (～ないつもりです)",
+    "structure": "[Động từ thể nguyên dạng] + つもりです；[Động từ thể ない] + ないつもりです",
+    "examples": [
+      {
+        "jp": "国へ帰っても、日本語の勉強を続けるつもりです。",
+        "vi": "Dù có về nước, tôi vẫn định tiếp tục học tiếng Nhật."
+      },
+      {
+        "jp": "あしたからたばこを吸わないつもりです。",
+        "vi": "Từ mai tôi định không hút thuốc nữa."
+      }
+    ],
+    "tips": "Ý định chắc chắn và đã suy nghĩ kỹ. So sánh mức độ chắc chắn: ～ようと思っています < ～つもりです < ～予定です. Dễ nhầm với ～ないつもりです (có ý định không làm) và ～つもりはありません (không hề có ý định)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 31",
+    "type": "grammar",
+    "grammar_point": "～予定です",
+    "meaning_vi": "Dự định, kế hoạch đã được ấn định...",
+    "structure": "[Động từ thể nguyên dạng / Danh từ の] + 予定です",
+    "examples": [
+      {
+        "jp": "7月の終わりにドイツへ出張する予定です。",
+        "vi": "Cuối tháng 7 tôi dự định đi công tác Đức."
+      },
+      {
+        "jp": "あしたの会議は2時からの予定です。",
+        "vi": "Cuộc họp ngày mai dự kiến bắt đầu từ 2 giờ."
+      }
+    ],
+    "tips": "予定 là kế hoạch đã được lên (khách quan, có lịch). Có thể dùng cho ngôi thứ ba. Khác つもり (ý chí cá nhân) và ようと思う (suy nghĩ chưa chắc)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 31",
+    "type": "grammar",
+    "grammar_point": "まだ + Động từ ～ていません",
+    "meaning_vi": "Vẫn chưa... (chưa quyết định/chưa làm)",
+    "structure": "まだ + [Động từ thể TE] + いません",
+    "examples": [
+      {
+        "jp": "旅行の準備はまだしていません。",
+        "vi": "Tôi vẫn chưa chuẩn bị cho chuyến đi."
+      },
+      {
+        "jp": "どこへ行くか、まだ決めていません。",
+        "vi": "Tôi vẫn chưa quyết sẽ đi đâu."
+      }
+    ],
+    "tips": "Diễn tả trạng thái chưa thực hiện nhưng có khả năng sẽ làm. Không dùng まだ～ません (hiện tại phủ định thông thường). Bẫy: まだ + khẳng định (まだ残っています) khác hoàn toàn."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 32",
+    "type": "grammar",
+    "grammar_point": "～たほうがいいです / ～ないほうがいいです",
+    "meaning_vi": "Nên... / Không nên...",
+    "structure": "[Động từ thể TA] + ほうがいいです；[Động từ thể ない] + ほうがいいです",
+    "examples": [
+      {
+        "jp": "毎日運動したほうがいいです。",
+        "vi": "Nên tập thể dục mỗi ngày."
+      },
+      {
+        "jp": "熱がありますから、おふろに入らないほうがいいです。",
+        "vi": "Vì bị sốt nên không nên tắm."
+      },
+      {
+        "jp": "たくさん勉強したほうがいいです。",
+        "vi": "Nên học thật nhiều."
+      }
+    ],
+    "tips": "Mang sắc thái khuyên nhủ mạnh, thường dùng khi biết rõ tình hình. Với cấp trên/người lớn tuổi, mẫu này có thể nghe áp đặt. Bẫy: dạng khẳng định dùng thể TA (たほうがいい), nhưng dạng phủ định dùng thể ない (ないほうがいい), không dùng ×なかったほうがいい. Khác ～たらいいです (gợi ý nhẹ) và ～ほうがいい (so sánh X tốt hơn Y — Bài 15?)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 32",
+    "type": "grammar",
+    "grammar_point": "～でしょう",
+    "meaning_vi": "Có lẽ... (suy đoán chắc chắn tầm 70–90%)",
+    "structure": "[Động từ / Tính từ い thể thông thường] + でしょう；[Tính từ な / Danh từ] + (だ bỏ) + でしょう",
+    "examples": [
+      {
+        "jp": "あしたは雨が降るでしょう。",
+        "vi": "Ngày mai có lẽ trời sẽ mưa."
+      },
+      {
+        "jp": "タワポンさんは来週も忙しいでしょう。",
+        "vi": "Có lẽ tuần sau anh Tawapon cũng bận."
+      },
+      {
+        "jp": "そのうち結果が分かるでしょう。",
+        "vi": "Rồi sẽ biết kết quả thôi."
+      }
+    ],
+    "tips": "Dùng để suy đoán dựa trên thông tin/kinh nghiệm, độ chắc chắn cao. Lên giọng cuối câu = hỏi xác nhận (～でしょう?). Thường kèm 多分 (có lẽ). Phân biệt với ～かもしれません (khả năng thấp hơn, khoảng 50%)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 32",
+    "type": "grammar",
+    "grammar_point": "～かもしれません",
+    "meaning_vi": "Có thể là... (suy đoán không chắc chắn)",
+    "structure": "[Động từ / Tính từ い thể thông thường] + かもしれません；[Tính từ な / Danh từ] + (だ bỏ) + かもしれません",
+    "examples": [
+      {
+        "jp": "約束を忘れたかもしれません。",
+        "vi": "Có lẽ tôi đã quên cuộc hẹn."
+      },
+      {
+        "jp": "あしたは雪が降るかもしれません。",
+        "vi": "Ngày mai có thể có tuyết rơi."
+      },
+      {
+        "jp": "この薬は効かないかもしれません。",
+        "vi": "Thuốc này có thể không có tác dụng."
+      }
+    ],
+    "tips": "Khả năng thấp hơn ～でしょう; thường dịch là 'biết đâu', 'có thể'. Bẫy: ～かもしれません luôn có thể dùng cả khi dự đoán xấu lẫn tốt, và không dùng để diễn tả điều đã chắc chắn. Văn nói thân mật rút gọn: ～かも."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 32",
+    "type": "grammar",
+    "grammar_point": "[Số lượng từ] で",
+    "meaning_vi": "Trong (khoảng thời gian)/Với (giá/số lượng)... (giới hạn tổng)",
+    "structure": "[Số lượng từ] + で + [Động từ]",
+    "examples": [
+      {
+        "jp": "三日で日本語の宿題を全部しました。",
+        "vi": "Tôi làm xong hết bài tập tiếng Nhật trong 3 ngày."
+      },
+      {
+        "jp": "この辺ならタクシーで1000円で行けます。",
+        "vi": "Quanh đây thì đi taxi hết khoảng 1000 yên."
+      }
+    ],
+    "tips": "Số lượng từ + で biểu thị giới hạn/số lượng tối đa để hoàn thành. Khác 三日間 (suốt 3 ngày) và 三日に (vào ngày thứ 3)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 33",
+    "type": "grammar",
+    "grammar_point": "Thể mệnh lệnh / Thể cấm chỉ (命令形・禁止形)",
+    "meaning_vi": "Hãy... (mệnh lệnh) / Cấm, đừng...",
+    "structure": "Mệnh lệnh: Nhóm I: u→e (書く→書け)；Nhóm II: 語幹 + ろ；Nhóm III: しろ / 来い.  Cấm chỉ: [Động từ thể nguyên dạng] + な",
+    "examples": [
+      {
+        "jp": "早く行け。",
+        "vi": "Đi nhanh lên!"
+      },
+      {
+        "jp": "ここに入るな。",
+        "vi": "Cấm vào đây!"
+      },
+      {
+        "jp": "急げ！",
+        "vi": "Nhanh lên!"
+      }
+    ],
+    "tips": "Thể mạnh, thô, chỉ dùng cho nam giới với người dưới/bạn thân, trong thể thao, quân đội, biển báo, khẩu hiệu. Không dùng khi đối thoại lịch sự. Để nhẹ hơn dùng ～なさい (mẹ dặn con) hoặc ～てください. Cặp thường gặp trên biển báo: 止まれ (dừng), 入るな (cấm vào), 危険, 立入禁止."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 33",
+    "type": "grammar",
+    "grammar_point": "～と書いてあります / ～と読みます",
+    "meaning_vi": "Có viết rằng... / Chữ này đọc là...",
+    "structure": "[Câu / Từ trích dẫn] + と書いてあります / と読みます",
+    "examples": [
+      {
+        "jp": "あの標識には「止まれ」と書いてあります。",
+        "vi": "Trên biển báo kia có viết là 「止まれ」."
+      },
+      {
+        "jp": "この漢字は「しゅっぱつ」と読みます。",
+        "vi": "Chữ Hán này đọc là 「しゅっぱつ」."
+      }
+    ],
+    "tips": "Dùng と để trích dẫn nội dung được viết/đọc. Hay đi với biển báo, thông báo, hướng dẫn. Dạng hỏi: 何と書いてありますか / 何と読みますか."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 33",
+    "type": "grammar",
+    "grammar_point": "X は Y という意味です",
+    "meaning_vi": "X có nghĩa là Y",
+    "structure": "[X] は + [Y] + という意味です",
+    "examples": [
+      {
+        "jp": "「立入禁止」は入ってはいけないという意味です。",
+        "vi": "「立入禁止」 có nghĩa là không được vào."
+      },
+      {
+        "jp": "この標識はどういう意味ですか。",
+        "vi": "Biển báo này nghĩa là gì?"
+      }
+    ],
+    "tips": "Dùng để giải thích nghĩa của từ/ký hiệu. Dạng hỏi: どういう意味ですか / どんな意味ですか. Y ở thể thông thường."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 33",
+    "type": "grammar",
+    "grammar_point": "～と言っていました / ～と伝えてください",
+    "meaning_vi": "Đã nói rằng... / Hãy nhắn lại là...",
+    "structure": "[Câu thể thông thường] + と言っていました；[Câu thể thông thường] + と伝えてください",
+    "examples": [
+      {
+        "jp": "ミラーさんは来月国へ帰ると言っていました。",
+        "vi": "Anh Miller nói là tháng sau anh ấy sẽ về nước."
+      },
+      {
+        "jp": "あとで電話すると伝えてください。",
+        "vi": "Hãy nhắn lại là lát nữa tôi sẽ gọi điện."
+      }
+    ],
+    "tips": "Trích dẫn gián tiếp (thể thông thường + と). Thể thông thường được giữ nguyên thì của câu gốc, chứ không đổi theo chủ thể. Nếu muốn trích dẫn nguyên văn dùng 「～」と言いました. Trong đề thi, dạng ～と言っていました thường bị đánh lừa với ～そうです (nghe nói)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 34",
+    "type": "grammar",
+    "grammar_point": "～とおりに",
+    "meaning_vi": "Theo như..., y như... (làm theo cách/điều đã nêu)",
+    "structure": "[Động từ thể TA / Danh từ の] + とおりに + [Động từ]",
+    "examples": [
+      {
+        "jp": "わたしが言うとおりに、書いてください。",
+        "vi": "Hãy viết theo đúng như tôi nói."
+      },
+      {
+        "jp": "見たとおりに話してください。",
+        "vi": "Hãy nói lại đúng như bạn đã thấy."
+      },
+      {
+        "jp": "線のとおりに紙を切ります。",
+        "vi": "Cắt giấy theo đúng đường kẻ."
+      }
+    ],
+    "tips": "Cách nối: Vる/Vた + とおりに (vế trước là điều đã nêu/đang có), Nの + とおりに. Khi đi sau danh từ có の; khi đi sau động từ thể TA cũng được. Bẫy: とおりに ≠ ように; ように mơ hồ hơn, とおりに nhấn mạnh 'y hệt'."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 34",
+    "type": "grammar",
+    "grammar_point": "～あとで",
+    "meaning_vi": "Sau khi... thì...",
+    "structure": "[Động từ thể TA] + あとで, [Mệnh đề 2]；[Danh từ の] + あとで, [Mệnh đề 2]",
+    "examples": [
+      {
+        "jp": "仕事が終わったあとで、飲みに行きます。",
+        "vi": "Sau khi xong việc thì tôi đi uống."
+      },
+      {
+        "jp": "コンサートのあとで、食事します。",
+        "vi": "Sau buổi hòa nhạc thì ăn cơm."
+      }
+    ],
+    "tips": "Khác ～てから (nhấn mạnh thứ tự, V1 là điều kiện tiên quyết để làm V2): ～あとで chỉ đơn thuần trình bày thứ tự trước-sau. Khi vế trước là danh từ phải có の (N の あとで)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 34",
+    "type": "grammar",
+    "grammar_point": "～て / ～ないで (Vế 1 là phương tiện / trạng thái đi kèm)",
+    "meaning_vi": "Làm ... trong trạng thái ... / Không làm ... mà làm...",
+    "structure": "[Động từ 1 thể TE] + [Động từ 2]；[Động từ 1 thể ない] + ないで + [Động từ 2]",
+    "examples": [
+      {
+        "jp": "サンダルをはいて、行きます。",
+        "vi": "Tôi đi (trong trạng thái) mang dép."
+      },
+      {
+        "jp": "砂糖を入れないで、コーヒーを飲みます。",
+        "vi": "Tôi uống cà phê mà không cho đường."
+      },
+      {
+        "jp": "辞書を見ないで、新聞を読みます。",
+        "vi": "Tôi đọc báo mà không dùng từ điển."
+      }
+    ],
+    "tips": "V1 diễn tả trạng thái/phương thức của hành động chính V2. ～ないで: làm V2 mà không làm V1 (thay thế V1 bằng không làm). Tương tự ～ずに (văn viết). Bẫy: ～ないで ≠ ～なくて (nguyên nhân)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 35",
+    "type": "grammar",
+    "grammar_point": "Thể điều kiện ～ば",
+    "meaning_vi": "Nếu... (thì...)",
+    "structure": "Động từ nhóm I: u→e + ば (書く→書けば)；Nhóm II: 語幹 + れば；Nhóm III: すれば / くれば；Tính từ い: ～ければ；Tính từ な/Danh từ: ～なら / ～であれば",
+    "examples": [
+      {
+        "jp": "ボタンを押せば、ドアが開きます。",
+        "vi": "Nếu nhấn nút thì cửa sẽ mở."
+      },
+      {
+        "jp": "あした天気がよければ、ハイキングに行きます。",
+        "vi": "Nếu ngày mai trời đẹp thì tôi sẽ đi leo núi."
+      },
+      {
+        "jp": "安ければ、買います。",
+        "vi": "Nếu rẻ thì tôi sẽ mua."
+      }
+    ],
+    "tips": "～ば nêu điều kiện cần thiết để vế sau xảy ra, hoặc phán đoán của người nói. Vế sau thường không dùng mệnh lệnh/ý chí/nhờ vả/rủ rê (không nói ×時間があれば、行きましょう). Khác ～たら (cả điều kiện lẫn thời điểm, dùng được mọi vế sau) và ～と (kết quả tất yếu)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 35",
+    "type": "grammar",
+    "grammar_point": "～なら",
+    "meaning_vi": "Nếu là... thì... (tiếp nhận chủ đề từ người đối thoại rồi đưa lời khuyên)",
+    "structure": "[Danh từ / Tính từ な / Thể thông thường] + なら + [Lời khuyên / Phán đoán]",
+    "examples": [
+      {
+        "jp": "温泉に行きたいんですが、どこがいいですか。……温泉なら、白浜がいいですよ。",
+        "vi": "Tôi muốn đi suối nước nóng, đâu thì tốt nhỉ? …Nếu là suối nước nóng thì Shirahama tốt đấy."
+      },
+      {
+        "jp": "パソコンを買うなら、ここが安いですよ。",
+        "vi": "Nếu mua máy tính thì chỗ này rẻ đấy."
+      }
+    ],
+    "tips": "Dùng khi lấy chủ đề người đối diện vừa nêu rồi đưa ra lời khuyên/gợi ý. Có thể dùng với vế sau là mệnh lệnh/ý chí. Khác ～たら: ～なら nhận lại thông tin từ người kia; ～たら giả định xảy ra rồi mới làm."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 35",
+    "type": "grammar",
+    "grammar_point": "[Từ nghi vấn] + [Động từ thể điều kiện] + いいですか",
+    "meaning_vi": "Nếu... thì... (hỏi cách làm)",
+    "structure": "[Từ nghi vấn] + [Động từ thể ば] + いいですか",
+    "examples": [
+      {
+        "jp": "駅へ行きたいんですが、どう行けばいいですか。",
+        "vi": "Tôi muốn đến ga, đi thế nào thì được?"
+      },
+      {
+        "jp": "どれを買えばいいですか。",
+        "vi": "Tôi nên mua cái nào?"
+      }
+    ],
+    "tips": "Gần nghĩa ～たらいいですか (Bài 26). Dùng khi xin chỉ dẫn/ lời khuyên. Câu trả lời thường là ～ばいいですよ / ～てください."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 36",
+    "type": "grammar",
+    "grammar_point": "～ように (mục đích)",
+    "meaning_vi": "Để, sao cho... (mục đích hướng tới trạng thái)",
+    "structure": "[Động từ thể nguyên dạng / thể ない / thể khả năng] + ように + [Hành động có chủ ý]",
+    "examples": [
+      {
+        "jp": "速く泳げるように、毎日練習しています。",
+        "vi": "Tôi luyện tập mỗi ngày để có thể bơi nhanh."
+      },
+      {
+        "jp": "忘れないように、メモをします。",
+        "vi": "Tôi ghi chú để không bị quên."
+      },
+      {
+        "jp": "子どもにも読めるように、漢字にふりがなをつけます。",
+        "vi": "Tôi ghi furigana vào chữ Hán để trẻ con cũng đọc được."
+      }
+    ],
+    "tips": "Mục đích là một trạng thái/khả năng không do ý chí trực tiếp (động từ khả năng, vô ý chí, thể ない). So sánh: ～ために dùng với động từ ý chí (Bài 42), cùng chủ thể. Ví dụ: 日本へ行くために (ý chí) vs 日本語が話せるように (khả năng)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 36",
+    "type": "grammar",
+    "grammar_point": "～ようになります",
+    "meaning_vi": "Trở nên (có thể)... (sự biến đổi trạng thái/năng lực)",
+    "structure": "[Động từ khả năng / Động từ thể nguyên dạng] + ようになります",
+    "examples": [
+      {
+        "jp": "日本語が話せるようになりました。",
+        "vi": "Tôi đã nói được tiếng Nhật rồi."
+      },
+      {
+        "jp": "毎日練習して、泳げるようになりました。",
+        "vi": "Tôi luyện tập mỗi ngày nên đã bơi được."
+      }
+    ],
+    "tips": "Diễn tả sự thay đổi từ không làm được/không làm → làm được/làm. Câu hỏi: ～ようになりましたか; câu trả lời: ～ようになりました / まだ～ません. Khác ～くなります/～になります (Bài 19) chỉ biến đổi tính chất; ～ようになります biến đổi thói quen, khả năng."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 36",
+    "type": "grammar",
+    "grammar_point": "～ようにしています",
+    "meaning_vi": "Tôi cố gắng (duy trì thói quen)...",
+    "structure": "[Động từ thể nguyên dạng / thể ない] + ようにしています",
+    "examples": [
+      {
+        "jp": "毎日野菜を食べるようにしています。",
+        "vi": "Tôi cố gắng ăn rau mỗi ngày."
+      },
+      {
+        "jp": "できるだけ運動するようにしています。",
+        "vi": "Tôi cố gắng vận động hết mức có thể."
+      }
+    ],
+    "tips": "Cố gắng duy trì một thói quen đều đặn. Dạng yêu cầu: ～ようにしてください (xin hãy cố gắng...). Khác ～ことにしています (đã quyết định làm như một quy tắc cá nhân)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 36",
+    "type": "grammar",
+    "grammar_point": "～ようにしてください",
+    "meaning_vi": "Hãy cố gắng... / Hãy bảo đảm...",
+    "structure": "[Động từ thể nguyên dạng / thể ない] + ようにしてください",
+    "examples": [
+      {
+        "jp": "毎日運動するようにしてください。",
+        "vi": "Hãy cố gắng vận động mỗi ngày."
+      },
+      {
+        "jp": "遅れないようにしてください。",
+        "vi": "Xin hãy cố gắng đừng đến muộn."
+      }
+    ],
+    "tips": "Cách nhờ/yêu cầu nhẹ nhàng, lịch sự hơn ～てください / ～ないでください. Thường dùng khi dặn dò."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 37",
+    "type": "grammar",
+    "grammar_point": "Thể bị động (受身形)",
+    "meaning_vi": "Bị, được... (bị động)",
+    "structure": "Nhóm I: u→a + れる (書く→書かれる)；Nhóm II: 語幹 + られる (食べる→食べられる)；Nhóm III: する→される, 来る→来られる",
+    "examples": [
+      {
+        "jp": "先生にほめられました。",
+        "vi": "Tôi đã được giáo viên khen."
+      },
+      {
+        "jp": "母にしかられました。",
+        "vi": "Tôi bị mẹ mắng."
+      },
+      {
+        "jp": "友達にパーティーに招待されました。",
+        "vi": "Tôi được bạn mời đến bữa tiệc."
+      }
+    ],
+    "tips": "Chủ thể là người chịu tác động, dùng に để chỉ người tác động. Thể bị động chia như động từ nhóm II. Hai hướng cảm xúc: bị phiền (被害) và được lợi (恩恵)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 37",
+    "type": "grammar",
+    "grammar_point": "N1 は N2 に ～られます (bị động trực tiếp)",
+    "meaning_vi": "N1 bị/được N2 làm gì",
+    "structure": "[Danh từ 1 (người)] + は + [Danh từ 2 (người)] + に + [Động từ bị động]",
+    "examples": [
+      {
+        "jp": "わたしは課長にほめられました。",
+        "vi": "Tôi đã được trưởng phòng khen."
+      },
+      {
+        "jp": "友達に変なあだ名をつけられました。",
+        "vi": "Tôi bị bạn đặt cho biệt danh kỳ cục."
+      }
+    ],
+    "tips": "Câu bị động cho người: chủ thể và người tác động đều là người. Phân biệt bị động chịu ảnh hưởng: ～に～をVられる (xem mục sau)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 37",
+    "type": "grammar",
+    "grammar_point": "Bị động gián tiếp (被害の受身)",
+    "meaning_vi": "Bị (ai đó) làm... (có điều phiền toái; thường mất đồ/bị ảnh hưởng)",
+    "structure": "[Danh từ 1] は [Danh từ 2 (người)] に [Danh từ 3] を + [Động từ bị động]",
+    "examples": [
+      {
+        "jp": "わたしは弟にパソコンを壊されました。",
+        "vi": "Tôi bị em trai làm hỏng máy tính."
+      },
+      {
+        "jp": "母にまんがを捨てられました。",
+        "vi": "Tôi bị mẹ vứt truyện tranh."
+      }
+    ],
+    "tips": "Dạng 'N3 thuộc sở hữu của chủ thể' bị tác động bởi người khác nên có sắc thái bị phiền, bị hại. Bẫy JLPT: ～に～を + bị động; không dùng cho 'nhận lợi' (khi có lợi thì dùng ～てもらいます)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 37",
+    "type": "grammar",
+    "grammar_point": "Bị động (vật/việc làm chủ ngữ)",
+    "meaning_vi": "(Vật/việc) được..., đã được...",
+    "structure": "[Danh từ (vật/việc)] + が / は + [Động từ bị động]；[Địa điểm/thời điểm] + で + ～",
+    "examples": [
+      {
+        "jp": "日本ではスキーが盛んに行われています。",
+        "vi": "Ở Nhật, trượt tuyết rất thịnh hành."
+      },
+      {
+        "jp": "法隆寺は 607 年に建てられました。",
+        "vi": "Chùa Horyuji được xây vào năm 607."
+      },
+      {
+        "jp": "来月、オリンピックが開かれます。",
+        "vi": "Tháng sau Thế vận hội sẽ được tổ chức."
+      }
+    ],
+    "tips": "Khi không cần nêu người thực hiện (hoặc người thực hiện không quan trọng) thì vật làm chủ ngữ, không có に. Văn viết, tin tức, thuyết minh thường dùng. Bẫy: 戸が開かれました (bị động) khác 戸が開きました (tự động từ)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 37",
+    "type": "grammar",
+    "grammar_point": "N から / N で 作ります・ N によって",
+    "meaning_vi": "Làm từ... / Do... (tác giả, người sáng tạo)",
+    "structure": "[Danh từ (nguyên liệu)] + から / で + 作られます；[Danh từ (tác giả)] + によって + [Động từ bị động]",
+    "examples": [
+      {
+        "jp": "ワインはぶどうから作られます。",
+        "vi": "Rượu vang được làm từ nho."
+      },
+      {
+        "jp": "この建物は木で作られています。",
+        "vi": "Tòa nhà này được làm bằng gỗ."
+      },
+      {
+        "jp": "源氏物語は紫式部によって書かれました。",
+        "vi": "Truyện Genji được viết bởi Murasaki Shikibu."
+      }
+    ],
+    "tips": "Phân biệt: から (nguyên liệu biến đổi hóa học, không còn nhận ra) vs で (nguyên liệu giữ nguyên hình dạng, nhận ra). N によって chỉ người sáng tạo/phát minh/phát hiện (tác phẩm, phát minh) - dùng thay 'に' ở bị động."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 38",
+    "type": "grammar",
+    "grammar_point": "Danh từ hóa bằng の",
+    "meaning_vi": "(Việc) làm...; (cái) việc...",
+    "structure": "[Động từ thể thông thường / Tính từ] + の",
+    "examples": [
+      {
+        "jp": "わたしは友達の話を聞くのが好きです。",
+        "vi": "Tôi thích nghe bạn kể chuyện."
+      },
+      {
+        "jp": "ゴルフをするのは楽しいです。",
+        "vi": "Chơi golf thì vui."
+      },
+      {
+        "jp": "あなたはフランス語を話すのが上手ですね。",
+        "vi": "Bạn nói tiếng Pháp giỏi nhỉ."
+      }
+    ],
+    "tips": "の biến động từ/mệnh đề thành danh từ để đưa vào vị trí chủ ngữ/tân ngữ. Thường dùng với: 好き、きらい、上手、下手、じゃま、楽しい、難しい、大変... Phân biệt の (cụ thể, hành động) vs こと (trừu tượng); không dùng の với 言う, 思う, 考える."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 38",
+    "type": "grammar",
+    "grammar_point": "～のは Tính từ です",
+    "meaning_vi": "Việc... thì...",
+    "structure": "[Động từ thể thông thường] + のは + [Tính từ] + です",
+    "examples": [
+      {
+        "jp": "テニスをするのは楽しいです。",
+        "vi": "Chơi tennis thì vui."
+      },
+      {
+        "jp": "一人で旅行するのは大変です。",
+        "vi": "Du lịch một mình thì vất vả."
+      }
+    ],
+    "tips": "Cấu trúc nhận xét/đánh giá về một hành động. Tính từ thường gặp: 易しい/難しい, 楽しい, 大変, おもしろい, 危ない, いい."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 38",
+    "type": "grammar",
+    "grammar_point": "～のを知っていますか / ～のを忘れました",
+    "meaning_vi": "Biết việc... / Quên việc...",
+    "structure": "[Thể thông thường] + のを + 知っていますか / 忘れました / 覚えています / 見ます / 聞きます",
+    "examples": [
+      {
+        "jp": "ミラーさんが来月国へ帰るのを知っていますか。",
+        "vi": "Bạn có biết việc anh Miller tháng sau về nước không?"
+      },
+      {
+        "jp": "かぎをかけるのを忘れました。",
+        "vi": "Tôi đã quên không khóa cửa."
+      }
+    ],
+    "tips": "Dùng の thay cho こと với động từ tri giác/nhớ/quên. Với động từ 知る (知らない) cũng dùng được ～のを知っています. Lưu ý: 知っていますか (biết không?) – trả lời いいえ、知りません / はい、知っています (không dùng 知っています cho phủ định)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 38",
+    "type": "grammar",
+    "grammar_point": "～ことです / ～のが Tính từ (so sánh の vs こと)",
+    "meaning_vi": "Điều/Việc... (trình bày sở thích, nghề nghiệp, mục tiêu)",
+    "structure": "[Động từ thể nguyên dạng] + ことです / [Thể thông thường] + の",
+    "examples": [
+      {
+        "jp": "わたしの趣味は映画を見ることです。",
+        "vi": "Sở thích của tôi là xem phim."
+      },
+      {
+        "jp": "この仕事は人を助けることです。",
+        "vi": "Công việc này là giúp đỡ người khác."
+      }
+    ],
+    "tips": "Với danh từ sở thích/nghề nghiệp dùng ～ことです (không dùng ×～のです). Bẫy JLPT: 私の趣味は映画を見るのです (sai) → 見ることです (đúng)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 39",
+    "type": "grammar",
+    "grammar_point": "～て、～ / ～なくて、～ (nguyên nhân)",
+    "meaning_vi": "Vì... nên... (nguyên nhân dẫn đến cảm xúc/trạng thái)",
+    "structure": "[Động từ thể TE / Tính từ い bỏ い + くて / Tính từ な + で / Danh từ + で] + [Cảm xúc / Trạng thái / Sự việc xảy ra]",
+    "examples": [
+      {
+        "jp": "ニュースを聞いて、びっくりしました。",
+        "vi": "Nghe tin tức tôi đã rất ngạc nhiên."
+      },
+      {
+        "jp": "電車が遅れて、約束に間に合いませんでした。",
+        "vi": "Vì tàu trễ nên tôi không kịp cuộc hẹn."
+      },
+      {
+        "jp": "あの人の話し方が速くて、よく分かりませんでした。",
+        "vi": "Người kia nói nhanh nên tôi không hiểu rõ."
+      }
+    ],
+    "tips": "Vế sau phải là cảm xúc/trạng thái/sự cố ngoài ý chí (không dùng ý chí, mệnh lệnh, rủ rê, nhờ vả, nguyện vọng). Dạng phủ định: ～なくて. Sai: ×電車が遅れて、タクシーで行きましょう. Khi vế sau có ý chí dùng ～から/～ので."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 39",
+    "type": "grammar",
+    "grammar_point": "N + で (nguyên nhân)",
+    "meaning_vi": "Vì (tai nạn, thiên tai, sự việc)...",
+    "structure": "[Danh từ] + で + [Câu / Sự việc]",
+    "examples": [
+      {
+        "jp": "地震で、ビルが倒れました。",
+        "vi": "Vì động đất mà tòa nhà đổ."
+      },
+      {
+        "jp": "病気で会社を休みました。",
+        "vi": "Vì bệnh nên tôi nghỉ làm."
+      }
+    ],
+    "tips": "Danh từ chỉ sự kiện/hiện tượng làm nguyên nhân + で. Vế sau là sự việc/kết quả khách quan, không dùng ý chí."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 39",
+    "type": "grammar",
+    "grammar_point": "～ので",
+    "meaning_vi": "Vì... nên... (lý do khách quan, lịch sự)",
+    "structure": "[Động từ / Tính từ い thể thông thường] + ので；[Tính từ な] + な + ので；[Danh từ] + な + ので",
+    "examples": [
+      {
+        "jp": "用事があるので、お先に失礼します。",
+        "vi": "Vì có việc nên tôi xin phép về trước."
+      },
+      {
+        "jp": "日本語が下手なので、よくまちがえます。",
+        "vi": "Vì tiếng Nhật kém nên tôi hay sai."
+      },
+      {
+        "jp": "あしたは日曜日なので、会社は休みです。",
+        "vi": "Vì mai là chủ nhật nên công ty nghỉ."
+      }
+    ],
+    "tips": "ので nhẹ nhàng, lịch sự hơn から; dùng khi giải thích, xin lỗi, từ chối. Vế sau có thể dùng ý chí nhưng KHÔNG dùng mệnh lệnh mạnh. Phân biệt: ～から (chủ quan, mạnh, có thể đứng cuối câu); ～ので (khách quan, nên không đứng cuối câu)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 39",
+    "type": "grammar",
+    "grammar_point": "～ですから",
+    "meaning_vi": "Cho nên... (lý do dùng đầu câu)",
+    "structure": "[Câu 1]。ですから、[Câu 2]",
+    "examples": [
+      {
+        "jp": "日本は物価が高いです。ですから、生活が大変です。",
+        "vi": "Ở Nhật giá cả cao. Cho nên cuộc sống vất vả."
+      },
+      {
+        "jp": "かぜをひきました。ですから、会社を休みます。",
+        "vi": "Tôi bị cảm. Cho nên tôi nghỉ làm."
+      }
+    ],
+    "tips": "Cách nối câu theo nghĩa 'vì vậy', tương tự だから nhưng lịch sự hơn."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 40",
+    "type": "grammar",
+    "grammar_point": "～か / ～かどうか",
+    "meaning_vi": "...hay không / Có... hay không",
+    "structure": "[Thể thông thường (bỏ だ)] + か / かどうか + [Động từ]；[Từ nghi vấn] + [Thể thông thường] + か",
+    "examples": [
+      {
+        "jp": "日本の会社が給料がいいかどうか、知っていますか。",
+        "vi": "Bạn có biết lương công ty Nhật có tốt hay không không?"
+      },
+      {
+        "jp": "彼が来るかどうか、分かりません。",
+        "vi": "Tôi không biết anh ấy có đến hay không."
+      },
+      {
+        "jp": "電話番号はいくつか、教えてください。",
+        "vi": "Hãy cho tôi biết số điện thoại là bao nhiêu."
+      }
+    ],
+    "tips": "Đưa câu hỏi vào vị trí câu bổ nghĩa (câu hỏi nhúng). Từ nghi vấn + ～か; câu hỏi có/không dùng ～かどうか. Danh từ và tính từ な bỏ だ. Phân biệt với ～か ở Bài 37 (hay)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 40",
+    "type": "grammar",
+    "grammar_point": "～てみます",
+    "meaning_vi": "Thử làm...",
+    "structure": "[Động từ thể TE] + みます",
+    "examples": [
+      {
+        "jp": "新しいパソコンを使ってみます。",
+        "vi": "Tôi sẽ thử dùng máy tính mới."
+      },
+      {
+        "jp": "着てみてもいいですか。",
+        "vi": "Tôi mặc thử có được không?"
+      }
+    ],
+    "tips": "Thử làm để xem kết quả/phản ứng. Thường đi kèm ～てもいいですか / ～てみましょう. Khác ～ようとする (cố gắng làm)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 40",
+    "type": "grammar",
+    "grammar_point": "Tính từ → danh từ: ～さ",
+    "meaning_vi": "Độ... (độ dài, độ sâu, độ nặng...)",
+    "structure": "[Tính từ い bỏ い / Tính từ な] + さ",
+    "examples": [
+      {
+        "jp": "山の高さは3,000メートルです。",
+        "vi": "Độ cao của ngọn núi là 3.000 mét."
+      },
+      {
+        "jp": "この橋の長さはどのくらいですか。",
+        "vi": "Cây cầu này dài khoảng bao nhiêu?"
+      }
+    ],
+    "tips": "Biến tính từ thành danh từ đo lường: 高い→高さ, 長い→長さ, 重い→重さ, 大きい→大きさ, 便利→便利さ. Bẫy: いい/よい → よさ (không dùng いさ)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 41",
+    "type": "grammar",
+    "grammar_point": "あげます / もらいます / くれます (kính ngữ: さしあげます / いただきます / くださいます)",
+    "meaning_vi": "Cho / Nhận / Được cho (và dạng kính ngữ)",
+    "structure": "N1 は N2 に N3 を さしあげます；N1 は N2 に/から N3 を いただきます；N2 が N1 に N3 を くださいます",
+    "examples": [
+      {
+        "jp": "わたしは木村さんに花をあげました。",
+        "vi": "Tôi đã tặng hoa cho chị Kimura."
+      },
+      {
+        "jp": "わたしは社長に(から)お土産をいただきました。",
+        "vi": "Tôi đã nhận quà từ giám đốc."
+      },
+      {
+        "jp": "部長が(わたしに)本をくださいました。",
+        "vi": "Trưởng phòng đã cho tôi quyển sách."
+      }
+    ],
+    "tips": "Kính ngữ: あげる→さしあげる (tôn kính người nhận, hạ mình người cho), もらう→いただく (khiêm nhường), くれる→くださる (tôn kính người cho). Không dùng さしあげる với người ngang hàng/dưới. Bẫy: nhận từ cấp trên dùng いただく, cho đi cấp trên dùng さしあげる; くださる thì chủ thể (người cho) là người trên."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 41",
+    "type": "grammar",
+    "grammar_point": "～てあげます / ～てもらいます / ～てくれます (kính: ～てさしあげます / ～ていただきます / ～てくださいます)",
+    "meaning_vi": "Làm giúp ai / Được ai làm giúp",
+    "structure": "[Động từ thể TE] + あげます / もらいます / くれます",
+    "examples": [
+      {
+        "jp": "わたしは友達にタクシーを呼んであげました。",
+        "vi": "Tôi đã gọi taxi giúp bạn."
+      },
+      {
+        "jp": "わたしは山田さんに本を貸していただきました。",
+        "vi": "Tôi đã được anh Yamada cho mượn sách."
+      },
+      {
+        "jp": "先生が日本語の教科書を貸してくださいました。",
+        "vi": "Thầy đã cho tôi mượn giáo trình tiếng Nhật."
+      }
+    ],
+    "tips": "Diễn tả hành vi thiện ý làm ơn/nhận ơn. ～てあげます khi nói với người trên có thể gây cảm giác kẻ cả, nên dùng ～させていただきます hoặc ～ましょうか. Nhờ vả: ～ていただけませんか. Phân biệt chủ ngữ: あげる (người cho là chủ ngữ), もらう (người nhận là chủ ngữ), くれる (người nhận là mình hoặc người cùng phe)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 41",
+    "type": "grammar",
+    "grammar_point": "～てくださいませんか / ～ていただけませんか (nhờ vả)",
+    "meaning_vi": "Anh/chị làm ơn... cho tôi được không?",
+    "structure": "[Động từ thể TE] + くださいませんか / いただけませんか",
+    "examples": [
+      {
+        "jp": "すみませんが、写真を撮ってくださいませんか。",
+        "vi": "Xin lỗi, anh/chị chụp giúp tôi tấm ảnh được không?"
+      },
+      {
+        "jp": "日本語の発音を直していただけませんか。",
+        "vi": "Anh/chị sửa giúp phát âm tiếng Nhật cho tôi được không?"
+      }
+    ],
+    "tips": "Mức độ lịch sự: ～てください < ～てくださいませんか < ～ていただけませんか. Chủ thể nhờ vả cho người trên."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 41",
+    "type": "grammar",
+    "grammar_point": "N に + V (Danh từ chỉ người nhận)",
+    "meaning_vi": "Cho/Nhờ ai đó (cho những động từ có người tiếp nhận)",
+    "structure": "[Danh từ (người)] + に + [Động từ có đối tượng]",
+    "examples": [
+      {
+        "jp": "子どもに絵本を読んであげます。",
+        "vi": "Tôi đọc truyện tranh cho con."
+      },
+      {
+        "jp": "友達にお金を貸しました。",
+        "vi": "Tôi đã cho bạn mượn tiền."
+      }
+    ],
+    "tips": "に chỉ đối tượng nhận hành động. Với động từ cho/nhận, nhớ phân biệt hướng của hành động (cho đi hay nhận lại)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 42",
+    "type": "grammar",
+    "grammar_point": "～ために (mục đích)",
+    "meaning_vi": "Để... (mục đích, cùng chủ thể)",
+    "structure": "[Động từ thể nguyên dạng] + ために；[Danh từ の] + ために",
+    "examples": [
+      {
+        "jp": "自分の店を持つために、お金をためています。",
+        "vi": "Tôi đang để dành tiền để mở cửa hàng riêng."
+      },
+      {
+        "jp": "引っ越しのために、車を借ります。",
+        "vi": "Tôi thuê xe để chuyển nhà."
+      },
+      {
+        "jp": "家族のために、働いています。",
+        "vi": "Tôi làm việc vì gia đình."
+      }
+    ],
+    "tips": "Động từ trước ために phải có ý chí (không dùng động từ khả năng/vô ý chí); chủ ngữ hai vế giống nhau. Nếu mục đích là trạng thái/khả năng (không do ý chí) → dùng ～ように (Bài 36). Bẫy: ためにvì lý do (nguyên nhân) ở N3 ≠ mục đích ở N4."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 42",
+    "type": "grammar",
+    "grammar_point": "～のに / ～のは (dùng cho / để)",
+    "meaning_vi": "Dùng để... / Để... thì...",
+    "structure": "[Động từ thể nguyên dạng] + のに + [使います / 便利です / いいです / 必要です]；[Động từ] + のは + ～",
+    "examples": [
+      {
+        "jp": "このはさみは花を切るのに使います。",
+        "vi": "Cái kéo này dùng để cắt hoa."
+      },
+      {
+        "jp": "このかばんは荷物を運ぶのに便利です。",
+        "vi": "Chiếc túi này tiện để chở đồ."
+      },
+      {
+        "jp": "日本語を勉強するのに、この辞書はいいです。",
+        "vi": "Cuốn từ điển này tốt để học tiếng Nhật."
+      }
+    ],
+    "tips": "Đi với các vị ngữ: 使います, 便利です, いいです, 役に立ちます, 必要です, 時間がかかります, 要ります. Là danh từ hóa động từ bằng の+に. Khác ～ために: ～のに chỉ công dụng/mục đích sử dụng của vật."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 42",
+    "type": "grammar",
+    "grammar_point": "[Số lượng từ] に [Số lần]",
+    "meaning_vi": "...lần mỗi... (tần suất)",
+    "structure": "[Khoảng thời gian] + に + [Số lần]",
+    "examples": [
+      {
+        "jp": "1か月に2回ぐらい映画を見ます。",
+        "vi": "Tôi xem phim khoảng 2 lần mỗi tháng."
+      },
+      {
+        "jp": "1週間に1回ジムへ行きます。",
+        "vi": "Mỗi tuần tôi đến phòng gym một lần."
+      }
+    ],
+    "tips": "に = 'mỗi' trong cụm tần suất: 1日に3回, 1年に1回. Khác で (tổng số/giới hạn)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 43",
+    "type": "grammar",
+    "grammar_point": "～そうです (sắp / có vẻ sắp)",
+    "meaning_vi": "Có vẻ sắp... (dự đoán từ dấu hiệu nhìn thấy)",
+    "structure": "[Động từ thể ます bỏ ます] + そうです",
+    "examples": [
+      {
+        "jp": "雨が降りそうです。",
+        "vi": "Trời có vẻ sắp mưa."
+      },
+      {
+        "jp": "ボタンが取れそうです。",
+        "vi": "Cúc áo sắp bung ra."
+      },
+      {
+        "jp": "このコップは割れそうです。",
+        "vi": "Cái cốc này có vẻ sắp vỡ."
+      }
+    ],
+    "tips": "Đoán điều sắp xảy ra dựa trên vẻ bề ngoài/dấu hiệu quan sát được. Phủ định: ～そうもありません / ～そうにありません / ～なさそうです. Bẫy: ～そうです (vẻ ngoài) ≠ ～そうです (nghe nói) ở Bài 47 — khác cách nối (bỏ ます vs thể thông thường)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 43",
+    "type": "grammar",
+    "grammar_point": "～そうです (có vẻ như, tính từ)",
+    "meaning_vi": "Trông có vẻ... (dựa trên vẻ ngoài)",
+    "structure": "[Tính từ い bỏ い / Tính từ な] + そうです；いい→よさそう；ない→なさそう",
+    "examples": [
+      {
+        "jp": "あの店は忙しそうです。",
+        "vi": "Cửa hàng kia trông có vẻ bận."
+      },
+      {
+        "jp": "このケーキはおいしそうです。",
+        "vi": "Chiếc bánh này trông ngon quá."
+      },
+      {
+        "jp": "彼女は元気そうです。",
+        "vi": "Cô ấy trông có vẻ khỏe."
+      }
+    ],
+    "tips": "Đoán tính chất dựa trên bề ngoài (nhìn/nghe/ngửi), không phải thông tin truyền miệng. Phủ định: ～くなさそう/ ～じゃなさそう. Ngoại lệ: いい→よさそう, ない→なさそう (không dùng ×いそう)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 43",
+    "type": "grammar",
+    "grammar_point": "～てきます",
+    "meaning_vi": "Đi làm... rồi quay lại / Thay đổi dần dần (tiến đến hiện tại)",
+    "structure": "[Động từ thể TE] + きます；[Danh từ (nơi chốn)] + で + [Động từ thể TE] + きます",
+    "examples": [
+      {
+        "jp": "ちょっとたばこを買ってきます。",
+        "vi": "Tôi đi mua thuốc lá một chút rồi về."
+      },
+      {
+        "jp": "スーパーで牛乳を買ってきます。",
+        "vi": "Tôi ra siêu thị mua sữa rồi về."
+      },
+      {
+        "jp": "だんだん暑くなってきました。",
+        "vi": "Trời dần dần nóng lên."
+      }
+    ],
+    "tips": "3 nghĩa: (1) đi làm gì đó rồi quay lại; (2) đi đến nơi nào đó làm việc rồi trở về (Nơi chốn で ～てきます); (3) sự biến đổi tiến tới thời điểm hiện tại. Lưu ý (2): thứ tự hành động: đi → làm → về."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 43",
+    "type": "grammar",
+    "grammar_point": "～すぎます (so sánh)",
+    "meaning_vi": "Quá... (xem Bài 44)",
+    "structure": "[Động từ bỏ ます / Tính từ] + すぎます",
+    "examples": [
+      {
+        "jp": "きのうは食べすぎました。",
+        "vi": "Hôm qua tôi đã ăn quá nhiều."
+      },
+      {
+        "jp": "この靴は大きすぎます。",
+        "vi": "Đôi giày này quá to."
+      }
+    ],
+    "tips": "Diễn tả vượt quá mức độ thích hợp, thường mang nghĩa tiêu cực. Với tính từ: い bỏ い, な bỏ な."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 44",
+    "type": "grammar",
+    "grammar_point": "～すぎます",
+    "meaning_vi": "Quá..., ... quá mức",
+    "structure": "[Động từ bỏ ます] + すぎます；[Tính từ い bỏ い / Tính từ な] + すぎます",
+    "examples": [
+      {
+        "jp": "きのうお酒を飲みすぎました。",
+        "vi": "Hôm qua tôi đã uống quá nhiều rượu."
+      },
+      {
+        "jp": "このコンピューターは複雑すぎます。",
+        "vi": "Cái máy tính này quá phức tạp."
+      },
+      {
+        "jp": "この説明は難しすぎます。",
+        "vi": "Lời giải thích này quá khó."
+      }
+    ],
+    "tips": "Nghĩa 'quá mức, nhiều hơn mức thích hợp' - thường tiêu cực. Với ない: 少なすぎる/ なさすぎる (ない→なさすぎる). Không dùng với ý khen (×すばらしすぎます khác ý)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 44",
+    "type": "grammar",
+    "grammar_point": "～やすいです / ～にくいです",
+    "meaning_vi": "Dễ... / Khó... (làm gì đó)",
+    "structure": "[Động từ bỏ ます] + やすいです / にくいです",
+    "examples": [
+      {
+        "jp": "このパソコンは使いやすいです。",
+        "vi": "Máy tính này dễ dùng."
+      },
+      {
+        "jp": "この漢字は書きにくいです。",
+        "vi": "Chữ Hán này khó viết."
+      },
+      {
+        "jp": "この道は歩きにくいです。",
+        "vi": "Con đường này khó đi."
+      }
+    ],
+    "tips": "Dùng để đánh giá tính chất của vật/việc theo cách làm. ～にくい khác 難しい: ～にくい nhấn vào tính chất vốn có của vật (khó vì đặc tính), 難しい chung chung. Có thể kết hợp: 分かりやすい、食べにくい..."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 44",
+    "type": "grammar",
+    "grammar_point": "～く / ～に します",
+    "meaning_vi": "Làm cho... (đổi thành trạng thái khác, có chủ ý)",
+    "structure": "[Tính từ い bỏ い] + く + します；[Tính từ な] + に + します；[Danh từ] + に + します",
+    "examples": [
+      {
+        "jp": "音を大きくします。",
+        "vi": "Tôi vặn to âm thanh lên."
+      },
+      {
+        "jp": "部屋をきれいにします。",
+        "vi": "Tôi dọn dẹp phòng cho sạch."
+      },
+      {
+        "jp": "水を冷たくします。",
+        "vi": "Tôi làm lạnh nước."
+      }
+    ],
+    "tips": "Khác ～くなります/～になります (tự biến đổi): ～くします (do ai đó chủ động làm). Ví dụ: 部屋が明るくなりました (tự sáng) vs 部屋を明るくしました (làm sáng)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 44",
+    "type": "grammar",
+    "grammar_point": "N に します",
+    "meaning_vi": "Chọn / Quyết định (chọn cái gì)",
+    "structure": "[Danh từ] + に + します",
+    "examples": [
+      {
+        "jp": "コーヒーにします。",
+        "vi": "Tôi chọn cà phê."
+      },
+      {
+        "jp": "会議は来週の月曜日にします。",
+        "vi": "Họp thì quyết định vào thứ hai tuần tới."
+      }
+    ],
+    "tips": "Dùng khi chọn một trong các lựa chọn (thường gọi món). Quyết định kế hoạch dùng ～ことにします (Bài 36)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 45",
+    "type": "grammar",
+    "grammar_point": "～場合は",
+    "meaning_vi": "Trong trường hợp... thì...",
+    "structure": "[Động từ / Tính từ thể thông thường] + 場合は；[Tính từ な] + な + 場合は；[Danh từ] + の + 場合は",
+    "examples": [
+      {
+        "jp": "会議に間に合わない場合は、連絡してください。",
+        "vi": "Trường hợp không kịp cuộc họp thì hãy liên lạc."
+      },
+      {
+        "jp": "火事の場合は、エレベーターを使わないでください。",
+        "vi": "Khi có hỏa hoạn thì đừng dùng thang máy."
+      },
+      {
+        "jp": "お金が足りない場合は、言ってください。",
+        "vi": "Nếu không đủ tiền thì hãy nói."
+      }
+    ],
+    "tips": "Nêu một giả định/trường hợp có thể xảy ra, vế sau là chỉ dẫn/hành động. Gần với ～たら nhưng cứng hơn, hay xuất hiện trong thông báo/quy định. Không nhầm với ～ばあい ở N3 (ばあいは ≠ とき)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 45",
+    "type": "grammar",
+    "grammar_point": "～のに",
+    "meaning_vi": "Mặc dù... nhưng... (kết quả trái với kỳ vọng)",
+    "structure": "[Động từ / Tính từ い thể thông thường] + のに；[Tính từ な] + な + のに；[Danh từ] + な + のに",
+    "examples": [
+      {
+        "jp": "約束したのに、友達は来ませんでした。",
+        "vi": "Đã hẹn rồi mà bạn vẫn không đến."
+      },
+      {
+        "jp": "日曜日なのに、会社へ行きます。",
+        "vi": "Dù là chủ nhật mà vẫn đi làm."
+      },
+      {
+        "jp": "今日は寒いのに、半袖を着ています。",
+        "vi": "Hôm nay lạnh mà vẫn mặc áo cộc tay."
+      }
+    ],
+    "tips": "Thể hiện sự bất mãn/ngạc nhiên/tiếc nuối/trách móc vì kết quả khác với mong đợi. Vế sau không dùng ý chí, mệnh lệnh. Phân biệt: ～ても (cho dù, trung tính), ～が/～けれど (nhưng, trung tính). Bẫy: ～のに ở Bài 42 (để làm) có nghĩa khác."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 46",
+    "type": "grammar",
+    "grammar_point": "～ところです",
+    "meaning_vi": "Sắp/Đang/Vừa mới... (giai đoạn của hành động)",
+    "structure": "[Động từ thể nguyên dạng] + ところです (sắp)；[Động từ thể TE] + いるところです (đang)；[Động từ thể TA] + ところです (vừa mới)",
+    "examples": [
+      {
+        "jp": "今から昼ご飯を食べるところです。",
+        "vi": "Bây giờ tôi sắp ăn trưa."
+      },
+      {
+        "jp": "今、昼ご飯を食べているところです。",
+        "vi": "Hiện tôi đang ăn trưa."
+      },
+      {
+        "jp": "今、昼ご飯を食べたところです。",
+        "vi": "Tôi vừa mới ăn trưa xong."
+      }
+    ],
+    "tips": "Diễn tả chính xác giai đoạn thời điểm của hành động ngay lúc nói. ～ところです nhấn thời điểm cụ thể (khoảnh khắc), khác ～ばかりです (vừa mới, mang ý thời gian ngắn theo cảm nhận). Thường đi kèm 今, ちょうど, これから."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 46",
+    "type": "grammar",
+    "grammar_point": "～たばかりです",
+    "meaning_vi": "Vừa mới... (cảm nhận chủ quan rằng mới xảy ra)",
+    "structure": "[Động từ thể TA] + ばかりです",
+    "examples": [
+      {
+        "jp": "さっき昼ご飯を食べたばかりです。",
+        "vi": "Tôi vừa mới ăn trưa xong."
+      },
+      {
+        "jp": "木村さんは先月この会社に入ったばかりです。",
+        "vi": "Chị Kimura mới vào công ty này hồi tháng trước."
+      }
+    ],
+    "tips": "Không giới hạn khoảnh khắc ngay trước khi nói, có thể là vài tháng vẫn 'mới' theo cảm nhận người nói. Khác ～たところです (ngay tại thời điểm vừa xong). ～ばかり ở N3 còn nghĩa 'toàn là...'."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 46",
+    "type": "grammar",
+    "grammar_point": "～はずです",
+    "meaning_vi": "Chắc chắn là..., hẳn là... (dựa trên căn cứ)",
+    "structure": "[Động từ / Tính từ い thể thông thường] + はずです；[Tính từ な] + な + はずです；[Danh từ] + の + はずです",
+    "examples": [
+      {
+        "jp": "ミラーさんは今日来るはずです。",
+        "vi": "Anh Miller hôm nay chắc chắn sẽ đến."
+      },
+      {
+        "jp": "あの人は日本語が上手なはずです。",
+        "vi": "Người đó chắc chắn giỏi tiếng Nhật."
+      },
+      {
+        "jp": "この時間なら、もう家にいるはずです。",
+        "vi": "Giờ này chắc chắn đã ở nhà rồi."
+      }
+    ],
+    "tips": "Phán đoán có cơ sở và độ chắc chắn rất cao (khoảng 90%+). Khác ～でしょう (suy đoán) và ～かもしれません (khả năng thấp). Phủ định: ～はずがありません (chắc chắn không), ～ないはずです (chắc là không). Bẫy: ～はず ≠ ～べき (nên)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 47",
+    "type": "grammar",
+    "grammar_point": "～そうです (nghe nói)",
+    "meaning_vi": "Nghe nói là..., theo tin là...",
+    "structure": "[Thể thông thường (Động từ / Tính từ / Danh từ だ)] + そうです",
+    "examples": [
+      {
+        "jp": "天気予報によると、あしたは雪が降るそうです。",
+        "vi": "Theo dự báo thời tiết thì ngày mai sẽ có tuyết."
+      },
+      {
+        "jp": "友達の話では、あの店は安くておいしいそうです。",
+        "vi": "Theo lời bạn tôi thì quán đó vừa rẻ vừa ngon."
+      },
+      {
+        "jp": "ミラーさんは来月国へ帰るそうです。",
+        "vi": "Nghe nói tháng sau anh Miller sẽ về nước."
+      }
+    ],
+    "tips": "Truyền đạt thông tin nghe được từ người khác, thường kèm ～によると / ～の話では (theo...). Bẫy JLPT: ～そうです (nghe nói) dùng thể thông thường, còn ～そうです (vẻ ngoài) dùng thể bỏ ます/bỏ い (Bài 43). Câu hỏi thường cho cặp này để phân biệt: 雨が降るそうです (nghe nói mưa) vs 雨が降りそうです (có vẻ mưa)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 47",
+    "type": "grammar",
+    "grammar_point": "～ようです",
+    "meaning_vi": "Hình như là... (suy đoán chủ quan dựa trên cảm nhận trực tiếp)",
+    "structure": "[Thể thông thường] + ようです；[Tính từ な] + な + ようです；[Danh từ] + の + ようです",
+    "examples": [
+      {
+        "jp": "人が大勢集まっていますね。事故のようです。",
+        "vi": "Có nhiều người tụ tập nhỉ. Hình như là có tai nạn."
+      },
+      {
+        "jp": "ミラーさんは風邪をひいたようです。",
+        "vi": "Hình như anh Miller bị cảm."
+      },
+      {
+        "jp": "この部屋は誰もいないようです。",
+        "vi": "Căn phòng này hình như không có ai."
+      }
+    ],
+    "tips": "Phán đoán dựa trên giác quan/nhìn thấy, nghe thấy của chính người nói (suy luận cảm tính). Khác ～そうです (nghe nói) vì ようです là phán đoán của người nói, không phải truyền đạt thông tin. Ngoài ra ようです còn dùng để so sánh ('như là') — xem ～みたいです."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 47",
+    "type": "grammar",
+    "grammar_point": "～声／音／におい／味 がします",
+    "meaning_vi": "Có tiếng/âm thanh/mùi/vị...",
+    "structure": "[Danh từ] + が + します",
+    "examples": [
+      {
+        "jp": "外で大きな音がしました。",
+        "vi": "Bên ngoài có tiếng động lớn."
+      },
+      {
+        "jp": "甘いにおいがします。",
+        "vi": "Có mùi ngọt."
+      },
+      {
+        "jp": "この水は変な味がします。",
+        "vi": "Nước này có vị lạ."
+      }
+    ],
+    "tips": "Dùng します để diễn tả cảm nhận giác quan tự nhiên (không chủ ý). Dùng với 音, 声, におい, 味, 感じ, 気. Phân biệt: 聞こえます (tiếng lọt vào tai) vs 音がします (có phát ra âm thanh)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 48",
+    "type": "grammar",
+    "grammar_point": "Thể sai khiến (使役形)",
+    "meaning_vi": "Bắt/Cho phép... làm gì",
+    "structure": "Nhóm I: u→a + せる (書く→書かせる)；Nhóm II: 語幹 + させる；Nhóm III: する→させる, 来る→来させる",
+    "examples": [
+      {
+        "jp": "部長はわたしを大阪へ出張させました。",
+        "vi": "Trưởng phòng đã cử tôi đi công tác Osaka."
+      },
+      {
+        "jp": "母は子どもに野菜を食べさせます。",
+        "vi": "Mẹ bắt con ăn rau."
+      },
+      {
+        "jp": "社員を早く帰らせました。",
+        "vi": "(Công ty) cho nhân viên về sớm."
+      }
+    ],
+    "tips": "Thể sai khiến: V + せる/させる, chia như động từ nhóm II. Hai nghĩa: ép buộc (bắt làm) và cho phép (để/cho làm). Trợ từ: tự động từ → N を (người bị sai khiến) / tha động từ → N に + N を."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 48",
+    "type": "grammar",
+    "grammar_point": "N1 を / に + Động từ sai khiến",
+    "meaning_vi": "Bắt/Cho N1 làm...",
+    "structure": "[N1 (người)] + を + [Tự động từ sai khiến]；[N1 (người)] + に + [N2 を] + [Tha động từ sai khiến]",
+    "examples": [
+      {
+        "jp": "先生は生徒を立たせました。",
+        "vi": "Giáo viên bắt học sinh đứng lên."
+      },
+      {
+        "jp": "先生は生徒に本を読ませました。",
+        "vi": "Giáo viên bắt học sinh đọc sách."
+      }
+    ],
+    "tips": "Quy tắc trợ từ: tự động từ (đi, đứng, đến...) → を; tha động từ (đọc, viết, ăn...) → に. Khi cho phép dùng に (tôn trọng ý chí). Bẫy: sai khiến chỉ chủ ý của người nói/người có thẩm quyền; dùng với cấp trên phải thận trọng."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 48",
+    "type": "grammar",
+    "grammar_point": "～させてください / ～させていただけませんか",
+    "meaning_vi": "Xin cho phép tôi... / Xin cho tôi được...",
+    "structure": "[Động từ thể sai khiến thể TE] + ください / いただけませんか",
+    "examples": [
+      {
+        "jp": "ちょっと考えさせてください。",
+        "vi": "Xin hãy cho tôi suy nghĩ một chút."
+      },
+      {
+        "jp": "きょうは早く帰らせていただけませんか。",
+        "vi": "Hôm nay cho tôi về sớm được không ạ?"
+      },
+      {
+        "jp": "この仕事をわたしにやらせてください。",
+        "vi": "Hãy để tôi làm công việc này."
+      }
+    ],
+    "tips": "Dùng để xin phép làm việc gì đó. Hình thức lịch sự: ～させていただけませんか > ～させてください. Khác ～てもいいですか (hỏi có được làm không): ～させてください nhấn mạnh nguyện vọng mạnh, xin phép trang trọng."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 49",
+    "type": "grammar",
+    "grammar_point": "Kính ngữ (尊敬語): お～になります",
+    "meaning_vi": "Ngài... (tôn kính hành động của người trên)",
+    "structure": "お + [Động từ bỏ ます] + になります；ご + [Danh từ động từ Hán] + になります",
+    "examples": [
+      {
+        "jp": "社長はもうお帰りになりました。",
+        "vi": "Giám đốc đã về rồi ạ."
+      },
+      {
+        "jp": "先生は新聞をお読みになります。",
+        "vi": "Thầy đang đọc báo."
+      },
+      {
+        "jp": "山田さんはご出発になりました。",
+        "vi": "Anh Yamada đã lên đường."
+      }
+    ],
+    "tips": "Công thức: お＋Vます-stem＋になる. Dùng cho hành động của người trên (người mình tôn kính). Không dùng cho người trong nhóm mình (với bên ngoài). Với động từ 1 âm tiết (見る、着る) không dùng; có dạng đặc biệt riêng."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 49",
+    "type": "grammar",
+    "grammar_point": "Kính ngữ dạng bị động (れる・られる)",
+    "meaning_vi": "Ngài... (kính ngữ nhẹ nhàng, dùng thể bị động)",
+    "structure": "[Động từ thể bị động]",
+    "examples": [
+      {
+        "jp": "社長は6時に帰られます。",
+        "vi": "Giám đốc về lúc 6 giờ."
+      },
+      {
+        "jp": "先生は新聞を読まれます。",
+        "vi": "Thầy đọc báo."
+      }
+    ],
+    "tips": "Mức độ tôn kính thấp hơn お～になります, dùng nhiều trong đời sống thường nhật. Cần phân biệt với thể bị động thông thường (bối cảnh quyết định)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 49",
+    "type": "grammar",
+    "grammar_point": "Kính ngữ đặc biệt",
+    "meaning_vi": "Cách nói tôn kính đặc biệt của một số động từ",
+    "structure": "いらっしゃいます (いる/行く/来る)；おっしゃいます (言う)；召し上がります (食べる/飲む)；ご覧になります (見る)；なさいます (する)；くださいます (くれる)",
+    "examples": [
+      {
+        "jp": "社長はいらっしゃいますか。",
+        "vi": "Giám đốc có ở đây không ạ?"
+      },
+      {
+        "jp": "先生は何とおっしゃいましたか。",
+        "vi": "Thầy đã nói gì thế ạ?"
+      },
+      {
+        "jp": "どうぞ召し上がってください。",
+        "vi": "Xin mời ăn."
+      }
+    ],
+    "tips": "Phải học thuộc: いる/行く/来る → いらっしゃる; 言う → おっしゃる; 食べる/飲む → 召し上がる; 見る → ご覧になる; する → なさる; くれる → くださる; 知っている → ご存じです. Bẫy: おっしゃる, いらっしゃる, なさる, くださる có thể ます đổi thành いらっしゃいます (không phải いらっしゃります)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 49",
+    "type": "grammar",
+    "grammar_point": "お～ください / ご～ください",
+    "meaning_vi": "Xin hãy... (nhờ vả/mời lịch sự)",
+    "structure": "お + [Động từ bỏ ます] + ください；ご + [Danh từ Hán] + ください",
+    "examples": [
+      {
+        "jp": "どうぞお入りください。",
+        "vi": "Xin mời vào."
+      },
+      {
+        "jp": "こちらでお待ちください。",
+        "vi": "Xin hãy đợi ở đây."
+      },
+      {
+        "jp": "ご利用ください。",
+        "vi": "Xin hãy sử dụng."
+      }
+    ],
+    "tips": "Cách mời/yêu cầu lịch sự, thay cho ～てください khi nói với khách. Danh từ Hán + ご (ご連絡, ご案内); từ Nhật thuần + お (お待ち, お座り)."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 50",
+    "type": "grammar",
+    "grammar_point": "Khiêm nhường ngữ (謙譲語): お～します",
+    "meaning_vi": "Tôi xin... (khiêm nhường hành động của mình hướng tới người trên)",
+    "structure": "お + [Động từ bỏ ます] + します；ご + [Danh từ Hán] + します",
+    "examples": [
+      {
+        "jp": "荷物をお持ちします。",
+        "vi": "Để tôi mang hành lý giúp ạ."
+      },
+      {
+        "jp": "先生にお電話します。",
+        "vi": "Tôi xin gọi điện cho thầy."
+      },
+      {
+        "jp": "社長にご連絡します。",
+        "vi": "Tôi xin liên lạc với giám đốc."
+      }
+    ],
+    "tips": "Hạ thấp hành động của mình để nâng đối phương lên. Chủ ngữ luôn là mình/nhóm mình. Phân biệt: お～になります (tôn kính, chủ ngữ người trên) vs お～します (khiêm nhường, chủ ngữ mình). Bẫy JLPT: câu trả lời sai là dùng お～になります cho bản thân."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 50",
+    "type": "grammar",
+    "grammar_point": "Khiêm nhường ngữ đặc biệt",
+    "meaning_vi": "Cách nói khiêm nhường đặc biệt",
+    "structure": "参ります (行く/来る)；申します / 申し上げます (言う)；いただきます (食べる/飲む/もらう)；拝見します (見る)；存じます (知っている)；おります (いる)；いたします (する)；伺います (聞く/訪問する)；お目にかかります (会う)；お目にかけます (見せる)",
+    "examples": [
+      {
+        "jp": "わたしは ミラーと申します。",
+        "vi": "Tôi xin tự giới thiệu là Miller."
+      },
+      {
+        "jp": "あしたの午後、お伺いします。",
+        "vi": "Chiều mai tôi xin phép đến thăm ạ."
+      },
+      {
+        "jp": "資料を拝見しました。",
+        "vi": "Tôi đã xem qua tài liệu."
+      }
+    ],
+    "tips": "Phải học thuộc: 行く/来る → 参る; 言う → 申す; 食べる/飲む/もらう → いただく; 見る → 拝見する; する → いたす; いる → おる; 会う → お目にかかる; 知る → 存じる; 聞く/訪問する → 伺う. Bẫy: いただく vừa là khiêm nhường (nhận/ăn) vừa là mẫu ～ていただく."
+  },
+  {
+    "level": "N4",
+    "lesson": "Bài 50",
+    "type": "grammar",
+    "grammar_point": "Khiêm nhường ngữ dạng II (丁重語) & ございます",
+    "meaning_vi": "Lịch sự cao cấp (với người nghe)",
+    "structure": "～でございます (です)；～ございます (あります)；[Động từ]～いたします (します)；～おります (います)",
+    "examples": [
+      {
+        "jp": "こちらが受付でございます。",
+        "vi": "Đây là quầy lễ tân ạ."
+      },
+      {
+        "jp": "お手洗いは2階にございます。",
+        "vi": "Nhà vệ sinh ở tầng 2 ạ."
+      },
+      {
+        "jp": "来週お会いできるのを楽しみにしております。",
+        "vi": "Tôi rất mong được gặp ngài vào tuần sau."
+      }
+    ],
+    "tips": "Dùng nhiều trong dịch vụ/khách hàng/thư từ trang trọng. ございます là cách nói lịch sự cao cấp của あります / です. Có thể kết hợp ～ております / ～ていただきます."
+  }
+]

@@ -1,0 +1,1192 @@
+[
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "最も",
+    "furigana": "もっとも",
+    "romaji": "mottomo",
+    "meaning_vi": "Nhất, vô cùng, cực kỳ (= 一番)",
+    "examples": [
+      {
+        "jp": "これは最も大切なことだ。",
+        "furigana": "これはもっともたいせつなことだ。",
+        "vi": "Đây là điều quan trọng nhất."
+      }
+    ],
+    "tips": "Văn viết, trang trọng hơn 一番. Còn nghĩa 'tuy nhiên' (もっとも)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "ほぼ",
+    "furigana": "ほぼ",
+    "romaji": "hobo",
+    "meaning_vi": "Gần như, hầu như",
+    "examples": [
+      {
+        "jp": "仕事はほぼ終わった。",
+        "furigana": "しごとはほぼおわった。",
+        "vi": "Công việc gần như đã xong."
+      }
+    ],
+    "tips": "Đồng nghĩa: だいたい, ほとんど."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "相当",
+    "furigana": "そうとう",
+    "romaji": "soutou",
+    "meaning_vi": "Tương đối, khá (= かなり)",
+    "examples": [
+      {
+        "jp": "今日は相当疲れた。",
+        "furigana": "きょうはそうとうつかれた。",
+        "vi": "Hôm nay tôi khá mệt."
+      }
+    ],
+    "tips": "Còn là danh từ/động từ: 'tương đương'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "割合",
+    "furigana": "わりあい",
+    "romaji": "wariai",
+    "meaning_vi": "Tương đối, khá là; tỷ lệ",
+    "examples": [
+      {
+        "jp": "このレストランは割合安い。",
+        "furigana": "このレストランはわりあいやすい。",
+        "vi": "Nhà hàng này khá rẻ."
+      }
+    ],
+    "tips": "Danh từ: tỷ lệ (割合が高い)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "多少",
+    "furigana": "たしょう",
+    "romaji": "tashou",
+    "meaning_vi": "Một chút, ít nhiều (= 少し)",
+    "examples": [
+      {
+        "jp": "多少の違いはあるが、ほとんど同じだ。",
+        "furigana": "たしょうのちがいはあるが、ほとんどおなじだ。",
+        "vi": "Có chút khác biệt nhưng gần như giống nhau."
+      }
+    ],
+    "tips": "Nghĩa gốc: nhiều ít."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "少々",
+    "furigana": "しょうしょう",
+    "romaji": "shoushou",
+    "meaning_vi": "Một chút, một lát",
+    "examples": [
+      {
+        "jp": "少々お待ちください。",
+        "furigana": "しょうしょうおまちください。",
+        "vi": "Xin vui lòng chờ một chút."
+      }
+    ],
+    "tips": "Hay dùng trong lời lịch sự: 少々お待ちください."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "すべて",
+    "furigana": "すべて",
+    "romaji": "subete",
+    "meaning_vi": "Mọi thứ, toàn bộ (= 全部)",
+    "examples": [
+      {
+        "jp": "私はすべてを話した。",
+        "furigana": "わたしはすべてをはなした。",
+        "vi": "Tôi đã kể hết mọi chuyện."
+      }
+    ],
+    "tips": "Kanji: 全て."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "何もかも",
+    "furigana": "なにもかも",
+    "romaji": "nanimokamo",
+    "meaning_vi": "Bất cứ thứ gì, mọi thứ",
+    "examples": [
+      {
+        "jp": "彼は何もかも失ってしまった。",
+        "furigana": "かれはなにもかもうしなってしまった。",
+        "vi": "Anh ấy đã mất tất cả mọi thứ."
+      }
+    ],
+    "tips": "Thường đi với động từ phủ định/mất mát."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "たっぷり",
+    "furigana": "たっぷり",
+    "romaji": "tappuri",
+    "meaning_vi": "Đủ, nhiều, đầy ắp, rộng rãi",
+    "examples": [
+      {
+        "jp": "時間はたっぷりある。",
+        "furigana": "じかんはたっぷりある。",
+        "vi": "Thời gian còn rất nhiều."
+      }
+    ],
+    "tips": "Trạng từ: たっぷりと cũng được dùng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "できるだけ",
+    "furigana": "できるだけ",
+    "romaji": "dekirudake",
+    "meaning_vi": "Cố gắng hết sức, càng nhiều càng tốt",
+    "examples": [
+      {
+        "jp": "できるだけ早く連絡してください。",
+        "furigana": "できるだけはやくれんらくしてください。",
+        "vi": "Hãy liên lạc sớm nhất có thể."
+      }
+    ],
+    "tips": "Đồng nghĩa: なるべく."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "次第に",
+    "furigana": "しだいに",
+    "romaji": "shidaini",
+    "meaning_vi": "Dần dần, từng chút một (= だんだん)",
+    "examples": [
+      {
+        "jp": "天気は次第に良くなるでしょう。",
+        "furigana": "てんきはしだいによくなるでしょう。",
+        "vi": "Thời tiết sẽ dần dần tốt lên."
+      }
+    ],
+    "tips": "Văn viết. Khác 〜次第 (ngay sau khi)."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "徐々に",
+    "furigana": "じょじょに",
+    "romaji": "jojoni",
+    "meaning_vi": "Chầm chậm, dần dần",
+    "examples": [
+      {
+        "jp": "徐々に慣れてきた。",
+        "furigana": "じょじょになれてきた。",
+        "vi": "Tôi dần dần đã quen."
+      }
+    ],
+    "tips": "Nhấn mạnh sự thay đổi chậm rãi."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "さらに",
+    "furigana": "さらに",
+    "romaji": "sarani",
+    "meaning_vi": "Hơn nữa, ngoài ra",
+    "examples": [
+      {
+        "jp": "さらに詳しく説明します。",
+        "furigana": "さらにくわしくせつめいします。",
+        "vi": "Tôi sẽ giải thích chi tiết hơn nữa."
+      }
+    ],
+    "tips": "Kanji: 更に."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "一層",
+    "furigana": "いっそう",
+    "romaji": "issou",
+    "meaning_vi": "Hơn, hơn nữa",
+    "examples": [
+      {
+        "jp": "これからは一層努力します。",
+        "furigana": "これからはいっそうどりょくします。",
+        "vi": "Từ nay tôi sẽ nỗ lực hơn nữa."
+      }
+    ],
+    "tips": "Thường dùng với mức độ tăng thêm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "一段と",
+    "furigana": "いちだんと",
+    "romaji": "ichidanto",
+    "meaning_vi": "Hơn hẳn, hơn một bậc",
+    "examples": [
+      {
+        "jp": "今日は一段と寒い。",
+        "furigana": "きょうはいちだんとさむい。",
+        "vi": "Hôm nay lạnh hơn hẳn."
+      }
+    ],
+    "tips": "Nghĩa gốc: lên một bậc."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "より",
+    "furigana": "より",
+    "romaji": "yori",
+    "meaning_vi": "Hơn",
+    "examples": [
+      {
+        "jp": "もっと広い部屋がほしい。より便利な場所がいい。",
+        "furigana": "もっとひろいへやがほしい。よりべんりなばしょがいい。",
+        "vi": "Tôi muốn căn phòng rộng hơn, ở nơi tiện lợi hơn."
+      }
+    ],
+    "tips": "より + tính từ: hơn (văn viết). Cũng là trợ từ 'so với/từ'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "結局",
+    "furigana": "けっきょく",
+    "romaji": "kekkyoku",
+    "meaning_vi": "Kết cục, rốt cuộc",
+    "examples": [
+      {
+        "jp": "結局、彼は来なかった。",
+        "furigana": "けっきょく、かれはこなかった。",
+        "vi": "Rốt cuộc anh ấy đã không đến."
+      }
+    ],
+    "tips": "Thường đi với kết quả trái dự kiến."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "ようやく",
+    "furigana": "ようやく",
+    "romaji": "youyaku",
+    "meaning_vi": "Cuối cùng (sau nhiều khó khăn)",
+    "examples": [
+      {
+        "jp": "ようやく仕事が終わった。",
+        "furigana": "ようやくしごとがおわった。",
+        "vi": "Cuối cùng công việc cũng xong."
+      }
+    ],
+    "tips": "Đồng nghĩa: やっと, ついに."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "再び",
+    "furigana": "ふたたび",
+    "romaji": "futatabi",
+    "meaning_vi": "Lần nữa",
+    "examples": [
+      {
+        "jp": "彼は再び日本に戻ってきた。",
+        "furigana": "かれはふたたびにほんにもどってきた。",
+        "vi": "Anh ấy lại quay về Nhật lần nữa."
+      }
+    ],
+    "tips": "Văn viết, = また."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "たちまち",
+    "furigana": "たちまち",
+    "romaji": "tachimachi",
+    "meaning_vi": "Ngay lập tức, đột nhiên",
+    "examples": [
+      {
+        "jp": "そのニュースはたちまち広まった。",
+        "furigana": "そのニュースはたちまちひろまった。",
+        "vi": "Tin tức đó lan truyền ngay lập tức."
+      }
+    ],
+    "tips": "Dùng cho thay đổi rất nhanh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "今度",
+    "furigana": "こんど",
+    "romaji": "kondo",
+    "meaning_vi": "Lần này, sắp tới, lần tới",
+    "examples": [
+      {
+        "jp": "今度の日曜日に会いましょう。",
+        "furigana": "こんどのにちようびにあいましょう。",
+        "vi": "Chủ nhật tới chúng ta gặp nhau nhé."
+      }
+    ],
+    "tips": "Có thể là lần này hoặc lần sau tùy ngữ cảnh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "今後",
+    "furigana": "こんご",
+    "romaji": "kongo",
+    "meaning_vi": "Từ bây giờ trở đi, sắp tới",
+    "examples": [
+      {
+        "jp": "今後ともよろしくお願いします。",
+        "furigana": "こんごともよろしくおねがいします。",
+        "vi": "Mong tiếp tục được giúp đỡ trong thời gian tới."
+      }
+    ],
+    "tips": "Cụm cố định: 今後ともよろしく."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "後(に)",
+    "furigana": "のち(に)",
+    "romaji": "nochi(ni)",
+    "meaning_vi": "Sau đó",
+    "examples": [
+      {
+        "jp": "天気は曇り後晴れでしょう。",
+        "furigana": "てんきはくもりのちはれでしょう。",
+        "vi": "Thời tiết nhiều mây sau đó nắng."
+      }
+    ],
+    "tips": "Hay thấy trong dự báo thời tiết: 曇りのち晴れ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "まもなく",
+    "furigana": "まもなく",
+    "romaji": "mamonaku",
+    "meaning_vi": "Chẳng mấy chốc, sắp",
+    "examples": [
+      {
+        "jp": "まもなく電車が参ります。",
+        "furigana": "まもなくでんしゃがまいります。",
+        "vi": "Tàu sắp đến rồi."
+      }
+    ],
+    "tips": "Thông báo ở nhà ga."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "そのうち(に)",
+    "furigana": "そのうち(に)",
+    "romaji": "sonouchi(ni)",
+    "meaning_vi": "Sẽ sớm thôi, một lúc nữa",
+    "examples": [
+      {
+        "jp": "そのうちまた会えるよ。",
+        "furigana": "そのうちまたあえるよ。",
+        "vi": "Sớm muộn gì chúng ta cũng gặp lại."
+      }
+    ],
+    "tips": "Không nói rõ thời điểm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "やがて",
+    "furigana": "やがて",
+    "romaji": "yagate",
+    "meaning_vi": "Chẳng mấy chốc, sắp sửa, hầu như, sau cùng",
+    "examples": [
+      {
+        "jp": "やがて春が来る。",
+        "furigana": "やがてはるがくる。",
+        "vi": "Chẳng mấy chốc mùa xuân sẽ đến."
+      }
+    ],
+    "tips": "Văn viết."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "いずれ",
+    "furigana": "いずれ",
+    "romaji": "izure",
+    "meaning_vi": "Một ngày nào đó, sớm muộn gì thì, đằng nào",
+    "examples": [
+      {
+        "jp": "いずれ分かることだ。",
+        "furigana": "いずれわかることだ。",
+        "vi": "Sớm muộn gì cũng sẽ biết thôi."
+      }
+    ],
+    "tips": "Trang trọng của どちらにしても."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "先ほど",
+    "furigana": "さきほど",
+    "romaji": "sakihodo",
+    "meaning_vi": "Mới lúc trước, cách đây không lâu, lúc nãy",
+    "examples": [
+      {
+        "jp": "先ほどはありがとうございました。",
+        "furigana": "さきほどはありがとうございました。",
+        "vi": "Cảm ơn bạn về chuyện lúc nãy."
+      }
+    ],
+    "tips": "Lịch sự hơn さっき."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "とっくに",
+    "furigana": "とっくに",
+    "romaji": "tokkuni",
+    "meaning_vi": "Thời gian trước đây, lâu rồi",
+    "examples": [
+      {
+        "jp": "彼はとっくに帰りました。",
+        "furigana": "かれはとっくにかえりました。",
+        "vi": "Anh ấy đã về từ lâu rồi."
+      }
+    ],
+    "tips": "Khẩu ngữ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "すでに",
+    "furigana": "すでに",
+    "romaji": "sudeni",
+    "meaning_vi": "Đã…",
+    "examples": [
+      {
+        "jp": "すでに手遅れだった。",
+        "furigana": "すでにておくれだった。",
+        "vi": "Đã quá muộn rồi."
+      }
+    ],
+    "tips": "Kanji: 既に."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "事前に",
+    "furigana": "じぜんに",
+    "romaji": "jizenni",
+    "meaning_vi": "Trước",
+    "examples": [
+      {
+        "jp": "事前に連絡してください。",
+        "furigana": "じぜんにれんらくしてください。",
+        "vi": "Hãy liên lạc trước."
+      }
+    ],
+    "tips": "Đối nghĩa: 事後."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "当日",
+    "furigana": "とうじつ",
+    "romaji": "toujitsu",
+    "meaning_vi": "Hôm ấy",
+    "examples": [
+      {
+        "jp": "当日は雨だった。",
+        "furigana": "とうじつはあめだった。",
+        "vi": "Hôm đó trời mưa."
+      }
+    ],
+    "tips": "Chỉ ngày đã được nhắc đến."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "当時",
+    "furigana": "とうじ",
+    "romaji": "touji",
+    "meaning_vi": "Lúc đó, khi ấy, hồi đó",
+    "examples": [
+      {
+        "jp": "当時の私はまだ子供だった。",
+        "furigana": "とうじのわたしはまだこどもだった。",
+        "vi": "Hồi đó tôi vẫn còn là một đứa trẻ."
+      }
+    ],
+    "tips": "Dùng cho quá khứ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "一時",
+    "furigana": "いちじ",
+    "romaji": "ichiji",
+    "meaning_vi": "Tạm thời, nhất thời, có lúc",
+    "examples": [
+      {
+        "jp": "一時、仕事を休んでいた。",
+        "furigana": "いちじ、しごとをやすんでいた。",
+        "vi": "Có một thời gian tôi đã nghỉ làm."
+      }
+    ],
+    "tips": "Còn đọc いっとき."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "至急",
+    "furigana": "しきゅう",
+    "romaji": "shikyuu",
+    "meaning_vi": "Khẩn cấp, ngay lập tức",
+    "examples": [
+      {
+        "jp": "至急、確認してください。",
+        "furigana": "しきゅう、かくにんしてください。",
+        "vi": "Hãy xác nhận ngay lập tức."
+      }
+    ],
+    "tips": "Hay dùng trong văn bản công việc."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "直ちに",
+    "furigana": "ただちに",
+    "romaji": "tadachini",
+    "meaning_vi": "Ngay lập tức",
+    "examples": [
+      {
+        "jp": "直ちに現場へ向かった。",
+        "furigana": "ただちにげんばへむかった。",
+        "vi": "Chúng tôi lập tức đến hiện trường."
+      }
+    ],
+    "tips": "Văn viết, trang trọng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "早速",
+    "furigana": "さっそく",
+    "romaji": "sassoku",
+    "meaning_vi": "Nhanh chóng, luôn và ngay",
+    "examples": [
+      {
+        "jp": "早速試してみましょう。",
+        "furigana": "さっそくためしてみましょう。",
+        "vi": "Chúng ta thử ngay nhé."
+      }
+    ],
+    "tips": "Hay dùng khi bắt đầu làm điều gì."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "いきなり",
+    "furigana": "いきなり",
+    "romaji": "ikinari",
+    "meaning_vi": "Đột ngột, đột nhiên",
+    "examples": [
+      {
+        "jp": "いきなり雨が降ってきた。",
+        "furigana": "いきなりあめがふってきた。",
+        "vi": "Trời đột nhiên đổ mưa."
+      }
+    ],
+    "tips": "Đồng nghĩa: 突然."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "常に",
+    "furigana": "つねに",
+    "romaji": "tsuneni",
+    "meaning_vi": "Luôn luôn, lúc nào cũng",
+    "examples": [
+      {
+        "jp": "彼は常に冷静だ。",
+        "furigana": "かれはつねにれいせいだ。",
+        "vi": "Anh ấy lúc nào cũng bình tĩnh."
+      }
+    ],
+    "tips": "Văn viết hơn いつも."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "絶えず",
+    "furigana": "たえず",
+    "romaji": "taezu",
+    "meaning_vi": "Liên tục, triền miên",
+    "examples": [
+      {
+        "jp": "絶えず努力を続けている。",
+        "furigana": "たえずどりょくをつづけている。",
+        "vi": "Anh ấy liên tục nỗ lực không ngừng."
+      }
+    ],
+    "tips": "Từ động từ 絶える (đứt đoạn) + ず: không ngắt quãng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "しばしば",
+    "furigana": "しばしば",
+    "romaji": "shibashiba",
+    "meaning_vi": "Rất thường xuyên, không ngừng",
+    "examples": [
+      {
+        "jp": "彼はしばしば遅刻する。",
+        "furigana": "かれはしばしばちこくする。",
+        "vi": "Anh ấy thường xuyên đi trễ."
+      }
+    ],
+    "tips": "Văn viết, = よく."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "たびたび",
+    "furigana": "たびたび",
+    "romaji": "tabitabi",
+    "meaning_vi": "Hay, nhiều lần, thường xuyên",
+    "examples": [
+      {
+        "jp": "たびたび失礼いたしました。",
+        "furigana": "たびたびしつれいいたしました。",
+        "vi": "Xin lỗi vì đã làm phiền nhiều lần."
+      }
+    ],
+    "tips": "Từ 度 (lần) lặp lại."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "しょっちゅう",
+    "furigana": "しょっちゅう",
+    "romaji": "shotchuu",
+    "meaning_vi": "Suốt ngày, thường xuyên",
+    "examples": [
+      {
+        "jp": "彼女はしょっちゅう電話してくる。",
+        "furigana": "かのじょはしょっちゅうでんわしてくる。",
+        "vi": "Cô ấy gọi điện suốt ngày."
+      }
+    ],
+    "tips": "Khẩu ngữ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "たまに",
+    "furigana": "たまに",
+    "romaji": "tamani",
+    "meaning_vi": "Thỉnh thoảng",
+    "examples": [
+      {
+        "jp": "たまに映画を見に行く。",
+        "furigana": "たまにえいがをみにいく。",
+        "vi": "Thỉnh thoảng tôi đi xem phim."
+      }
+    ],
+    "tips": "Tần suất thấp hơn ときどき."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "めったに",
+    "furigana": "めったに",
+    "romaji": "mettani",
+    "meaning_vi": "Hiếm khi",
+    "examples": [
+      {
+        "jp": "彼はめったに怒らない。",
+        "furigana": "かれはめったにおこらない。",
+        "vi": "Anh ấy hiếm khi nổi giận."
+      }
+    ],
+    "tips": "Luôn đi với thể phủ định."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "にこにこ",
+    "furigana": "にこにこ",
+    "romaji": "nikoniko",
+    "meaning_vi": "Tươi cười",
+    "examples": [
+      {
+        "jp": "彼女はいつもにこにこしている。",
+        "furigana": "かのじょはいつもにこにこしている。",
+        "vi": "Cô ấy lúc nào cũng tươi cười."
+      }
+    ],
+    "tips": "Từ láy tượng thanh/tượng hình."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "にやにや",
+    "furigana": "にやにや",
+    "romaji": "niyaniya",
+    "meaning_vi": "Cười toe toét",
+    "examples": [
+      {
+        "jp": "彼は一人でにやにやしている。",
+        "furigana": "かれはひとりでにやにやしている。",
+        "vi": "Anh ta một mình cười toe toét."
+      }
+    ],
+    "tips": "Hơi mang sắc thái tiêu cực/khó hiểu."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "どきどき",
+    "furigana": "どきどき",
+    "romaji": "dokidoki",
+    "meaning_vi": "Hồi hộp",
+    "examples": [
+      {
+        "jp": "試験の前は心臓がどきどきする。",
+        "furigana": "しけんのまえはしんぞうがどきどきする。",
+        "vi": "Trước kỳ thi tim tôi đập thình thịch."
+      }
+    ],
+    "tips": "Tả tim đập nhanh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "はらはら",
+    "furigana": "はらはら",
+    "romaji": "harahara",
+    "meaning_vi": "Áy náy, lo lắng",
+    "examples": [
+      {
+        "jp": "子供の運転をはらはらしながら見ていた。",
+        "furigana": "こどものうんてんをはらはらしながらみていた。",
+        "vi": "Tôi nhìn con lái xe mà lo thấp thỏm."
+      }
+    ],
+    "tips": "Lo cho tình huống nguy hiểm."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "かんかん",
+    "furigana": "かんかん",
+    "romaji": "kankan",
+    "meaning_vi": "Bừng bừng, nổi giận",
+    "examples": [
+      {
+        "jp": "父はかんかんに怒っている。",
+        "furigana": "ちちはかんかんにおこっている。",
+        "vi": "Bố tôi đang nổi giận đùng đùng."
+      }
+    ],
+    "tips": "かんかんに怒る: giận dữ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "びしょびしょ",
+    "furigana": "びしょびしょ",
+    "romaji": "bishobisho",
+    "meaning_vi": "Ướt sũng, chèm chẹp",
+    "examples": [
+      {
+        "jp": "雨でびしょびしょになった。",
+        "furigana": "あめでびしょびしょになった。",
+        "vi": "Tôi ướt sũng vì mưa."
+      }
+    ],
+    "tips": "Còn dạng びしょ濡れ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "うろうろ",
+    "furigana": "うろうろ",
+    "romaji": "urouro",
+    "meaning_vi": "Lượn đi lượn lại, tha thẩn",
+    "examples": [
+      {
+        "jp": "駅の前をうろうろしている人がいる。",
+        "furigana": "えきのまえをうろうろしているひとがいる。",
+        "vi": "Có người cứ lượn quanh trước nhà ga."
+      }
+    ],
+    "tips": "Đi quanh không mục đích."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "のろのろ",
+    "furigana": "のろのろ",
+    "romaji": "noronoro",
+    "meaning_vi": "Chậm chạp, vụng về, lúng túng",
+    "examples": [
+      {
+        "jp": "前の車がのろのろ走っている。",
+        "furigana": "まえのくるまがのろのろはしっている。",
+        "vi": "Chiếc xe phía trước chạy chậm rì."
+      }
+    ],
+    "tips": "Đối nghĩa: さっさと."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "ふらふら",
+    "furigana": "ふらふら",
+    "romaji": "furafura",
+    "meaning_vi": "Chóng mặt, choáng váng, lông bông",
+    "examples": [
+      {
+        "jp": "熱があってふらふらする。",
+        "furigana": "ねつがあってふらふらする。",
+        "vi": "Tôi bị sốt nên choáng váng."
+      }
+    ],
+    "tips": "Cũng chỉ 'đi lang thang, lông bông'."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "ぶらぶら",
+    "furigana": "ぶらぶら",
+    "romaji": "burabura",
+    "meaning_vi": "Loanh quanh, lang thang, lảng vảng",
+    "examples": [
+      {
+        "jp": "休日は街をぶらぶら歩く。",
+        "furigana": "きゅうじつはまちをぶらぶらあるく。",
+        "vi": "Ngày nghỉ tôi đi dạo loanh quanh phố."
+      }
+    ],
+    "tips": "Không mục đích rõ ràng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "したがって",
+    "furigana": "したがって",
+    "romaji": "shitagatte",
+    "meaning_vi": "Sở dĩ; vì vậy; do vậy; theo đó",
+    "examples": [
+      {
+        "jp": "したがって、結果は次のとおりである。",
+        "furigana": "したがって、けっかはつぎのとおりである。",
+        "vi": "Vì vậy, kết quả như sau."
+      }
+    ],
+    "tips": "Liên từ trang trọng."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "だが",
+    "furigana": "だが",
+    "romaji": "daga",
+    "meaning_vi": "Tuy nhiên, tuy vậy, mặc dù",
+    "examples": [
+      {
+        "jp": "努力した。だが、失敗した。",
+        "furigana": "どりょくした。だが、しっぱいした。",
+        "vi": "Tôi đã nỗ lực, nhưng đã thất bại."
+      }
+    ],
+    "tips": "Văn viết của だけど."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "ところが",
+    "furigana": "ところが",
+    "romaji": "tokoroga",
+    "meaning_vi": "Vậy mà, tuy nhiên, nhưng",
+    "examples": [
+      {
+        "jp": "行ってみた。ところが、店は閉まっていた。",
+        "furigana": "いってみた。ところが、みせはしまっていた。",
+        "vi": "Tôi đã thử đến, thế mà cửa hàng đóng cửa."
+      }
+    ],
+    "tips": "Diễn tả kết quả bất ngờ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "しかも",
+    "furigana": "しかも",
+    "romaji": "shikamo",
+    "meaning_vi": "Đã vậy lại còn",
+    "examples": [
+      {
+        "jp": "この店は安くて、しかもおいしい。",
+        "furigana": "このみせはやすくて、しかもおいしい。",
+        "vi": "Quán này vừa rẻ lại còn ngon."
+      }
+    ],
+    "tips": "Dùng để bổ sung."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "すると",
+    "furigana": "すると",
+    "romaji": "suruto",
+    "meaning_vi": "Lập tức, khi đó, rồi thì",
+    "examples": [
+      {
+        "jp": "ドアを開けた。すると、猫が飛び出した。",
+        "furigana": "ドアをあけた。すると、ねこがとびだした。",
+        "vi": "Tôi mở cửa, thế là con mèo lao ra."
+      }
+    ],
+    "tips": "Diễn tả sự việc nối tiếp."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "なぜなら",
+    "furigana": "なぜなら",
+    "romaji": "nazenara",
+    "meaning_vi": "Bởi vì là",
+    "examples": [
+      {
+        "jp": "行けません。なぜなら、病気だからです。",
+        "furigana": "いけません。なぜなら、びょうきだからです。",
+        "vi": "Tôi không đi được. Bởi vì tôi bị bệnh."
+      }
+    ],
+    "tips": "Thường kết thúc bằng 〜からだ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "だって",
+    "furigana": "だって",
+    "romaji": "datte",
+    "meaning_vi": "Vì là, do là, dẫu vậy, tuy vậy",
+    "examples": [
+      {
+        "jp": "だって、知らなかったんだもん。",
+        "furigana": "だって、しらなかったんだもん。",
+        "vi": "Tại vì mình có biết đâu."
+      }
+    ],
+    "tips": "Khẩu ngữ, hay dùng để biện minh."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "要するに",
+    "furigana": "ようするに",
+    "romaji": "yousuruni",
+    "meaning_vi": "Tóm lại, chủ yếu là",
+    "examples": [
+      {
+        "jp": "要するに、君は反対なんだね。",
+        "furigana": "ようするに、きみははんたいなんだね。",
+        "vi": "Tóm lại là bạn phản đối đúng không."
+      }
+    ],
+    "tips": "Dùng để tóm tắt ý."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "すなわち",
+    "furigana": "すなわち",
+    "romaji": "sunawachi",
+    "meaning_vi": "Nói cách khác",
+    "examples": [
+      {
+        "jp": "日本の首都、すなわち東京に行く。",
+        "furigana": "にほんのしゅと、すなわちとうきょうにいく。",
+        "vi": "Tôi đi đến thủ đô của Nhật, tức là Tokyo."
+      }
+    ],
+    "tips": "Văn viết, = つまり."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "あるいは",
+    "furigana": "あるいは",
+    "romaji": "aruiwa",
+    "meaning_vi": "Hoặc, có lẽ",
+    "examples": [
+      {
+        "jp": "電話、あるいはメールで連絡してください。",
+        "furigana": "でんわ、あるいはメールでれんらくしてください。",
+        "vi": "Hãy liên lạc bằng điện thoại hoặc email."
+      }
+    ],
+    "tips": "Đồng nghĩa: または."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "さて",
+    "furigana": "さて",
+    "romaji": "sate",
+    "meaning_vi": "Và sau đây, tiếp theo",
+    "examples": [
+      {
+        "jp": "さて、本題に入りましょう。",
+        "furigana": "さて、ほんだいにはいりましょう。",
+        "vi": "Nào, chúng ta vào vấn đề chính nhé."
+      }
+    ],
+    "tips": "Dùng để chuyển chủ đề."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "では",
+    "furigana": "では",
+    "romaji": "dewa",
+    "meaning_vi": "Ngay sau đây, vậy thì",
+    "examples": [
+      {
+        "jp": "では、始めましょう。",
+        "furigana": "では、はじめましょう。",
+        "vi": "Vậy thì, chúng ta bắt đầu nhé."
+      }
+    ],
+    "tips": "Khẩu ngữ: じゃ."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "ところで",
+    "furigana": "ところで",
+    "romaji": "tokorode",
+    "meaning_vi": "Nhân tiện, mà này…",
+    "examples": [
+      {
+        "jp": "ところで、明日は暇ですか。",
+        "furigana": "ところで、あしたはひまですか。",
+        "vi": "Nhân tiện, ngày mai bạn rảnh không?"
+      }
+    ],
+    "tips": "Dùng để đổi đề tài."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "そう言えば",
+    "furigana": "そういえば",
+    "romaji": "souieba",
+    "meaning_vi": "Nhắc mới nhớ, nói vậy thì…",
+    "examples": [
+      {
+        "jp": "そういえば、彼はどうしていますか。",
+        "furigana": "そういえば、かれはどうしていますか。",
+        "vi": "Nhắc mới nhớ, anh ấy dạo này sao rồi?"
+      }
+    ],
+    "tips": "Nhớ ra điều liên quan."
+  },
+  {
+    "level": "N2",
+    "lesson": "Unit 06",
+    "type": "vocabulary",
+    "word": "ただ",
+    "furigana": "ただ",
+    "romaji": "tada",
+    "meaning_vi": "Tuy… thế nhưng…, ngoại trừ 1 điều, miễn phí",
+    "examples": [
+      {
+        "jp": "おいしい。ただ、少し高い。",
+        "furigana": "おいしい。ただ、すこしたかい。",
+        "vi": "Ngon. Có điều hơi đắt."
+      }
+    ],
+    "tips": "Còn nghĩa 'miễn phí' (ただ), 'chỉ' (ただ〜だけ)."
+  }
+]

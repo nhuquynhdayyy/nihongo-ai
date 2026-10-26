@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import re
+import time
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -267,6 +269,44 @@ def lookup_word(q: str) -> list[dict]:
             matches.append(entry)
 
     return [_format_result(entry) for entry in matches]
+
+
+def lookup_words(q: str, limit: int = 20, offset: int = 0) -> tuple[list[dict], dict[str, Any]]:
+    """Lazy in-memory dictionary search; source JSON remains untouched."""
+    started = time.perf_counter()
+    entries = _load_dictionary()
+    query = q.strip().casefold()
+    folded_query = "".join(ch for ch in unicodedata.normalize("NFD", query) if unicodedata.category(ch) != "Mn")
+    if not query:
+        return [], {"loaded": bool(entries), "count": len(entries)}
+    normalized = _normalize_query(q)
+    exact: list[dict[str, Any]] = []
+    partial: list[dict[str, Any]] = []
+    for entry in entries:
+        word = str(entry.get("dictionary_form") or "")
+        reading = str(entry.get("reading") or "")
+        meaning = str(entry.get("meaning_vi") or "")
+        fields = (word, reading, meaning)
+        if any(value and value in normalized for value in (word, reading)):
+            exact.append(entry)
+        elif any(
+            query in value.casefold()
+            or folded_query in "".join(ch for ch in unicodedata.normalize("NFD", value.casefold()) if unicodedata.category(ch) != "Mn")
+            for value in fields if value
+        ):
+            partial.append(entry)
+    found = exact + partial
+    selected = found[offset:offset + limit]
+    formatted = [_format_result(entry) for entry in selected]
+    elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
+    return formatted, {
+        "loaded": True, "count": len(entries), "elapsed_ms": elapsed_ms,
+        "first_lookup_over_3s": elapsed_ms > 3000,
+    }
+
+
+def lookup_kanji(character: str) -> dict[str, Any] | None:
+    return _load_kanjidic().get(character)
 
 
 def _build_enrich_messages(request: VocabEnrichRequest) -> list[dict[str, str]]:

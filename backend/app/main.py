@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 from app.api import (
     exams,
     translation,
@@ -13,11 +15,20 @@ from app.api import (
     ai,
     user,
     progress,
+    curriculum,
+    lookup,
 )
 from app.api.reading_custom import router as reading_custom_router
 from app.api.instant_translate import router as instant_translate_router
 
 app = FastAPI(title="NihonGo AI API")
+app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static", check_dir=False), name="static")
+
+
+@app.on_event("startup")
+def load_curriculum_cache():
+    from app.services.curriculum import load_curriculum
+    load_curriculum()
 
 # Cấu hình CORS cho Frontend Vite (5173) và Nginx (80)
 origins = [
@@ -53,6 +64,8 @@ app.include_router(study.router)
 app.include_router(ai.router)
 app.include_router(user.router)
 app.include_router(progress.router)
+app.include_router(curriculum.router)
+app.include_router(lookup.router)
 app.include_router(reading_custom_router, prefix="/api")
 app.include_router(instant_translate_router)
 

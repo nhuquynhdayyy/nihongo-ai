@@ -357,6 +357,9 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
     ...(vocab.example_sentence ? [{ jp: vocab.example_sentence, vi: '' }] : []),
     ...(senseiMutation.data ? [senseiMutation.data] : []),
   ].filter((item, index, items) => items.findIndex((candidate) => candidate.jp === item.jp) === index)
+  const wordLength = Array.from(vocab.word).length
+  const wordMarkFontSize = `${Math.min(88, Math.max(20, 180 / Math.max(wordLength, 1)))}px`
+  const wordTitleFontSize = `clamp(1rem, ${Math.min(48, Math.max(16, 96 / Math.max(wordLength, 1)))}px, 3rem)`
 
   return (
     <section className="nihongo-vocab-result border-2 border-bauhaus-foreground bg-white p-5 shadow-hard sm:p-6">
@@ -369,11 +372,11 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
 
       <div className="grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)_auto] lg:items-start">
         <div className="flex min-h-[10rem] items-center justify-center border-4 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-5 text-center shadow-hard">
-          <span className="whitespace-nowrap text-6xl font-black leading-none text-bauhaus-foreground sm:text-7xl lg:text-8xl">{vocab.word}</span>
+          <span className="whitespace-nowrap font-black leading-none text-bauhaus-foreground" style={{ fontSize: wordMarkFontSize }}>{vocab.word}</span>
         </div>
         <div>
           <div className="flex flex-wrap items-end gap-3">
-            <h2 className="text-5xl font-black tracking-tight text-bauhaus-foreground">{vocab.word}</h2>
+            <h2 className="min-w-0 whitespace-nowrap font-black tracking-tight text-bauhaus-foreground" style={{ fontSize: wordTitleFontSize }}>{vocab.word}</h2>
             {vocab.jlpt_level && <span className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-2 py-1 text-sm font-black">{vocab.jlpt_level}</span>}
           </div>
           {vocab.furigana && <p className="mt-1 text-lg text-bauhaus-foreground">{vocab.furigana}</p>}

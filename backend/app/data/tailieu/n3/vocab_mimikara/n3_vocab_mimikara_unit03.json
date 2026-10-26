@@ -1,0 +1,886 @@
+[
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "幸せな",
+    "furigana": "しあわせな",
+    "romaji": "shiawasena",
+    "meaning_vi": "Hạnh phúc",
+    "examples": [
+      {
+        "jp": "幸せな生活を送っている。",
+        "furigana": "しあわせなせいかつをおくっている。",
+        "vi": "Tôi đang sống một cuộc sống hạnh phúc."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "得意な",
+    "furigana": "とくいな",
+    "romaji": "tokuina",
+    "meaning_vi": "Giỏi, sở trường",
+    "examples": [
+      {
+        "jp": "私は料理が得意です。",
+        "furigana": "わたしはりょうりがとくいです。",
+        "vi": "Tôi giỏi nấu ăn."
+      }
+    ],
+    "tips": "Đối lập: 苦手な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "苦手な",
+    "furigana": "にがてな",
+    "romaji": "nigatena",
+    "meaning_vi": "Yếu, kém, không thích, dở",
+    "examples": [
+      {
+        "jp": "数学が苦手です。",
+        "furigana": "すうがくがにがてです。",
+        "vi": "Tôi kém môn toán."
+      }
+    ],
+    "tips": "Đối lập: 得意な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "熱心な",
+    "furigana": "ねっしんな",
+    "romaji": "nesshinna",
+    "meaning_vi": "Nhiệt tình, hăng say",
+    "examples": [
+      {
+        "jp": "彼は熱心に勉強している。",
+        "furigana": "かれはねっしんにべんきょうしている。",
+        "vi": "Anh ấy đang học tập rất hăng say."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "夢中な",
+    "furigana": "むちゅうな",
+    "romaji": "muchuuna",
+    "meaning_vi": "Mải mê, say mê, chú tâm",
+    "examples": [
+      {
+        "jp": "子どもはゲームに夢中だ。",
+        "furigana": "こどもはゲームにむちゅうだ。",
+        "vi": "Đứa trẻ đang mải mê chơi game."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "退屈な",
+    "furigana": "たいくつな",
+    "romaji": "taikutsuna",
+    "meaning_vi": "Chán, buồn tẻ",
+    "examples": [
+      {
+        "jp": "退屈な授業で眠くなった。",
+        "furigana": "たいくつなじゅぎょうでねむくなった。",
+        "vi": "Tiết học chán khiến tôi buồn ngủ."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "健康な",
+    "furigana": "けんこうな",
+    "romaji": "kenkouna",
+    "meaning_vi": "Khỏe mạnh, có sức khỏe tốt",
+    "examples": [
+      {
+        "jp": "健康のために毎日歩いている。",
+        "furigana": "けんこうのためにまいにちあるいている。",
+        "vi": "Tôi đi bộ mỗi ngày để giữ gìn sức khỏe."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "苦しい",
+    "furigana": "くるしい",
+    "romaji": "kurushii",
+    "meaning_vi": "Khổ sở, đau đớn, khó chịu",
+    "examples": [
+      {
+        "jp": "走りすぎて胸が苦しい。",
+        "furigana": "はしりすぎてむねがくるしい。",
+        "vi": "Chạy nhiều quá nên tôi thấy tức ngực."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "平気な",
+    "furigana": "へいきな",
+    "romaji": "heikina",
+    "meaning_vi": "Bình thản, không hề hấn gì",
+    "examples": [
+      {
+        "jp": "寒くても私は平気だ。",
+        "furigana": "さむくてもわたしはへいきだ。",
+        "vi": "Dù lạnh tôi cũng không sao."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "悔しい",
+    "furigana": "くやしい",
+    "romaji": "kuyashii",
+    "meaning_vi": "Cay cú, ấm ức, tiếc nuối",
+    "examples": [
+      {
+        "jp": "試合に負けて悔しい。",
+        "furigana": "しあいにまけてくやしい。",
+        "vi": "Thua trận nên tôi rất cay."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "羨ましい",
+    "furigana": "うらやましい",
+    "romaji": "urayamashii",
+    "meaning_vi": "Ghen tị, thèm muốn",
+    "examples": [
+      {
+        "jp": "友達の成功がうらやましい。",
+        "furigana": "ともだちのせいこうがうらやましい。",
+        "vi": "Tôi ghen tị với thành công của bạn."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "痒い",
+    "furigana": "かゆい",
+    "romaji": "kayui",
+    "meaning_vi": "Ngứa",
+    "examples": [
+      {
+        "jp": "蚊に刺されて腕がかゆい。",
+        "furigana": "かにさされてうでがかゆい。",
+        "vi": "Bị muỗi đốt nên cánh tay tôi ngứa."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "大人しい",
+    "furigana": "おとなしい",
+    "romaji": "otonashii",
+    "meaning_vi": "Ngoan, trầm tính, ít nói",
+    "examples": [
+      {
+        "jp": "彼女はおとなしい人だ。",
+        "furigana": "かのじょはおとなしいひとだ。",
+        "vi": "Cô ấy là người trầm tính."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "我慢強い",
+    "furigana": "がまんづよい",
+    "romaji": "gamanzuyoi",
+    "meaning_vi": "Chịu đựng giỏi, kiên nhẫn",
+    "examples": [
+      {
+        "jp": "彼は我慢強い性格だ。",
+        "furigana": "かれはがまんづよいせいかくだ。",
+        "vi": "Anh ấy có tính kiên nhẫn."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "正直な",
+    "furigana": "しょうじきな",
+    "romaji": "shoujikina",
+    "meaning_vi": "Chính trực, thẳng thắn, thành thật",
+    "examples": [
+      {
+        "jp": "正直に答えてください。",
+        "furigana": "しょうじきにこたえてください。",
+        "vi": "Hãy trả lời thành thật."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "けちな",
+    "furigana": "けちな",
+    "romaji": "kechina",
+    "meaning_vi": "Keo kiệt, bủn xỉn",
+    "examples": [
+      {
+        "jp": "けちな人は友達が少ない。",
+        "furigana": "けちなひとはともだちがすくない。",
+        "vi": "Người keo kiệt thì ít bạn."
+      }
+    ],
+    "tips": "Kanji ít dùng: 吝嗇."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "わがままな",
+    "furigana": "わがままな",
+    "romaji": "wagamamana",
+    "meaning_vi": "Ích kỷ, ương bướng, tùy hứng",
+    "examples": [
+      {
+        "jp": "わがままな子どもに困っている。",
+        "furigana": "わがままなこどもにこまっている。",
+        "vi": "Tôi đang đau đầu vì đứa trẻ ương bướng."
+      }
+    ],
+    "tips": "Kanji: 我が儘."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "積極的な",
+    "furigana": "せっきょくてきな",
+    "romaji": "sekkyokutekina",
+    "meaning_vi": "Tích cực, chủ động",
+    "examples": [
+      {
+        "jp": "会議で積極的に意見を言う。",
+        "furigana": "かいぎでせっきょくてきにいけんをいう。",
+        "vi": "Chủ động phát biểu ý kiến trong cuộc họp."
+      }
+    ],
+    "tips": "Đối lập: 消極的な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "消極的な",
+    "furigana": "しょうきょくてきな",
+    "romaji": "shoukyokutekina",
+    "meaning_vi": "Tiêu cực, thụ động, rụt rè",
+    "examples": [
+      {
+        "jp": "彼は消極的で、自分から話さない。",
+        "furigana": "かれはしょうきょくてきで、じぶんからはなさない。",
+        "vi": "Anh ấy thụ động, không chủ động nói chuyện."
+      }
+    ],
+    "tips": "Đối lập: 積極的な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "満足な",
+    "furigana": "まんぞくな",
+    "romaji": "manzokuna",
+    "meaning_vi": "Thỏa mãn, hài lòng",
+    "examples": [
+      {
+        "jp": "結果に満足している。",
+        "furigana": "けっかにまんぞくしている。",
+        "vi": "Tôi hài lòng với kết quả."
+      }
+    ],
+    "tips": "Đối lập: 不満な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "不満な",
+    "furigana": "ふまんな",
+    "romaji": "fumanna",
+    "meaning_vi": "Bất mãn, không hài lòng",
+    "examples": [
+      {
+        "jp": "給料に不満がある。",
+        "furigana": "きゅうりょうにふまんがある。",
+        "vi": "Tôi bất mãn về tiền lương."
+      }
+    ],
+    "tips": "Đối lập: 満足な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "不安な",
+    "furigana": "ふあんな",
+    "romaji": "fuanna",
+    "meaning_vi": "Bất an, lo lắng",
+    "examples": [
+      {
+        "jp": "試験の結果が不安だ。",
+        "furigana": "しけんのけっかがふあんだ。",
+        "vi": "Tôi lo lắng về kết quả kỳ thi."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "大変な",
+    "furigana": "たいへんな",
+    "romaji": "taihenna",
+    "meaning_vi": "Vất vả, nghiêm trọng, khó khăn",
+    "examples": [
+      {
+        "jp": "子育ては大変だ。",
+        "furigana": "こそだてはたいへんだ。",
+        "vi": "Nuôi con thật vất vả."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "無理な",
+    "furigana": "むりな",
+    "romaji": "murina",
+    "meaning_vi": "Vô lý, quá sức, bất khả thi",
+    "examples": [
+      {
+        "jp": "一日で終えるのは無理だ。",
+        "furigana": "いちにちでおえるのはむりだ。",
+        "vi": "Làm xong trong một ngày là điều không thể."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "不注意な",
+    "furigana": "ふちゅういな",
+    "romaji": "fuchuuina",
+    "meaning_vi": "Bất cẩn, cẩu thả",
+    "examples": [
+      {
+        "jp": "不注意なミスをしてしまった。",
+        "furigana": "ふちゅういなミスをしてしまった。",
+        "vi": "Tôi đã mắc một lỗi bất cẩn."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "楽な",
+    "furigana": "らくな",
+    "romaji": "rakuna",
+    "meaning_vi": "Thoải mái, nhàn hạ, dễ dàng",
+    "examples": [
+      {
+        "jp": "楽な服に着替える。",
+        "furigana": "らくなふくにきがえる。",
+        "vi": "Thay sang bộ đồ thoải mái."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "面倒な",
+    "furigana": "めんどうな",
+    "romaji": "mendouna",
+    "meaning_vi": "Phiền phức, rắc rối",
+    "examples": [
+      {
+        "jp": "面倒な手続きが多い。",
+        "furigana": "めんどうなてつづきがおおい。",
+        "vi": "Có nhiều thủ tục rườm rà."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "失礼な",
+    "furigana": "しつれいな",
+    "romaji": "shitsureina",
+    "meaning_vi": "Thất lễ, thô lỗ",
+    "examples": [
+      {
+        "jp": "失礼な言い方をしてすみません。",
+        "furigana": "しつれいないいかたをしてすみません。",
+        "vi": "Xin lỗi vì đã nói năng thất lễ."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "当然な",
+    "furigana": "とうぜんな",
+    "romaji": "touzenna",
+    "meaning_vi": "Đương nhiên, dĩ nhiên",
+    "examples": [
+      {
+        "jp": "怒るのは当然だ。",
+        "furigana": "おこるのはとうぜんだ。",
+        "vi": "Tức giận là điều đương nhiên."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "意外な",
+    "furigana": "いがいな",
+    "romaji": "igaina",
+    "meaning_vi": "Không ngờ, bất ngờ",
+    "examples": [
+      {
+        "jp": "意外な結果に驚いた。",
+        "furigana": "いがいなけっかにおどろいた。",
+        "vi": "Tôi ngạc nhiên trước kết quả bất ngờ."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "結構な",
+    "furigana": "けっこうな",
+    "romaji": "kekkouna",
+    "meaning_vi": "Tốt, tuyệt vời; (đủ rồi)",
+    "examples": [
+      {
+        "jp": "結構なお品をありがとうございます。",
+        "furigana": "けっこうなおしなをありがとうございます。",
+        "vi": "Cảm ơn bạn vì món quà tuyệt vời."
+      }
+    ],
+    "tips": "\"結構です\" còn có nghĩa \"không cần, đủ rồi\"."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "派手な",
+    "furigana": "はでな",
+    "romaji": "hadena",
+    "meaning_vi": "Lòe loẹt, sặc sỡ",
+    "examples": [
+      {
+        "jp": "派手な色の服を着ている。",
+        "furigana": "はでないろのふくをきている。",
+        "vi": "Cô ấy mặc quần áo màu sắc sặc sỡ."
+      }
+    ],
+    "tips": "Đối lập: 地味な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "地味な",
+    "furigana": "じみな",
+    "romaji": "jimina",
+    "meaning_vi": "Giản dị, đơn điệu, kín đáo",
+    "examples": [
+      {
+        "jp": "地味な服が好きだ。",
+        "furigana": "じみなふくがすきだ。",
+        "vi": "Tôi thích quần áo giản dị."
+      }
+    ],
+    "tips": "Đối lập: 派手な."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "おしゃれな",
+    "furigana": "おしゃれな",
+    "romaji": "osharena",
+    "meaning_vi": "Sành điệu, sang chảnh, mốt",
+    "examples": [
+      {
+        "jp": "おしゃれなカフェに入った。",
+        "furigana": "おしゃれなカフェにはいった。",
+        "vi": "Tôi vào một quán cà phê sành điệu."
+      }
+    ],
+    "tips": "Kanji: お洒落."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "変な",
+    "furigana": "へんな",
+    "romaji": "henna",
+    "meaning_vi": "Lạ, kỳ quặc",
+    "examples": [
+      {
+        "jp": "変な音が聞こえる。",
+        "furigana": "へんなおとがきこえる。",
+        "vi": "Tôi nghe thấy tiếng động lạ."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "不思議な",
+    "furigana": "ふしぎな",
+    "romaji": "fushigina",
+    "meaning_vi": "Kỳ lạ, huyền bí, khó hiểu",
+    "examples": [
+      {
+        "jp": "不思議な夢を見た。",
+        "furigana": "ふしぎなゆめをみた。",
+        "vi": "Tôi đã mơ một giấc mơ kỳ lạ."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "ましな",
+    "furigana": "ましな",
+    "romaji": "mashina",
+    "meaning_vi": "Khá hơn, đỡ hơn",
+    "examples": [
+      {
+        "jp": "昨日より今日のほうがましだ。",
+        "furigana": "きのうよりきょうのほうがましだ。",
+        "vi": "Hôm nay đỡ hơn hôm qua."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "無駄な",
+    "furigana": "むだな",
+    "romaji": "mudana",
+    "meaning_vi": "Lãng phí, vô ích",
+    "examples": [
+      {
+        "jp": "無駄なお金を使わない。",
+        "furigana": "むだなおかねをつかわない。",
+        "vi": "Không tiêu tiền lãng phí."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "自由な",
+    "furigana": "じゆうな",
+    "romaji": "jiyuuna",
+    "meaning_vi": "Tự do",
+    "examples": [
+      {
+        "jp": "自由な時間がほしい。",
+        "furigana": "じゆうなじかんがほしい。",
+        "vi": "Tôi muốn có thời gian rảnh."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03",
+    "type": "vocabulary",
+    "word": "不自由な",
+    "furigana": "ふじゆうな",
+    "romaji": "fujiyuuna",
+    "meaning_vi": "Bất tiện, tàn tật, thiếu thốn",
+    "examples": [
+      {
+        "jp": "足が不自由なお年寄りを助ける。",
+        "furigana": "あしがふじゆうなおとしよりをたすける。",
+        "vi": "Giúp đỡ người già bị khuyết tật ở chân."
+      }
+    ],
+    "tips": ""
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "温まる",
+    "furigana": "あたたまる",
+    "romaji": "atatamaru",
+    "meaning_vi": "Trở nên ấm hơn",
+    "examples": [
+      {
+        "jp": "スープを飲んで体が温まった。",
+        "furigana": "スープをのんでからだがあたたまった。",
+        "vi": "Uống súp xong người tôi ấm lên."
+      }
+    ],
+    "tips": "Tha động từ: 温める."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "温める",
+    "furigana": "あたためる",
+    "romaji": "atatameru",
+    "meaning_vi": "Làm ấm, hâm nóng",
+    "examples": [
+      {
+        "jp": "牛乳を温める。",
+        "furigana": "ぎゅうにゅうをあたためる。",
+        "vi": "Hâm nóng sữa."
+      }
+    ],
+    "tips": "Tự động từ: 温まる."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "高まる",
+    "furigana": "たかまる",
+    "romaji": "takamaru",
+    "meaning_vi": "Tăng lên, dâng cao",
+    "examples": [
+      {
+        "jp": "選挙への関心が高まっている。",
+        "furigana": "せんきょへのかんしんがたかまっている。",
+        "vi": "Sự quan tâm đến bầu cử đang tăng lên."
+      }
+    ],
+    "tips": "Tha động từ: 高める."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "高める",
+    "furigana": "たかめる",
+    "romaji": "takameru",
+    "meaning_vi": "Nâng cao, đề cao",
+    "examples": [
+      {
+        "jp": "能力を高める。",
+        "furigana": "のうりょくをたかめる。",
+        "vi": "Nâng cao năng lực."
+      }
+    ],
+    "tips": "Tự động từ: 高まる."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "強まる",
+    "furigana": "つよまる",
+    "romaji": "tsuyomaru",
+    "meaning_vi": "Mạnh lên",
+    "examples": [
+      {
+        "jp": "風が強まってきた。",
+        "furigana": "かぜがつよまってきた。",
+        "vi": "Gió đã mạnh lên."
+      }
+    ],
+    "tips": "Tha động từ: 強める."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "強める",
+    "furigana": "つよめる",
+    "romaji": "tsuyomeru",
+    "meaning_vi": "Làm mạnh lên, tăng cường",
+    "examples": [
+      {
+        "jp": "火を強める。",
+        "furigana": "ひをつよめる。",
+        "vi": "Tăng lửa lên."
+      }
+    ],
+    "tips": "Tự động từ: 強まる."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "弱まる",
+    "furigana": "よわまる",
+    "romaji": "yowamaru",
+    "meaning_vi": "Yếu đi, giảm đi",
+    "examples": [
+      {
+        "jp": "雨が弱まってきた。",
+        "furigana": "あめがよわまってきた。",
+        "vi": "Mưa đã yếu đi."
+      }
+    ],
+    "tips": "Tha động từ: 弱める."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "弱める",
+    "furigana": "よわめる",
+    "romaji": "yowameru",
+    "meaning_vi": "Làm suy yếu, giảm bớt",
+    "examples": [
+      {
+        "jp": "火を弱める。",
+        "furigana": "ひをよわめる。",
+        "vi": "Giảm lửa xuống."
+      }
+    ],
+    "tips": "Tự động từ: 弱まる."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "広まる",
+    "furigana": "ひろまる",
+    "romaji": "hiromaru",
+    "meaning_vi": "Lan rộng, phổ biến",
+    "examples": [
+      {
+        "jp": "うわさが広まった。",
+        "furigana": "うわさがひろまった。",
+        "vi": "Tin đồn đã lan rộng."
+      }
+    ],
+    "tips": "Tha động từ: 広める."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "広める",
+    "furigana": "ひろめる",
+    "romaji": "hiromeru",
+    "meaning_vi": "Làm lan rộng, truyền bá",
+    "examples": [
+      {
+        "jp": "新しい文化を広める。",
+        "furigana": "あたらしいぶんかをひろめる。",
+        "vi": "Truyền bá nền văn hóa mới."
+      }
+    ],
+    "tips": "Tự động từ: 広まる."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "深まる",
+    "furigana": "ふかまる",
+    "romaji": "fukamaru",
+    "meaning_vi": "Sâu sắc thêm, sâu thêm",
+    "examples": [
+      {
+        "jp": "二人の理解が深まった。",
+        "furigana": "ふたりのりかいがふかまった。",
+        "vi": "Sự thấu hiểu giữa hai người đã sâu sắc hơn."
+      }
+    ],
+    "tips": "Tha động từ: 深める."
+  },
+  {
+    "level": "N3",
+    "lesson": "Unit 03 - まとめ イ形容詞+まる/める",
+    "type": "vocabulary",
+    "word": "深める",
+    "furigana": "ふかめる",
+    "romaji": "fukameru",
+    "meaning_vi": "Làm sâu sắc thêm",
+    "examples": [
+      {
+        "jp": "知識を深める。",
+        "furigana": "ちしきをふかめる。",
+        "vi": "Đào sâu kiến thức."
+      }
+    ],
+    "tips": "Tự động từ: 深まる."
+  }
+]
