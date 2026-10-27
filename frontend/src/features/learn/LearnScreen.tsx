@@ -19,6 +19,7 @@ import { setProgress } from '../../shared/progressStore'
 import { useLesson } from './useLesson'
 import { useKanaAudio } from './useKanaAudio'
 import { AudioButton } from '../../shared/AudioButton'
+import Toast from '../../components/Toast'
 import { BambooPandaEntry } from '../games/BambooPandaEntry'
 import { hasBambooData } from '../games/BambooPandaGame'
 import { ChatLineGame } from '../games/ChatLineGame'
@@ -217,7 +218,12 @@ function KanaGrid({ items }: { items: KanaItem[] }) {
   )
 }
 
-export default function LearnScreen() {
+interface LearnScreenProps {
+  isLoggedIn: boolean
+  onOpenAuthModal: () => void
+}
+
+export default function LearnScreen({ isLoggedIn, onOpenAuthModal }: LearnScreenProps) {
   const [level, setLevel] = useState<CurriculumLevel>('N5')
   const [kind, setKind] = useState<CurriculumKind | 'kana'>('kana')
   const [alphabetType, setAlphabetType] = useState<AlphabetType>('Hiragana')
@@ -232,6 +238,7 @@ export default function LearnScreen() {
   const [activeGrammarGame, setActiveGrammarGame] = useState<6 | 8 | 9 | null>(null)
   const grammarGameStageRef = useRef<HTMLDivElement>(null)
   const [reviewIds, setReviewIds] = useState<string[] | null>(null)
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
 
   const groupId = selectedGroupId
   const { groups: groupsQuery, items: itemsQuery } = useLesson(level, kind === 'kana' ? 'vocab' : kind, groupId, kind !== 'kana')
@@ -305,6 +312,49 @@ export default function LearnScreen() {
   }
   const completedCount = groups.filter(isGroupComplete).length
 
+  const getGroupProgress = (group: CurriculumGroup) => {
+    const progressKey = `${level.toLowerCase()}:${kind}:${group.id}`
+    const status = getProgress<{ passedBoss?: boolean }>(progressKey, {})
+    const learnedCount = getProgress<string[]>(`${progressKey}:learned`, []).length
+    return {
+      passedBoss: Boolean(status.passedBoss),
+      learnedCount: Math.min(group.count, learnedCount),
+      hasReachedThreshold: Boolean(status.passedBoss)
+        || (group.count > 0 && learnedCount / group.count >= 0.8),
+    }
+  }
+
+  // A lesson can only be reached through an already-unlocked preceding lesson.
+  // This makes the 80% rule apply sequentially, rather than allowing a later
+  // lesson to be opened from progress that was recorded out of order.
+  const isLessonLocked = (index: number): boolean => {
+    if (index === 0) return false
+    if (!isLoggedIn) return true
+    const previousGroup = groups[index - 1]
+    return !previousGroup || isLessonLocked(index - 1) || !getGroupProgress(previousGroup).hasReachedThreshold
+  }
+
+  const selectLesson = (group: CurriculumGroup, index: number) => {
+    if (isLessonLocked(index)) {
+      if (!isLoggedIn) {
+        setToastMessage('Vui lòng đăng nhập để tiếp tục mở khóa các bài tiếp theo.')
+        onOpenAuthModal()
+      } else {
+        const previousGroup = groups[index - 1]
+        setToastMessage(`Bạn cần hoàn thành ít nhất 80% ${previousGroup?.title ?? `Bài ${index}`} để mở khóa bài này.`)
+      }
+      return
+    }
+    setSelectedGroupId(group.id)
+    setFlashcardsOpen(false)
+    setQuizOpen(false)
+    setBlankOpen(false)
+    setMemoryOpen(false)
+    setBambooOpen(false)
+    setChatLineOpen(false)
+    setActiveGrammarGame(null)
+  }
+
   const chooseKind = (nextKind: CurriculumKind | 'kana') => {
     setKind(nextKind)
     setSelectedGroupId('')
@@ -328,6 +378,7 @@ export default function LearnScreen() {
 
   return (
     <div className="learn-page">
+      {toastMessage && <Toast message={toastMessage} onClose={() => setToastMessage(null)} />}
       <header className="learn-hero">
         <div>
           <p className="learn-eyebrow">LỘ TRÌNH GIÁO TRÌNH</p>
@@ -414,26 +465,19 @@ export default function LearnScreen() {
                   const selected = (selectedGroup?.id ?? '') === group.id
                   const index = groups.findIndex((candidate) => candidate.id === group.id)
                   const savedStatus = getProgress<{ stars?: number; passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${group.id}`, {})
-                  const learnedCount = getProgress<string[]>(`${level.toLowerCase()}:${kind}:${group.id}:learned`, []).length
-                  const previousGroup = groups[index - 1]
-                  const previousStatus = getProgress<{ passedBoss?: boolean }>(`${level.toLowerCase()}:${kind}:${previousGroup?.id}`, {})
-                  const previousLearnedCount = previousGroup
-                    ? getProgress<string[]>(`${level.toLowerCase()}:${kind}:${previousGroup.id}:learned`, []).length
-                    : 0
-                  const groupLearnedCount = Math.min(group.count, learnedCount)
+                  const groupProgress = getGroupProgress(group)
+                  const groupLearnedCount = groupProgress.learnedCount
                   const stars = savedStatus.stars ?? 0
                   const complete = Boolean(savedStatus.passedBoss) || (group.count > 0 && groupLearnedCount >= group.count)
-                  const previousPassed = index === 0 || Boolean(previousStatus.passedBoss)
-                    || ((previousGroup?.count ?? 0) > 0 && previousLearnedCount / (previousGroup?.count ?? 1) >= 0.8)
-                  const locked = index > 0 && !previousPassed && !savedStatus.passedBoss
+                  const locked = isLessonLocked(index)
                   return (
                     <button
                       className={`learn-group-button learn-group-tile bauhaus-focus ${selected ? 'is-active' : ''} ${locked ? 'is-locked' : ''}`}
                       key={group.id}
                       type="button"
                       aria-pressed={selected}
-                      disabled={locked}
-                      onClick={() => { setSelectedGroupId(group.id); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setChatLineOpen(false); setActiveGrammarGame(null);  }}
+                      aria-disabled={locked}
+                      onClick={() => selectLesson(group, index)}
                     >
                       <span className="learn-group-title">{group.title}</span>
                       <span className="learn-group-count">{group.count}</span>
