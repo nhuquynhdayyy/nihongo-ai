@@ -2922,6 +2922,64 @@ textarea {
 .learn-kana-romaji { margin-top: .3rem; font-size: .9rem; font-weight: 1000; }
 .learn-kana-subcategory { margin-top: .25rem; color: var(--sample-muted); font-size: .68rem; font-weight: 900; }
 .learn-kana-card p { margin: .6rem 0 0; font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere; }
+.kana-path { display: flex; flex-direction: column; gap: 1rem; }
+.kana-roadmap, .kana-lesson { padding: 1rem; border: 3px solid var(--sample-ink); background: var(--sample-card); box-shadow: var(--sample-shadow); }
+html { scroll-behavior: smooth; }
+.kana-lesson-jump { animation: kana-lesson-jump .55s ease-out; }
+@keyframes kana-lesson-jump { 0% { transform: translateY(10px); box-shadow: 0 0 0 0 var(--sample-blue, #3347f5), var(--sample-shadow); } 55% { transform: translateY(0); box-shadow: 0 0 0 5px var(--sample-blue, #3347f5), var(--sample-shadow); } 100% { box-shadow: var(--sample-shadow); } }
+.kana-roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6rem; margin-top: .8rem; }
+.kana-roadmap-item { display: flex; min-height: 5rem; flex-direction: column; align-items: flex-start; gap: .15rem; padding: .7rem; border: 2px solid var(--sample-ink); background: var(--sample-soft); color: var(--sample-ink); text-align: left; box-shadow: 2px 2px 0 var(--sample-ink); }
+.kana-roadmap-item span { font-size: .75rem; font-weight: 1000; }
+.kana-roadmap-item strong { font-size: .9rem; }
+.kana-roadmap-item small { color: var(--sample-muted); font-weight: 800; }
+.kana-roadmap-item.is-active { background: var(--sample-sun); }
+.kana-roadmap-item.is-done { border-color: var(--sample-blue, #3347f5); }
+.kana-stage-tabs, .kana-game-tabs, .kana-game-actions, .kana-direction-switch { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.kana-intro, .kana-recognition, .kana-games, .kana-boss { margin-top: 1rem; }
+.kana-intro-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .7rem; }
+.kana-intro-card, .kana-story-card { display: flex; min-height: 12rem; flex-direction: column; align-items: flex-start; gap: .45rem; padding: .8rem; border: 2px solid var(--sample-ink); background: var(--sample-soft); box-shadow: 2px 2px 0 var(--sample-ink); }
+.kana-intro-card p, .kana-story-card p { margin: .2rem 0; font-size: .8rem; line-height: 1.4; }
+.kana-intro-card .audio-button { align-self: stretch; margin-top: auto; }
+.kana-story-card { align-items: stretch; max-width: 28rem; margin: 0 auto; background: var(--sample-peach); }
+.kana-story-face { display: flex; min-height: 12rem; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.kana-story-character { font-family: 'Noto Sans JP', sans-serif; font-size: 4rem; font-weight: 1000; line-height: 1; }
+.kana-story-label { font-size: 1.1rem; font-weight: 1000; }
+.kana-illustration-slot { display: block; min-height: 1.4rem; width: 100%; }
+.kana-art { box-sizing: border-box; display: inline-flex; width: var(--kana-art-size); height: var(--kana-art-size); position: relative; flex: 0 0 auto; padding: 0 8px 8px 0; vertical-align: middle; }
+.kana-art-image { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.kana-art-contained { align-items: flex-start; justify-content: flex-start; }
+.kana-art-emoji { align-items: center; justify-content: center; padding: calc(var(--kana-art-size) * .12); border: 3px solid var(--sample-ink); border-radius: 14px; background: var(--kana-art-bg, #ffd7c2); box-shadow: 7px 7px 0 var(--sample-ink); }
+.kana-art-pastel-peach { --kana-art-bg: #ffd7c2; }
+.kana-art-pastel-yellow { --kana-art-bg: #ffe99a; }
+.kana-art-pastel-blue { --kana-art-bg: #c7dcff; }
+.kana-art-pastel-green { --kana-art-bg: #bfeecf; }
+.kana-art-caption { position: absolute; right: 8px; bottom: 0; padding: .1rem .3rem; background: var(--sample-card); color: var(--sample-muted); font-size: .68rem; font-weight: 900; white-space: nowrap; }
+.kana-art-credits-footer { margin-top: .7rem; text-align: right; }
+.kana-art-credits-link { min-height: 44px; padding: .35rem .5rem; border: 0; background: transparent; color: var(--sample-muted); font-size: .75rem; font-weight: 900; text-decoration: underline; cursor: pointer; }
+.kana-art-modal-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgb(0 0 0 / 55%); }
+.kana-art-modal { width: min(100%, 36rem); max-height: min(90vh, 42rem); overflow: auto; padding: 1rem; border: 3px solid var(--sample-ink); background: var(--sample-card); color: var(--sample-ink); box-shadow: 7px 7px 0 var(--sample-ink); }
+.kana-art-modal-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.kana-art-modal-header h2 { margin: 0; font-size: 1.15rem; }
+.kana-art-modal-close { display: grid; width: 44px; min-width: 44px; height: 44px; place-items: center; border: 2px solid var(--sample-ink); background: var(--sample-yellow, #ffe066); color: var(--sample-ink); font-size: 1.4rem; font-weight: 1000; cursor: pointer; }
+.kana-art-credit-entry { margin-top: .8rem; padding-top: .7rem; border-top: 2px dashed var(--sample-ink); }
+.kana-art-credit-entry h3, .kana-art-credit-entry p { margin: .25rem 0; }
+@media (max-width: 380px) { .kana-art { transform: scale(.875); transform-origin: top center; margin-right: -.08rem; margin-bottom: -.08rem; } .kana-story-face { justify-content: flex-start; padding-top: 1rem; } .kana-illustration-slot { display: flex; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .kana-art, .kana-art * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .kana-lesson-jump { animation: none; } }
+.kana-rule-card { margin: 1rem 0; padding: .8rem; border: 2px dashed var(--sample-ink); background: var(--sample-yellow, #ffe066); }
+.kana-rule-card p { margin: .35rem 0; }
+.kana-games { display: grid; gap: 1rem; }
+.kana-game { padding: 1rem; border: 2px solid var(--sample-ink); background: var(--sample-card); }
+.learn-game-instruction, .kana-audio-notice { margin: 0 0 .7rem; font-weight: 800; }
+.kana-audio-notice { color: var(--sample-muted); }
+.kana-game-progress { margin: .7rem 0 0; font-size: .85rem; font-weight: 900; }
+.kana-question-card { display: grid; min-height: 7rem; place-items: center; margin: .8rem 0; border: 2px dashed var(--sample-ink); background: var(--sample-soft); }
+.kana-options, .kana-match-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; max-width: 32rem; }
+.kana-option, .kana-match-card { display: grid; min-height: 4rem; place-items: center; border: 2px solid var(--sample-ink); background: var(--sample-soft); color: var(--sample-ink); font-size: 1.5rem; font-weight: 1000; box-shadow: 2px 2px 0 var(--sample-ink); }
+.kana-option:hover, .kana-match-card:hover, .kana-match-card.is-selected { background: var(--sample-sun); }
+.kana-match-card { font-size: 1.3rem; }
+.kana-match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 40rem; }
+.kana-lesson button:focus-visible, .kana-roadmap button:focus-visible { outline: 3px solid var(--sample-blue, #3347f5); outline-offset: 2px; }
 .learn-journey { display: grid; grid-template-columns: minmax(17rem, .9fr) minmax(0, 1.1fr); align-items: start; gap: 1rem; }
 .learn-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .7rem; }
 .learn-group-tile { min-height: 7.4rem; flex-direction: column; align-items: flex-start; justify-content: center; }

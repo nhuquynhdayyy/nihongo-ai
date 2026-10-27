@@ -1,0 +1,482 @@
+{
+ "version": 1,
+ "base_path": "/kana-art/",
+ "note": "chars: chữ có hình riêng. groups: sơ đồ chung theo category/subcategory. Chữ không có mục thì chỉ hiện tip.",
+ "chars": {
+  "あ": {
+   "type": "emoji",
+   "file": "emoji/1f99f.svg",
+   "keyword": "muỗi",
+   "alt": "Hình gợi nhớ: muỗi"
+  },
+  "え": {
+   "type": "emoji",
+   "file": "emoji/1f426.svg",
+   "keyword": "chim én",
+   "alt": "Hình gợi nhớ: chim én"
+  },
+  "き": {
+   "type": "custom",
+   "file": "custom/304d.svg",
+   "keyword": "Chiếc chìa khóa có hai răng cưa",
+   "alt": "Chiếc chìa khóa có hai răng cưa"
+  },
+  "く": {
+   "type": "emoji",
+   "file": "emoji/1f54a.svg",
+   "keyword": "chim cu gáy",
+   "alt": "Hình gợi nhớ: chim cu gáy"
+  },
+  "こ": {
+   "type": "emoji",
+   "file": "emoji/1f444.svg",
+   "keyword": "đôi môi",
+   "alt": "Hình gợi nhớ: đôi môi"
+  },
+  "さ": {
+   "type": "custom",
+   "file": "custom/3055.svg",
+   "keyword": "Cây sào phơi đồ có vắt thêm chiếc áo nghiêng",
+   "alt": "Cây sào phơi đồ có vắt thêm chiếc áo nghiêng"
+  },
+  "し": {
+   "type": "emoji",
+   "file": "emoji/1f3a3.svg",
+   "keyword": "cần câu",
+   "alt": "Hình gợi nhớ: cần câu"
+  },
+  "す": {
+   "type": "emoji",
+   "file": "emoji/1f35c.svg",
+   "keyword": "tô mì",
+   "alt": "Hình gợi nhớ: tô mì"
+  },
+  "そ": {
+   "type": "emoji",
+   "file": "emoji/1f40d.svg",
+   "keyword": "con rắn",
+   "alt": "Hình gợi nhớ: con rắn"
+  },
+  "た": {
+   "type": "emoji",
+   "file": "emoji/1f3cb.svg",
+   "keyword": "quả tạ",
+   "alt": "Hình gợi nhớ: quả tạ"
+  },
+  "つ": {
+   "type": "emoji",
+   "file": "emoji/1f30a.svg",
+   "keyword": "sóng thần",
+   "alt": "Hình gợi nhớ: sóng thần"
+  },
+  "て": {
+   "type": "emoji",
+   "file": "emoji/270b.svg",
+   "keyword": "bàn tay",
+   "alt": "Hình gợi nhớ: bàn tay"
+  },
+  "と": {
+   "type": "emoji",
+   "file": "emoji/1f9b6.svg",
+   "keyword": "ngón chân",
+   "alt": "Hình gợi nhớ: ngón chân"
+  },
+  "に": {
+   "type": "emoji",
+   "file": "emoji/0032-fe0f-20e3.svg",
+   "keyword": "số 2",
+   "alt": "Hình gợi nhớ: số 2"
+  },
+  "ぬ": {
+   "type": "custom",
+   "file": "custom/306c.svg",
+   "keyword": "Sợi mì dài, cuối sợi cuộn vòng như cái nơ",
+   "alt": "Sợi mì dài, cuối sợi cuộn vòng như cái nơ"
+  },
+  "ね": {
+   "type": "custom",
+   "file": "custom/306d.svg",
+   "keyword": "Con mèo ngồi, đuôi cuộn vòng tròn ở cuối",
+   "alt": "Con mèo ngồi, đuôi cuộn vòng tròn ở cuối"
+  },
+  "は": {
+   "type": "emoji",
+   "file": "emoji/1f606.svg",
+   "keyword": "cười ha ha",
+   "alt": "Hình gợi nhớ: cười ha ha"
+  },
+  "ひ": {
+   "type": "emoji",
+   "file": "emoji/1f92d.svg",
+   "keyword": "cười khúc khích",
+   "alt": "Hình gợi nhớ: cười khúc khích"
+  },
+  "ふ": {
+   "type": "emoji",
+   "file": "emoji/1f5fb.svg",
+   "keyword": "núi Phú Sĩ",
+   "alt": "Hình gợi nhớ: núi Phú Sĩ"
+  },
+  "へ": {
+   "type": "emoji",
+   "file": "emoji/26f0.svg",
+   "keyword": "ngọn đồi",
+   "alt": "Hình gợi nhớ: ngọn đồi"
+  },
+  "ほ": {
+   "type": "emoji",
+   "file": "emoji/1f385.svg",
+   "keyword": "ông già Noel",
+   "alt": "Hình gợi nhớ: ông già Noel"
+  },
+  "ま": {
+   "type": "emoji",
+   "file": "emoji/1f469.svg",
+   "keyword": "người mẹ",
+   "alt": "Hình gợi nhớ: người mẹ"
+  },
+  "む": {
+   "type": "emoji",
+   "file": "emoji/1f42e.svg",
+   "keyword": "con bò",
+   "alt": "Hình gợi nhớ: con bò"
+  },
+  "め": {
+   "type": "custom",
+   "file": "custom/3081.svg",
+   "keyword": "Con mắt có đuôi mắt kéo dài và tròng đen",
+   "alt": "Con mắt có đuôi mắt kéo dài và tròng đen"
+  },
+  "も": {
+   "type": "emoji",
+   "file": "emoji/1fab1.svg",
+   "keyword": "con giun",
+   "alt": "Hình gợi nhớ: con giun"
+  },
+  "や": {
+   "type": "emoji",
+   "file": "emoji/1f402.svg",
+   "keyword": "bò Yak",
+   "alt": "Hình gợi nhớ: bò Yak"
+  },
+  "ゆ": {
+   "type": "emoji",
+   "file": "emoji/2668.svg",
+   "keyword": "suối nước nóng",
+   "alt": "Hình gợi nhớ: suối nước nóng"
+  },
+  "よ": {
+   "type": "emoji",
+   "file": "emoji/1fa80.svg",
+   "keyword": "yo-yo",
+   "alt": "Hình gợi nhớ: yo-yo"
+  },
+  "ら": {
+   "type": "emoji",
+   "file": "emoji/1f430.svg",
+   "keyword": "con thỏ",
+   "alt": "Hình gợi nhớ: con thỏ"
+  },
+  "り": {
+   "type": "emoji",
+   "file": "emoji/1f3de.svg",
+   "keyword": "dòng suối",
+   "alt": "Hình gợi nhớ: dòng suối"
+  },
+  "る": {
+   "type": "emoji",
+   "file": "emoji/1f6e3.svg",
+   "keyword": "con đường",
+   "alt": "Hình gợi nhớ: con đường"
+  },
+  "れ": {
+   "type": "custom",
+   "file": "custom/308c.svg",
+   "keyword": "Người chạy rồi rẽ, chân hất ra phía ngoài",
+   "alt": "Người chạy rồi rẽ, chân hất ra phía ngoài"
+  },
+  "わ": {
+   "type": "custom",
+   "file": "custom/308f.svg",
+   "keyword": "Người tròn hét lên 'oa!' ngạc nhiên",
+   "alt": "Người tròn hét lên 'oa!' ngạc nhiên"
+  },
+  "ア": {
+   "type": "emoji",
+   "file": "emoji/1fa93.svg",
+   "keyword": "cái rìu",
+   "alt": "Hình gợi nhớ: cái rìu"
+  },
+  "イ": {
+   "type": "emoji",
+   "file": "emoji/1f474.svg",
+   "keyword": "ông lão",
+   "alt": "Hình gợi nhớ: ông lão"
+  },
+  "ウ": {
+   "type": "custom",
+   "file": "custom/30a6.svg",
+   "keyword": "Cái đầu đội mũ nhọn, ngẩng lên ngạc nhiên",
+   "alt": "Cái đầu đội mũ nhọn, ngẩng lên ngạc nhiên"
+  },
+  "エ": {
+   "type": "emoji",
+   "file": "emoji/1f3d7.svg",
+   "keyword": "công trường",
+   "alt": "Hình gợi nhớ: công trường"
+  },
+  "カ": {
+   "type": "emoji",
+   "file": "emoji/1f4aa.svg",
+   "keyword": "cánh tay gồng",
+   "alt": "Hình gợi nhớ: cánh tay gồng"
+  },
+  "キ": {
+   "type": "emoji",
+   "file": "emoji/1f511.svg",
+   "keyword": "chìa khóa",
+   "alt": "Hình gợi nhớ: chìa khóa"
+  },
+  "ク": {
+   "type": "custom",
+   "file": "custom/30af.svg",
+   "keyword": "Mỏ chim cu nghiêng mở ra, kêu 'cu cu'",
+   "alt": "Mỏ chim cu nghiêng mở ra, kêu 'cu cu'"
+  },
+  "ケ": {
+   "type": "custom",
+   "file": "custom/30b1.svg",
+   "keyword": "Chiếc bánh kem cắm cây nến nghiêng",
+   "alt": "Chiếc bánh kem cắm cây nến nghiêng"
+  },
+  "サ": {
+   "type": "emoji",
+   "file": "emoji/26ea.svg",
+   "keyword": "tháp chuông",
+   "alt": "Hình gợi nhớ: tháp chuông"
+  },
+  "シ": {
+   "type": "custom",
+   "file": "custom/30b7.svg",
+   "keyword": "Mặt cười nghiêng",
+   "alt": "Mặt cười nghiêng: hai chấm là mắt, nét dài là miệng vút lên"
+  },
+  "ソ": {
+   "type": "custom",
+   "file": "custom/30bd.svg",
+   "keyword": "Dây thả xuống phía trái, cuối dây có con sò",
+   "alt": "Dây thả xuống phía trái, cuối dây có con sò"
+  },
+  "チ": {
+   "type": "emoji",
+   "file": "emoji/1f531.svg",
+   "keyword": "cây chĩa",
+   "alt": "Hình gợi nhớ: cây chĩa"
+  },
+  "ツ": {
+   "type": "custom",
+   "file": "custom/30c4.svg",
+   "keyword": "Mưa rơi từ trên xuống",
+   "alt": "Mưa rơi từ trên xuống: hai giọt ngắn và một nét dài, đều hướng xuống"
+  },
+  "テ": {
+   "type": "emoji",
+   "file": "emoji/1f4fa.svg",
+   "keyword": "ăng-ten TV",
+   "alt": "Hình gợi nhớ: ăng-ten TV"
+  },
+  "ナ": {
+   "type": "emoji",
+   "file": "emoji/1f9af.svg",
+   "keyword": "cây nạng",
+   "alt": "Hình gợi nhớ: cây nạng"
+  },
+  "ニ": {
+   "type": "emoji",
+   "file": "emoji/0032-fe0f-20e3.svg",
+   "keyword": "số 2",
+   "alt": "Hình gợi nhớ: số 2"
+  },
+  "ヌ": {
+   "type": "emoji",
+   "file": "emoji/1f35c.svg",
+   "keyword": "sợi mì",
+   "alt": "Hình gợi nhớ: sợi mì"
+  },
+  "フ": {
+   "type": "custom",
+   "file": "custom/30d5.svg",
+   "keyword": "Cái phễu nghiêng rót nước vào chai",
+   "alt": "Cái phễu nghiêng rót nước vào chai"
+  },
+  "ヘ": {
+   "type": "emoji",
+   "file": "emoji/26f0.svg",
+   "keyword": "ngọn đồi",
+   "alt": "Hình gợi nhớ: ngọn đồi"
+  },
+  "ホ": {
+   "type": "emoji",
+   "file": "emoji/1f6a9.svg",
+   "keyword": "cột cờ",
+   "alt": "Hình gợi nhớ: cột cờ"
+  },
+  "マ": {
+   "type": "emoji",
+   "file": "emoji/1f47b.svg",
+   "keyword": "hồn ma",
+   "alt": "Hình gợi nhớ: hồn ma"
+  },
+  "ミ": {
+   "type": "emoji",
+   "file": "emoji/0033-fe0f-20e3.svg",
+   "keyword": "số 3",
+   "alt": "Hình gợi nhớ: số 3"
+  },
+  "ム": {
+   "type": "emoji",
+   "file": "emoji/1f42e.svg",
+   "keyword": "con bò",
+   "alt": "Hình gợi nhớ: con bò"
+  },
+  "メ": {
+   "type": "emoji",
+   "file": "emoji/1f5fa.svg",
+   "keyword": "bản đồ kho báu",
+   "alt": "Hình gợi nhớ: bản đồ kho báu"
+  },
+  "ラ": {
+   "type": "emoji",
+   "file": "emoji/1f33e.svg",
+   "keyword": "bó rạ",
+   "alt": "Hình gợi nhớ: bó rạ"
+  },
+  "リ": {
+   "type": "emoji",
+   "file": "emoji/1f3de.svg",
+   "keyword": "dòng suối",
+   "alt": "Hình gợi nhớ: dòng suối"
+  },
+  "レ": {
+   "type": "emoji",
+   "file": "emoji/2714.svg",
+   "keyword": "dấu tích",
+   "alt": "Hình gợi nhớ: dấu tích"
+  },
+  "ワ": {
+   "type": "emoji",
+   "file": "emoji/1f372.svg",
+   "keyword": "cái nồi",
+   "alt": "Hình gợi nhớ: cái nồi"
+  },
+  "ン": {
+   "type": "custom",
+   "file": "custom/30f3.svg",
+   "keyword": "Người gật đầu",
+   "alt": "Người gật đầu: chấm bên trái, nét dài kéo lên phía phải"
+  },
+  "か": {
+   "type": "custom",
+   "file": "custom/304b.svg",
+   "keyword": "Con quạ vỗ cánh kêu 'ca ca'",
+   "alt": "Con quạ vỗ cánh kêu 'ca ca'"
+  },
+  "ス": {
+   "type": "custom",
+   "file": "custom/30b9.svg",
+   "keyword": "Cầu trượt cong, trượt xuống 'xuuu'",
+   "alt": "Cầu trượt cong, trượt xuống 'xuuu'"
+  },
+  "セ": {
+   "type": "custom",
+   "file": "custom/30bb.svg",
+   "keyword": "Cái xẻng cắm xuống đất",
+   "alt": "Cái xẻng cắm xuống đất"
+  },
+  "ネ": {
+   "type": "custom",
+   "file": "custom/30cd.svg",
+   "keyword": "Tổ chim trên cành, hai quả trứng",
+   "alt": "Tổ chim trên cành, hai quả trứng"
+  },
+  "け": {
+   "type": "custom",
+   "file": "custom/3051.svg",
+   "keyword": "Cái kệ gỗ có chân đứng vững",
+   "alt": "Cái kệ gỗ có chân đứng vững"
+  },
+  "な": {
+   "type": "custom",
+   "file": "custom/306a.svg",
+   "keyword": "Quả na có cuống, chấm là hạt",
+   "alt": "Quả na có cuống, chấm là hạt"
+  },
+  "ト": {
+   "type": "custom",
+   "file": "custom/30c8.svg",
+   "keyword": "Cột totem cao, một cành chìa ra",
+   "alt": "Cột totem cao, một cành chìa ra"
+  },
+  "ヤ": {
+   "type": "custom",
+   "file": "custom/30e4.svg",
+   "keyword": "Người phi lao hô 'yaaa', cây lao xuyên giữa",
+   "alt": "Người phi lao hô 'yaaa', cây lao xuyên giữa"
+  },
+  "オ": { "type": "custom", "file": "custom/30aa.svg", "keyword": "Người dang tay đứng trước cột", "alt": "Người dang tay đứng trước cột" },
+  "ヒ": { "type": "custom", "file": "custom/30d2.svg", "keyword": "Nụ cười nghiêng có cằm nhô", "alt": "Nụ cười nghiêng có cằm nhô" },
+  "ロ": { "type": "custom", "file": "custom/30ed.svg", "keyword": "Khung vuông như miệng cười", "alt": "Khung vuông như miệng cười" },
+  "モ": { "type": "custom", "file": "custom/30e2.svg", "keyword": "Cây có hai nhánh ngang", "alt": "Cây có hai nhánh ngang" },
+  "ユ": { "type": "custom", "file": "custom/30e6.svg", "keyword": "Chữ U chỉ vào bạn", "alt": "Chữ U chỉ vào bạn" },
+  "ヨ": { "type": "custom", "file": "custom/30e8.svg", "keyword": "Chữ E lật ngược như tiếng yo yo", "alt": "Chữ E lật ngược như tiếng yo yo" },
+  "ル": { "type": "custom", "file": "custom/30eb.svg", "keyword": "Hai chân người đang bước", "alt": "Hai chân người đang bước" },
+  "せ": { "type": "custom", "file": "custom/305b.svg", "keyword": "Ông đội mũ cao đang nói", "alt": "Ông đội mũ cao đang nói" },
+  "ち": { "type": "custom", "file": "custom/3061.svg", "keyword": "Cô chị đội nón dáng như số 5", "alt": "Cô chị đội nón dáng như số 5" },
+  "コ": { "type": "custom", "file": "custom/30b3.svg", "keyword": "Góc tường hình chữ L", "alt": "Góc tường hình chữ L" },
+  "い": { "type": "custom", "file": "custom/3044.svg", "keyword": "Hai nét đứng như hai chiếc răng nanh đang cười", "alt": "Hai nét đứng như hai chiếc răng nanh đang cười" },
+  "う": { "type": "custom", "file": "custom/3046.svg", "keyword": "Cái đầu đội mũ nhọn, ngẩng lên ngạc nhiên", "alt": "Cái đầu đội mũ nhọn, ngẩng lên ngạc nhiên" },
+  "お": { "type": "custom", "file": "custom/304a.svg", "keyword": "Người chống nạnh, chấm bên phải là cái miệng tròn", "alt": "Người chống nạnh, chấm bên phải là cái miệng tròn" },
+  "タ": { "type": "custom", "file": "custom/30bf.svg", "keyword": "Số 9 mini treo lủng lẳng như quả tạ", "alt": "Số 9 mini treo lủng lẳng như quả tạ" },
+  "ノ": { "type": "custom", "file": "custom/30ce.svg", "keyword": "Một nét sổ nghiêng như dấu không", "alt": "Một nét sổ nghiêng như dấu không" },
+  "ハ": { "type": "custom", "file": "custom/30cf.svg", "keyword": "Hai nét như mái nhà chữ A hở đáy", "alt": "Hai nét như mái nhà chữ A hở đáy" },
+  "の": { "type": "custom", "file": "custom/306e.svg", "keyword": "Vòng xoáy tròn như chữ の", "alt": "Vòng xoáy tròn như chữ の" },
+  "み": { "type": "custom", "file": "custom/307f.svg", "keyword": "Hai vòng nối tiếp như số 21 nghiêng", "alt": "Hai vòng nối tiếp như số 21 nghiêng" },
+  "ろ": { "type": "custom", "file": "custom/308d.svg", "keyword": "Con đường cong ngắn như chữ ろ", "alt": "Con đường cong ngắn như chữ ろ" }
+ },
+ "groups": {
+  "by_category": {
+   "Âm đục": {
+    "id": "dakuten",
+    "file": "diagram/dakuten.svg",
+    "mark": "゛",
+    "alt": "Chữ gốc + dấu ゛ (hai giọt mồ hôi)"
+   },
+   "Âm bán đục": {
+    "id": "handakuten",
+    "file": "diagram/handakuten.svg",
+    "mark": "゜",
+    "alt": "Chữ gốc + dấu ゜ (bong bóng nhỏ)"
+   },
+   "Âm ghép": {
+    "id": "small",
+    "file": "diagram/small.svg",
+    "mark": "ゃゅょ",
+    "alt": "Chữ gốc + chữ nhỏ ゃゅょ (chú tí hon cõng)"
+   }
+  },
+  "by_subcategory": {
+   "Chữ nhỏ": {
+    "id": "small",
+    "file": "diagram/small.svg",
+    "mark": "ゃゅょ",
+    "alt": "Chữ gốc + chữ nhỏ ゃゅょ (chú tí hon cõng)"
+   },
+   "Âm ngoại lai": {
+    "id": "small",
+    "file": "diagram/small.svg",
+    "mark": "ゃゅょ",
+    "alt": "Chữ gốc + chữ nhỏ ゃゅょ (chú tí hon cõng)"
+   }
+  }
+ }
+}
