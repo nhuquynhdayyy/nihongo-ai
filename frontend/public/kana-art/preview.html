@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>kana-art preview</title>
+<style>
+:root{--bg:#fff;--fg:#1f1f1f;--card:#f6f6f6}body.dark{--bg:#1a1a22;--fg:#f2f2f2;--card:#292936}body{background:var(--bg);color:var(--fg);font-family:sans-serif;padding:16px}.toolbar{display:flex;gap:8px;align-items:center}.toolbar button{padding:8px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}.card{padding:8px;text-align:center;background:var(--card);border-radius:8px}.card img{width:96px;height:96px;object-fit:contain}.card b,.card small{display:block}.card b{font-size:26px}.card small{font-size:11px;margin-top:4px}
+</style>
+<body><div class="toolbar"><button id="theme">Sáng/Tối</button><strong id="status">Đang tải…</strong></div><h2>Hình kana</h2><div id="chars" class="grid"></div><h2>Sơ đồ nhóm</h2><div id="groups" class="grid"></div>
+<script>
+const root='/kana-art/';
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const add=(parent,character,entry)=>{const card=document.createElement('div');card.className='card';card.innerHTML=`<img src="${root}${esc(entry.file)}" alt="${esc(entry.alt)}"><b>${esc(character)}</b><small>${esc(entry.keyword||entry.alt||'')}</small>`;parent.append(card)};
+document.getElementById('theme').onclick=()=>document.body.classList.toggle('dark');
+fetch(`${root}kana_art.json`).then(response=>response.json()).then(data=>{Object.entries(data.chars||{}).forEach(([character,entry])=>add(document.getElementById('chars'),character,entry));const seen=new Set();Object.values(data.groups||{}).forEach(group=>Object.values(group||{}).forEach(entry=>{if(entry.file&&!seen.has(entry.file)){seen.add(entry.file);add(document.getElementById('groups'),entry.id,entry)}}));document.getElementById('status').textContent=`${Object.keys(data.chars||{}).length} chữ · ${seen.size} sơ đồ`}).catch(error=>{document.getElementById('status').textContent=`Không tải được mapping: ${error}`});
+</script>
