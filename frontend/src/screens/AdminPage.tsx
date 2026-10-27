@@ -122,9 +122,15 @@ const QUESTION_TYPES: Record<SkillType, { value: string; label: string }[]> = {
   ],
 }
 
-export default function AdminPage() {
+interface AdminPageProps {
+  adminName: string
+  onLogout: () => void
+  onSwitchToStudent: () => void
+}
+
+export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: AdminPageProps) {
   const [stats, setStats] = useState<AdminStats | null>(null)
-  const [activeTab, setActiveTab] = useState<'list' | 'vocab' | 'grammar' | 'users' | 'form' | 'json'>('list')
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'list' | 'vocab' | 'grammar' | 'users' | 'form' | 'json'>('dashboard')
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -461,8 +467,46 @@ export default function AdminPage() {
   const totalVocabPages = Math.ceil(totalVocab / pageSize) || 1
   const totalGrammarPages = Math.ceil(totalGrammar / pageSize) || 1
 
+  const sidebarItems = [
+    { id: 'dashboard' as const, icon: '📊', label: 'Thống kê chung' },
+    { id: 'list' as const, icon: '📖', label: 'Quản lý Bài đọc' },
+    { id: 'vocab' as const, icon: '❓', label: 'Ngân hàng Câu hỏi' },
+    { id: 'users' as const, icon: '👥', label: 'Quản lý Người dùng' },
+    { id: 'json' as const, icon: '📥', label: 'Import Dữ liệu' },
+  ]
+
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12">
+    <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground lg:flex">
+      <aside className="border-b-4 border-bauhaus-foreground bg-white p-4 lg:min-h-screen lg:w-72 lg:border-b-0 lg:border-r-4">
+        <div className="mb-8 border-2 border-bauhaus-foreground bg-bauhaus-red p-4 text-white shadow-hard">
+          <p className="text-xs font-black uppercase tracking-wider">NihonGo AI</p>
+          <h1 className="mt-1 text-xl font-black">Admin CMS</h1>
+        </div>
+        <nav className="flex gap-2 overflow-x-auto lg:flex-col" aria-label="Điều hướng quản trị">
+          {sidebarItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveTab(item.id)}
+              className={`shrink-0 border-2 border-bauhaus-foreground px-3 py-3 text-left text-sm font-black shadow-hard transition lg:w-full ${
+                activeTab === item.id || (item.id === 'vocab' && ['grammar', 'form'].includes(activeTab))
+                  ? 'bg-bauhaus-blue text-white'
+                  : 'bg-white hover:bg-gray-100'
+              }`}
+            >
+              <span className="mr-2" aria-hidden="true">{item.icon}</span>{item.label}
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      <div className="min-w-0 flex-1">
+        <header className="flex flex-wrap items-center justify-end gap-2 border-b-4 border-bauhaus-foreground bg-white px-4 py-3">
+          <span className="border-2 border-bauhaus-foreground bg-gray-50 px-3 py-2 text-sm font-black">{adminName}</span>
+          <button type="button" onClick={onSwitchToStudent} className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-2 text-sm font-black shadow-hard">Chuyển sang giao diện Học viên</button>
+          <button type="button" onClick={onLogout} className="border-2 border-bauhaus-foreground bg-bauhaus-red px-3 py-2 text-sm font-black text-white shadow-hard">Đăng xuất</button>
+        </header>
+        <main className="mx-auto max-w-6xl space-y-6 p-4 pb-12 md:p-6">
       {toast && <Toast message={toast.message} onClose={() => setToast(null)} />}
 
       <header className="border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
@@ -473,7 +517,7 @@ export default function AdminPage() {
       </header>
 
       {/* Stats Cards */}
-      {stats && (
+      {activeTab === 'dashboard' && stats && (
         <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
           <div className="border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
             <span className="text-xs font-bold uppercase text-gray-500">Tổng bài đọc</span>
@@ -1397,6 +1441,8 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+        </main>
+      </div>
     </div>
   )
 }

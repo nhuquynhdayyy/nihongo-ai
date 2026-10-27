@@ -12,7 +12,7 @@ export interface UserProfile {
 interface AuthModalProps {
   isOpen: boolean
   onClose: () => void
-  onAuthSuccess: (user: UserProfile) => void
+  onAuthSuccess: (user: UserProfile, destination: '/admin' | '/practice') => void
 }
 
 const OTP_RESEND_COOLDOWN = 60
@@ -77,7 +77,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
 
         localStorage.setItem('access_token', res.data.access_token)
         localStorage.setItem('user_profile', JSON.stringify(res.data.user))
-        onAuthSuccess(res.data.user)
+        onAuthSuccess(res.data.user, res.data.user.role === 'admin' ? '/admin' : '/practice')
         handleClose()
       } else {
         await apiClient.post('/api/auth/register', {

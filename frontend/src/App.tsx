@@ -82,7 +82,7 @@ function App() {
   const dashboardHeader = useQuery({
     queryKey: ['daily-dashboard'],
     queryFn: async () => (await apiClient.get<DashboardHeaderData>('/api/user/daily-dashboard')).data,
-    enabled: Boolean(currentUser),
+    enabled: Boolean(currentUser) && activeTab !== 'admin',
     retry: false,
   })
 
@@ -131,6 +131,12 @@ function App() {
     setActiveTab(tabId)
   }
 
+  const handleAuthSuccess = (user: UserProfile, destination: '/admin' | '/practice') => {
+    setCurrentUser(user)
+    window.history.pushState({}, '', destination)
+    setActiveTab(destination === '/admin' ? 'admin' : 'practice')
+  }
+
   const handleLogout = () => {
     localStorage.removeItem('access_token')
     localStorage.removeItem('user_profile')
@@ -139,6 +145,20 @@ function App() {
       window.history.pushState({}, '', '/practice')
       setActiveTab('practice')
     }
+  }
+
+  const switchToStudentUi = () => navigateTo('practice', '/practice')
+
+  if (activeTab === 'admin') {
+    if (currentUser?.role !== 'admin') return null
+
+    return (
+      <AdminPage
+        adminName={currentUser.full_name || currentUser.email}
+        onLogout={handleLogout}
+        onSwitchToStudent={switchToStudentUi}
+      />
+    )
   }
 
   return (
@@ -256,13 +276,12 @@ function App() {
         {activeTab === 'account' && currentUser && (
           <ProfileScreen view="account" currentUser={currentUser} onProfileUpdated={setCurrentUser} />
         )}
-        {activeTab === 'admin' && currentUser?.role === 'admin' && <AdminPage />}
       </main>
 
       <AuthModal
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
-        onAuthSuccess={(user) => setCurrentUser(user)}
+        onAuthSuccess={handleAuthSuccess}
       />
     </div>
   )
