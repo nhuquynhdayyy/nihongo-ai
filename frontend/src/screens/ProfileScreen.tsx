@@ -49,7 +49,10 @@ function formatDuration(seconds: number) {
   return `${Math.floor(seconds / 60)}p ${seconds % 60}s`
 }
 
+const ITEMS_PER_PAGE = 8
+
 export default function ProfileScreen({ view = 'account', currentUser, onProfileUpdated }: ProfileScreenProps) {
+  const [currentPage, setCurrentPage] = useState(1)
   const [profile, setProfile] = useState<ProfileData | null>(null)
   const [targetLevel, setTargetLevel] = useState<Level>((currentUser.target_level as Level) || 'N3')
   const [oldPassword, setOldPassword] = useState('')
@@ -82,6 +85,12 @@ export default function ProfileScreen({ view = 'account', currentUser, onProfile
   }, [])
 
   const submissions = profile?.submissions ?? []
+  const totalPages = Math.ceil(submissions.length / ITEMS_PER_PAGE)
+  const paginatedSubmissions = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
+    return submissions.slice(startIndex, startIndex + ITEMS_PER_PAGE)
+  }, [submissions, currentPage])
+  
   const averageScore = useMemo(() => (
     submissions.length
       ? Math.round(submissions.reduce((total, item) => total + item.score, 0) / submissions.length)
@@ -234,22 +243,54 @@ export default function ProfileScreen({ view = 'account', currentUser, onProfile
         {submissions.length === 0 ? (
           <div className="p-8 text-center"><p className="text-lg font-black">Chưa có lần nộp bài nào</p><p className="mt-1 text-sm text-gray-600">Bắt đầu luyện tập để ghi lại tiến bộ của bạn.</p></div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="bg-bauhaus-foreground text-white"><tr><th className="px-5 py-3 font-black uppercase">Ngày làm</th><th className="px-5 py-3 font-black uppercase">Dạng đề</th><th className="px-5 py-3 font-black uppercase">Kết quả</th><th className="px-5 py-3 font-black uppercase">Điểm</th><th className="px-5 py-3 font-black uppercase">Thời gian</th></tr></thead>
-              <tbody>
-                {submissions.map((submission) => (
-                  <tr key={submission.id} className="border-b-2 border-gray-200 odd:bg-white even:bg-bauhaus-muted/50">
-                    <td className="px-5 py-4 font-bold">{formatDate(submission.submitted_at)}</td>
-                    <td className="px-5 py-4"><Badge color={submission.exam_type === 'reading' ? 'blue' : submission.exam_type === 'grammar' ? 'red' : 'yellow'}>{examTypeLabels[submission.exam_type]}</Badge></td>
-                    <td className="px-5 py-4 font-bold">{submission.correct_count}/{submission.total_questions} câu đúng</td>
-                    <td className="px-5 py-4 text-lg font-black text-bauhaus-blue">{submission.score}%</td>
-                    <td className="px-5 py-4 font-bold">{formatDuration(submission.duration_seconds)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[680px] text-left text-sm">
+                <thead className="bg-bauhaus-foreground text-white"><tr><th className="px-5 py-3 font-black uppercase">Ngày làm</th><th className="px-5 py-3 font-black uppercase">Dạng đề</th><th className="px-5 py-3 font-black uppercase">Kết quả</th><th className="px-5 py-3 font-black uppercase">Điểm</th><th className="px-5 py-3 font-black uppercase">Thời gian</th></tr></thead>
+                <tbody>
+                  {paginatedSubmissions.map((submission) => ( // 👈 Đổi thành paginatedSubmissions
+                    <tr key={submission.id} className="border-b-2 border-gray-200 odd:bg-white even:bg-bauhaus-muted/50">
+                      <td className="px-5 py-4 font-bold">{formatDate(submission.submitted_at)}</td>
+                      <td className="px-5 py-4"><Badge color={submission.exam_type === 'reading' ? 'blue' : submission.exam_type === 'grammar' ? 'red' : 'yellow'}>{examTypeLabels[submission.exam_type]}</Badge></td>
+                      <td className="px-5 py-4 font-bold">{submission.correct_count}/{submission.total_questions} câu đúng</td>
+                      <td className="px-5 py-4 text-lg font-black text-bauhaus-blue">{submission.score}%</td>
+                      <td className="px-5 py-4 font-bold">{formatDuration(submission.duration_seconds)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* 👈 THANH PHÂN TRANG (PAGINATION CONTROLS) */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between border-t-2 border-bauhaus-foreground bg-bauhaus-muted p-4">
+                <p className="text-xs font-bold text-gray-600">
+                  Hiển thị {(currentPage - 1) * ITEMS_PER_PAGE + 1} - {Math.min(currentPage * ITEMS_PER_PAGE, submissions.length)} trong tổng số {submissions.length} lượt làm bài
+                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                    className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-black shadow-hard hover:bg-gray-100 disabled:opacity-40"
+                  >
+                    ◀ Trang trước
+                  </button>
+                  <span className="text-xs font-black px-2">
+                    {currentPage} / {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                    className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-black shadow-hard hover:bg-gray-100 disabled:opacity-40"
+                  >
+                    Trang sau ▶
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </Card>
     </section>
