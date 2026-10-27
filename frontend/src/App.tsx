@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import PracticeScreen from './screens/PracticeScreen'
 import TranslationPracticeScreen from './screens/TranslationPracticeScreen'
@@ -52,7 +53,7 @@ type TabId =
 type AppTabId = TabId | 'profile' | 'account' | 'reset-password'
 
 const getTabFromPath = (): AppTabId => {
-  if (window.location.pathname === '/admin') return 'admin'
+  if (window.location.pathname.startsWith('/admin')) return 'admin'
   if (window.location.pathname === '/today') return 'today'
   if (window.location.pathname === '/profile') return 'profile'
   if (window.location.pathname === '/account') return 'account'
@@ -62,7 +63,7 @@ const getTabFromPath = (): AppTabId => {
 }
 
 const getTabFromPathForPath = (path: string): AppTabId => {
-  if (path === '/admin') return 'admin'
+  if (path.startsWith('/admin')) return 'admin'
   if (path === '/today') return 'today'
   if (path === '/profile') return 'profile'
   if (path === '/account') return 'account'
@@ -71,7 +72,13 @@ const getTabFromPathForPath = (path: string): AppTabId => {
   return tab?.id ?? 'practice'
 }
 
-function App() {
+function AdminRouteGuard({ currentUser }: { currentUser: UserProfile | null }) {
+  return currentUser?.role === 'admin' ? <Outlet /> : <Navigate to="/practice" replace />
+}
+
+function AppContent() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState<AppTabId>(getTabFromPath)
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
@@ -87,6 +94,9 @@ function App() {
   })
 
   useEffect(() => {
+    // Nested Admin routes own their URL; do not normalize them back to /admin.
+    if (location.pathname.startsWith('/admin')) return
+
     const isAvailable =
       studyTabs.some((tab) => tab.id === activeTab) ||
       activeTab === 'today' ||
@@ -96,7 +106,7 @@ function App() {
       ((activeTab === 'profile' || activeTab === 'account') && Boolean(currentUser))
 
     if (!isAvailable) {
-      window.history.replaceState({}, '', '/practice')
+      navigate('/practice', { replace: true })
       setActiveTab('practice')
       return
     }
@@ -117,23 +127,23 @@ function App() {
         : studyTabs.find((tab) => tab.id === activeTab)?.path
 
     if (currentPath && currentPath !== (window.location.pathname + window.location.search)) {
-      window.history.replaceState({}, '', currentPath)
+      navigate(currentPath, { replace: true })
     }
 
     const handlePopState = () => setActiveTab(getTabFromPath())
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
-  }, [activeTab, currentUser])
+  }, [activeTab, currentUser, location.pathname, navigate])
 
   const navigateTo = (tabId: AppTabId, path: string) => {
     if (tabId === activeTab) return
-    window.history.pushState({}, '', path)
+    navigate(path)
     setActiveTab(tabId)
   }
 
   const handleAuthSuccess = (user: UserProfile, destination: '/admin' | '/practice') => {
     setCurrentUser(user)
-    window.history.pushState({}, '', destination)
+    navigate(destination)
     setActiveTab(destination === '/admin' ? 'admin' : 'practice')
   }
 
@@ -142,22 +152,34 @@ function App() {
     localStorage.removeItem('user_profile')
     setCurrentUser(null)
     if (activeTab === 'admin' || activeTab === 'profile' || activeTab === 'account') {
-      window.history.pushState({}, '', '/practice')
+      navigate('/practice')
       setActiveTab('practice')
     }
   }
 
   const switchToStudentUi = () => navigateTo('practice', '/practice')
 
-  if (activeTab === 'admin') {
-    if (currentUser?.role !== 'admin') return null
-
-    return (
+  if (location.pathname.startsWith('/admin')) {
+    const adminPage = (
       <AdminPage
-        adminName={currentUser.full_name || currentUser.email}
+        adminName={currentUser?.full_name || currentUser?.email || 'Admin'}
         onLogout={handleLogout}
         onSwitchToStudent={switchToStudentUi}
       />
+    )
+
+    return (
+      <Routes>
+        <Route path="/admin" element={<AdminRouteGuard currentUser={currentUser} />}>
+          <Route index element={adminPage} />
+          <Route path="passages" element={adminPage} />
+          <Route path="vocab" element={adminPage} />
+          <Route path="grammar" element={adminPage} />
+          <Route path="users" element={adminPage} />
+          <Route path="import" element={adminPage} />
+          <Route path="*" element={<Navigate to="/admin/passages" replace />} />
+        </Route>
+      </Routes>
     )
   }
 
@@ -287,4 +309,10 @@ function App() {
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  )
+}

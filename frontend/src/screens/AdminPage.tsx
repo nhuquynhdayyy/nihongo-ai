@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { apiClient } from '../lib/apiClient'
 import Toast from '../components/Toast'
 
@@ -129,8 +130,20 @@ interface AdminPageProps {
 }
 
 export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: AdminPageProps) {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const activeTab = (() => {
+    switch (location.pathname) {
+      case '/admin/vocab': return 'vocab'
+      case '/admin/grammar': return 'grammar'
+      case '/admin/users': return 'users'
+      case '/admin/import': return 'json'
+      case '/admin':
+      case '/admin/passages':
+      default: return 'list'
+    }
+  })()
   const [stats, setStats] = useState<AdminStats | null>(null)
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'list' | 'vocab' | 'grammar' | 'users' | 'form' | 'json'>('dashboard')
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -182,6 +195,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
     { option_key: 'D', option_text: '', is_correct: false },
   ])
   const [explanation, setExplanation] = useState('')
+  const [isAddQuestionModalOpen, setIsAddQuestionModalOpen] = useState(false)
 
   // 6. JSON File upload state
   const [jsonContent, setJsonContent] = useState('')
@@ -264,6 +278,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
 
   useEffect(() => {
     fetchStats()
+    fetchPassages()
     fetchUsers()
     fetchVocabQuestions()
     fetchGrammarQuestions()
@@ -410,16 +425,17 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
       setToast({ message: 'Thêm câu hỏi vào hệ thống thành công!', type: 'success' })
       setQuestionText('')
       setExplanation('')
+      setIsAddQuestionModalOpen(false)
       fetchStats()
       if (skill === 'VOCAB') {
         fetchVocabQuestions()
-        setActiveTab('vocab')
+        navigate('/admin/vocab')
       } else if (skill === 'GRAMMAR') {
         fetchGrammarQuestions()
-        setActiveTab('grammar')
+        navigate('/admin/grammar')
       } else {
         fetchPassages()
-        setActiveTab('list')
+        navigate('/admin/passages')
       }
     } catch {
       setToast({ message: 'Lỗi khi lưu dữ liệu. Vui lòng kiểm tra lại.', type: 'error' })
@@ -450,11 +466,11 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
       
       const firstSkill = parsed[0]?.skill
       if (firstSkill === 'GRAMMAR') {
-        setActiveTab('grammar')
+        navigate('/admin/grammar')
       } else if (firstSkill === 'VOCAB') {
-        setActiveTab('vocab')
+        navigate('/admin/vocab')
       } else {
-        setActiveTab('list')
+        navigate('/admin/passages')
       }
     } catch {
       setToast({ message: 'File JSON không đúng chuẩn định dạng.', type: 'error' })
@@ -467,46 +483,14 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
   const totalVocabPages = Math.ceil(totalVocab / pageSize) || 1
   const totalGrammarPages = Math.ceil(totalGrammar / pageSize) || 1
 
-  const sidebarItems = [
-    { id: 'dashboard' as const, icon: '📊', label: 'Thống kê chung' },
-    { id: 'list' as const, icon: '📖', label: 'Quản lý Bài đọc' },
-    { id: 'vocab' as const, icon: '❓', label: 'Ngân hàng Câu hỏi' },
-    { id: 'users' as const, icon: '👥', label: 'Quản lý Người dùng' },
-    { id: 'json' as const, icon: '📥', label: 'Import Dữ liệu' },
-  ]
-
   return (
-    <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground lg:flex">
-      <aside className="border-b-4 border-bauhaus-foreground bg-white p-4 lg:min-h-screen lg:w-72 lg:border-b-0 lg:border-r-4">
-        <div className="mb-8 border-2 border-bauhaus-foreground bg-bauhaus-red p-4 text-white shadow-hard">
-          <p className="text-xs font-black uppercase tracking-wider">NihonGo AI</p>
-          <h1 className="mt-1 text-xl font-black">Admin CMS</h1>
-        </div>
-        <nav className="flex gap-2 overflow-x-auto lg:flex-col" aria-label="Điều hướng quản trị">
-          {sidebarItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveTab(item.id)}
-              className={`shrink-0 border-2 border-bauhaus-foreground px-3 py-3 text-left text-sm font-black shadow-hard transition lg:w-full ${
-                activeTab === item.id || (item.id === 'vocab' && ['grammar', 'form'].includes(activeTab))
-                  ? 'bg-bauhaus-blue text-white'
-                  : 'bg-white hover:bg-gray-100'
-              }`}
-            >
-              <span className="mr-2" aria-hidden="true">{item.icon}</span>{item.label}
-            </button>
-          ))}
-        </nav>
-      </aside>
-
-      <div className="min-w-0 flex-1">
-        <header className="flex flex-wrap items-center justify-end gap-2 border-b-4 border-bauhaus-foreground bg-white px-4 py-3">
-          <span className="border-2 border-bauhaus-foreground bg-gray-50 px-3 py-2 text-sm font-black">{adminName}</span>
-          <button type="button" onClick={onSwitchToStudent} className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-2 text-sm font-black shadow-hard">Chuyển sang giao diện Học viên</button>
-          <button type="button" onClick={onLogout} className="border-2 border-bauhaus-foreground bg-bauhaus-red px-3 py-2 text-sm font-black text-white shadow-hard">Đăng xuất</button>
-        </header>
-        <main className="mx-auto max-w-6xl space-y-6 p-4 pb-12 md:p-6">
+    <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
+      <header className="flex flex-wrap items-center justify-end gap-2 border-b-4 border-bauhaus-foreground bg-white px-4 py-3 md:px-6">
+        <span className="border-2 border-bauhaus-foreground bg-gray-50 px-3 py-2 text-sm font-black">{adminName}</span>
+        <button type="button" onClick={onSwitchToStudent} className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-3 py-2 text-sm font-black shadow-hard">Chuyển sang giao diện Học viên</button>
+        <button type="button" onClick={onLogout} className="border-2 border-bauhaus-foreground bg-bauhaus-red px-3 py-2 text-sm font-black text-white shadow-hard">Đăng xuất</button>
+      </header>
+      <main className="w-full space-y-6 p-4 pb-12 md:p-6">
       {toast && <Toast message={toast.message} onClose={() => setToast(null)} />}
 
       <header className="border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
@@ -517,7 +501,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
       </header>
 
       {/* Stats Cards */}
-      {activeTab === 'dashboard' && stats && (
+      {stats && (
         <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
           <div className="border-2 border-bauhaus-foreground bg-white p-4 shadow-hard">
             <span className="text-xs font-bold uppercase text-gray-500">Tổng bài đọc</span>
@@ -544,16 +528,16 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setActiveTab('list')}
+          onClick={() => navigate('/admin/passages')}
           className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'list' ? 'bg-bauhaus-blue text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
         >
-          Danh Sách Bài Đọc ({totalPassages})
+          Danh Sách Bài Đọc ({stats?.total_passages ?? totalPassages})
         </button>
         <button
           type="button"
-          onClick={() => setActiveTab('vocab')}
+          onClick={() => navigate('/admin/vocab')}
           className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'vocab' ? 'bg-emerald-600 text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
@@ -562,7 +546,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
         </button>
         <button
           type="button"
-          onClick={() => setActiveTab('grammar')}
+          onClick={() => navigate('/admin/grammar')}
           className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'grammar' ? 'bg-amber-600 text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
@@ -571,7 +555,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
         </button>
         <button
           type="button"
-          onClick={() => setActiveTab('users')}
+          onClick={() => navigate('/admin/users')}
           className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'users' ? 'bg-purple-600 text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
@@ -580,16 +564,14 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
         </button>
         <button
           type="button"
-          onClick={() => setActiveTab('form')}
-          className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
-            activeTab === 'form' ? 'bg-bauhaus-red text-white' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
-          }`}
+          onClick={() => setIsAddQuestionModalOpen(true)}
+          className="border-2 border-bauhaus-foreground bg-bauhaus-red px-4 py-2 font-bold text-white shadow-hard transition hover:bg-red-700"
         >
           + Thêm Câu Hỏi Mới
         </button>
         <button
           type="button"
-          onClick={() => setActiveTab('json')}
+          onClick={() => navigate('/admin/import')}
           className={`border-2 border-bauhaus-foreground px-4 py-2 font-bold shadow-hard transition ${
             activeTab === 'json' ? 'bg-bauhaus-yellow text-black' : 'bg-white text-bauhaus-foreground hover:bg-gray-100'
           }`}
@@ -1208,8 +1190,13 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
       )}
 
       {/* TAB 5: FORM NHẬP THỦ CÔNG */}
-      {activeTab === 'form' && (
-        <form onSubmit={handleFormSubmit} className="space-y-4 border-2 border-bauhaus-foreground bg-white p-6 shadow-hard">
+      {isAddQuestionModalOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4">
+          <form onSubmit={handleFormSubmit} className="mx-auto my-8 max-w-4xl space-y-4 border-4 border-bauhaus-foreground bg-white p-6 shadow-hard">
+            <div className="flex items-center justify-between gap-4 border-b-2 border-bauhaus-foreground pb-3">
+              <h2 className="text-xl font-black">Thêm Câu Hỏi Mới</h2>
+              <button type="button" onClick={() => setIsAddQuestionModalOpen(false)} className="border-2 border-bauhaus-foreground bg-white px-3 py-1 font-bold">Đóng</button>
+            </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
               <label className="block text-sm font-bold text-bauhaus-foreground">Cấp độ JLPT</label>
@@ -1341,7 +1328,8 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
           >
             {loading ? 'Đang lưu...' : 'Lưu Câu Hỏi Vào Database'}
           </button>
-        </form>
+          </form>
+        </div>
       )}
 
       {/* TAB 6: IMPORT FILE JSON */}
@@ -1441,8 +1429,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
           </div>
         </div>
       )}
-        </main>
-      </div>
+      </main>
     </div>
   )
 }
