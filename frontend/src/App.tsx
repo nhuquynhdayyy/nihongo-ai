@@ -23,13 +23,19 @@ interface DashboardHeaderData {
 }
 
 const studyTabs = [
-  { id: 'learn', path: '/learn', label: 'Học' },
+  { id: 'learn-beginner', path: '/learn/beginner', label: 'Nhập môn' },
+  { id: 'learn-jlpt', path: '/learn/jlpt', label: 'N5 – N1' },
   { id: 'lookup', path: '/lookup', label: 'Tra cứu' },
   { id: 'notebook', path: '/notebook', label: 'Sổ tay' },
   { id: 'practice', path: '/practice', label: 'Luyện tập' },
   { id: 'reading', path: '/reading', label: 'Đọc hiểu' },
   { id: 'translation', path: '/translation', label: 'Dịch câu' },
   { id: 'instant-translate', path: '/instant-translate', label: 'Dịch nhanh' },
+] as const
+
+const learnSubTabs = [
+  { id: 'learn-beginner', path: '/learn/beginner', label: 'Nhập môn' },
+  { id: 'learn-jlpt', path: '/learn/jlpt', label: 'N5 – N1' },
 ] as const
 
 const shellTabs = [
@@ -55,6 +61,8 @@ type AppTabId = TabId | 'profile' | 'account' | 'reset-password'
 const getTabFromPath = (): AppTabId => {
   if (window.location.pathname.startsWith('/admin')) return 'admin'
   if (window.location.pathname === '/today') return 'today'
+  if (window.location.pathname === '/learn/jlpt') return 'learn-jlpt'
+  if (window.location.pathname === '/learn' || window.location.pathname === '/learn/beginner') return 'learn-beginner'
   if (window.location.pathname === '/profile') return 'profile'
   if (window.location.pathname === '/account') return 'account'
   if (window.location.pathname === '/reset-password') return 'reset-password'
@@ -65,6 +73,8 @@ const getTabFromPath = (): AppTabId => {
 const getTabFromPathForPath = (path: string): AppTabId => {
   if (path.startsWith('/admin')) return 'admin'
   if (path === '/today') return 'today'
+  if (path === '/learn/jlpt') return 'learn-jlpt'
+  if (path === '/learn' || path === '/learn/beginner') return 'learn-beginner'
   if (path === '/profile') return 'profile'
   if (path === '/account') return 'account'
   if (path === '/reset-password') return 'reset-password'
@@ -80,6 +90,10 @@ function AppContent() {
   const location = useLocation()
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState<AppTabId>(getTabFromPath)
+  const [isLearnMenuOpen, setIsLearnMenuOpen] = useState(() => {
+    const initialTab = getTabFromPath()
+    return initialTab === 'learn-beginner' || initialTab === 'learn-jlpt'
+  })
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
     const saved = localStorage.getItem('user_profile')
@@ -203,6 +217,40 @@ function AppContent() {
 
           <nav className="app-main-nav flex flex-col gap-2" aria-label="Điều hướng chính">
             {shellTabs.map((tab) => {
+              if (tab.id === 'learn') {
+                const isLearnActive = activeTab === 'learn-beginner' || activeTab === 'learn-jlpt'
+                return (
+                  <div className="app-nav-group" key="learn-group">
+                    <button
+                      type="button"
+                      className={`app-nav-item app-nav-parent bauhaus-focus flex w-full items-center gap-3 px-3 py-2 text-sm font-black transition ${isLearnActive ? 'is-parent-active' : ''}`}
+                      aria-expanded={isLearnMenuOpen}
+                      onClick={() => setIsLearnMenuOpen((open) => !open)}
+                    >
+                      <span className={`grid h-7 w-7 place-items-center border-2 border-bauhaus-foreground text-lg ${tab.color}`}>
+                        {tab.glyph}
+                      </span>
+                      <span className="app-nav-label">Học</span>
+                    </button>
+                    {isLearnMenuOpen && (
+                      <div className="app-nav-submenu" aria-label="Các mục học">
+                        {learnSubTabs.map((subTab) => (
+                          <button
+                            key={subTab.id}
+                            type="button"
+                            className="app-nav-subitem bauhaus-focus"
+                            aria-current={activeTab === subTab.id ? 'page' : undefined}
+                            onClick={() => navigateTo(subTab.id, subTab.path)}
+                          >
+                            {subTab.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+
               const targetId: AppTabId = tab.id === 'profile' && !currentUser ? 'practice' : tab.id
               const targetPath =
                 targetId === 'profile'
@@ -283,7 +331,8 @@ function AppContent() {
         {activeTab === 'today' && (
           <DailyDashboardScreen onNavigate={(path) => navigateTo(getTabFromPathForPath(path), path)} />
         )}
-        {activeTab === 'learn' && <LearnScreen />}
+        {activeTab === 'learn-beginner' && <LearnScreen section="beginner" />}
+        {activeTab === 'learn-jlpt' && <LearnScreen section="jlpt" />}
         {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
