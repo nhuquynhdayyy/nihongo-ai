@@ -14,9 +14,14 @@ class Settings:
     # Cấu hình Gemini
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    GEMINI_TIMEOUT_SECONDS: float = float(os.getenv("GEMINI_TIMEOUT_SECONDS") or 90.0)
     GEMINI_BASE_URL: str = os.getenv(
         "GEMINI_BASE_URL",
         "https://generativelanguage.googleapis.com/v1beta/openai"
+    )
+    GEMINI_NATIVE_BASE_URL: str = os.getenv(
+        "GEMINI_NATIVE_BASE_URL",
+        "https://generativelanguage.googleapis.com/v1beta"
     )
 
     # Cấu hình Ollama local

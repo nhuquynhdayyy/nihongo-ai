@@ -50,3 +50,28 @@ export async function fetchCurriculumGames(level: CurriculumLevel, kind: Curricu
   if (!Array.isArray(response.data)) throw new Error('Curriculum games response must be an array')
   return response.data
 }
+
+export interface ChatLineChoice { jp: string; vi: string; explanation?: string }
+export interface ChatLineTurn { target_item_id: string; jp: string; vi: string; correct: ChatLineChoice; choices: ChatLineChoice[]; tip: string }
+export interface ChatLineScenario { id: string; level: CurriculumLevel; group_id: string; title: string; turns: ChatLineTurn[]; closing: { speaker: 'Yuki'; jp: string; vi: string } }
+
+const chatLineRequests = new Map<string, Promise<ChatLineScenario>>()
+
+export function fetchChatLineScenario(level: CurriculumLevel, groupId: string) {
+  const key = `${level}:${groupId}`
+  const pending = chatLineRequests.get(key)
+  if (pending) return pending
+
+  const request = apiClient.post<ChatLineScenario>(`/api/curriculum/${level}/grammar/chat-line`, { group_id: groupId })
+    .then(({ data }) => {
+      if (!data || data.level !== level || data.group_id !== groupId || !Array.isArray(data.turns) || !data.turns.length || data.turns.some((turn) => !turn.target_item_id || !turn.jp || !turn.vi || !turn.correct?.jp || !Array.isArray(turn.choices) || turn.choices.length !== 3)) {
+        throw new Error('Chat LINE response has an invalid shape')
+      }
+      return data
+    })
+    .finally(() => {
+      if (chatLineRequests.get(key) === request) chatLineRequests.delete(key)
+    })
+  chatLineRequests.set(key, request)
+  return request
+}
