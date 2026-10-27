@@ -7,6 +7,7 @@ const AI_ENDPOINTS = [
   '/api/translation/challenge',
   '/api/translation/grade',
   '/api/reading/generate-questions',
+  '/api/curriculum/',
 ]
 
 const isAiEndpoint = (url?: string) => Boolean(url && AI_ENDPOINTS.some((endpoint) => url.includes(endpoint)))
