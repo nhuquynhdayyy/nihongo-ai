@@ -22,6 +22,7 @@ import { AudioButton } from '../../shared/AudioButton'
 import { BambooPandaEntry } from '../games/BambooPandaEntry'
 import { hasBambooData } from '../games/BambooPandaGame'
 import { ChatLineGame } from '../games/ChatLineGame'
+import { KanaLearningPath } from './KanaLearningPath'
 import type {
   AlphabetType,
   CurriculumGroup,
@@ -338,7 +339,7 @@ export default function LearnScreen() {
 
       <section className="learn-controls" aria-label="Chọn nội dung học">
         <div className="learn-segmented-control learn-mode-switch" role="group" aria-label="Lộ trình">
-          <button className={`learn-choice bauhaus-focus ${kind === 'kana' ? 'is-active' : ''}`} type="button" aria-pressed={kind === 'kana'} onClick={() => chooseKind('kana')}>Nhập môn kana</button>
+          <button className={`learn-choice bauhaus-focus ${kind === 'kana' ? 'is-active' : ''}`} type="button" aria-pressed={kind === 'kana'} onClick={() => chooseKind('kana')}>Nhập môn</button>
           <button className={`learn-choice bauhaus-focus ${kind !== 'kana' ? 'is-active' : ''}`} type="button" aria-pressed={kind !== 'kana'} onClick={() => { if (kind === 'kana') chooseKind('vocab') }}>N5 – N1</button>
         </div>
         <span className="learn-controls-divider" aria-hidden="true">›</span>
@@ -379,7 +380,7 @@ export default function LearnScreen() {
           </div>
           {kanaQuery.isPending && <LoadState label="Đang tải bảng chữ cái..." />}
           {kanaQuery.isError && <ErrorState onRetry={() => void kanaQuery.refetch()} />}
-          {kanaQuery.isSuccess && <KanaGrid items={kanaQuery.data} />}
+          {kanaQuery.isSuccess && <KanaLearningPath items={kanaQuery.data} alphabetType={alphabetType} />}
         </section>
       ) : (
         <div className="learn-journey">
