@@ -2,7 +2,7 @@ import uuid
 from datetime import date, datetime
 from sqlalchemy import (
     CheckConstraint, Column, String, Text, Boolean, Integer, Numeric, Date,
-    ForeignKey, DateTime, UniqueConstraint
+    ForeignKey, DateTime, UniqueConstraint, Index
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import declarative_base, relationship
@@ -30,6 +30,10 @@ class User(Base):
     attempts = relationship("UserAttempt", back_populates="user", cascade="all, delete-orphan")
     submissions = relationship("ExamSubmission", back_populates="user", cascade="all, delete-orphan")
     weaknesses = relationship("UserWeaknessTracking", back_populates="user", cascade="all, delete-orphan")
+    vocab_progress = relationship("UserVocabProgress", back_populates="user", cascade="all, delete-orphan")
+    lesson_progress = relationship("UserLessonProgress", back_populates="user", cascade="all, delete-orphan")
+    learning_sessions = relationship("LearningSession", back_populates="user", cascade="all, delete-orphan")
+    xp_events = relationship("UserXpEvent", back_populates="user", cascade="all, delete-orphan")
 
 
 class ReadingPassage(Base):
@@ -234,3 +238,155 @@ class UserGameScore(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     user = relationship("User")
+
+
+class UserVocabProgress(Base):
+    """Durable spaced-repetition state for one curriculum item and one user."""
+
+    __tablename__ = "user_vocab_progress"
+    __table_args__ = (
+        UniqueConstraint("user_id", "word_id", name="uq_user_vocab_progress_word"),
+        Index("ix_user_vocab_progress_due", "user_id", "next_review_at"),
+        Index("ix_user_vocab_progress_lesson", "user_id", "level", "lesson_id"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    word_id = Column(String(255), nullable=False)
+    level = Column(String(2), nullable=False, index=True)
+    lesson_id = Column(String(100), nullable=False, index=True)
+    state = Column(String(20), nullable=False, default="new")
+    leitner_box = Column(Integer, nullable=False, default=0)
+    correct_count = Column(Integer, nullable=False, default=0)
+    wrong_count = Column(Integer, nullable=False, default=0)
+    last_reviewed_at = Column(DateTime, nullable=True)
+    next_review_at = Column(DateTime, nullable=True, index=True)
+    mnemonic = Column(Text, nullable=True)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+    updated_at = Column(DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    user = relationship("User", back_populates="vocab_progress")
+
+
+class UserLessonProgress(Base):
+    """Cached lesson aggregate used to enforce sequential unlocking."""
+
+    __tablename__ = "user_lesson_progress"
+    __table_args__ = (
+        UniqueConstraint("user_id", "level", "lesson_id", name="uq_user_lesson_progress"),
+        Index("ix_user_lesson_progress_lookup", "user_id", "level", "lesson_id"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    level = Column(String(2), nullable=False)
+    lesson_id = Column(String(100), nullable=False)
+    total_items = Column(Integer, nullable=False, default=0)
+    known_items = Column(Integer, nullable=False, default=0)
+    is_unlocked = Column(Boolean, nullable=False, default=False)
+    is_completed = Column(Boolean, nullable=False, default=False)
+    sessions_completed = Column(Integer, nullable=False, default=0)
+    sessions_per_chunk = Column(Integer, nullable=False, default=1)
+    current_chunk = Column(Integer, nullable=False, default=0)
+    chunk_count = Column(Integer, nullable=False, default=1)
+    updated_at = Column(DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    user = relationship("User", back_populates="lesson_progress")
+
+
+class LearningSession(Base):
+    """One server-owned Memrise-style session, normally eight words."""
+
+    __tablename__ = "learning_sessions"
+    __table_args__ = (
+        UniqueConstraint("user_id", "client_key", name="uq_learning_session_client_key"),
+        Index("ix_learning_sessions_user_status", "user_id", "status"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    level = Column(String(2), nullable=False)
+    lesson_id = Column(String(100), nullable=False)
+    batch_size = Column(Integer, nullable=False, default=8)
+    status = Column(String(20), nullable=False, default="active")
+    xp_earned = Column(Integer, nullable=False, default=0)
+    current_combo = Column(Integer, nullable=False, default=0)
+    max_combo = Column(Integer, nullable=False, default=0)
+    total_steps = Column(Integer, nullable=False, default=0)
+    completed_steps = Column(Integer, nullable=False, default=0)
+    chunk_index = Column(Integer, nullable=False, default=0)
+    chunk_session_index = Column(Integer, nullable=False, default=0)
+    steps = Column(JSONB, nullable=False, default=list)
+    wrong_word_ids = Column(JSONB, nullable=False, default=list)
+    client_key = Column(String(100), nullable=True)
+    started_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+    completed_at = Column(DateTime, nullable=True)
+
+    user = relationship("User", back_populates="learning_sessions")
+    items = relationship("LearningSessionItem", back_populates="session", cascade="all, delete-orphan")
+    attempts = relationship("LearningAttempt", back_populates="session", cascade="all, delete-orphan")
+
+
+class LearningSessionItem(Base):
+    __tablename__ = "learning_session_items"
+    __table_args__ = (
+        UniqueConstraint("session_id", "word_id", name="uq_learning_session_word"),
+        Index("ix_learning_session_items_queue", "session_id", "status", "queue_position"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    session_id = Column(UUID(as_uuid=True), ForeignKey("learning_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    word_id = Column(String(255), nullable=False)
+    item_order = Column(Integer, nullable=False)
+    queue_position = Column(Integer, nullable=False)
+    stage = Column(String(20), nullable=False, default="intro")
+    status = Column(String(20), nullable=False, default="pending")
+    known_before = Column(Boolean, nullable=False, default=False)
+    wrong_count = Column(Integer, nullable=False, default=0)
+    completed_at = Column(DateTime, nullable=True)
+
+    session = relationship("LearningSession", back_populates="items")
+    attempts = relationship("LearningAttempt", back_populates="session_item", cascade="all, delete-orphan")
+
+
+class LearningAttempt(Base):
+    __tablename__ = "learning_attempts"
+    __table_args__ = (
+        UniqueConstraint("session_id", "client_event_id", name="uq_learning_attempt_event"),
+        Index("ix_learning_attempts_session_created", "session_id", "created_at"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    session_id = Column(UUID(as_uuid=True), ForeignKey("learning_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    session_item_id = Column(UUID(as_uuid=True), ForeignKey("learning_session_items.id", ondelete="CASCADE"), nullable=False, index=True)
+    word_id = Column(String(255), nullable=False)
+    stage = Column(String(20), nullable=False)
+    answer = Column(Text, nullable=False, default="")
+    is_correct = Column(Boolean, nullable=True)
+    xp_awarded = Column(Integer, nullable=False, default=0)
+    combo_after = Column(Integer, nullable=False, default=0)
+    client_event_id = Column(String(100), nullable=False)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+    session = relationship("LearningSession", back_populates="attempts")
+    session_item = relationship("LearningSessionItem", back_populates="attempts")
+    xp_event = relationship("UserXpEvent", back_populates="attempt", uselist=False, cascade="all, delete-orphan")
+
+
+class UserXpEvent(Base):
+    __tablename__ = "user_xp_events"
+    __table_args__ = (
+        UniqueConstraint("attempt_id", name="uq_user_xp_event_attempt"),
+        Index("ix_user_xp_events_user_created", "user_id", "created_at"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    session_id = Column(UUID(as_uuid=True), ForeignKey("learning_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    attempt_id = Column(UUID(as_uuid=True), ForeignKey("learning_attempts.id", ondelete="CASCADE"), nullable=False)
+    amount = Column(Integer, nullable=False)
+    reason = Column(String(50), nullable=False, default="learning_answer")
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+    user = relationship("User", back_populates="xp_events")
+    attempt = relationship("LearningAttempt", back_populates="xp_event")
