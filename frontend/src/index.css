@@ -906,7 +906,9 @@ body {
   background-image: radial-gradient(circle, rgb(168 213 186 / 38%) 1.5px, transparent 1.5px) !important;
   background-size: 20px 20px !important;
   border-right: 3px dashed rgb(61 74 66 / 32%) !important;
+  scrollbar-width: none;
 }
+.app-sidebar::-webkit-scrollbar { display: none; }
 .app-sidebar-inner { padding-inline: 1rem; }
 .app-main-nav { gap: 1rem !important; }
 .app-nav-item {
@@ -931,6 +933,13 @@ body {
   font-size: 1.35rem;
   transform: rotate(-5deg);
 }
+.app-nav-group { display: flex; flex-direction: column; gap: .45rem; }
+.app-nav-chevron { flex: 0 0 auto !important; margin-left: auto; text-align: right !important; }
+.app-nav-parent.is-parent-active { background: var(--sample-card) !important; box-shadow: var(--sample-shadow) !important; }
+.app-nav-submenu { display: grid; gap: .55rem; margin: -.1rem 0 .25rem 2.65rem; padding-left: .9rem; border-left: 3px dashed rgb(61 74 66 / 35%); }
+.app-nav-subitem { min-height: 2.55rem; padding: .45rem .8rem; border: 2px solid transparent; border-radius: 1rem; background: transparent; color: var(--sample-ink); font-size: .92rem; font-weight: 900; text-align: left; transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.app-nav-subitem:hover { background: var(--sample-soft); transform: translateX(2px); }
+.app-nav-subitem[aria-current="page"] { border-color: var(--sample-ink); background: var(--sample-sun); box-shadow: 2px 3px 0 var(--sample-ink); }
 .app-nav-item:nth-child(2n) > span:first-child { transform: rotate(4deg); }
 .app-nav-item:nth-child(3n) > span:first-child { transform: rotate(-3deg); }
 .app-nav-item:hover {
@@ -3332,6 +3341,449 @@ html { scroll-behavior: smooth; }
   .learn-group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .learn-vocab-row .learn-item-heading > div { gap: .05rem .4rem; }
   .learn-vocab-row .learn-word { font-size: 1.15rem; }
+}
+
+/* JLPT learning workspace: rounded proportions and an independently scrollable lesson list. */
+.learn-page:has(.learn-journey) {
+  gap: .8rem;
+}
+
+.learn-page:has(.learn-journey) > .learn-controls {
+  display: none;
+}
+
+.learn-page:has(.learn-journey) > .learn-hero {
+  display: none;
+}
+
+.learn-page:has(.learn-journey) .learn-next-lesson {
+  min-height: 10.8rem;
+  padding: 1.35rem 1.5rem;
+  border: 3px solid var(--sample-ink);
+  border-radius: 1.45rem;
+  box-shadow: 5px 6px 0 var(--sample-ink);
+}
+
+.learn-next-lesson-actions {
+  display: flex;
+  min-width: min(24rem, 42%);
+  flex: 0 0 min(24rem, 42%) !important;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .9rem;
+}
+
+.learn-page:has(.learn-journey) .learn-next-lesson > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.learn-page:has(.learn-journey) .learn-next-lesson .learn-eyebrow {
+  margin-bottom: .35rem;
+  font-size: .78rem;
+  line-height: 1.25;
+}
+
+.learn-page:has(.learn-journey) .learn-next-lesson h2 {
+  margin: 0 0 .45rem;
+  max-width: 34rem;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.learn-page:has(.learn-journey) .learn-next-progress-label {
+  margin: 0 0 .35rem;
+  font-size: .8rem;
+  line-height: 1.25;
+}
+
+.learn-next-levels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .45rem;
+}
+
+.learn-next-level {
+  min-width: 3.25rem;
+  min-height: 2.7rem;
+  padding: .45rem .75rem;
+  border: 2px dashed var(--sample-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sample-ink);
+  font-weight: 1000;
+}
+
+.learn-next-level.is-active {
+  border-style: solid;
+  background: var(--sample-peach);
+  box-shadow: 2px 3px 0 var(--sample-ink);
+  transform: translateY(-1px);
+}
+
+.learn-page:has(.learn-journey) .learn-next-button {
+  min-width: 11rem;
+  min-height: 2.8rem;
+  padding-inline: 1rem;
+  border-radius: .8rem;
+  background: var(--sample-sky);
+  color: var(--sample-ink);
+  box-shadow: 3px 4px 0 var(--sample-ink);
+  font-size: .95rem;
+}
+
+.learn-page:has(.learn-journey) .learn-journey {
+  grid-template-columns: minmax(17rem, 22%) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.learn-page:has(.learn-journey) .learn-catalog,
+.learn-page:has(.learn-journey) .learn-content {
+  border-radius: 1.35rem;
+  box-shadow: 4px 5px 0 var(--sample-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-catalog {
+  display: flex;
+  max-height: calc(100vh - 8.5rem);
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.15rem;
+}
+
+.learn-page:has(.learn-journey) .learn-catalog-heading {
+  flex: 0 0 auto;
+  margin-bottom: .85rem;
+}
+
+.learn-page:has(.learn-journey) .learn-group-grid {
+  max-height: min(37rem, calc(100vh - 15rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .15rem .45rem .45rem .1rem;
+  scrollbar-color: var(--sample-matcha) transparent;
+  scrollbar-width: thin;
+}
+
+.learn-page:has(.learn-journey) .learn-group-grid::-webkit-scrollbar {
+  width: .55rem;
+}
+
+.learn-page:has(.learn-journey) .learn-group-grid::-webkit-scrollbar-thumb {
+  border: 2px solid var(--sample-card);
+  border-radius: 999px;
+  background: var(--sample-matcha);
+}
+
+.learn-page:has(.learn-journey) .learn-group-tile {
+  min-height: 4.6rem;
+  padding: .75rem .8rem;
+  border: 2px solid color-mix(in srgb, var(--sample-ink) 60%, transparent);
+  border-radius: .9rem;
+  background: var(--sample-soft);
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--sample-ink) 70%, transparent);
+}
+
+.learn-page:has(.learn-journey) .learn-group-tile.is-active {
+  border-color: var(--sample-ink);
+  background: var(--sample-matcha);
+  box-shadow: 3px 4px 0 var(--sample-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-content {
+  padding: 1.15rem;
+}
+
+.learn-content-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: .85rem;
+}
+
+.learn-content-toolbar .learn-segmented-control {
+  flex: 0 0 auto;
+}
+
+.learn-search-content {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+
+.learn-search-content input {
+  min-height: 2.7rem;
+  border-radius: .85rem;
+}
+
+.learn-page:has(.learn-journey) .learn-content-switch {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.learn-page:has(.learn-journey) .learn-content-switch .learn-choice {
+  min-height: 2.65rem;
+  padding: .45rem .85rem;
+  border: 2px solid var(--sample-ink);
+  border-radius: .8rem;
+  background: var(--sample-card);
+  box-shadow: 2px 3px 0 var(--sample-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-content-switch .learn-choice.is-active {
+  background: var(--sample-peach);
+  box-shadow: 3px 4px 0 var(--sample-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-activity-bar {
+  gap: .5rem;
+  margin: .65rem 0 .85rem;
+  padding: .1rem .1rem .35rem;
+}
+
+.learn-page:has(.learn-journey) .learn-activity-option {
+  min-height: 2.55rem;
+  padding: .45rem .8rem;
+  border-radius: .8rem;
+  box-shadow: 2px 3px 0 var(--sample-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-activity-option.is-active {
+  background: var(--sample-peach);
+  box-shadow: 3px 4px 0 var(--sample-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-vocab-row,
+.learn-page:has(.learn-journey) .learn-grammar-row {
+  border-radius: 1.1rem;
+}
+
+.learn-vocab-row .vocab-row-notebook {
+  display: inline-flex;
+  min-height: 48px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: .35rem .65rem;
+  border: 0;
+  border-left: 2px solid var(--sample-ink);
+  background: color-mix(in srgb, var(--sample-matcha) 65%, var(--sample-card));
+  color: var(--sample-ink);
+  font-size: .72rem;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+.learn-vocab-row .vocab-row-notebook[aria-pressed="true"] {
+  background: var(--sample-matcha);
+}
+
+.learn-vocab-row .vocab-row-notebook:disabled {
+  cursor: default;
+}
+
+.learn-vocab-row > summary::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Memrise-style vocabulary study session. */
+.learn-option-primary { background: var(--sample-peach, #ffc4b3); }
+.learn-vocabulary-session {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 2px solid var(--sample-ink);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--sample-peach, #ffc4b3) 38%, var(--sample-card, #fff));
+  box-shadow: 2px 3px 0 var(--sample-ink);
+}
+.learn-session-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.learn-session-heading h3 { margin: .1rem 0 .25rem; font-size: clamp(1.25rem, 2.2vw, 1.7rem); }
+.learn-session-heading p:last-child { margin: 0; color: var(--sample-muted, #65736d); font-weight: 700; }
+.learn-session-progress { height: .7rem; overflow: hidden; border: 2px solid var(--sample-ink); border-radius: 999px; background: var(--sample-card, #fff); }
+.learn-session-progress span { display: block; height: 100%; border-right: 2px solid var(--sample-ink); background: var(--sample-green, #a8d5ba); transition: width .25s ease; }
+.learn-vocabulary-card {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+  gap: .65rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 2px solid var(--sample-ink);
+  border-radius: 1rem;
+  background: var(--sample-card, #fff);
+  color: var(--sample-ink);
+  cursor: pointer;
+  box-shadow: 3px 4px 0 var(--sample-ink);
+  text-align: center;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.learn-vocabulary-card:hover { transform: translateY(-2px); }
+.learn-vocabulary-card.is-revealed { background: color-mix(in srgb, var(--sample-yellow, #ffe29a) 36%, var(--sample-card, #fff)); }
+.learn-session-word { font-size: clamp(3rem, 9vw, 6rem); line-height: 1.1; }
+.learn-session-reading { font-size: 1.1rem; font-weight: 900; }
+.learn-session-hint { color: var(--sample-muted, #65736d); font-weight: 800; }
+.learn-session-meaning { max-width: 38rem; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 900; }
+.learn-session-example { margin-top: .35rem; font-size: 1.15rem; font-weight: 900; }
+.learn-session-example-translation { color: var(--sample-muted, #65736d); font-weight: 800; }
+.learn-session-rating, .learn-session-actions, .learn-session-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
+.learn-session-rate { min-width: 9rem; padding: .7rem 1rem; border: 2px solid var(--sample-ink); border-radius: .7rem; color: var(--sample-ink); font-weight: 900; box-shadow: 2px 3px 0 var(--sample-ink); }
+.learn-session-rate.is-no { background: var(--sample-peach, #ffc4b3); }
+.learn-session-rate.is-yes { background: var(--sample-green, #a8d5ba); }
+.learn-session-known { min-width: 12rem; padding: .7rem 1rem; border: 2px solid var(--sample-ink); border-radius: .7rem; background: var(--sample-card, #fff); color: var(--sample-ink); font-weight: 900; box-shadow: 2px 3px 0 var(--sample-ink); }
+.learn-session-known:hover { background: var(--sample-green, #a8d5ba); }
+.learn-session-selected-answer { width: min(100%, 38rem); padding: .65rem .8rem; border-radius: .6rem; background: color-mix(in srgb, var(--sample-peach, #ffc4b3) 60%, var(--sample-card, #fff)); font-weight: 800; }
+.learn-session-typing { display: grid; width: min(100%, 42rem); gap: .75rem; justify-items: center; }
+.learn-session-typing-prompt { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 900; }
+.learn-session-typing input { width: 100%; min-height: 4rem; padding: .75rem 1rem; border: 2px solid var(--sample-ink); border-radius: .7rem; background: var(--sample-card, #fff); color: var(--sample-ink); font: inherit; font-size: 1.35rem; outline: 3px solid transparent; }
+.learn-session-typing input:focus { outline-color: var(--sample-blue, #bfe3f5); }
+.learn-session-typing input:disabled { opacity: .6; }
+
+/* Clean Memrise-like study layout: progress first, lesson left, actions right. */
+.learn-memrise-session {
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  grid-template-areas:
+    "progress progress"
+    "heading heading"
+    "card tools";
+  align-items: start;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #10243a;
+  box-shadow: none;
+}
+.learn-memrise-session .learn-session-progress { grid-area: progress; height: .8rem; border: 0; background: #e4e8ef; }
+.learn-memrise-session .learn-session-progress span { border: 0; background: #ffb900; }
+.learn-memrise-session .learn-session-heading { grid-area: heading; padding: 1.2rem 0 .5rem; }
+.learn-memrise-session .learn-session-heading h3 { color: #10243a; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; }
+.learn-memrise-session .learn-session-heading p:last-child { color: #64748b; font-weight: 600; }
+.learn-memrise-session .learn-source-pill { border: 0; background: #eef1f6; color: #334155; box-shadow: none; }
+.learn-memrise-session .learn-memrise-card {
+  grid-area: card;
+  min-height: 27rem;
+  align-content: start;
+  justify-items: start;
+  padding: 2rem 1rem 1rem 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  text-align: left;
+}
+.learn-memrise-session .learn-memrise-card.is-meaning,
+.learn-memrise-session .learn-memrise-card.is-audio,
+.learn-memrise-session .learn-memrise-card.is-typing { justify-items: center; text-align: center; }
+.learn-memrise-session .learn-session-word { color: #10243a; font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 500; }
+.learn-memrise-session .learn-session-reading { color: #516275; font-weight: 600; }
+.learn-memrise-session .learn-session-meaning { color: #10243a; font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 500; }
+.learn-memrise-session .learn-session-example { color: #10243a; font-size: 1.15rem; }
+.learn-memrise-session .learn-session-example-translation { color: #64748b; }
+.learn-intro-batch { display: grid; width: min(100%, 46rem); gap: .8rem; margin-top: .75rem; }
+.learn-intro-word { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(5rem, .7fr) minmax(9rem, 1.4fr) auto; align-items: center; gap: .75rem; padding: .85rem 1rem; border-bottom: 1px solid #e1e5eb; }
+.learn-intro-word strong { color: #10243a; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 500; }
+.learn-intro-word span { color: #64748b; font-size: .9rem; }
+.learn-intro-word b { color: #10243a; font-size: 1rem; }
+.learn-intro-word .audio-button { width: 2.25rem; min-height: 2.25rem; border-radius: 50%; background: #f3f5f8; color: #10243a; }
+.learn-memrise-session .learn-session-options { width: min(100%, 44rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learn-memrise-session .learn-session-option { min-height: 5.2rem; border: 1px solid #b9c3d1; border-radius: 1rem; background: #fff; color: #10243a; box-shadow: 0 5px 0 #c8ced8; font-size: 1.05rem; font-weight: 600; }
+.learn-memrise-session .learn-session-option:hover { background: #f5f7fa; transform: none; }
+.learn-memrise-session .learn-session-tools { grid-area: tools; align-items: stretch; justify-content: start; padding: 2rem 0 1rem 1.5rem; }
+.learn-memrise-session .learn-session-tools > .learn-action-button,
+.learn-memrise-session .learn-session-tools > .learn-session-known,
+.learn-memrise-session .learn-session-tools > .learn-session-unknown { width: 100%; min-height: 3.7rem; border-radius: .9rem; font-size: 1rem; }
+.learn-memrise-session .learn-session-tools > .learn-action-button { border-color: #ffb900; background: #ffb900; color: #10243a; box-shadow: 0 5px 0 #d29400; }
+.learn-memrise-session .learn-session-tools > .learn-session-known { border-color: #9aa6b8; background: #fff; color: #10243a; box-shadow: none; }
+.learn-memrise-session .learn-session-tools > .learn-session-unknown { min-height: 4.5rem; border: 0; background: #dce2ed; color: #10243a; box-shadow: 0 4px 0 #c2cad7; }
+.learn-memrise-session .learn-session-tools > .audio-button { align-self: center; width: 3.25rem; min-height: 3.25rem; border-radius: 50%; background: #f3f5f8; color: #10243a; }
+.learn-memrise-session .learn-session-feedback { width: min(100%, 24rem); background: #ffd8d5; color: #10243a; font-size: 1.1rem; }
+.learn-memrise-session .learn-session-selected-answer { width: min(100%, 24rem); background: #ffd8d5; color: #10243a; }
+.learn-memrise-session .learn-session-typing { width: min(100%, 42rem); }
+.learn-memrise-session .learn-session-typing input { border: 2px solid #b9c3d1; border-radius: .8rem; background: #eef1f6; color: #10243a; }
+.learn-memrise-session .learn-session-typing .learn-action-button { width: min(100%, 18rem); }
+@media (max-width: 760px) {
+  .learn-memrise-session { grid-template-columns: 1fr; grid-template-areas: "progress" "heading" "card" "tools"; }
+  .learn-memrise-session .learn-memrise-card { min-height: 20rem; padding-right: 0; }
+  .learn-memrise-session .learn-session-tools { padding: .5rem 0 0; }
+  .learn-memrise-session .learn-session-options { grid-template-columns: 1fr; }
+  .learn-intro-word { grid-template-columns: 1fr auto; gap: .25rem .6rem; }
+  .learn-intro-word span { grid-column: 1; }
+  .learn-intro-word b { grid-column: 1; }
+  .learn-intro-word .audio-button { grid-column: 2; grid-row: 1 / span 3; }
+}
+.learn-vocabulary-result { text-align: center; }
+.learn-vocabulary-result h3 { margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+.learn-memrise-card { display: grid; min-height: 20rem; place-items: center; gap: .6rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 2px solid var(--sample-ink); border-radius: 1rem; background: var(--sample-card, #fff); color: var(--sample-ink); text-align: center; box-shadow: 3px 4px 0 var(--sample-ink); }
+.learn-memrise-card.is-quiz { background: color-mix(in srgb, var(--sample-blue, #bfe3f5) 30%, var(--sample-card, #fff)); }
+.learn-memrise-card.is-feedback { background: color-mix(in srgb, var(--sample-yellow, #ffe29a) 36%, var(--sample-card, #fff)); }
+.learn-session-options { display: grid; width: min(100%, 38rem); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .7rem; }
+.learn-session-option { min-height: 3.2rem; padding: .65rem .8rem; border: 2px solid var(--sample-ink); border-radius: .7rem; background: var(--sample-card, #fff); color: var(--sample-ink); font-weight: 900; box-shadow: 2px 3px 0 var(--sample-ink); }
+.learn-session-option:hover { transform: translateY(-2px); background: var(--sample-yellow, #ffe29a); }
+.learn-session-feedback { margin-top: .8rem; padding: .55rem .8rem; border-radius: .6rem; font-weight: 900; }
+.learn-session-feedback.is-correct { background: var(--sample-green, #a8d5ba); }
+.learn-session-feedback.is-wrong { background: var(--sample-peach, #ffc4b3); }
+@media (max-width: 600px) {
+  .learn-session-heading { flex-direction: column; }
+  .learn-session-heading .learn-source-pill { align-self: flex-start; }
+  .learn-session-word { font-size: 3.5rem; }
+  .learn-session-options { grid-template-columns: 1fr; }
+}
+
+.learn-notebook-notice {
+  margin: .45rem 0 .65rem;
+  padding: .55rem .75rem;
+  border: 2px dashed var(--sample-ink);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--sample-sun) 52%, var(--sample-card));
+  color: var(--sample-ink);
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+@media (max-width: 900px) {
+  .learn-next-lesson-actions {
+    min-width: 0;
+    flex-basis: auto !important;
+    align-items: stretch;
+  }
+
+  .learn-next-levels {
+    justify-content: flex-start;
+  }
+
+  .learn-page:has(.learn-journey) .learn-catalog {
+    max-height: none;
+  }
+
+  .learn-page:has(.learn-journey) .learn-group-grid {
+    max-height: 22rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .learn-content-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .learn-next-lesson-actions {
+    gap: .7rem;
+  }
+
+  .learn-next-levels {
+    justify-content: space-between;
+  }
+
+  .learn-next-level {
+    flex: 1 1 3rem;
+  }
 }
 .bamboo-entry { width: min(100%, 34rem); margin-top: .75rem; }
 .bamboo-scope { margin: 0 0 .7rem; padding: .5rem; border: 2px solid var(--sample-ink); }
