@@ -32,6 +32,7 @@ export interface CurriculumItem {
   structure?: string
   examples?: CurriculumExample[]
   tips?: string
+  mnemonic_tip?: string
   confusable_ids?: string[]
   homograph_group?: string
   siblings?: string[]

@@ -3645,11 +3645,10 @@ html { scroll-behavior: smooth; }
 .learn-session-typing input:focus { outline-color: var(--sample-blue, #bfe3f5); }
 .learn-session-typing input:disabled { opacity: .6; }
 
-/* Clean Memrise-like study layout: progress first, lesson left, actions right. */
+/* Clean Memrise-like study layout: lesson left, actions right. */
 .learn-memrise-session {
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
   grid-template-areas:
-    "progress progress"
     "heading heading"
     "card tools";
   align-items: start;
@@ -3662,6 +3661,19 @@ html { scroll-behavior: smooth; }
 }
 .learn-memrise-session .learn-session-progress { grid-area: progress; height: .8rem; border: 0; background: #e4e8ef; }
 .learn-memrise-session .learn-session-progress span { border: 0; background: #ffb900; }
+.learn-session-chunk-progress { grid-area: chunk; margin-top: -.55rem; display: grid; gap: .3rem; color: #64748b; font-size: .78rem; font-weight: 800; }
+.learn-session-chunk-progress i { display: block; height: .35rem; overflow: hidden; border-radius: 999px; background: #e4e8ef; }
+.learn-session-chunk-progress b { display: block; height: 100%; border-radius: inherit; background: #a8d5ba; transition: width .25s ease; }
+.learn-session-chunk-progress > span:first-child { display: none; }
+.learn-memrise-session > .learn-session-progress,
+.learn-memrise-session > .learn-session-chunk-progress { display: none; }
+.learn-session-chunk-label { color: #64748b; font-size: .78rem; font-weight: 800; }
+.learn-session-mnemonic { display: grid; width: min(100%, 38rem); gap: .45rem; margin-top: .7rem; color: #64748b; font-size: .85rem; font-weight: 800; }
+.learn-session-mnemonic textarea { width: 100%; resize: vertical; padding: .6rem .75rem; border: 1px solid #b9c3d1; border-radius: .7rem; background: #eef1f6; color: #10243a; font: inherit; }
+.learn-session-mnemonic .learn-action-button { justify-self: start; min-height: 2.5rem; }
+.learn-chunk-progress-card { display: grid; gap: .45rem; margin: .8rem 0 .2rem; padding: .8rem 1rem; border: 1px solid #b9c3d1; border-radius: .9rem; background: #f8fafc; color: #334155; }
+.learn-chunk-progress-copy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .88rem; }
+.learn-chunk-progress-copy span { color: #64748b; font-weight: 700; }
 .learn-memrise-session .learn-session-heading { grid-area: heading; padding: 1.2rem 0 .5rem; }
 .learn-memrise-session .learn-session-heading h3 { color: #10243a; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; }
 .learn-memrise-session .learn-session-heading p:last-child { color: #64748b; font-weight: 600; }
@@ -3708,8 +3720,17 @@ html { scroll-behavior: smooth; }
 .learn-memrise-session .learn-session-typing { width: min(100%, 42rem); }
 .learn-memrise-session .learn-session-typing input { border: 2px solid #b9c3d1; border-radius: .8rem; background: #eef1f6; color: #10243a; }
 .learn-memrise-session .learn-session-typing .learn-action-button { width: min(100%, 18rem); }
+.learn-memrise-session .learn-memrise-card.is-rmcq .learn-session-word,
+.learn-memrise-session .learn-memrise-card.is-rmcq .learn-session-reading,
+.learn-memrise-session .learn-memrise-card.is-listen .learn-session-word,
+.learn-memrise-session .learn-memrise-card.is-listen .learn-session-reading,
+.learn-memrise-session .learn-memrise-card.is-type .learn-session-word,
+.learn-memrise-session .learn-memrise-card.is-type .learn-session-reading { display: none; }
+.learn-memrise-session .learn-memrise-card.is-rmcq,
+.learn-memrise-session .learn-memrise-card.is-listen,
+.learn-memrise-session .learn-memrise-card.is-type { justify-items: center; text-align: center; }
 @media (max-width: 760px) {
-  .learn-memrise-session { grid-template-columns: 1fr; grid-template-areas: "progress" "heading" "card" "tools"; }
+  .learn-memrise-session { grid-template-columns: 1fr; grid-template-areas: "heading" "card" "tools"; }
   .learn-memrise-session .learn-memrise-card { min-height: 20rem; padding-right: 0; }
   .learn-memrise-session .learn-session-tools { padding: .5rem 0 0; }
   .learn-memrise-session .learn-session-options { grid-template-columns: 1fr; }

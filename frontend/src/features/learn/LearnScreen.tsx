@@ -25,6 +25,8 @@ import { hasBambooData } from '../games/BambooPandaGame'
 import { ChatLineGame } from '../games/ChatLineGame'
 import { KanaLearningPath } from './KanaLearningPath'
 import { apiClient } from '../../lib/apiClient'
+import { MemriseDbSession } from './MemriseDbSession'
+import { fetchLearningProgress } from './learningApi'
 import type {
   AlphabetType,
   CurriculumGroup,
@@ -646,16 +648,29 @@ export default function LearnScreen({
   const { groups: groupsQuery, items: itemsQuery } = useLesson(level, kind === 'kana' ? 'vocab' : kind, groupId, kind !== 'kana')
   const groups = groupsQuery.data ?? []
   const selectedGroup = groups.find((group) => group.id === selectedGroupId) ?? groups[0]
+  const learningProgressQuery = useQuery({
+    queryKey: ['learning-progress', level],
+    queryFn: () => fetchLearningProgress(level),
+    enabled: kind === 'vocab' && isLoggedIn,
+    retry: 1,
+  })
+  const dbProgressByLesson = new Map((learningProgressQuery.data ?? []).map((progress) => [progress.lesson_id, progress]))
   const learnedProgress = useLearnedWords(level, selectedGroup?.id ?? '', selectedGroup?.count ?? 0, kind)
   const nextProgressCount = kind === 'vocab'
-    ? learnedProgress.count
+    ? (dbProgressByLesson.get(selectedGroup?.id ?? '')?.known_items ?? learnedProgress.count)
     : learnedProgress.count
   const nextProgressPercent = selectedGroup?.count ? Math.min(100, Math.round(nextProgressCount / selectedGroup.count * 100)) : 0
+  const selectedLearningProgress = kind === 'vocab' ? dbProgressByLesson.get(selectedGroup?.id ?? '') : undefined
   useEffect(() => {
     if (kind !== 'kana' && groups.length && !groups.some((group) => group.id === selectedGroupId)) {
       setSelectedGroupId(groups[0].id)
     }
   }, [groups, kind, selectedGroupId])
+  useEffect(() => {
+    const refresh = () => { void learningProgressQuery.refetch() }
+    window.addEventListener('learning-progress-updated', refresh)
+    return () => window.removeEventListener('learning-progress-updated', refresh)
+  }, [learningProgressQuery.refetch])
   const kanaQuery = useQuery({
     queryKey: ['curriculum-alphabet', alphabetType],
     queryFn: () => fetchKana(alphabetType),
@@ -707,6 +722,8 @@ export default function LearnScreen({
     `${group.title}`.toLocaleLowerCase().includes(groupSearch.toLocaleLowerCase()),
   )
   const isGroupComplete = (group: CurriculumGroup) => {
+    const serverProgress = kind === 'vocab' ? dbProgressByLesson.get(group.id) : undefined
+    if (serverProgress) return serverProgress.is_completed
     const progressKey = `${level.toLowerCase()}:${kind}:${group.id}`
     const passedBoss = getProgress<{ passedBoss?: boolean }>(progressKey, {}).passedBoss
     const learnedCount = getProgress<string[]>(`${progressKey}:learned`, []).length
@@ -715,6 +732,14 @@ export default function LearnScreen({
   const completedCount = groups.filter(isGroupComplete).length
 
   const getGroupProgress = (group: CurriculumGroup) => {
+    const serverProgress = kind === 'vocab' ? dbProgressByLesson.get(group.id) : undefined
+    if (serverProgress) {
+      return {
+        passedBoss: false,
+        learnedCount: serverProgress.known_items,
+        hasReachedThreshold: serverProgress.is_unlocked || serverProgress.known_items / Math.max(group.count, 1) >= 0.8,
+      }
+    }
     const progressKey = `${level.toLowerCase()}:${kind}:${group.id}`
     const status = getProgress<{ passedBoss?: boolean }>(progressKey, {})
     const learnedCount = getProgress<string[]>(`${progressKey}:learned`, []).length
@@ -928,6 +953,14 @@ export default function LearnScreen({
                 {kind === 'vocab' && gamesQuery.isPending && <LoadState label="Đang kiểm tra trò chơi khả dụng..." />}
                 {kind === 'vocab' && gamesQuery.isError && <ErrorState onRetry={() => void gamesQuery.refetch()} />}
                 {kind === 'vocab' && (
+                  <div className="learn-chunk-progress-card" aria-label="Tiến độ chặng học">
+                    <div className="learn-chunk-progress-copy">
+                      <strong>Chặng {Math.min((selectedLearningProgress?.current_chunk ?? 0) + 1, selectedLearningProgress?.chunk_count ?? 1)}</strong>
+                      <span>{selectedLearningProgress?.sessions_completed ?? 0}/{selectedLearningProgress?.chunk_count ?? 1} chặng · {nextProgressCount}/{selectedGroup?.count ?? 0} từ đã thuộc</span>
+                    </div>
+                  </div>
+                )}
+                {kind === 'vocab' && (
                   <div className="learn-activity-bar" role="group" aria-label="Chọn hoạt động học">
                     <button type="button" className={`learn-activity-option learn-option-primary ${learnOpen ? 'is-active' : ''}`} onClick={() => { setLearnOpen((open) => !open); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setReviewIds(null) }}>Học</button>
                     <button type="button" className={`learn-activity-option ${!learnOpen && !flashcardsOpen && !quizOpen && !blankOpen && !memoryOpen && !bambooOpen ? 'is-active' : ''}`} onClick={() => { setLearnOpen(false); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setReviewIds(null) }}>Danh sách</button>
@@ -1061,11 +1094,11 @@ export default function LearnScreen({
                 )}
                 {!chatLineOpen && !learnOpen && !flashcardsOpen && !quizOpen && !blankOpen && !memoryOpen && !bambooOpen && <LessonShell title={selectedGroup?.title ?? 'Bài học'}><p>Các trạm nội dung sẽ xuất hiện tại đây.</p></LessonShell>}
                 {learnOpen && kind === 'vocab' && (
-                  <MemriseVocabularySession
+                  <MemriseDbSession
                     key={`learn:${level}:${selectedGroup?.id}`}
-                    items={itemsQuery.data}
                     level={level}
                     groupId={selectedGroup?.id ?? ''}
+                    isLoggedIn={isLoggedIn}
                     onClose={() => setLearnOpen(false)}
                   />
                 )}
