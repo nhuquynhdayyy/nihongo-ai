@@ -331,8 +331,20 @@ function AppContent() {
         {activeTab === 'today' && (
           <DailyDashboardScreen onNavigate={(path) => navigateTo(getTabFromPathForPath(path), path)} />
         )}
-        {activeTab === 'learn-beginner' && <LearnScreen section="beginner" />}
-        {activeTab === 'learn-jlpt' && <LearnScreen section="jlpt" />}
+        {activeTab === 'learn-beginner' && (
+          <LearnScreen
+            section="beginner"
+            isLoggedIn={Boolean(currentUser)}
+            onOpenAuthModal={() => setIsAuthOpen(true)}
+          />
+        )}
+        {activeTab === 'learn-jlpt' && (
+          <LearnScreen
+            section="jlpt"
+            isLoggedIn={Boolean(currentUser)}
+            onOpenAuthModal={() => setIsAuthOpen(true)}
+          />
+        )}
         {activeTab === 'lookup' && <VocabLookupScreen />}
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}

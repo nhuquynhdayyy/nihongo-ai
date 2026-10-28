@@ -12,7 +12,7 @@ type Level = 'N1' | 'N2' | 'N3' | 'N4' | 'N5'
 
 interface SubmissionHistory {
   id: string
-  exam_type: 'vocab' | 'grammar' | 'reading'
+  exam_type: 'vocab' | 'grammar' | 'reading' | 'mixed'
   total_questions: number
   correct_count: number
   score: number
@@ -35,6 +35,7 @@ const examTypeLabels: Record<SubmissionHistory['exam_type'], string> = {
   vocab: 'Từ vựng',
   grammar: 'Ngữ pháp',
   reading: 'Đọc hiểu',
+  mixed: 'Tổng hợp',
 }
 
 function formatDate(value: string) {
@@ -248,10 +249,10 @@ export default function ProfileScreen({ view = 'account', currentUser, onProfile
               <table className="w-full min-w-[680px] text-left text-sm">
                 <thead className="bg-bauhaus-foreground text-white"><tr><th className="px-5 py-3 font-black uppercase">Ngày làm</th><th className="px-5 py-3 font-black uppercase">Dạng đề</th><th className="px-5 py-3 font-black uppercase">Kết quả</th><th className="px-5 py-3 font-black uppercase">Điểm</th><th className="px-5 py-3 font-black uppercase">Thời gian</th></tr></thead>
                 <tbody>
-                  {paginatedSubmissions.map((submission) => ( // 👈 Đổi thành paginatedSubmissions
+                  {paginatedSubmissions.map((submission) => (
                     <tr key={submission.id} className="border-b-2 border-gray-200 odd:bg-white even:bg-bauhaus-muted/50">
                       <td className="px-5 py-4 font-bold">{formatDate(submission.submitted_at)}</td>
-                      <td className="px-5 py-4"><Badge color={submission.exam_type === 'reading' ? 'blue' : submission.exam_type === 'grammar' ? 'red' : 'yellow'}>{examTypeLabels[submission.exam_type]}</Badge></td>
+                      <td className="px-5 py-4"><Badge color={submission.exam_type === 'reading' ? 'blue' : submission.exam_type === 'grammar' ? 'red' : submission.exam_type === 'mixed' ? 'yellow' : 'muted'}>{examTypeLabels[submission.exam_type]}</Badge></td>
                       <td className="px-5 py-4 font-bold">{submission.correct_count}/{submission.total_questions} câu đúng</td>
                       <td className="px-5 py-4 text-lg font-black text-bauhaus-blue">{submission.score}%</td>
                       <td className="px-5 py-4 font-bold">{formatDuration(submission.duration_seconds)}</td>
@@ -261,7 +262,6 @@ export default function ProfileScreen({ view = 'account', currentUser, onProfile
               </table>
             </div>
 
-            {/* 👈 THANH PHÂN TRANG (PAGINATION CONTROLS) */}
             {totalPages > 1 && (
               <div className="flex items-center justify-between border-t-2 border-bauhaus-foreground bg-bauhaus-muted p-4">
                 <p className="text-xs font-bold text-gray-600">
