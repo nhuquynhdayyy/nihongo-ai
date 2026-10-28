@@ -151,7 +151,10 @@ def build_prompt_messages(request: TranslationGradeRequest) -> list[dict]:
         "4. TÍNH ĐỒNG BỘ TUYỆT ĐỐI GIỮA NHẬN XÉT, LỖI VÀ ĐIỂM SỐ:\n"
         "   - BẤT KỲ KHI NÀO bài làm có tiêu chí bị trừ điểm (điểm < 4.8) hoặc trong nhận xét có nhắc đến cụm từ 'chưa tự nhiên / nên thay bằng / sai...': BẮT BUỘC PHẢI TẠO ÍT NHẤT 1 OBJECT TRONG 'detected_errors' để hiển thị cách sửa cho học viên.\n"
         "   - TUYỆT ĐỐI CẤM để 'detected_errors': [] khi đã trừ điểm hoặc khi đã chê bài làm trong phần nhận xét.\n"
-        "   - 'detected_errors' CHỈ ĐƯỢC PHÉP LÀ MẢNG RỖNG [] DUY NHẤT KHI tất cả các tiêu chí đều đạt điểm tuyệt đối (5.0/5.0) và câu dịch hoàn hảo."
+        "   - 'detected_errors' CHỈ ĐƯỢC PHÉP LÀ MẢNG RỖNG [] DUY NHẤT KHI tất cả các tiêu chí đều đạt điểm tuyệt đối (5.0/5.0) và câu dịch hoàn hảo.\n"
+        "5. QUY TẮC KHÓA ĐIỂM KHI CÓ LỖI:\n"
+        "   - Nếu có ít nhất 1 lỗi trong 'detected_errors', điểm của tiêu chí bị lỗi KHÔNG ĐƯỢC để 5.0 (phải <= 3.5).\n"
+        "   - Các câu nhận xét từng tiêu chí (grammar_feedback, vocab_feedback,...) phải tương ứng với điểm số. CẤM khen 'Ngữ pháp ổn định' hay 'Dùng từ phù hợp' nếu tiêu chí đó bị chấm dưới 4.0 điểm."
     )
 
     if is_vi_to_ja:
@@ -245,7 +248,20 @@ async def grade_translation(
 
     user_trans = request.user_translation.strip()
 
-    # Chuẩn hóa & gán giá trị mặc định cho các trường bắt buộc của RubricScoreSchema
+    # Chuẩn hóa & gán giá trị mặc định cho TẤT CẢ các trường điểm bắt buộc của RubricScoreSchema
+    if "grammar_score" not in raw_dict or raw_dict["grammar_score"] is None:
+        raw_dict["grammar_score"] = (
+            raw_dict.get("grammar") or raw_dict.get("accuracy_score") or 5.0
+        )
+
+    if "vocab_score" not in raw_dict or raw_dict["vocab_score"] is None:
+        raw_dict["vocab_score"] = (
+            raw_dict.get("vocabulary_score")
+            or raw_dict.get("vocab")
+            or raw_dict.get("accuracy_score")
+            or 5.0
+        )
+
     if "meaning_score" not in raw_dict or raw_dict["meaning_score"] is None:
         raw_dict["meaning_score"] = (
             raw_dict.get("accuracy_score")
@@ -253,6 +269,9 @@ async def grade_translation(
             or raw_dict.get("grammar_score")
             or 5.0
         )
+
+    if "naturalness_score" not in raw_dict or raw_dict["naturalness_score"] is None:
+        raw_dict["naturalness_score"] = raw_dict.get("naturalness") or 5.0
 
     if "detailed_feedback" not in raw_dict or not raw_dict["detailed_feedback"]:
         raw_dict["detailed_feedback"] = (
@@ -313,29 +332,58 @@ async def grade_translation(
         native_sugg = request.user_translation
     raw_dict["native_suggestion"] = native_sugg
 
-    # 3. Logic công nhận điểm chuẩn:
-    # Nếu câu của học viên thực sự trùng khớp với gợi ý bản xứ, cho điểm tối đa
+    # 3. Logic công nhận điểm chuẩn & Ép điểm nhất quán khi có lỗi
     clean_user = user_trans.rstrip(".!。！？").lower()
     clean_native = native_sugg.rstrip(".!。！？").lower()
     if clean_user == clean_native:
         raw_dict["detected_errors"] = []
-        raw_dict["grammar_score"] = 5.0
-        raw_dict["vocab_score"] = 5.0
-        raw_dict["meaning_score"] = 5.0
-        raw_dict["naturalness_score"] = 5.0
-    else:
-        # Nếu vẫn còn lỗi sai thực sự trong detected_errors, điểm số của tiêu chí sai không được vượt quá 3.5
-        if len(cleaned_errors) > 0:
-            for field in ["grammar_score", "vocab_score"]:
-                if field in raw_dict and isinstance(raw_dict[field], (int, float)):
-                    raw_dict[field] = min(float(raw_dict[field]), 3.5)
-
-    # Đảm bảo điểm số luôn nằm chuẩn trong thang 0.0 - 5.0
-    for field in ["grammar_score", "vocab_score", "meaning_score", "naturalness_score"]:
-        if field in raw_dict and isinstance(raw_dict[field], (int, float)):
-            raw_dict[field] = min(max(float(raw_dict[field]), 0.0), 5.0)
-        else:
+        for field in [
+            "grammar_score",
+            "vocab_score",
+            "meaning_score",
+            "naturalness_score",
+        ]:
             raw_dict[field] = 5.0
+    else:
+        if len(cleaned_errors) > 0:
+            for field in [
+                "grammar_score",
+                "vocab_score",
+                "meaning_score",
+                "naturalness_score",
+            ]:
+                if field in raw_dict and isinstance(raw_dict[field], (int, float)):
+                    # Nếu AI trỡ tay chấm 5.0 thì hạ ngay xuống 2.5 - 3.0 điểm
+                    if float(raw_dict[field]) >= 4.5:
+                        raw_dict[field] = 2.5
+
+    # 4. Tự động sinh feedback tương ứng với số điểm nếu AI trả về trống hoặc mâu thuẫn
+    feedback_map = {
+        "grammar": ("grammar_score", "grammar_feedback"),
+        "vocab": ("vocab_score", "vocab_feedback"),
+        "meaning": ("meaning_score", "meaning_feedback"),
+        "naturalness": ("naturalness_score", "naturalness_feedback"),
+    }
+
+    for key, (score_key, fb_key) in feedback_map.items():
+        score_val = float(raw_dict.get(score_key, 5.0))
+        current_fb = raw_dict.get(fb_key, "")
+
+        # Nếu điểm thấp (< 4.0) mà nhận xét lại khen hoặc trống -> Gán lại nhận xét chỉ ra lỗi sai
+        if score_val < 4.0:
+            if (
+                not current_fb
+                or "ổn định" in current_fb
+                or "phù hợp" in current_fb
+                or "sát nghĩa" in current_fb
+                or "tự nhiên" in current_fb
+            ):
+                if score_val <= 2.0:
+                    raw_dict[fb_key] = "Cần cải thiện nhiều, có lỗi sai rõ rệt."
+                else:
+                    raw_dict[fb_key] = "Còn một số điểm chưa chính xác."
+        elif score_val >= 4.5 and not current_fb:
+            raw_dict[fb_key] = "Rất tốt và chính xác."
 
     rubric = RubricScoreSchema.model_validate(raw_dict)
 

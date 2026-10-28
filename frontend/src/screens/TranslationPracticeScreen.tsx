@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 import TranslationResultModal from '../components/TranslationResultModal'
 import Toast from '../components/Toast'
@@ -7,6 +7,12 @@ import Button from '../components/Button'
 import { apiClient } from '../lib/apiClient'
 import { useEvaluateTranslation } from '../hooks/useEvaluateTranslation'
 import type { TranslationDirection, TranslationGradeRequest } from '../types/translation'
+
+// Khai báo Web Speech API
+const SpeechRecognition =
+  typeof window !== 'undefined'
+    ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+    : null
 
 type Level = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 
@@ -28,9 +34,12 @@ export default function TranslationPracticeScreen() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isGenerating, setIsGenerating] = useState(false)
   const [genError, setGenError] = useState('')
+  const [isListening, setIsListening] = useState(false)
 
   const mutation = useEvaluateTranslation()
   const canSubmit = Boolean(sourceText.trim() && text.trim()) && !mutation.isPending
+
+  const recognitionRef = useRef<any>(null)
 
   const handleGenerateChallenge = async (customLevel = level, customDirection = direction) => {
     setIsGenerating(true)
@@ -64,6 +73,66 @@ export default function TranslationPracticeScreen() {
   const handleDirectionChange = (nextDirection: TranslationDirection) => {
     setDirection(nextDirection)
     handleGenerateChallenge(level, nextDirection)
+  }
+
+  // Khai báo 1 state lưu đoạn văn bản đã chốt cố định trước đó
+  const [baseText, setBaseText] = useState('')
+
+  const handleMicClick = () => {
+    if (!SpeechRecognition) {
+      alert('Trình duyệt của bạn không hỗ trợ nhận diện giọng nói. Vui lòng dùng Chrome hoặc Edge!')
+      return
+    }
+
+    // Nếu Mic ĐANG BẬT -> Bấm nút để TẮT MIC
+    if (isListening && recognitionRef.current) {
+      recognitionRef.current.stop()
+      setIsListening(false)
+      return
+    }
+
+    // Nếu Mic ĐANG TẮT -> BẤM NÚT ĐỂ BẬT MIC
+    const recognition = new SpeechRecognition()
+    recognitionRef.current = recognition
+
+    recognition.lang = direction === 'vi_to_ja' ? 'ja-JP' : 'vi-VN'
+    recognition.continuous = true // Giữ Mic luôn bật
+    
+    // 🌟 QUAN TRỌNG: Bật kết quả tạm thời để chữ nhảy theo real-time!
+    recognition.interimResults = true
+
+    // Lưu lại đoạn text hiện tại làm "gốc" trước khi nói đợt mới
+    const currentBaseText = text ? text + ' ' : ''
+    setBaseText(currentBaseText)
+
+    recognition.onstart = () => setIsListening(true)
+    recognition.onend = () => setIsListening(false)
+    recognition.onerror = () => setIsListening(false)
+
+    recognition.onresult = (event: any) => {
+      let interimTranscript = ''
+      let finalTranscript = ''
+
+      // Duyệt qua tất cả các đoạn nhận diện trong lượt nói
+      for (let i = event.resultIndex; i < event.results.length; ++i) {
+        if (event.results[i].isFinal) {
+          finalTranscript += event.results[i][0].transcript
+        } else {
+          interimTranscript += event.results[i][0].transcript
+        }
+      }
+
+      // Nếu có đoạn đã chốt (final), cập nhật luôn vào baseText
+      if (finalTranscript) {
+        setBaseText((prev) => prev + finalTranscript + ' ')
+      }
+
+      // Hiển thị ngay lập tức = Text gốc + Đoạn đã chốt + Đoạn đang nói dở (real-time)
+      const fullText = (currentBaseText + finalTranscript + interimTranscript).trim()
+      setText(fullText)
+    }
+
+    recognition.start()
   }
 
   const handleSubmit = () => {
@@ -186,22 +255,58 @@ export default function TranslationPracticeScreen() {
           )}
         </div>
 
-        {/* Khung nhập bài dịch */}
-        <label className="mt-5 grid gap-2 text-sm font-bold text-bauhaus-foreground">
-          Bài dịch của bạn:
-          <textarea
-            aria-label="Bài dịch của bạn"
-            placeholder={
-              direction === 'vi_to_ja'
-                ? 'Nhập bản dịch tiếng Nhật của bạn vào đây...'
-                : 'Nhập bản dịch tiếng Việt của bạn vào đây...'
-            }
-            className="font-jp min-h-36 border-2 border-bauhaus-foreground p-3 text-base text-bauhaus-foreground outline-none focus:border-bauhaus-blue focus:ring-2 focus:ring-blue-100"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-          />
-          <span className="text-right text-xs font-medium text-gray-500">{text.length} ký tự</span>
-        </label>
+        {/* Khung nhập bài dịch có thêm Nút Mic */}
+        <div className="mt-5 space-y-2 text-sm font-bold text-bauhaus-foreground">
+          <div className="flex items-center justify-between">
+            <span>Bài dịch của bạn:</span>
+            <span className="text-xs font-normal text-gray-500">
+              {direction === 'vi_to_ja' ? '🎙️ Nhận diện tiếng Nhật' : '🎙️ Nhận diện tiếng Việt'}
+            </span>
+          </div>
+
+          <div className="relative">
+            <textarea
+              aria-label="Bài dịch của bạn"
+              placeholder={
+                direction === 'vi_to_ja'
+                  ? 'Nhập bản dịch tiếng Nhật của bạn vào đây hoặc bấm mic để nói...'
+                  : 'Nhập bản dịch tiếng Việt của bạn vào đây hoặc bấm mic để nói...'
+              }
+              className="font-jp min-h-36 w-full border-2 border-bauhaus-foreground p-3 pr-14 text-base text-bauhaus-foreground outline-none focus:border-bauhaus-blue focus:ring-2 focus:ring-blue-100"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+            />
+
+            <button
+              type="button"
+              onClick={handleMicClick}
+              title={isListening ? 'Đang lắng nghe...' : 'Bấm để thu âm giọng nói'}
+              className={`absolute bottom-4 right-3 flex h-9 w-9 items-center justify-center border-2 border-bauhaus-foreground transition-all shadow-hard ${
+                isListening
+                  ? 'animate-pulse bg-red-500 text-white'
+                  : 'bg-amber-300 text-bauhaus-foreground hover:bg-amber-400'
+              }`}
+            >
+              {isListening ? (
+                <span className="h-3 w-3 rounded-full bg-white" />
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-5 w-5"
+                >
+                  <path d="M8.25 4.5a3.75 3.75 0 1 1 7.5 0v8.25a3.75 3.75 0 1 1-7.5 0V4.5Z" />
+                  <path d="M6 10.5a.75.75 0 0 1 .75.75v1.5a5.25 5.25 0 1 0 10.5 0v-1.5a.75.75 0 0 1 1.5 0v1.5a6.751 6.751 0 0 1-6 6.709v2.291h3a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1 0-1.5h3v-2.291a6.751 6.751 0 0 1-6-6.709v-1.5A.75.75 0 0 1 6 10.5Z" />
+                </svg>
+              )}
+            </button>
+          </div>
+
+          <div className="flex justify-end">
+            <span className="text-xs font-medium text-gray-500">{text.length} ký tự</span>
+          </div>
+        </div>
 
         {genError && <Toast message={genError} onClose={() => setGenError('')} />}
         {mutation.isError && <Toast message="Không thể chấm điểm bản dịch. Vui lòng thử lại." />}

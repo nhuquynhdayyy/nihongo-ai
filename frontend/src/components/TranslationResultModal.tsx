@@ -20,38 +20,47 @@ export default function TranslationResultModal({
     result.scores || result.overall_score !== undefined
   )
 
-  // Lưu [Tên, Trọng số, Điểm, Nhận xét riêng]
+  // Hàm tạo nhận xét động dựa theo thang điểm 1-5 nếu Backend không trả về feedback
+  const getDynamicFeedback = (score: number, defaultText?: string) => {
+    if (defaultText) return defaultText;
+    if (score <= 1) return 'Cần cải thiện nhiều.';
+    if (score <= 2) return 'Còn nhiều điểm chưa chính xác.';
+    if (score <= 3) return 'Mức độ trung bình khá.';
+    if (score <= 4) return 'Khá tốt, sai sót nhỏ.';
+    return 'Rất tốt và chính xác.';
+  }
+
   const criteria: Array<[string, number, number, string]> = isMockShape
     ? [
-        ['Ngữ pháp', 0.35, result.scores?.grammar ?? 0, ''],
-        ['Từ vựng/Kanji', 0.25, result.scores?.vocabulary ?? 0, ''],
-        ['Ngữ nghĩa', 0.25, result.scores?.meaning ?? 0, ''],
-        ['Độ tự nhiên', 0.15, result.scores?.naturalness ?? 0, ''],
+        ['Ngữ pháp', 0.35, result.scores?.grammar ?? 0, getDynamicFeedback(result.scores?.grammar ?? 0)],
+        ['Từ vựng/Kanji', 0.25, result.scores?.vocabulary ?? 0, getDynamicFeedback(result.scores?.vocabulary ?? 0)],
+        ['Ngữ nghĩa', 0.25, result.scores?.meaning ?? 0, getDynamicFeedback(result.scores?.meaning ?? 0)],
+        ['Độ tự nhiên', 0.15, result.scores?.naturalness ?? 0, getDynamicFeedback(result.scores?.naturalness ?? 0)],
       ]
     : [
         [
           'Ngữ pháp',
           0.35,
           result.grammar_score ?? 0,
-          (result as any).grammar_feedback || 'Ngữ pháp ổn định.',
+          getDynamicFeedback(result.grammar_score ?? 0, (result as any).grammar_feedback),
         ],
         [
           'Từ vựng/Kanji',
           0.25,
           result.vocab_score ?? 0,
-          (result as any).vocab_feedback || 'Dùng từ phù hợp.',
+          getDynamicFeedback(result.vocab_score ?? 0, (result as any).vocab_feedback),
         ],
         [
           'Ngữ nghĩa',
           0.25,
           result.meaning_score ?? 0,
-          (result as any).meaning_feedback || 'Sát nghĩa với bản gốc.',
+          getDynamicFeedback(result.meaning_score ?? 0, (result as any).meaning_feedback),
         ],
         [
           'Độ tự nhiên',
           0.15,
           result.naturalness_score ?? 0,
-          (result as any).naturalness_feedback || 'Văn phong tự nhiên.',
+          getDynamicFeedback(result.naturalness_score ?? 0, (result as any).naturalness_feedback),
         ],
       ]
 
