@@ -23,13 +23,27 @@ from app.api.reading_custom import router as reading_custom_router
 from app.api.instant_translate import router as instant_translate_router
 
 app = FastAPI(title="NihonGo AI API")
-app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static", check_dir=False), name="static")
+app.mount(
+    "/static",
+    StaticFiles(directory=Path(__file__).resolve().parent / "static", check_dir=False),
+    name="static",
+)
+
+
+# @app.on_event("startup")
+# def create_tables():
+#     from app.models.database import Base
+#     from app.core.database import engine
+
+#     Base.metadata.create_all(bind=engine)
 
 
 @app.on_event("startup")
 def load_curriculum_cache():
     from app.services.curriculum import load_curriculum
+
     load_curriculum()
+
 
 # Cấu hình CORS cho Frontend Vite (5173) và Nginx (80)
 origins = [
