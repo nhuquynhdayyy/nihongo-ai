@@ -13,6 +13,7 @@ from app.services.notebook_service import (
     check_in_notebook,
     delete_from_notebook,
     get_notebook,
+    toggle_hard,
     toggle_memorized,
     record_review,
 )
@@ -45,6 +46,10 @@ def list_notebook(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     jlpt_level: Optional[str] = Query(default=None, pattern=r"^N[1-5]$"),
+    status_filter: str = Query(default="all", alias="status", pattern=r"^(all|new|learning|mastered|hard)$"),
+    sort_by: str = Query(default="created_at", pattern=r"^(created_at|level|memorized|hard)$"),
+    sort_order: str = Query(default="desc", pattern=r"^(asc|desc)$"),
+    hide_meaning: bool = Query(default=False),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -54,6 +59,10 @@ def list_notebook(
         page=page,
         page_size=page_size,
         jlpt_level=jlpt_level,
+        status_filter=status_filter,
+        sort_by=sort_by,
+        sort_order=sort_order,
+        hide_meaning=hide_meaning,
     )
 
 
@@ -91,6 +100,21 @@ def toggle_memorized_status(
     current_user: User = Depends(get_current_user),
 ):
     updated = toggle_memorized(db, current_user.id, entry_id)
+    if not updated:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Không tìm thấy mục trong sổ tay hoặc không có quyền sửa.",
+        )
+    return updated
+
+
+@router.patch("/{entry_id}/toggle-hard", response_model=NotebookEntryOut)
+def toggle_hard_status(
+    entry_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    updated = toggle_hard(db, current_user.id, entry_id)
     if not updated:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

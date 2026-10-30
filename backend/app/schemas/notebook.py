@@ -35,6 +35,7 @@ class NotebookEntryOut(BaseModel):
     vocab_meaning: Optional[str] = None
     jlpt_level: Optional[str] = None
     is_memorized: bool
+    is_hard: bool
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
@@ -45,3 +46,4 @@ class NotebookListResponse(BaseModel):
     total: int
     page: int
     page_size: int
+    counts: dict[str, int]

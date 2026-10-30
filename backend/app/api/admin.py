@@ -347,7 +347,7 @@ def get_user_detail(
 ):
     target_user = db.query(User).filter(User.id == user_id).first()
     if not target_user:
-        raise HTTPException(status_code=404, detail="KhÃ´ng tÃ¬m tháº¥y ngÆ°á»i dÃ¹ng")
+        raise HTTPException(status_code=404, detail="Không tìm thấy người dùng")
 
     submissions = (
         db.query(ExamSubmission)
