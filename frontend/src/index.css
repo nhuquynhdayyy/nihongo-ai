@@ -466,6 +466,7 @@ body {
 .notebook-tools input { min-width: 0; flex: 1; border: 3px solid #111; padding: .75rem 1rem; background: #fffefa; }
 .notebook-tools span { color: #64748b; font-size: .85rem; font-weight: 800; white-space: nowrap; }
 .notebook-word { margin-bottom: .75rem; border: 3px solid #111; background: #fffefa; box-shadow: 4px 4px 0 #111; animation: notebook-slide-in .4s ease both; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.notebook-page.meaning-hidden .notebook-word-copy > strong { color: transparent; background: #dbe2ec; border-radius: .35rem; user-select: none; }
 .notebook-word:nth-child(2) { animation-delay: .04s; }
 .notebook-word:nth-child(3) { animation-delay: .08s; }
 .notebook-word:nth-child(4) { animation-delay: .12s; }
@@ -526,8 +527,19 @@ body {
 .quiz-options button.incorrect { background: #ff8a8a; }
 .type-form { display: flex; width: min(100%, 38rem); gap: .75rem; }
 .type-form input { min-width: 0; flex: 1; border: 3px solid #111; padding: .75rem 1rem; font-size: 1.2rem; text-align: center; }
-.review-success { color: #078b55; font-weight: 900; }
-.review-failure { color: #d92b2b; font-weight: 900; }
+.review-success,
+.review-failure {
+  width: min(100%, 38rem);
+  margin: .35rem 0 0;
+  padding: .7rem 1rem;
+  border: 2px solid currentColor;
+  border-radius: .85rem;
+  font-weight: 900;
+}
+.review-success { color: #078b55; background: #e4f5ec; }
+.review-success::before { content: '✓ Đúng rồi! '; }
+.review-failure { color: #b42318; background: #ffe5e5; }
+.review-failure::before { content: '✕ Chưa đúng. '; }
 .notebook-empty { border: 3px solid #111; background: #fffefa; padding: 2rem; text-align: center; box-shadow: 5px 5px 0 #111; }
 .notebook-empty h2 { font-size: 1.4rem; font-weight: 900; }
 
@@ -558,6 +570,57 @@ body {
   .notebook-page, .notebook-stats > div, .notebook-word { animation: none; }
   .notebook-stats i { animation: none; }
   .notebook-tabs button, .notebook-tabs b, .notebook-word, .notebook-word-main, .notebook-button, .flashcard { transition: none; }
+}
+
+/* Responsive shell and learning controls: keep the primary navigation usable
+   without changing route or submenu behaviour. */
+.app-nav-parent[aria-expanded="true"] { background: var(--sample-card) !important; }
+.app-nav-parent[aria-expanded="false"] { background: transparent !important; }
+.app-nav-submenu {
+  max-height: 16rem;
+  box-sizing: border-box;
+  padding-right: .45rem;
+  padding-bottom: .35rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.app-nav-subitem { width: 100%; min-width: 0; max-width: 100%; }
+.app-nav-subitem[aria-current="page"] { font-weight: 900; }
+
+.vocab-list-toolbar,
+.learn-tabs,
+.learn-mode-switch,
+.practice-inline-mode-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.vocab-list-toolbar > *,
+.learn-tabs > *,
+.learn-mode-switch > *,
+.practice-inline-mode-tabs > * { flex: 0 0 auto; }
+
+.learn-vocabulary-session,
+.learn-empty-state,
+.learn-status { overflow-wrap: anywhere; }
+
+@media (max-width: 1023px) {
+  .app-sidebar.is-collapsed .app-main-nav,
+  .app-sidebar.is-collapsed .app-nav-submenu { display: none; }
+  .app-sidebar.is-open .app-main-nav { display: grid; }
+  .app-sidebar.is-open .app-nav-group { min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  .app-sidebar-inner { padding-inline: .75rem; }
+  .app-main-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem !important; }
+  .app-nav-group { grid-column: 1 / -1; }
+  .app-nav-item { min-height: 2.9rem; }
+  .app-nav-label { font-size: .92rem; }
+  .learn-session-tools { align-items: stretch; }
+  .learn-session-tools > * { min-width: 0; }
 }
 
 /* Shared motion language for the rest of the application */
@@ -1348,9 +1411,11 @@ body {
   color: var(--sample-ink) !important;
   text-align: left;
 }
-.practice-mode-tabs button + button { border-left: 3px solid var(--sample-ink); }
+.practice-mode-tabs button + button { border-left: 2.5px solid var(--sample-ink); }
 .practice-mode-tabs button:first-child { background: var(--sample-matcha) !important; }
 .practice-mode-tabs button:last-child { background: var(--sample-peach) !important; }
+.practice-mode-tabs:not(.practice-inline-mode-tabs) button[aria-pressed="true"] { background: var(--sample-matcha) !important; }
+.practice-mode-tabs:not(.practice-inline-mode-tabs) button[aria-pressed="false"] { background: var(--sample-card) !important; }
 
 .practice-config-card {
   grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
@@ -1570,12 +1635,8 @@ body {
   box-shadow: 3px 5px 0 var(--sample-ink) !important;
   text-align: left !important;
 }
-.practice-choice-card:first-child { background: var(--sample-matcha) !important; }
-.practice-choice-card:last-child { background: var(--sample-card) !important; }
-.practice-config-card .practice-mode-step .practice-choice-card:first-child { background: var(--sample-matcha) !important; }
-.practice-config-card .practice-mode-step .practice-choice-card:last-child { background: var(--sample-card) !important; }
-.mock-exam-picker .practice-choice-card:first-child { background: var(--sample-card) !important; }
-.mock-exam-picker .practice-choice-card:last-child { background: var(--sample-matcha) !important; }
+.practice-choice-card[aria-pressed="true"] { background: var(--sample-matcha) !important; }
+.practice-choice-card[aria-pressed="false"] { background: var(--sample-card) !important; }
 .mock-exam-picker .practice-choice-card:first-child i { background: var(--sample-sky); }
 .mock-exam-picker .practice-choice-card:last-child i { background: var(--sample-sun); }
 .practice-choice-card i,
@@ -2183,9 +2244,10 @@ body {
 
 .notebook-binder {
   position: absolute;
+  top: .85rem;
   left: -7.15rem;
   display: grid;
-  gap: 1.35rem;
+  gap: 1.25rem;
   width: 1.8rem;
 }
 
@@ -2198,6 +2260,9 @@ body {
   background: var(--sample-matcha);
   box-shadow: 1px 2px 0 var(--sample-ink);
 }
+
+/* Mỗi mục từ chỉ có ba khoen gáy; giữ chúng nằm gọn trong đúng hàng của từ. */
+.notebook-binder i:nth-child(n + 4) { display: none; }
 
 .notebook-word-status-mark {
   display: grid;
@@ -3593,7 +3658,7 @@ html { scroll-behavior: smooth; }
 }
 
 /* Memrise-style vocabulary study session. */
-.learn-option-primary { background: var(--sample-peach, #ffc4b3); }
+.learn-option-primary { background: var(--sample-card, #fffefa); }
 .learn-vocabulary-session {
   display: grid;
   gap: 1rem;
@@ -3665,7 +3730,7 @@ html { scroll-behavior: smooth; }
 .learn-session-chunk-progress i { display: block; height: .35rem; overflow: hidden; border-radius: 999px; background: #e4e8ef; }
 .learn-session-chunk-progress b { display: block; height: 100%; border-radius: inherit; background: #a8d5ba; transition: width .25s ease; }
 .learn-session-chunk-progress > span:first-child { display: none; }
-.learn-memrise-session > .learn-session-progress,
+.learn-memrise-session > .learn-session-progress { display: block; }
 .learn-memrise-session > .learn-session-chunk-progress { display: none; }
 .learn-session-chunk-label { color: #64748b; font-size: .78rem; font-weight: 800; }
 .learn-session-mnemonic { display: grid; width: min(100%, 38rem); gap: .45rem; margin-top: .7rem; color: #64748b; font-size: .85rem; font-weight: 800; }
@@ -3758,6 +3823,11 @@ html { scroll-behavior: smooth; }
 }
 
 .learn-notebook-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
   margin: .45rem 0 .65rem;
   padding: .55rem .75rem;
   border: 2px dashed var(--sample-ink);
@@ -3766,6 +3836,56 @@ html { scroll-behavior: smooth; }
   color: var(--sample-ink);
   font-size: .82rem;
   font-weight: 900;
+}
+.learn-notebook-notice .learn-action-button {
+  min-height: 2.25rem;
+  padding: .35rem .7rem;
+}
+
+/* JLPT learning tokens: scoped to the learning surface so admin UI remains
+   independent while the learning controls share one visual language. */
+.learn-page {
+  --learn-ink: var(--sample-ink);
+  --learn-card: var(--sample-card);
+  --learn-soft: var(--sample-soft);
+  --learn-peach: var(--sample-peach);
+  --learn-matcha: var(--sample-matcha);
+  --learn-sun: var(--sample-sun);
+  --learn-radius: 1rem;
+  --learn-radius-lg: 1.35rem;
+  --learn-shadow: 3px 4px 0 var(--learn-ink);
+  --learn-shadow-sm: 2px 3px 0 var(--learn-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-catalog,
+.learn-page:has(.learn-journey) .learn-content {
+  border-radius: var(--learn-radius-lg);
+  box-shadow: 4px 5px 0 var(--learn-ink);
+}
+
+.learn-page:has(.learn-journey) .learn-group-tile {
+  border-radius: var(--learn-radius);
+  border-color: color-mix(in srgb, var(--learn-ink) 60%, transparent);
+  color: var(--learn-ink);
+  box-shadow: var(--learn-shadow-sm);
+}
+
+.learn-page:has(.learn-journey) .learn-group-tile.is-active,
+.learn-page:has(.learn-journey) .learn-activity-option.is-active {
+  background: var(--learn-peach);
+  border-color: var(--learn-ink);
+  box-shadow: var(--learn-shadow);
+}
+
+.learn-page:has(.learn-journey) .learn-activity-option {
+  border-radius: var(--learn-radius);
+  border-color: var(--learn-ink);
+  color: var(--learn-ink);
+  box-shadow: var(--learn-shadow-sm);
+}
+
+.learn-page:has(.learn-journey) .learn-activity-option:disabled {
+  box-shadow: none;
 }
 
 @media (max-width: 900px) {
@@ -3861,3 +3981,52 @@ html { scroll-behavior: smooth; }
 .bamboo-game.bamboo-warm .bamboo-field { background: #d8e4b7; }.bamboo-game.bamboo-fast .bamboo-field { background: #eed6b0; }
 @media (max-width: 520px) { .bamboo-game { padding: .5rem; }.bamboo-field { height: 360px; min-height: 360px; }.bamboo-top { gap: .3rem; font-size: .75rem; }.bamboo-panda-slot { transform: translateX(-50%) scale(.85); transform-origin: center bottom; } }
 @media (prefers-reduced-motion: reduce) { .bamboo-panda-slot { transition: none; } }
+
+/* Safe UI modernization: shared interaction, focus, and responsive guardrails. */
+:root {
+  --ui-control-height: 2.75rem;
+  --ui-radius-sm: .75rem;
+  --ui-radius-md: 1rem;
+  --ui-focus: #1769aa;
+}
+
+html { min-width: 20rem; }
+body { min-width: 20rem; line-height: 1.5; }
+
+button,
+input,
+select,
+textarea { font: inherit; }
+
+button:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+:where(button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+
+:where(input, select, textarea) { accent-color: var(--sample-matcha); }
+
+.app-topbar-inner { min-height: 4.5rem; }
+.app-main-content { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+.app-account-actions { align-items: center; }
+.sensei-avatar-button { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 640px) {
+  .app-topbar-inner { gap: .65rem; padding-inline: .75rem; }
+  .app-topbar-brand h1 { font-size: 1.35rem; }
+  .app-header-status { width: 100%; align-items: center; justify-content: flex-start; }
+  .app-main-content { padding-inline: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

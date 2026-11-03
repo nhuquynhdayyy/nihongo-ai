@@ -342,6 +342,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
           <div className="practice-mode-tabs">
             <button
               type="button"
+              aria-pressed={mode === 'practice'}
               onClick={() => handleModeChange('practice')}
               className={`bauhaus-focus flex-1 py-3.5 px-4 text-sm md:text-base font-black transition duration-200 ${
                 mode === 'practice'
@@ -353,6 +354,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
             </button>
             <button
               type="button"
+              aria-pressed={mode === 'test'}
               onClick={() => handleModeChange('test')}
               className={`bauhaus-focus flex-1 py-3.5 px-4 text-sm md:text-base font-black transition duration-200 ${
                 mode === 'test'
@@ -370,6 +372,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
               <div className="practice-mode-tabs practice-inline-mode-tabs">
                 <button
                   type="button"
+                  aria-pressed={mode === 'practice'}
                   onClick={() => handleModeChange('practice')}
                   className="practice-choice-card bauhaus-focus flex-1 px-4 text-sm font-black"
                 >
@@ -377,6 +380,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 </button>
                 <button
                   type="button"
+                  aria-pressed={mode === 'test'}
                   onClick={() => handleModeChange('test')}
                   className="practice-choice-card bauhaus-focus flex-1 px-4 text-sm font-black"
                 >
@@ -451,10 +455,10 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
             <div className="practice-mode-step">
               <div className="practice-step-title"><i>1</i>Bạn muốn luyện hay thi thử?</div>
               <div className="practice-mode-tabs practice-inline-mode-tabs">
-                <button type="button" onClick={() => handleModeChange('practice')} className="practice-choice-card bauhaus-focus flex-1 px-4 text-sm font-black">
+                <button type="button" aria-pressed={mode === 'practice'} onClick={() => handleModeChange('practice')} className="practice-choice-card bauhaus-focus flex-1 px-4 text-sm font-black">
                   <i>練</i><span><b> Luyện tập</b><small>Xem đáp án và tra từ ngay sau mỗi câu</small></span>
                 </button>
-                <button type="button" onClick={() => handleModeChange('test')} className="practice-choice-card bauhaus-focus flex-1 px-4 text-sm font-black">
+                <button type="button" aria-pressed={mode === 'test'} onClick={() => handleModeChange('test')} className="practice-choice-card bauhaus-focus flex-1 px-4 text-sm font-black">
                   <i>試</i><span><b> Thi thử</b><small>Tính giờ đếm ngược, đáp án hiện khi nộp bài</small></span>
                 </button>
               </div>

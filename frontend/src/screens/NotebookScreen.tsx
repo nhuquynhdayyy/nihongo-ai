@@ -8,6 +8,7 @@ interface NotebookEntry {
   vocab_meaning: string | null
   jlpt_level: string | null
   is_memorized: boolean
+  is_hard: boolean
   created_at: string
   example_sentence?: string | null
   mnemonic?: string | null
@@ -18,6 +19,7 @@ interface NotebookResponse {
   total: number
   page: number
   page_size: number
+  counts: Record<NotebookFilter, number>
 }
 
 type ReviewMode = 'list' | 'flash' | 'match' | 'quiz' | 'type'
@@ -55,10 +57,14 @@ const sampleMnemonics: Record<string, string> = {
 export default function NotebookScreen() {
   const [items, setItems] = useState<NotebookEntry[]>([])
   const [total, setTotal] = useState(0)
+  const [counts, setCounts] = useState<Record<NotebookFilter, number>>({ all: 0, new: 0, learning: 0, mastered: 0, hard: 0 })
   const [page, setPage] = useState(1)
   const pageSize = 100
   const [jlptLevel, setJlptLevel] = useState('ALL')
   const [notebookFilter, setNotebookFilter] = useState<NotebookFilter>('all')
+  const [sortBy, setSortBy] = useState('created_at')
+  const [sortOrder, setSortOrder] = useState('desc')
+  const [hideMeaning, setHideMeaning] = useState(false)
   const [mode, setMode] = useState<ReviewMode>('list')
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(false)
@@ -86,9 +92,14 @@ export default function NotebookScreen() {
     try {
       const params: Record<string, unknown> = { page, page_size: pageSize }
       if (jlptLevel !== 'ALL') params.jlpt_level = jlptLevel
+      params.status = notebookFilter
+      params.sort_by = sortBy
+      params.sort_order = sortOrder
+      params.hide_meaning = hideMeaning && mode === 'list'
       const response = await apiClient.get<NotebookResponse>('/api/notebook', { params })
       setItems(response.data.items)
       setTotal(response.data.total)
+      setCounts(response.data.counts)
     } catch (err) {
       console.error(err)
       setError('Không thể tải sổ tay từ vựng. Vui lòng thử lại.')
@@ -97,7 +108,7 @@ export default function NotebookScreen() {
     }
   }
 
-  useEffect(() => { void fetchNotebook() }, [page, jlptLevel, token])
+  useEffect(() => { void fetchNotebook() }, [page, jlptLevel, notebookFilter, sortBy, sortOrder, hideMeaning, mode, token])
 
   useEffect(() => {
     if (!toastMessage) return
@@ -111,13 +122,7 @@ export default function NotebookScreen() {
     return items.filter((item) => `${item.vocab_word} ${item.vocab_reading || ''} ${item.vocab_meaning || ''}`.toLowerCase().includes(normalized))
   }, [items, query])
 
-  const visibleItems = useMemo(() => {
-    if (notebookFilter === 'mastered') return filteredItems.filter((item) => item.is_memorized)
-    if (notebookFilter === 'new' || notebookFilter === 'learning' || notebookFilter === 'hard') {
-      return filteredItems.filter((item) => !item.is_memorized)
-    }
-    return filteredItems
-  }, [filteredItems, notebookFilter])
+  const visibleItems = filteredItems
 
   const dueItems = filteredItems.filter((item) => !item.is_memorized)
   const masteredItems = filteredItems.filter((item) => item.is_memorized)
@@ -142,9 +147,21 @@ export default function NotebookScreen() {
     try {
       const response = await apiClient.patch<NotebookEntry>(`/api/notebook/${id}/toggle-memorized`)
       setItems((current) => current.map((item) => item.id === id ? { ...item, is_memorized: response.data.is_memorized } : item))
+      await fetchNotebook()
     } catch (err) {
       console.error(err)
       setToastMessage('Cập nhật trạng thái thất bại.')
+    }
+  }
+
+  const handleToggleHard = async (id: string) => {
+    try {
+      const response = await apiClient.patch<NotebookEntry>(`/api/notebook/${id}/toggle-hard`)
+      setItems((current) => current.map((item) => item.id === id ? { ...item, is_hard: response.data.is_hard } : item))
+      await fetchNotebook()
+    } catch (err) {
+      console.error(err)
+      setToastMessage('Cập nhật trạng thái từ khó thất bại.')
     }
   }
 
@@ -184,20 +201,28 @@ export default function NotebookScreen() {
   }
 
   const handleExport = () => {
-    const payload = visibleItems.map((item) => ({
-      word: item.vocab_word,
-      reading: item.vocab_reading,
-      meaning: item.vocab_meaning,
-      level: item.jlpt_level,
-      memorized: item.is_memorized,
-    }))
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = 'nihongo-vocabulary.json'
-    anchor.click()
-    URL.revokeObjectURL(url)
+    const escapeHtml = (value: string | null | undefined) => String(value || '—')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;')
+    const exportedAt = new Date().toLocaleString('vi-VN')
+    const cards = visibleItems.map((item) => `<article class="word-card ${item.is_memorized ? 'mastered' : ''} ${item.is_hard ? 'hard' : ''}">
+      <div class="word-main"><div class="kanji">${escapeHtml(item.vocab_word)}</div><div><div class="reading">${escapeHtml(item.vocab_reading)}</div><h2>${escapeHtml(item.vocab_meaning)}</h2><span class="meta">${escapeHtml(item.jlpt_level)} · ${item.is_memorized ? 'Đã thuộc' : 'Đang học'}${item.is_hard ? ' · Từ khó' : ''}</span></div></div>
+      <button class="speak" type="button" data-word="${escapeHtml(item.vocab_word)}">🔊 Nghe phát âm</button>
+    </article>`).join('')
+    const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sổ tay từ vựng NihonGo AI</title><style>
+      :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#3d4a42;background:#fdfbf7}*{box-sizing:border-box}body{margin:0;padding:32px;background-image:radial-gradient(#d9e7e0 1.5px,transparent 1.5px);background-size:22px 22px}.page{max-width:980px;margin:auto}.hero{padding:28px 32px;border:3px solid #3d4a42;border-radius:24px;background:#ffc4b3;box-shadow:6px 6px 0 #3d4a42}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,48px)}.hero p{margin:0;font-weight:700;color:#52635a}.summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{padding:7px 12px;border:2px solid #3d4a42;border-radius:999px;background:#ffe29a;font-weight:800}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:24px 0 12px;padding:14px 18px;border:3px solid #3d4a42;border-radius:18px;background:#fff;box-shadow:4px 4px 0 #3d4a42}.toolbar strong{font-size:20px}.toolbar small{color:#6b786f;font-weight:700}.word-card{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:14px 0;padding:20px;border:3px solid #3d4a42;border-radius:20px;background:#fff;box-shadow:4px 4px 0 #3d4a42}.word-card.mastered{background:#e4f5ec}.word-card.hard{border-color:#e2725b}.word-main{display:flex;align-items:center;gap:20px;min-width:0}.kanji{display:grid;place-items:center;min-width:86px;height:86px;border:3px solid #3d4a42;border-radius:16px;background:#ffe29a;font-size:40px;font-weight:900}.reading{color:#6b786f;font-weight:700}.word-card h2{margin:3px 0;font-size:22px}.meta{color:#6b786f;font-weight:800;font-size:14px}.speak{border:3px solid #3d4a42;border-radius:12px;padding:10px 14px;background:#bfe3f5;color:#3d4a42;font-weight:900;cursor:pointer;white-space:nowrap}.speak:active{transform:translateY(2px)}@media(max-width:620px){body{padding:16px}.hero{padding:22px}.toolbar,.word-card{align-items:stretch;flex-direction:column}.word-main{align-items:flex-start}.speak{width:100%}}@media print{body{padding:0;background:#fff}.hero,.toolbar,.word-card{box-shadow:none}.speak{display:none}.word-card{break-inside:avoid}}
+    </style></head><body><main class="page"><header class="hero"><div class="eyebrow">NIHONGO AI · SỔ TAY TỪ VỰNG</div><h1>Sổ tay từ vựng</h1><p>Danh sách được xuất từ NihonGo AI · ${escapeHtml(exportedAt)}</p><div class="summary"><span class="pill">${visibleItems.length} từ</span><span class="pill">${visibleItems.filter((item) => item.is_memorized).length} đã thuộc</span><span class="pill">${visibleItems.filter((item) => item.is_hard).length} từ khó</span></div></header><div class="toolbar"><strong>Từ vựng của tôi</strong><small>Nhấn “Nghe phát âm” để luyện nghe</small></div>${cards || '<div class="toolbar">Chưa có từ nào phù hợp.</div>'}</main><script>document.querySelectorAll('.speak').forEach(button=>button.addEventListener('click',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(button.dataset.word);u.lang='ja-JP';u.rate=.8;speechSynthesis.speak(u)}));</script></body></html>`
+    const printWindow = window.open('', '_blank', 'width=1000,height=800')
+    if (!printWindow) {
+      setToastMessage('Trình duyệt đã chặn cửa sổ xuất PDF. Hãy cho phép popup rồi thử lại.')
+      return
+    }
+    printWindow.document.open()
+    printWindow.document.write(html.replace('</body>', '<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),250))<\/script></body>'))
+    printWindow.document.close()
   }
 
   const chooseMatchCard = (card: string) => {
@@ -239,7 +264,7 @@ export default function NotebookScreen() {
   )
 
   return (
-    <section className="notebook-page">
+    <section className={`notebook-page ${hideMeaning ? 'meaning-hidden' : ''}`}>
       <div className="notebook-heading">
         <div>
           <span className="notebook-eyebrow">Sổ tay từ vựng</span>
@@ -261,21 +286,28 @@ export default function NotebookScreen() {
       <div className="notebook-filter-row">
         <div className="notebook-status-filters" aria-label="Lọc trạng thái từ">
           {[
-            ['all', `Tất cả ${filteredItems.length}`, '🧺'],
-            ['new', `Mới ${dueItems.length}`, '🌋'],
-            ['learning', `Đang nhớ ${dueItems.length}`, '🌱'],
-            ['mastered', `Đã thuộc ${masteredItems.length}`, '🌸'],
-            ['hard', `Từ khó ${dueItems.length}`, '⭐'],
+            ['all', `Tất cả ${counts.all}`, '🧺'],
+            ['new', `Mới ${counts.new}`, '🌋'],
+            ['learning', `Đang nhớ ${counts.learning}`, '🌱'],
+            ['mastered', `Đã thuộc ${counts.mastered}`, '🌸'],
+            ['hard', `Từ khó ${counts.hard}`, '⭐'],
           ].map(([value, label]) => <button key={value} type="button" className={notebookFilter === value ? 'is-active' : ''} onClick={() => setNotebookFilter(value as NotebookFilter)}>{label}</button>)}
         </div>
         <div className="notebook-list-actions">
-          <select aria-label="Sắp xếp sổ tay" defaultValue="new">
-            <option value="new">Sắp xếp: mới thêm</option>
-            <option value="level">Theo cấp độ</option>
-            <option value="memorized">Theo trạng thái</option>
+          <select aria-label="Sắp xếp sổ tay" value={`${sortBy}:${sortOrder}`} onChange={(event) => {
+            const [nextSortBy, nextSortOrder] = event.target.value.split(':')
+            setSortBy(nextSortBy)
+            setSortOrder(nextSortOrder)
+            setPage(1)
+          }}>
+            <option value="created_at:desc">Sắp xếp: mới thêm</option>
+            <option value="created_at:asc">Sắp xếp: cũ nhất</option>
+            <option value="level:asc">Theo cấp độ</option>
+            <option value="memorized:desc">Đã thuộc trước</option>
+            <option value="hard:desc">Từ khó trước</option>
           </select>
-          <button type="button" onClick={() => setToastMessage('Tính năng che nghĩa đang được giữ nguyên cho phần ôn tập.')}>Che nghĩa</button>
-          <button type="button" onClick={handleExport}>Xuất</button>
+          <button type="button" aria-pressed={hideMeaning} onClick={() => setHideMeaning((value) => !value)}>{hideMeaning ? 'Hiện nghĩa' : 'Che nghĩa'}</button>
+          <button type="button" onClick={handleExport}>Xuất PDF</button>
         </div>
       </div>
 
@@ -290,10 +322,10 @@ export default function NotebookScreen() {
           <div className="notebook-word-status-mark"><small>{item.is_memorized ? 'Đã thuộc' : 'Mới'}</small></div>
           <div className="notebook-word-content">
             <button type="button" className="notebook-word-main" onClick={() => setExpandedId(expandedId === item.id ? null : item.id)}><span className="notebook-kanji-tile" aria-label={item.vocab_word}>{Array.from(item.vocab_word).map((character, index) => <span className="notebook-kanji-char" key={`${item.id}-${index}`}>{character}</span>)}</span><span className="notebook-word-copy"><span className="notebook-word-reading">{item.vocab_reading || '—'}</span><strong>{firstMeaning(item.vocab_meaning)}</strong><span className="notebook-word-meta"><b className="notebook-word-level">{item.jlpt_level || '—'}</b> · ôn hôm nay</span></span></button>
-            {(item.example_sentence || sampleExamples[item.vocab_word]) && <p className="notebook-word-example">{item.example_sentence || sampleExamples[item.vocab_word]}</p>}
+            {(item.example_sentence || sampleExamples[item.vocab_word]) && !hideMeaning && <p className="notebook-word-example">{item.example_sentence || sampleExamples[item.vocab_word]}</p>}
             {(item.mnemonic || sampleMnemonics[item.vocab_word]) && <p className="notebook-word-mnemonic">Mẹo nhớ: {item.mnemonic || sampleMnemonics[item.vocab_word]}</p>}
           </div>
-          <div className="notebook-word-actions"><button type="button" aria-label="Đánh dấu từ khó">Từ khó</button><button type="button" aria-label="Nghe phát âm" onClick={() => handleSpeak(item.vocab_word)}>Nghe</button><button type="button" className="notebook-master-button" onClick={() => void handleToggleMemorized(item.id)}>{item.is_memorized ? 'Đã thuộc' : 'Đánh dấu thuộc'}</button><button type="button" aria-label="Xóa từ" onClick={() => void handleDelete(item.id, item.vocab_word)}>Xóa</button></div>
+          <div className="notebook-word-actions"><button type="button" className={item.is_hard ? 'is-active' : ''} aria-pressed={item.is_hard} aria-label="Đánh dấu từ khó" onClick={() => void handleToggleHard(item.id)}>{item.is_hard ? 'Đã đánh dấu khó' : 'Từ khó'}</button><button type="button" aria-label="Nghe phát âm" onClick={() => handleSpeak(item.vocab_word)}>Nghe</button><button type="button" className="notebook-master-button" onClick={() => void handleToggleMemorized(item.id)}>{item.is_memorized ? 'Đã thuộc' : 'Đánh dấu thuộc'}</button><button type="button" aria-label="Xóa từ" onClick={() => void handleDelete(item.id, item.vocab_word)}>Xóa</button></div>
           {expandedId === item.id && <div className="notebook-word-detail"><p>Lưu ngày {new Date(item.created_at).toLocaleDateString('vi-VN')}</p><div><button type="button" className="notebook-button yellow" onClick={() => void handleToggleMemorized(item.id)}>{item.is_memorized ? 'Đánh dấu chưa thuộc' : 'Đánh dấu đã thuộc'}</button><button type="button" className="notebook-button" onClick={() => void handleDelete(item.id, item.vocab_word)}>Xóa khỏi sổ tay</button></div></div>}
         </article>)}
         {totalPages > 1 && <div className="notebook-pagination"><button type="button" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>← Trang trước</button><span>Trang {page} / {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => setPage((current) => current + 1)}>Trang sau →</button></div>}

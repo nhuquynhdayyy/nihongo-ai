@@ -17,6 +17,7 @@ import ResetPasswordScreen from './screens/ResetPasswordScreen'
 import { CustomReadingPractice } from './components/reading/CustomReadingPractice'
 import { apiClient } from './lib/apiClient'
 import { InstantTranslator } from "./components/translation/InstantTranslator";
+import { AnimateUIProvider } from '@animate-ui/react/provider'
 
 interface DashboardHeaderData {
   streak_count: number
@@ -149,6 +150,12 @@ function AppContent() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [activeTab, currentUser, location.pathname, navigate])
 
+  useEffect(() => {
+    if (activeTab === 'learn-beginner' || activeTab === 'learn-jlpt') {
+      setIsLearnMenuOpen(true)
+    }
+  }, [activeTab])
+
   const navigateTo = (tabId: AppTabId, path: string) => {
     if (tabId === activeTab) return
     navigate(path)
@@ -225,6 +232,8 @@ function AppContent() {
                       type="button"
                       className={`app-nav-item app-nav-parent bauhaus-focus flex w-full items-center gap-3 px-3 py-2 text-sm font-black transition ${isLearnActive ? 'is-parent-active' : ''}`}
                       aria-expanded={isLearnMenuOpen}
+                      aria-controls="learn-submenu"
+                      aria-label="Mở hoặc đóng các mục học"
                       onClick={() => setIsLearnMenuOpen((open) => !open)}
                     >
                       <span className={`grid h-7 w-7 place-items-center border-2 border-bauhaus-foreground text-lg ${tab.color}`}>
@@ -233,7 +242,7 @@ function AppContent() {
                       <span className="app-nav-label">Học</span>
                     </button>
                     {isLearnMenuOpen && (
-                      <div className="app-nav-submenu" aria-label="Các mục học">
+                      <div id="learn-submenu" className="app-nav-submenu" aria-label="Các mục học">
                         {learnSubTabs.map((subTab) => (
                           <button
                             key={subTab.id}
@@ -372,8 +381,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <AnimateUIProvider reducedMotion="user" tempo={1}>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </AnimateUIProvider>
   )
 }

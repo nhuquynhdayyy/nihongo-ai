@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { blur, scale, transition as motionTransition, useShouldReduceMotion, useTempoTransition } from '@animate-ui/react/utils/motion'
 import { apiClient } from '../lib/apiClient'
 
 export interface UserProfile {
@@ -39,6 +41,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
   const [otp, setOtp] = useState('')
   const [cooldown, setCooldown] = useState(0)
   const [resending, setResending] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (cooldown <= 0) return
@@ -46,7 +49,43 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     return () => clearTimeout(timer)
   }, [cooldown])
 
-  if (!isOpen) return null
+  useEffect(() => {
+    if (!isOpen) return
+    const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
+    const focusFirst = () => {
+      const first = dialogRef.current?.querySelector<HTMLElement>(focusableSelector)
+      first?.focus()
+    }
+    const frame = window.requestAnimationFrame(focusFirst)
+    const handleTab = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(focusableSelector))
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleTab)
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      document.removeEventListener('keydown', handleTab)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [isOpen, onClose])
+
+  const shouldReduceMotion = useShouldReduceMotion()
+  const overlayTransition = useTempoTransition(motionTransition.overlay)
+  const dialogTransition = useTempoTransition(motionTransition.dialogFade)
 
   const handleClose = () => {
     setStep('auth')
@@ -173,10 +212,29 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md border-4 border-bauhaus-foreground bg-white p-6 shadow-hard">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+          role="presentation"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={overlayTransition}
+        >
+          <motion.div
+            ref={dialogRef}
+            className="max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto border-4 border-bauhaus-foreground bg-white p-6 shadow-hard"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="auth-modal-title"
+            initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : scale.dialog, filter: shouldReduceMotion ? 'none' : blur.surface }}
+            animate={{ opacity: 1, scale: 1, filter: 'none' }}
+            exit={{ opacity: 0, scale: shouldReduceMotion ? 1 : scale.action, filter: shouldReduceMotion ? 'none' : blur.surface }}
+            transition={dialogTransition}
+          >
         <div className="flex items-center justify-between border-b-2 border-bauhaus-foreground pb-3">
-          <h2 className="text-xl font-bold text-bauhaus-foreground">
+          <h2 id="auth-modal-title" className="text-xl font-bold text-bauhaus-foreground">
             {step === 'verify'
               ? 'Xác Thực Email'
               : step === 'forgot'
@@ -188,6 +246,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
           <button
             type="button"
             onClick={handleClose}
+            aria-label="Đóng hộp thoại"
             className="border-2 border-bauhaus-foreground bg-bauhaus-red px-2 py-0.5 text-xs font-bold text-white shadow-hard"
           >
             ✕
@@ -195,7 +254,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         </div>
 
         {errorMsg && (
-          <div className="mt-3 border-2 border-bauhaus-foreground bg-red-100 p-2 text-xs font-bold text-bauhaus-foreground">
+          <div className="mt-3 border-2 border-bauhaus-foreground bg-red-100 p-2 text-xs font-bold text-bauhaus-foreground" role="alert">
             {errorMsg}
           </div>
         )}
@@ -436,7 +495,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
             </div>
           </>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
