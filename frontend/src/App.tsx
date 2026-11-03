@@ -10,6 +10,7 @@ import NotebookScreen from './screens/NotebookScreen'
 import AdminPage from './screens/AdminPage'
 import ProfileScreen from './screens/ProfileScreen'
 import SettingsScreen from './screens/SettingsScreen'
+import ProgressOverview from './components/ProgressOverview'
 import AuthModal, { UserProfile } from './components/AuthModal'
 import AiLoadingGameModal from './components/AiLoadingGameModal'
 import DailyDashboardScreen from './screens/DailyDashboardScreen'
@@ -49,7 +50,7 @@ const shellTabs = [
   { id: 'translation', label: 'Luyện dịch', glyph: '訳', color: 'bg-bauhaus-blue' },
   { id: 'instant-translate', label: 'Dịch nhanh', glyph: '速', color: 'bg-bauhaus-yellow', path: '/instant-translate' },
   { id: 'notebook', label: 'Ôn', glyph: '復', color: 'bg-bauhaus-red' },
-  { id: 'profile', label: 'Tiến độ', glyph: '進', color: 'bg-emerald-400' },
+  { id: 'progress', label: 'Tiến độ', glyph: '進', color: 'bg-emerald-400', path: '/progress' },
 ] as const
 
 type TabId =
@@ -58,13 +59,14 @@ type TabId =
   | 'today'
   | 'instant-translate'
 
-type AppTabId = TabId | 'profile' | 'settings' | 'account' | 'reset-password'
+type AppTabId = TabId | 'progress' | 'profile' | 'settings' | 'account' | 'reset-password'
 
 const getTabFromPath = (): AppTabId => {
   if (window.location.pathname.startsWith('/admin')) return 'admin'
   if (window.location.pathname === '/today') return 'today'
   if (window.location.pathname === '/learn/jlpt') return 'learn-jlpt'
   if (window.location.pathname === '/learn' || window.location.pathname === '/learn/beginner') return 'learn-beginner'
+  if (window.location.pathname === '/progress') return 'progress'
   if (window.location.pathname === '/profile') return 'profile'
   if (window.location.pathname === '/account' || window.location.pathname === '/settings') return 'settings'
   if (window.location.pathname === '/reset-password') return 'reset-password'
@@ -77,6 +79,7 @@ const getTabFromPathForPath = (path: string): AppTabId => {
   if (path === '/today') return 'today'
   if (path === '/learn/jlpt') return 'learn-jlpt'
   if (path === '/learn' || path === '/learn/beginner') return 'learn-beginner'
+  if (path === '/progress') return 'progress'
   if (path === '/profile') return 'profile'
   if (path === '/account' || path === '/settings') return 'settings'
   if (path === '/reset-password') return 'reset-password'
@@ -119,6 +122,7 @@ function AppContent() {
       studyTabs.some((tab) => tab.id === activeTab) ||
       activeTab === 'today' ||
       activeTab === 'instant-translate' || // 👈 THÊM DÒNG NÀY
+      activeTab === 'progress' ||
       activeTab === 'reset-password' ||
       (activeTab === 'admin' && currentUser?.role === 'admin') ||
       ((activeTab === 'profile' || activeTab === 'settings' || activeTab === 'account') && Boolean(currentUser))
@@ -134,6 +138,8 @@ function AppContent() {
         ? '/today'
         : activeTab === 'admin'
         ? '/admin'
+        : activeTab === 'progress'
+        ? '/progress'
         : activeTab === 'profile'
         ? '/profile'
         : activeTab === 'settings' || activeTab === 'account'
@@ -278,10 +284,10 @@ function AppContent() {
                 )
               }
 
-              const targetId: AppTabId = tab.id === 'profile' && !currentUser ? 'practice' : tab.id
+              const targetId: AppTabId = tab.id === 'progress' && !currentUser ? 'practice' : tab.id
               const targetPath =
-                targetId === 'profile'
-                  ? '/profile'
+                targetId === 'progress'
+                  ? '/progress'
                   : targetId === 'today'
                   ? '/today'
                   : studyTabs.find((item) => item.id === targetId)?.path ?? '/practice'
@@ -382,8 +388,13 @@ function AppContent() {
         {activeTab === 'translation' && <TranslationPracticeScreen />}
         {activeTab === 'instant-translate' && <InstantTranslator />}
         {activeTab === 'reset-password' && <ResetPasswordScreen />}
+        {activeTab === 'progress' && currentUser && (
+          <section className="nihongo-dashboard space-y-5">
+            <ProgressOverview />
+          </section>
+        )}
         {activeTab === 'profile' && currentUser && (
-          <ProfileScreen view="progress" currentUser={currentUser} onProfileUpdated={setCurrentUser} />
+          <ProfileScreen currentUser={currentUser} onProfileUpdated={setCurrentUser} />
         )}
         {activeTab === 'settings' && currentUser && (
           <SettingsScreen currentUser={currentUser} onProfileUpdated={setCurrentUser} />
