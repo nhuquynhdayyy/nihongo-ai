@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
@@ -9,6 +9,7 @@ import LearnScreen from './features/learn/LearnScreen'
 import NotebookScreen from './screens/NotebookScreen'
 import AdminPage from './screens/AdminPage'
 import ProfileScreen from './screens/ProfileScreen'
+import SettingsScreen from './screens/SettingsScreen'
 import AuthModal, { UserProfile } from './components/AuthModal'
 import AiLoadingGameModal from './components/AiLoadingGameModal'
 import DailyDashboardScreen from './screens/DailyDashboardScreen'
@@ -57,7 +58,7 @@ type TabId =
   | 'today'
   | 'instant-translate'
 
-type AppTabId = TabId | 'profile' | 'account' | 'reset-password'
+type AppTabId = TabId | 'profile' | 'settings' | 'account' | 'reset-password'
 
 const getTabFromPath = (): AppTabId => {
   if (window.location.pathname.startsWith('/admin')) return 'admin'
@@ -65,7 +66,7 @@ const getTabFromPath = (): AppTabId => {
   if (window.location.pathname === '/learn/jlpt') return 'learn-jlpt'
   if (window.location.pathname === '/learn' || window.location.pathname === '/learn/beginner') return 'learn-beginner'
   if (window.location.pathname === '/profile') return 'profile'
-  if (window.location.pathname === '/account') return 'account'
+  if (window.location.pathname === '/account' || window.location.pathname === '/settings') return 'settings'
   if (window.location.pathname === '/reset-password') return 'reset-password'
   const tab = studyTabs.find((item) => item.path === window.location.pathname)
   return tab?.id ?? 'practice'
@@ -77,7 +78,7 @@ const getTabFromPathForPath = (path: string): AppTabId => {
   if (path === '/learn/jlpt') return 'learn-jlpt'
   if (path === '/learn' || path === '/learn/beginner') return 'learn-beginner'
   if (path === '/profile') return 'profile'
-  if (path === '/account') return 'account'
+  if (path === '/account' || path === '/settings') return 'settings'
   if (path === '/reset-password') return 'reset-password'
   const tab = studyTabs.find((item) => item.path === path)
   return tab?.id ?? 'practice'
@@ -101,6 +102,8 @@ function AppContent() {
     return saved ? JSON.parse(saved) : null
   })
   const [isAuthOpen, setIsAuthOpen] = useState(false)
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
+  const userMenuRef = useRef<HTMLDivElement>(null)
   const dashboardHeader = useQuery({
     queryKey: ['daily-dashboard'],
     queryFn: async () => (await apiClient.get<DashboardHeaderData>('/api/user/daily-dashboard')).data,
@@ -118,7 +121,7 @@ function AppContent() {
       activeTab === 'instant-translate' || // 👈 THÊM DÒNG NÀY
       activeTab === 'reset-password' ||
       (activeTab === 'admin' && currentUser?.role === 'admin') ||
-      ((activeTab === 'profile' || activeTab === 'account') && Boolean(currentUser))
+      ((activeTab === 'profile' || activeTab === 'settings' || activeTab === 'account') && Boolean(currentUser))
 
     if (!isAvailable) {
       navigate('/practice', { replace: true })
@@ -133,8 +136,8 @@ function AppContent() {
         ? '/admin'
         : activeTab === 'profile'
         ? '/profile'
-        : activeTab === 'account'
-        ? '/account'
+        : activeTab === 'settings' || activeTab === 'account'
+        ? '/settings'
         : activeTab === 'reset-password'
         ? window.location.pathname + window.location.search
         : activeTab === 'lookup'
@@ -156,6 +159,22 @@ function AppContent() {
     }
   }, [activeTab])
 
+  useEffect(() => {
+    if (!isUserMenuOpen) return
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (event.target instanceof Node && !userMenuRef.current?.contains(event.target)) setIsUserMenuOpen(false)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsUserMenuOpen(false)
+    }
+    document.addEventListener('mousedown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [isUserMenuOpen])
+
   const navigateTo = (tabId: AppTabId, path: string) => {
     if (tabId === activeTab) return
     navigate(path)
@@ -172,7 +191,7 @@ function AppContent() {
     localStorage.removeItem('access_token')
     localStorage.removeItem('user_profile')
     setCurrentUser(null)
-    if (activeTab === 'admin' || activeTab === 'profile' || activeTab === 'account') {
+    if (activeTab === 'admin' || activeTab === 'profile' || activeTab === 'settings' || activeTab === 'account') {
       navigate('/practice')
       setActiveTab('practice')
     }
@@ -208,7 +227,7 @@ function AppContent() {
     <div className="min-h-screen bg-bauhaus-background text-bauhaus-foreground">
       <AiLoadingGameModal />
       <SenseiChatWidget />
-      <header className={`app-sidebar ${isSidebarOpen ? 'is-open' : 'is-collapsed'} border-b-4 border-bauhaus-foreground bg-bauhaus-background lg:border-b-0 lg:border-r-4`}>
+      <aside className={`app-sidebar ${isSidebarOpen ? 'is-open' : 'is-collapsed'} border-b-4 border-bauhaus-foreground bg-bauhaus-background lg:border-b-0 lg:border-r-4`} aria-label="Điều hướng chính">
         <div className="app-sidebar-inner mx-auto flex max-w-7xl flex-col gap-5 px-4 py-4 lg:h-screen lg:max-w-none lg:px-3">
           <div className="app-sidebar-brand flex items-center gap-3">
             <button
@@ -233,7 +252,6 @@ function AppContent() {
                       className={`app-nav-item app-nav-parent bauhaus-focus flex w-full items-center gap-3 px-3 py-2 text-sm font-black transition ${isLearnActive ? 'is-parent-active' : ''}`}
                       aria-expanded={isLearnMenuOpen}
                       aria-controls="learn-submenu"
-                      aria-label="Mở hoặc đóng các mục học"
                       onClick={() => setIsLearnMenuOpen((open) => !open)}
                     >
                       <span className={`grid h-7 w-7 place-items-center border-2 border-bauhaus-foreground text-lg ${tab.color}`}>
@@ -289,9 +307,9 @@ function AppContent() {
           </nav>
         </div>
 
-      </header>
+      </aside>
 
-      <div className="app-topbar border-b-4 border-bauhaus-foreground bg-bauhaus-background">
+      <header className="app-topbar border-b-4 border-bauhaus-foreground bg-bauhaus-background">
         <div className={`app-topbar-inner ${isSidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'} mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3`}>
           <div className="app-topbar-brand mr-auto flex items-center gap-3">
             <div className="grid h-12 w-12 rotate-[-4deg] place-items-center border-4 border-bauhaus-foreground bg-bauhaus-red text-2xl font-black shadow-hard">
@@ -313,14 +331,16 @@ function AppContent() {
             </span>
             <div className="app-account-actions flex flex-wrap items-center gap-2">
               {currentUser ? (
-                <>
-                  <button type="button" onClick={() => navigateTo('account', '/account')} className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard">
+                <div ref={userMenuRef} className="relative">
+                  <button type="button" aria-haspopup="menu" aria-expanded={isUserMenuOpen} onClick={() => setIsUserMenuOpen((open) => !open)} className="border-2 border-bauhaus-foreground bg-white px-3 py-2 text-xs font-bold shadow-hard focus:outline-none focus-visible:ring-2 focus-visible:ring-bauhaus-blue">
                     {currentUser.full_name || currentUser.email}
                   </button>
-                  <button type="button" onClick={handleLogout} className="border-2 border-bauhaus-foreground bg-white px-3 py-1 text-xs font-bold shadow-hard hover:bg-bauhaus-red hover:text-white">
-                    Đăng xuất
-                  </button>
-                </>
+                  {isUserMenuOpen && <div className="app-user-menu absolute right-0 top-full z-30 mt-2 min-w-48 border-2 border-bauhaus-foreground bg-white p-2 shadow-hard" role="menu">
+                    <button type="button" role="menuitem" className="app-user-menu-item w-full px-3 py-2 text-left text-sm font-bold" onClick={() => { setIsUserMenuOpen(false); navigateTo('profile', '/profile') }}>Hồ sơ</button>
+                    <button type="button" role="menuitem" className="app-user-menu-item w-full px-3 py-2 text-left text-sm font-bold" onClick={() => { setIsUserMenuOpen(false); navigateTo('settings', '/settings') }}>Cài đặt</button>
+                    <button type="button" role="menuitem" className="app-user-menu-item w-full px-3 py-2 text-left text-sm font-bold" onClick={() => { setIsUserMenuOpen(false); handleLogout() }}>Đăng xuất</button>
+                  </div>}
+                </div>
               ) : (
                 <button type="button" onClick={() => setIsAuthOpen(true)} className="border-2 border-bauhaus-foreground bg-bauhaus-yellow px-4 py-1.5 text-sm font-black shadow-hard">
                   Đăng nhập
@@ -334,7 +354,7 @@ function AppContent() {
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       <main className={`app-main-content ${isSidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'} mx-auto max-w-7xl px-4 py-6`}>
         {activeTab === 'today' && (
@@ -365,8 +385,8 @@ function AppContent() {
         {activeTab === 'profile' && currentUser && (
           <ProfileScreen view="progress" currentUser={currentUser} onProfileUpdated={setCurrentUser} />
         )}
-        {activeTab === 'account' && currentUser && (
-          <ProfileScreen view="account" currentUser={currentUser} onProfileUpdated={setCurrentUser} />
+        {activeTab === 'settings' && currentUser && (
+          <SettingsScreen currentUser={currentUser} onProfileUpdated={setCurrentUser} />
         )}
       </main>
 

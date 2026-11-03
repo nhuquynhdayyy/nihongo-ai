@@ -962,6 +962,11 @@ body {
 .app-status-streak { background: var(--sample-sun) !important; }
 .app-status-level, .app-status-theme, .app-account-actions button { background: var(--sample-card) !important; }
 .app-account-actions button:hover { background: var(--sample-peach) !important; color: var(--sample-ink) !important; }
+.app-user-menu-item { min-height: 44px; border-radius: .65rem; }
+.app-user-menu-item:hover, .app-user-menu-item:focus-visible { background: var(--sample-peach); }
+.settings-nav-link { display: block; min-height: 44px; padding: .7rem .85rem; border: 2px solid var(--sample-ink); border-radius: .8rem; background: var(--sample-card); color: var(--sample-ink); font-weight: 900; text-decoration: none; white-space: nowrap; }
+.settings-nav-link:hover, .settings-nav-link:focus-visible { background: var(--sample-peach); }
+.settings-page input:read-only { cursor: not-allowed; }
 
 /* Vertical navigation matching the dotted reference sidebar. */
 .app-sidebar {
@@ -2985,6 +2990,7 @@ textarea {
 .learn-status,
 .learn-empty-state { margin: .5rem 0; padding: .85rem; border: 2px dashed var(--sample-ink); background: var(--sample-soft); font-weight: 800; }
 .learn-empty-state p { margin: 0 0 .65rem; }
+.learn-error-help { color: var(--sample-ink); font-size: .9rem; font-weight: 700; }
 .learn-kana-content { display: flex; flex-direction: column; gap: 1rem; }
 .learn-kana-sections { display: flex; flex-direction: column; gap: 1.2rem; }
 .learn-kana-section { padding-top: .8rem; border-top: 2px dashed color-mix(in srgb, var(--sample-ink) 40%, transparent); }
@@ -3239,6 +3245,9 @@ html { scroll-behavior: smooth; }
 .learn-search-top input { width: 100%; min-height: 32px; box-sizing: border-box; padding: .35rem .65rem; font-size: .85rem; }
 .learn-journey { grid-template-columns: minmax(11rem, 18%) minmax(0, 1fr); gap: .65rem; }
 .learn-next-lesson { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 3px solid var(--sample-ink); border-radius: .65rem; background: var(--sample-peach); box-shadow: var(--sample-shadow); }
+.learn-next-lesson .learn-eyebrow,
+.learn-next-lesson .learn-next-progress-label { color: var(--sample-ink); }
+.learn-next-lesson.is-unavailable { background: var(--sample-soft); }
 .learn-next-lesson h2 { margin: .15rem 0 .55rem; font-family: 'Nunito', 'Noto Sans JP', sans-serif; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 1000; line-height: 1.2; letter-spacing: -.015em; }
 .learn-next-lesson > div { min-width: 0; flex: 1; }
 .learn-next-progress { width: min(26rem, 100%); height: .55rem; overflow: hidden; border: 1.5px solid var(--sample-ink); border-radius: 99px; background: white; }

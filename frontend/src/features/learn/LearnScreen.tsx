@@ -62,11 +62,14 @@ function LoadState({ label = 'Đang tải dữ liệu...' }: { label?: string })
   return <p className="learn-status" role="status">{label}</p>
 }
 
-function ErrorState({ onRetry }: { onRetry: () => void }) {
+function ErrorState({ onRetry, isRetrying = false, message = 'Chưa tải được dữ liệu giáo trình.' }: { onRetry: () => void; isRetrying?: boolean; message?: string }) {
   return (
     <div className="learn-empty-state" role="alert">
-      <p>Chưa tải được dữ liệu giáo trình.</p>
-      <button className="learn-action-button bauhaus-focus" type="button" onClick={onRetry}>Thử lại</button>
+      <p>{message}</p>
+      <p className="learn-error-help">Kiểm tra kết nối rồi thử lại. Nếu lỗi tiếp tục, hãy đăng nhập lại hoặc liên hệ hỗ trợ.</p>
+      <button className="learn-action-button bauhaus-focus" type="button" onClick={onRetry} disabled={isRetrying} aria-busy={isRetrying}>
+        {isRetrying ? 'Đang thử lại...' : 'Thử lại'}
+      </button>
     </div>
   )
 }
@@ -877,18 +880,18 @@ export default function LearnScreen({
             <span className="learn-source-pill">{kanaQuery.data?.length ?? 0} mục</span>
           </div>
           {kanaQuery.isPending && <LoadState label="Đang tải bảng chữ cái..." />}
-          {kanaQuery.isError && <ErrorState onRetry={() => void kanaQuery.refetch()} />}
+          {kanaQuery.isError && <ErrorState onRetry={() => void kanaQuery.refetch()} isRetrying={kanaQuery.isFetching} message="Chưa tải được bảng chữ cái." />}
           {kanaQuery.isSuccess && <KanaLearningPath items={kanaQuery.data} alphabetType={alphabetType} />}
         </section>
       ) : (
         <div className="learn-journey">
-          <section className="learn-next-lesson">
+          <section className={`learn-next-lesson ${!groupsQuery.isSuccess || !selectedGroup ? 'is-unavailable' : ''}`} aria-label="Bài học tiếp theo">
             <div>
               <p className="learn-eyebrow">HỌC TIẾP TỪ CHỖ BẠN ĐANG DỞ</p>
               <h2>{selectedGroup?.title ?? `Bắt đầu ${level}`} · {kind === 'vocab' ? 'Từ vựng' : 'Ngữ pháp'} {level}</h2>
-              {kind === 'vocab' && <p className="learn-next-progress-label">Đã thuộc {nextProgressCount}/{selectedGroup?.count ?? 0} từ</p>}
-              {kind === 'grammar' && <p className="learn-next-progress-label">Đã học {Math.min(nextProgressCount, selectedGroup?.count ?? 0)}/{selectedGroup?.count ?? 0} mẫu</p>}
-              <div className="learn-next-progress" role="progressbar" aria-label={kind === 'vocab' ? 'Tiến độ từ đã thuộc' : 'Tiến độ bài học'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={nextProgressPercent}><span style={{ width: `${nextProgressPercent}%` }} /></div>
+              {groupsQuery.isSuccess && selectedGroup && kind === 'vocab' && <p className="learn-next-progress-label">Đã thuộc {nextProgressCount}/{selectedGroup.count} từ</p>}
+              {groupsQuery.isSuccess && selectedGroup && kind === 'grammar' && <p className="learn-next-progress-label">Đã học {Math.min(nextProgressCount, selectedGroup.count)}/{selectedGroup.count} mẫu</p>}
+              {groupsQuery.isSuccess && selectedGroup && <div className="learn-next-progress" role="progressbar" aria-label={kind === 'vocab' ? 'Tiến độ từ đã thuộc' : 'Tiến độ bài học'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={nextProgressPercent}><span style={{ width: `${nextProgressPercent}%` }} /></div>}
             </div>
             <div className="learn-next-lesson-actions">
               <div className="learn-next-levels" role="group" aria-label="Cấp độ JLPT">
@@ -896,17 +899,17 @@ export default function LearnScreen({
                   <button className={`learn-next-level bauhaus-focus ${level === item ? 'is-active' : ''}`} key={item} type="button" aria-pressed={level === item} onClick={() => { setLevel(item); setSelectedGroupId(''); setLearnOpen(false); setChatLineOpen(false); setActiveGrammarGame(null) }}>{item}</button>
                 ))}
               </div>
-              <button type="button" className="learn-next-button bauhaus-focus" onClick={() => document.getElementById('learn-lesson-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Tiếp tục học <span aria-hidden="true">→</span></button>
+              {groupsQuery.isSuccess && selectedGroup && <button type="button" className="learn-next-button bauhaus-focus" onClick={() => document.getElementById('learn-lesson-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Tiếp tục học <span aria-hidden="true">→</span></button>}
             </div>
           </section>
           <section className="learn-catalog" aria-label="Lưới bài học">
             <div className="learn-catalog-heading">
-              <div>{sourceLabel(level, kind) && <p className="learn-eyebrow">{sourceLabel(level, kind)}</p>}<h2>Đang học {level}</h2><p>{completedCount}/{groups.length} hoàn thành</p></div>
+              <div>{sourceLabel(level, kind) && <p className="learn-eyebrow">{sourceLabel(level, kind)}</p>}<h2>Đang học {level}</h2>{groupsQuery.isSuccess && <p>{completedCount}/{groups.length} hoàn thành</p>}</div>
               {groupsQuery.data && <span className="learn-count-badge">{groups.length} bài</span>}
             </div>
             {groups.length > 8 && <label className="learn-search-label"><span className="sr-only">Tìm bài hoặc mẫu</span><input value={groupSearch} onChange={(event) => setGroupSearch(event.target.value)} placeholder="Tìm bài / unit / chặng..." /></label>}
             {groupsQuery.isPending && <LoadState label="Đang tải danh sách bài..." />}
-            {groupsQuery.isError && <ErrorState onRetry={() => void groupsQuery.refetch()} />}
+            {groupsQuery.isError && <ErrorState onRetry={() => void groupsQuery.refetch()} isRetrying={groupsQuery.isFetching} />}
             {groupsQuery.isSuccess && groups.length === 0 && (
               <div className="learn-empty-state">Chưa có nhóm bài cho lựa chọn này.</div>
             )}
