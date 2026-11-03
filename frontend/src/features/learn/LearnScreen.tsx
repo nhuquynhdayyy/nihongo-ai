@@ -27,6 +27,9 @@ import { KanaLearningPath } from './KanaLearningPath'
 import { apiClient } from '../../lib/apiClient'
 import { MemriseDbSession } from './MemriseDbSession'
 import { fetchLearningProgress } from './learningApi'
+import { Effect } from '@animate-ui/react/primitives/effects/effect'
+import { motion } from 'motion/react'
+import { scale, spring, transition as motionTransition, useTempoTransition } from '@animate-ui/react/utils/motion'
 import type {
   AlphabetType,
   CurriculumGroup,
@@ -84,12 +87,22 @@ function Examples({ examples }: { examples?: CurriculumItem['examples'] }) {
   )
 }
 
-function VocabCard({ item, learned, toggleLearned, selectMode, selected, toggleSelected, accordionName, notebookAdded, notebookBusy, addToNotebook }: {
+function VocabCard({ item, learned, toggleLearned, selectMode, selected, toggleSelected, accordionName, notebookAdded, notebookBusy, addToNotebook, entranceDelay = 0 }: {
   item: CurriculumItem; learned: boolean; toggleLearned: () => void; selectMode: boolean
-  selected: boolean; toggleSelected: () => void; accordionName: string; notebookAdded: boolean; notebookBusy: boolean; addToNotebook: () => void
+  selected: boolean; toggleSelected: () => void; accordionName: string; notebookAdded: boolean; notebookBusy: boolean; addToNotebook: () => void; entranceDelay?: number
 }) {
+  const entranceTransition = useTempoTransition(motionTransition.reveal)
+  const pressTransition = useTempoTransition(spring.press)
+
   return (
-    <details name={accordionName} className={`learn-item-card learn-vocab-card learn-vocab-row ${learned ? 'is-learned' : ''}`} data-item-id={item.id}>
+    <Effect asChild delay={entranceDelay} fade={{ initialOpacity: 0 }} slide={{ direction: 'up', offset: 12 }} blur={{ initialBlur: 4 }} transition={entranceTransition}>
+      <motion.details
+        name={accordionName}
+        className={`learn-item-card learn-vocab-card learn-vocab-row ${learned ? 'is-learned' : ''}`}
+        data-item-id={item.id}
+        whileHover={{ y: -3, transition: entranceTransition }}
+        whileTap={{ scale: scale.choice, transition: pressTransition }}
+      >
       <summary onClick={(event) => {
         const target = event.target as HTMLElement
         if (target.closest('button,input,label')) event.preventDefault()
@@ -116,7 +129,8 @@ function VocabCard({ item, learned, toggleLearned, selectMode, selected, toggleS
         <button type="button" className="learn-action-button bauhaus-focus" aria-pressed={learned} onClick={toggleLearned}>{learned ? '✓ Đã thuộc' : 'Đã thuộc'}</button>
         {selectMode && <button type="button" className="learn-action-button bauhaus-focus" aria-pressed={selected} onClick={toggleSelected}>{selected ? 'Đã chọn' : 'Chọn từ'}</button>}
       </div>
-    </details>
+      </motion.details>
+    </Effect>
   )
 }
 
@@ -400,7 +414,7 @@ function MemriseVocabularySession({ items, level, groupId, onClose }: {
         </div>
         <span className="learn-source-pill">{Math.min(completed + (introBatch ? introIndex + 1 : 1), total)}/{total}</span>
       </div>
-      <div className="learn-session-progress" role="progressbar" aria-label="Tiến độ phiên học" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
+      <div className="learn-session-progress" role="progressbar" aria-label={`Tiến độ phiên học: ${progress}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
       <div className={`learn-memrise-card is-${stage}`}>
         <span className="learn-eyebrow">{stage === 'intro' ? 'TỪ MỚI' : stage === 'audio' ? 'ÂM THANH' : stage === 'typing' ? 'TỰ GÕ' : 'KIỂM TRA'}</span>
         {stage === 'intro' && introBatch && <>
@@ -454,6 +468,8 @@ function VocabList({ items, level, groupId, onReview }: { items: CurriculumItem[
   const [notebookWords, setNotebookWords] = useState<Set<string>>(new Set())
   const [notebookBusyWord, setNotebookBusyWord] = useState<string | null>(null)
   const [notebookNotice, setNotebookNotice] = useState<string | null>(null)
+  const [notebookLoadError, setNotebookLoadError] = useState(false)
+  const [notebookRetry, setNotebookRetry] = useState(0)
   const counts = { all: items.length, learned: items.filter((item) => learned.isLearned(item.id)).length }
   const shown = items.filter((item) => filter === 'all' || learned.isLearned(item.id) === (filter === 'learned'))
   const setFilterValue = (value: 'all' | 'unlearned' | 'learned') => { setFilter(value); setProgress(filterKey, value) }
@@ -464,18 +480,26 @@ function VocabList({ items, level, groupId, onReview }: { items: CurriculumItem[
     const token = localStorage.getItem('access_token')
     if (!token) {
       setNotebookWords(new Set())
+      setNotebookLoadError(false)
       return
     }
     let cancelled = false
+    setNotebookLoadError(false)
     void apiClient.get<NotebookListResponse>('/api/notebook', { params: { page: 1, page_size: 100 } })
       .then((response) => {
-        if (!cancelled) setNotebookWords(new Set(response.data.items.map((entry) => entry.vocab_word)))
+        if (!cancelled) {
+          setNotebookWords(new Set(response.data.items.map((entry) => entry.vocab_word)))
+          setNotebookLoadError(false)
+        }
       })
       .catch(() => {
-        if (!cancelled) setNotebookNotice('Chưa tải được trạng thái sổ tay.')
+        if (!cancelled) {
+          setNotebookLoadError(true)
+          setNotebookNotice('Chưa tải được trạng thái sổ tay.')
+        }
       })
     return () => { cancelled = true }
-  }, [groupId, level])
+  }, [groupId, level, notebookRetry])
   const addToNotebook = async (item: CurriculumItem) => {
     const word = item.word?.trim()
     if (!word) return
@@ -515,7 +539,10 @@ function VocabList({ items, level, groupId, onReview }: { items: CurriculumItem[
         <button type="button" onClick={() => setSelectedIds([])}>Bỏ chọn</button>
       </div>}
     </div>
-    {notebookNotice && <p className="learn-notebook-notice" role="status">{notebookNotice}</p>}
+    {notebookNotice && <div className="learn-notebook-notice" role={notebookLoadError ? 'alert' : 'status'}>
+      <span>{notebookNotice}</span>
+      {notebookLoadError && <button type="button" className="learn-action-button bauhaus-focus" onClick={() => setNotebookRetry((value) => value + 1)}>Thử lại</button>}
+    </div>}
     {selectMode && selectedIds.length > 0 && <div className="vocab-selection-bar" role="region" aria-label="Thao tác với từ đã chọn">
       <span>Đã chọn {selectedIds.length} từ</span>
       <button type="button" onClick={() => bulkSetLearned(true)}>Đánh dấu đã thuộc</button>
@@ -523,7 +550,7 @@ function VocabList({ items, level, groupId, onReview }: { items: CurriculumItem[
       <button type="button" onClick={() => onReview(selectedIds)}>Ôn các từ đã chọn</button>
     </div>}
     {shown.length === 0 ? <div className="learn-empty-state">{filter === 'learned' ? 'Chưa có từ nào được đánh dấu đã thuộc.' : 'Bạn đã thuộc hết từ trong bài này.'} <button className="learn-action-button bauhaus-focus" type="button" onClick={() => setFilterValue('all')}>Xem tất cả</button></div> :
-      <div className="learn-item-grid vocab-compact-list">{shown.map((item) => <VocabCard key={item.id} item={item} learned={learned.isLearned(item.id)} toggleLearned={() => learned.toggle(item.id)} selectMode={selectMode} selected={selectedIds.includes(item.id)} toggleSelected={() => updateSelected(item.id)} accordionName={`vocab-${level}-${groupId}`} notebookAdded={notebookWords.has(item.word ?? '')} notebookBusy={notebookBusyWord === item.word} addToNotebook={() => { void addToNotebook(item) }} />)}</div>}
+      <div className="learn-item-grid vocab-compact-list">{shown.map((item, index) => <VocabCard key={item.id} item={item} learned={learned.isLearned(item.id)} toggleLearned={() => learned.toggle(item.id)} selectMode={selectMode} selected={selectedIds.includes(item.id)} toggleSelected={() => updateSelected(item.id)} accordionName={`vocab-${level}-${groupId}`} notebookAdded={notebookWords.has(item.word ?? '')} notebookBusy={notebookBusyWord === item.word} addToNotebook={() => { void addToNotebook(item) }} entranceDelay={Math.min(index, 8) * 35} />)}</div>}
   </>
 }
 
@@ -917,7 +944,10 @@ export default function LearnScreen({
             )}
           </section>
 
-          <section className="learn-content" id="learn-lesson-content" aria-live="polite">
+          <section className="learn-content" id="learn-lesson-content" aria-busy={itemsQuery.isPending}>
+            <div className="sr-only" role="status" aria-live="polite">
+              {itemsQuery.isPending ? 'Đang tải nội dung bài học.' : itemsQuery.isSuccess ? `Đã tải ${itemsQuery.data.length} mục học.` : ''}
+            </div>
             <div className="learn-content-toolbar">
               <div className="learn-segmented-control learn-content-switch" role="group" aria-label="Loại nội dung">
                 {kinds.map((item) => (
@@ -957,14 +987,14 @@ export default function LearnScreen({
                 )}
                 {kind === 'vocab' && (
                   <div className="learn-activity-bar" role="group" aria-label="Chọn hoạt động học">
-                    <button type="button" className={`learn-activity-option learn-option-primary ${learnOpen ? 'is-active' : ''}`} onClick={() => { setLearnOpen((open) => !open); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setReviewIds(null) }}>Học</button>
-                    <button type="button" className={`learn-activity-option ${!learnOpen && !flashcardsOpen && !quizOpen && !blankOpen && !memoryOpen && !bambooOpen ? 'is-active' : ''}`} onClick={() => { setLearnOpen(false); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setReviewIds(null) }}>Danh sách</button>
-                    <button type="button" className={`learn-activity-option ${flashcardsOpen ? 'is-active' : ''}`} disabled={!flashcardsAvailable || !flashcardsHaveData} onClick={() => { setLearnOpen(false); setFlashcardsOpen(!flashcardsOpen); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Flashcard</button>
-                    <button type="button" className={`learn-activity-option ${quizOpen ? 'is-active' : ''}`} disabled={!quizAvailable || !quizHasData} onClick={() => { setLearnOpen(false); setQuizOpen(!quizOpen); setFlashcardsOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Trắc nghiệm</button>
-                    <button type="button" className={`learn-activity-option ${blankOpen ? 'is-active' : ''}`} disabled={!blankAvailable || !blankHasData} onClick={() => { setLearnOpen(false); setBlankOpen(!blankOpen); setFlashcardsOpen(false); setQuizOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Điền từ</button>
-                    <button type="button" className={`learn-activity-option ${memoryOpen ? 'is-active' : ''}`} disabled={!memoryAvailable || !memoryHasData} onClick={() => { setLearnOpen(false); setMemoryOpen(!memoryOpen); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setBambooOpen(false) }}>Nối cặp</button>
+                    <button type="button" aria-pressed={learnOpen} className={`learn-activity-option learn-option-primary ${learnOpen ? 'is-active' : ''}`} onClick={() => { setLearnOpen((open) => !open); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setReviewIds(null) }}>Học</button>
+                    <button type="button" aria-pressed={!learnOpen && !flashcardsOpen && !quizOpen && !blankOpen && !memoryOpen && !bambooOpen} className={`learn-activity-option ${!learnOpen && !flashcardsOpen && !quizOpen && !blankOpen && !memoryOpen && !bambooOpen ? 'is-active' : ''}`} onClick={() => { setLearnOpen(false); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false); setReviewIds(null) }}>Danh sách</button>
+                    <button type="button" aria-pressed={flashcardsOpen} className={`learn-activity-option ${flashcardsOpen ? 'is-active' : ''}`} disabled={!flashcardsAvailable || !flashcardsHaveData} onClick={() => { setLearnOpen(false); setFlashcardsOpen(!flashcardsOpen); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Flashcard</button>
+                    <button type="button" aria-pressed={quizOpen} className={`learn-activity-option ${quizOpen ? 'is-active' : ''}`} disabled={!quizAvailable || !quizHasData} onClick={() => { setLearnOpen(false); setQuizOpen(!quizOpen); setFlashcardsOpen(false); setBlankOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Trắc nghiệm</button>
+                    <button type="button" aria-pressed={blankOpen} className={`learn-activity-option ${blankOpen ? 'is-active' : ''}`} disabled={!blankAvailable || !blankHasData} onClick={() => { setLearnOpen(false); setBlankOpen(!blankOpen); setFlashcardsOpen(false); setQuizOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Điền từ</button>
+                    <button type="button" aria-pressed={memoryOpen} className={`learn-activity-option ${memoryOpen ? 'is-active' : ''}`} disabled={!memoryAvailable || !memoryHasData} onClick={() => { setLearnOpen(false); setMemoryOpen(!memoryOpen); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setBambooOpen(false) }}>Nối cặp</button>
                     {bambooAvailable && bambooHasData && <button type="button" className={`learn-activity-option ${bambooOpen ? 'is-active' : ''}`} aria-pressed={bambooOpen} onClick={() => { setLearnOpen(false); setBambooOpen((open) => !open); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }}>Gấu trúc hái tre</button>}
-                    <button type="button" className="learn-activity-option is-coming" disabled>Boss · sắp có</button>
+                    <button type="button" aria-pressed="false" className="learn-activity-option is-coming" disabled>Boss · sắp có</button>
                   </div>
                 )}
                 {kind === 'grammar' && gamesQuery.isPending && <LoadState label="Đang kiểm tra trò chơi ngữ pháp khả dụng..." />}

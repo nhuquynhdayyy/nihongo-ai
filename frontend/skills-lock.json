@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "design-audit": {
+      "source": "Kappaemme-git/codex-design-audit-skill",
+      "sourceType": "github",
+      "skillPath": "design-audit/SKILL.md",
+      "computedHash": "2f6944a1875cf316793cc12b55114056bf41233e446746d0d4e15a02aba009dd"
+    }
+  }
+}

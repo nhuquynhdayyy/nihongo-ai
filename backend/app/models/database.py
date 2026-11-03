@@ -219,6 +219,7 @@ class UserNotebook(Base):
     vocab_meaning = Column(Text, nullable=False)
     jlpt_level = Column(String(10), nullable=True)
     is_memorized = Column(Boolean, default=False, nullable=False)
+    is_hard = Column(Boolean, default=False, nullable=False, index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User")

@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Optional
 from sqlalchemy.orm import Session
+from sqlalchemy import asc, desc
 from app.models.database import UserNotebook, Vocabulary
 from app.schemas.notebook import NotebookAddRequest, NotebookEntryOut, NotebookListResponse
 from app.services.daily_activity import record_daily_task
@@ -52,7 +53,11 @@ def get_notebook(
     user_id: uuid.UUID,
     page: int = 1,
     page_size: int = 20,
-    jlpt_level: Optional[str] = None
+    jlpt_level: Optional[str] = None,
+    status_filter: str = "all",
+    sort_by: str = "created_at",
+    sort_order: str = "desc",
+    hide_meaning: bool = False,
 ) -> NotebookListResponse:
     """
     Lấy danh sách sổ tay của user có phân trang và lọc theo jlpt_level (nếu có).
@@ -63,21 +68,52 @@ def get_notebook(
     if jlpt_level:
         query = query.filter(UserNotebook.jlpt_level == jlpt_level)
 
+    counts = {
+        "all": query.count(),
+        "new": query.filter(UserNotebook.is_memorized.is_(False)).count(),
+        "learning": query.filter(UserNotebook.is_memorized.is_(False)).count(),
+        "mastered": query.filter(UserNotebook.is_memorized.is_(True)).count(),
+        "hard": query.filter(UserNotebook.is_hard.is_(True)).count(),
+    }
+
+    if status_filter == "mastered":
+        query = query.filter(UserNotebook.is_memorized.is_(True))
+    elif status_filter in {"new", "learning"}:
+        query = query.filter(UserNotebook.is_memorized.is_(False))
+    elif status_filter == "hard":
+        query = query.filter(UserNotebook.is_hard.is_(True))
+
+    sort_column = {
+        "created_at": UserNotebook.created_at,
+        "level": UserNotebook.jlpt_level,
+        "memorized": UserNotebook.is_memorized,
+        "hard": UserNotebook.is_hard,
+    }.get(sort_by, UserNotebook.created_at)
+    ordering = desc(sort_column) if sort_order == "desc" else asc(sort_column)
+
     total = query.count()
     offset = (page - 1) * page_size
 
     items = (
-        query.order_by(UserNotebook.created_at.desc())
+        query.order_by(ordering, UserNotebook.id)
         .offset(offset)
         .limit(page_size)
         .all()
     )
 
+    entries = []
+    for item in items:
+        entry = NotebookEntryOut.model_validate(item)
+        if hide_meaning:
+            entry.vocab_meaning = None
+        entries.append(entry)
+
     return NotebookListResponse(
-        items=[NotebookEntryOut.model_validate(item) for item in items],
+        items=entries,
         total=total,
         page=page,
-        page_size=page_size
+        page_size=page_size,
+        counts=counts,
     )
 
 
@@ -120,6 +156,25 @@ def toggle_memorized(
         return None
 
     entry.is_memorized = not entry.is_memorized
+    db.commit()
+    db.refresh(entry)
+    return NotebookEntryOut.model_validate(entry)
+
+
+def toggle_hard(
+    db: Session,
+    user_id: uuid.UUID,
+    entry_id: uuid.UUID,
+) -> Optional[NotebookEntryOut]:
+    entry = (
+        db.query(UserNotebook)
+        .filter_by(id=entry_id, user_id=user_id)
+        .first()
+    )
+    if not entry:
+        return None
+
+    entry.is_hard = not entry.is_hard
     db.commit()
     db.refresh(entry)
     return NotebookEntryOut.model_validate(entry)
