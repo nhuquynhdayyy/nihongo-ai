@@ -635,7 +635,7 @@ interface LearnScreenProps {
 
 export default function LearnScreen({
   section = 'beginner',
-  isLoggedIn = true,
+  isLoggedIn = false,
   onOpenAuthModal = () => undefined,
 }: LearnScreenProps) {
   const [level, setLevel] = useState<CurriculumLevel>('N5')
@@ -760,20 +760,17 @@ export default function LearnScreen({
 
   const getGroupProgress = (group: CurriculumGroup) => {
     const serverProgress = kind === 'vocab' ? dbProgressByLesson.get(group.id) : undefined
-    if (serverProgress) {
-      return {
-        passedBoss: false,
-        learnedCount: serverProgress.known_items,
-        hasReachedThreshold: serverProgress.is_unlocked || serverProgress.known_items / Math.max(group.count, 1) >= 0.8,
-      }
-    }
     const progressKey = `${level.toLowerCase()}:${kind}:${group.id}`
     const status = getProgress<{ passedBoss?: boolean }>(progressKey, {})
-    const learnedCount = getProgress<string[]>(`${progressKey}:learned`, []).length
+    const localLearnedCount = getProgress<string[]>(`${progressKey}:learned`, []).length
+    // A backend "unlocked" flag is not proof of completion. The previous
+    // lesson must reach 80%, unless its boss has been passed.
+    const learnedCount = Math.max(serverProgress?.known_items ?? 0, localLearnedCount)
+    const passedBoss = Boolean(status.passedBoss)
     return {
-      passedBoss: Boolean(status.passedBoss),
+      passedBoss,
       learnedCount: Math.min(group.count, learnedCount),
-      hasReachedThreshold: Boolean(status.passedBoss)
+      hasReachedThreshold: passedBoss
         || (group.count > 0 && learnedCount / group.count >= 0.8),
     }
   }
@@ -933,8 +930,6 @@ export default function LearnScreen({
                       key={group.id}
                       type="button"
                       aria-pressed={selected}
-
-                      disabled={locked}
                       aria-disabled={locked}
                       onClick={() => selectLesson(group, index)}
 
