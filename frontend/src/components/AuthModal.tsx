@@ -19,12 +19,27 @@ interface AuthModalProps {
 
 const OTP_RESEND_COOLDOWN = 60
 
-const getErrorMessage = (err: any, fallback: string): string => {
+const getErrorMessage = (err: any, fallback: string, invalidCredentials = false): string => {
+  if (!err?.response) return 'Không kết nối được. Kiểm tra mạng rồi thử lại.'
+  if (err.response.status === 429) return 'Bạn đã thử quá nhiều lần. Hãy đợi vài phút.'
+  if (err.response.status >= 500) return 'Có lỗi từ máy chủ. Vui lòng thử lại sau.'
+  if (invalidCredentials && (err.response.status === 400 || err.response.status === 401)) return 'Email hoặc mật khẩu không đúng.'
   const detail = err?.response?.data?.detail
   if (typeof detail === 'string') return detail
   if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg
   return fallback
 }
+
+const PasswordVisibilityIcon = ({ hidden }: { hidden: boolean }) => hidden ? (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="mx-auto h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M3 3l18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.9 5.2A10.8 10.8 0 0 1 12 5c5.5 0 9 7 9 7a16.8 16.8 0 0 1-3.1 3.9M6.2 6.2C3.9 7.8 3 12 3 12s3.5 7 9 7a9.7 9.7 0 0 0 3.4-.6" />
+  </svg>
+) : (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="mx-auto h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+    <circle cx="12" cy="12" r="2.5" />
+  </svg>
+)
 
 export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalProps) {
   const [isLogin, setIsLogin] = useState(true)
@@ -41,7 +56,11 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
   const [otp, setOtp] = useState('')
   const [cooldown, setCooldown] = useState(0)
   const [resending, setResending] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
+  const [capsLockOn, setCapsLockOn] = useState(false)
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({})
   const dialogRef = useRef<HTMLDivElement>(null)
+  const returnFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (cooldown <= 0) return
@@ -52,8 +71,10 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
   useEffect(() => {
     if (!isOpen) return
     const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
+    returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const focusFirst = () => {
-      const first = dialogRef.current?.querySelector<HTMLElement>(focusableSelector)
+      const first = dialogRef.current?.querySelector<HTMLElement>('[data-auth-email]')
+        ?? dialogRef.current?.querySelector<HTMLElement>(focusableSelector)
       first?.focus()
     }
     const frame = window.requestAnimationFrame(focusFirst)
@@ -80,6 +101,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
       window.cancelAnimationFrame(frame)
       document.removeEventListener('keydown', handleTab)
       document.removeEventListener('keydown', handleEscape)
+      if (returnFocusRef.current) window.requestAnimationFrame(() => returnFocusRef.current?.focus())
     }
   }, [isOpen, onClose])
 
@@ -93,13 +115,48 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     setCooldown(0)
     setErrorMsg('')
     setSuccessMsg('')
+    setShowPassword(false)
+    setCapsLockOn(false)
+    setFieldErrors({})
     onClose()
+  }
+
+  const validateEmail = () => {
+    if (!email.trim()) return 'Vui lòng nhập email.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return 'Email không đúng định dạng.'
+    return ''
+  }
+
+  const validateAuthFields = () => {
+    const nextErrors: { email?: string; password?: string } = {}
+    const emailError = validateEmail()
+    if (emailError) nextErrors.email = emailError
+    if (!password) nextErrors.password = 'Vui lòng nhập mật khẩu.'
+    setFieldErrors(nextErrors)
+    return Object.keys(nextErrors).length === 0
+  }
+
+  const handlePasswordKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    setCapsLockOn(event.getModifierState('CapsLock'))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorMsg('')
     setSuccessMsg('')
+    setFieldErrors({})
+    if (isLogin && !validateAuthFields()) return
+    if (!isLogin) {
+      const emailError = validateEmail()
+      if (emailError) {
+        setFieldErrors({ email: emailError })
+        return
+      }
+      if (password.length < 8) {
+        setFieldErrors({ password: 'Mật khẩu phải có ít nhất 8 ký tự.' })
+        return
+      }
+    }
     setLoading(true)
 
     try {
@@ -142,7 +199,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         setStep('verify')
         setErrorMsg('Tài khoản chưa được xác thực. Vui lòng nhập mã OTP đã gửi đến email của bạn.')
       } else {
-        setErrorMsg(getErrorMessage(err, 'Thao tác thất bại. Vui lòng thử lại.'))
+        setErrorMsg(getErrorMessage(err, 'Có lỗi từ máy chủ. Vui lòng thử lại sau.', isLogin))
       }
     } finally {
       setLoading(false)
@@ -195,15 +252,16 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     setErrorMsg('')
     setSuccessMsg('')
 
-    if (!email) {
-      setErrorMsg('Vui lòng nhập địa chỉ email.')
+    const emailError = validateEmail()
+    if (emailError) {
+      setFieldErrors({ email: emailError })
       return
     }
 
     setLoading(true)
     try {
-      const res = await apiClient.post<{ message: string }>('/api/auth/forgot-password', { email })
-      setSuccessMsg(res.data.message || 'Đã gửi hướng dẫn đặt lại mật khẩu vào email của bạn.')
+      await apiClient.post<{ message: string }>('/api/auth/forgot-password', { email })
+      setSuccessMsg('Nếu email tồn tại trong hệ thống, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.')
     } catch (err: any) {
       setErrorMsg(getErrorMessage(err, 'Không thể gửi yêu cầu đặt lại mật khẩu.'))
     } finally {
@@ -247,7 +305,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
             type="button"
             onClick={handleClose}
             aria-label="Đóng hộp thoại"
-            className="border-2 border-bauhaus-foreground bg-bauhaus-red px-2 py-0.5 text-xs font-bold text-white shadow-hard"
+            className="min-h-10 min-w-10 border-2 border-bauhaus-foreground bg-bauhaus-red px-2 py-1 text-base font-bold text-white shadow-hard focus:outline-none focus-visible:ring-2 focus-visible:ring-bauhaus-blue"
           >
             ✕
           </button>
@@ -341,16 +399,23 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               </p>
 
               <div>
-                <label className="block text-xs font-bold text-bauhaus-foreground">Email</label>
+                <label htmlFor="auth-email" className="block text-xs font-bold text-bauhaus-foreground">Email</label>
                 <input
+                  id="auth-email"
                   type="email"
                   required
+                  inputMode="email"
+                  autoComplete="email"
+                  data-auth-email
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => { setEmail(e.target.value); setFieldErrors((current) => ({ ...current, email: undefined })) }}
                   placeholder="user@example.com"
                   autoFocus
-                  className="mt-1 w-full border-2 border-bauhaus-foreground p-2 text-sm focus:outline-none"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? 'auth-email-error' : undefined}
+                  className={`mt-1 w-full border-2 p-2 text-sm focus:outline-none ${fieldErrors.email ? 'border-red-700' : 'border-bauhaus-foreground'}`}
                 />
+                {fieldErrors.email && <p id="auth-email-error" className="mt-1 text-xs font-bold text-red-700">{fieldErrors.email}</p>}
               </div>
 
               <button
@@ -413,20 +478,27 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               )}
 
               <div>
-                <label className="block text-xs font-bold text-bauhaus-foreground">Email</label>
+                <label htmlFor="auth-email" className="block text-xs font-bold text-bauhaus-foreground">Email</label>
                 <input
+                  id="auth-email"
                   type="email"
                   required
+                  inputMode="email"
+                  autoComplete="email"
+                  data-auth-email
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => { setEmail(e.target.value); setFieldErrors((current) => ({ ...current, email: undefined })) }}
                   placeholder="user@example.com"
-                  className="mt-1 w-full border-2 border-bauhaus-foreground p-2 text-sm focus:outline-none"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? 'auth-email-error' : undefined}
+                  className={`mt-1 w-full border-2 p-2 text-sm focus:outline-none ${fieldErrors.email ? 'border-red-700' : 'border-bauhaus-foreground'}`}
                 />
+                {fieldErrors.email && <p id="auth-email-error" className="mt-1 text-xs font-bold text-red-700">{fieldErrors.email}</p>}
               </div>
 
               <div>
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-bauhaus-foreground">Mật khẩu</label>
+                  <label htmlFor="auth-password" className="block text-xs font-bold text-bauhaus-foreground">Mật khẩu</label>
                   {isLogin && (
                     <button
                       type="button"
@@ -441,14 +513,25 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                     </button>
                   )}
                 </div>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="mt-1 w-full border-2 border-bauhaus-foreground p-2 text-sm focus:outline-none"
-                />
+                <div className="relative mt-1">
+                  <input
+                    id="auth-password"
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    autoComplete={isLogin ? 'current-password' : 'new-password'}
+                    value={password}
+                    onChange={(e) => { setPassword(e.target.value); setFieldErrors((current) => ({ ...current, password: undefined })) }}
+                    onKeyDown={handlePasswordKey}
+                    onKeyUp={handlePasswordKey}
+                    placeholder="••••••••"
+                    aria-invalid={Boolean(fieldErrors.password)}
+                    aria-describedby={fieldErrors.password ? 'auth-password-error' : capsLockOn ? 'auth-caps-lock' : undefined}
+                    className={`w-full border-2 p-2 pr-24 text-sm focus:outline-none ${fieldErrors.password ? 'border-red-700' : 'border-bauhaus-foreground'}`}
+                  />
+                  <button type="button" className="absolute inset-y-0 right-0 min-h-10 min-w-12 px-2 text-xs font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-bauhaus-blue" aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)}><PasswordVisibilityIcon hidden={showPassword} /></button>
+                </div>
+                {capsLockOn && <p id="auth-caps-lock" className="mt-1 text-xs font-bold text-amber-700" role="status">Caps Lock đang bật.</p>}
+                {fieldErrors.password && <p id="auth-password-error" className="mt-1 text-xs font-bold text-red-700">{fieldErrors.password}</p>}
               </div>
 
               <button
@@ -456,7 +539,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                 disabled={loading}
                 className="mt-4 w-full border-2 border-bauhaus-foreground bg-bauhaus-blue py-2.5 font-bold text-white shadow-hard transition duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50"
               >
-                {loading ? 'Đang xử lý...' : isLogin ? 'Đăng Nhập' : 'Tạo Tài Khoản'}
+                {loading ? (isLogin ? 'Đang đăng nhập...' : 'Đang đăng ký...') : isLogin ? 'Đăng Nhập' : 'Tạo Tài Khoản'}
               </button>
             </form>
 
