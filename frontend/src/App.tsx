@@ -291,14 +291,14 @@ function AppContent() {
                   type="button"
                   aria-current={activeTab === tab.id ? 'page' : undefined}
                   className={`app-nav-item bauhaus-focus flex w-full items-center gap-3 px-3 py-2 text-sm font-black transition ${
-                    activeTab === tab.id ? 'ring-2 ring-bauhaus-blue ring-offset-2' : ''
+                    activeTab === tab.id ? 'bg-bauhaus-blue ring-2 ring-bauhaus-blue ring-offset-2' : ''
                   }`}
                   onClick={() => navigateTo(targetId, targetPath)}
                 >
                   <span
                     className={`grid h-7 w-7 place-items-center border-2 border-bauhaus-foreground text-lg ${tab.color}`}
                   >
-                    {tab.glyph}
+                    <span aria-hidden="true">{tab.glyph}</span>
                   </span>
                   <span className="app-nav-label">{tab.label}</span>
                 </button>

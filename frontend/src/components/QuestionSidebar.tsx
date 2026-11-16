@@ -72,7 +72,7 @@ export default function QuestionSidebar({
                 type="button"
                 onClick={() => handleQuestionClick(index)}
                 title={`Câu ${index + 1}: ${isAnswered ? 'Đã chọn đáp án' : 'Chưa chọn đáp án'}`}
-                aria-label={`Câu ${index + 1} ${isAnswered ? 'Đã chọn' : 'Chưa chọn'}`}
+                aria-label={`Mục ${index + 1} ${isAnswered ? 'Đã chọn' : 'Chưa chọn'}`}
                 className={`bauhaus-focus flex h-10 w-full items-center justify-center border-2 text-xs transition duration-150 ${
                   isCurrent
                     ? 'ring-2 ring-bauhaus-blue ring-offset-1 border-bauhaus-blue font-black scale-105'

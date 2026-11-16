@@ -1,0 +1,69 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import LearnScreen from './LearnScreen'
+import { fetchCurriculumGames, fetchCurriculumItems, fetchKana } from './curriculumApi'
+import { useLesson } from './useLesson'
+
+vi.mock('./curriculumApi', () => ({
+  fetchCurriculumGames: vi.fn(),
+  fetchCurriculumItems: vi.fn(),
+  fetchCurriculumGroups: vi.fn(),
+  fetchKana: vi.fn(),
+}))
+vi.mock('./learningApi', () => ({ fetchLearningProgress: vi.fn().mockResolvedValue([]) }))
+vi.mock('./useLesson', () => ({ useLesson: vi.fn() }))
+vi.mock('./KanaLearningPath', () => ({ KanaLearningPath: ({ alphabetType }: { alphabetType: string }) => <div data-testid="kana-path">Kana path: {alphabetType}</div> }))
+vi.mock('../../shared/progressStore', () => ({
+  getProgress: vi.fn((_key: string, fallback: unknown) => fallback),
+  setProgress: vi.fn(),
+  useLearnedWords: vi.fn(() => ({ learnedIds: [], isLearned: () => false, toggle: vi.fn(), setMany: vi.fn(), count: 0, total: 0 })),
+}))
+
+const mockedUseLesson = vi.mocked(useLesson)
+const mockedKana = vi.mocked(fetchKana)
+const mockedGames = vi.mocked(fetchCurriculumGames)
+const mockedItems = vi.mocked(fetchCurriculumItems)
+
+function wrapper({ children }: { children: React.ReactNode }) {
+  return <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{children}</QueryClientProvider>
+}
+
+const group = { id: 'g1', title: 'Bài 1', source: 'test', lesson_number: 1, count: 1 }
+const item = { id: 'w1', level: 'N5' as const, group_id: 'g1', source: 'test', word: '猫', furigana: 'ねこ', meaning_vi: 'Con mèo' }
+
+describe('LearnScreen', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockedKana.mockResolvedValue([{ id: 'k1', alphabet_type: 'Hiragana', character: 'あ', romaji: 'a', category: 'basic', subcategory: '', mnemonic_tip: '' }])
+    mockedGames.mockResolvedValue([])
+    mockedItems.mockResolvedValue([item] as never)
+    mockedUseLesson.mockReturnValue({
+      groups: { data: [], isLoading: false, isError: false, isSuccess: true, refetch: vi.fn() } as never,
+      items: { data: [], isLoading: false, isError: false, isSuccess: true, refetch: vi.fn() } as never,
+    })
+  })
+
+  it('renders beginner Kana content and changes alphabet', async () => {
+    render(<LearnScreen section="beginner" />, { wrapper })
+    expect(screen.getByRole('heading', { name: /học từng bước/i })).toBeInTheDocument()
+    expect(await screen.findByTestId('kana-path')).toHaveTextContent('Hiragana')
+    fireEvent.click(screen.getByRole('button', { name: 'Katakana' }))
+    await waitFor(() => expect(screen.getByTestId('kana-path')).toHaveTextContent('Katakana'))
+    expect(mockedKana).toHaveBeenCalled()
+  })
+
+  it('loads JLPT groups, selects content type and filters groups', async () => {
+    mockedUseLesson.mockReturnValue({
+      groups: { data: [group], isLoading: false, isError: false, isSuccess: true, refetch: vi.fn() } as never,
+      items: { data: [item], isLoading: false, isError: false, isSuccess: true, refetch: vi.fn() } as never,
+    })
+    render(<LearnScreen section="jlpt" isLoggedIn />, { wrapper })
+    expect((await screen.findAllByText('Bài 1')).length).toBeGreaterThan(0)
+    const search = screen.getByPlaceholderText(/tìm bài/i)
+    fireEvent.change(search, { target: { value: 'không tồn tại' } })
+    expect(screen.getByText(/không tìm thấy bài phù hợp/i)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /ngữ pháp/i }))
+    expect(screen.getByRole('group', { name: /loại nội dung/i })).toBeInTheDocument()
+  })
+})
