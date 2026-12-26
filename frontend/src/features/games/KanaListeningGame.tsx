@@ -5,7 +5,14 @@ import { LessonResultScreen } from './LessonShell'
 
 type Result = { stars: 1 | 2 | 3; wrongItemIds: string[] }
 
-function shuffled<T>(items: T[]) { return [...items].sort(() => Math.random() - 0.5) }
+function shuffled<T>(items: T[]) {
+  const result = [...items]
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1))
+    ;[result[index], result[swapIndex]] = [result[swapIndex], result[index]]
+  }
+  return result
+}
 
 export function KanaListeningGame({ items, onFinish }: { items: KanaItem[]; onFinish: (result: Result) => void }) {
   const questions = useMemo(() => shuffled(items).slice(0, Math.min(6, items.length)), [items])
@@ -18,7 +25,18 @@ export function KanaListeningGame({ items, onFinish }: { items: KanaItem[]; onFi
   const audio = useKanaAudio(question ?? items[0] ?? { id: '', character: '', romaji: '', alphabet_type: 'Hiragana', category: '', subcategory: '', mnemonic_tip: '' })
   const canListen = Boolean(question && audio.canPlay)
   const effectiveDirection = direction === 'listen' && canListen ? 'listen' : 'read'
-  const options = useMemo(() => question ? shuffled([question, ...shuffled(items.filter((item) => item.id !== question.id && item.romaji[0] === question.romaji[0])).slice(0, 3), ...shuffled(items.filter((item) => item.id !== question.id))]).slice(0, 4) : [], [items, question])
+  const options = useMemo(() => {
+    if (!question) return []
+    const seenIds = new Set([question.id])
+    const seenRomaji = new Set([question.romaji])
+    const distractors = shuffled(items).filter((item) => {
+      if (seenIds.has(item.id) || seenRomaji.has(item.romaji)) return false
+      seenIds.add(item.id)
+      seenRomaji.add(item.romaji)
+      return true
+    }).slice(0, 3)
+    return shuffled([question, ...distractors])
+  }, [items, question])
   const answer = (item: KanaItem) => {
     if (!question) return
     const correct = effectiveDirection === 'listen' ? item.id === question.id : item.romaji === question.romaji
