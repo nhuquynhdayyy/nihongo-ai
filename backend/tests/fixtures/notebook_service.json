@@ -1,0 +1,60 @@
+{
+  "vocabulary_defaults": {
+    "user_id": "38b749e7-f94d-4939-ae09-24e4f56a6d01",
+    "vocabulary_id": "03b4d3a5-a014-414b-b8eb-e2a255ad49c9",
+    "word": "図書館",
+    "reading": "としょかん",
+    "meaning": "thư viện",
+    "jlpt_level": "N5",
+    "expected_created": true,
+    "expected_is_memorized": false,
+    "expected_is_hard": false
+  },
+  "duplicate_entry": {
+    "user_id": "38b749e7-f94d-4939-ae09-24e4f56a6d01",
+    "entry_id": "eaeaa9e9-1fe3-4fb5-b6a8-ddd2efedc6b4",
+    "word": "図書館",
+    "reading": "としょかん",
+    "meaning": "thư viện",
+    "jlpt_level": "N5",
+    "created_at": "2026-12-20T10:00:00",
+    "memorized": false,
+    "hard": false,
+    "expected_created": false
+  },
+  "foreign_entry_access": {
+    "owner_id": "38b749e7-f94d-4939-ae09-24e4f56a6d01",
+    "other_user_id": "9fd11b3b-1c3f-4767-8105-b6c4ade5c203",
+    "entry_id": "eaeaa9e9-1fe3-4fb5-b6a8-ddd2efedc6b4",
+    "expected_delete_result": false,
+    "expected_toggle_result": null
+  },
+  "hide_meaning": {
+    "user_id": "38b749e7-f94d-4939-ae09-24e4f56a6d01",
+    "entry_id": "eaeaa9e9-1fe3-4fb5-b6a8-ddd2efedc6b4",
+    "created_at": "2026-12-20T10:00:00",
+    "word": "図書館",
+    "reading": "としょかん",
+    "meaning": "thư viện",
+    "jlpt_level": "N5",
+    "memorized": false,
+    "hard": false,
+    "foreign_entry": {
+      "user_id": "9fd11b3b-1c3f-4767-8105-b6c4ade5c203",
+      "entry_id": "36c3fb30-96a8-4f82-bd21-30fba30aa54a",
+      "created_at": "2026-12-19T10:00:00",
+      "word": "学校",
+      "reading": "がっこう",
+      "meaning": "trường học",
+      "jlpt_level": "N5",
+      "memorized": true,
+      "hard": true
+    },
+    "page": 1,
+    "page_size": 10,
+    "hide_meaning": true,
+    "expected_total": 1,
+    "expected_entry_ids": ["eaeaa9e9-1fe3-4fb5-b6a8-ddd2efedc6b4"],
+    "expected_meaning": null
+  }
+}
