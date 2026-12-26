@@ -12,10 +12,12 @@ from app.core.database import SessionLocal
 from app.models.database import (
     Exam,
     ExamSubmission,
+    DailyTaskProgress,
     Question,
     QuestionOption,
     ReadingPassage,
     User,
+    UserWeaknessTracking,
 )
 
 
@@ -60,6 +62,73 @@ def admin_api_cases():
 @pytest.fixture
 def reading_custom_service_cases():
     return load_test_fixture("reading_custom_service")
+
+
+@pytest.fixture
+def mixed_submission_cases():
+    return load_test_fixture("mixed_exam_submission")
+
+
+@pytest.fixture
+def mixed_submission_fixture(mixed_submission_cases):
+    from app.core.security import create_access_token
+
+    case = mixed_submission_cases["mixed_exam"]
+    db = SessionLocal()
+    user_data = case["user"]
+    exam_data = case["exam"]
+    question_data = case["question"]
+    user = User(
+        id=UUID(user_data["id"]),
+        email=user_data["email"],
+        hashed_password=user_data["hashed_password"],
+        role=user_data["role"],
+    )
+    exam = Exam(
+        id=UUID(exam_data["id"]),
+        title=exam_data["title"],
+        skill_type=exam_data["skill_type"],
+        jlpt_level=exam_data["jlpt_level"],
+        is_generated_by_ai=exam_data["is_generated_by_ai"],
+        is_composite=exam_data["is_composite"],
+    )
+    question = Question(
+        id=UUID(question_data["id"]),
+        exam_id=exam.id,
+        question_text=question_data["question_text"],
+        question_type=question_data["question_type"],
+        explanation=question_data["explanation"],
+        evidence=question_data["evidence"],
+        options=[
+            QuestionOption(
+                id=UUID(option["id"]),
+                option_key=option["key"],
+                option_text=option["text"],
+                is_correct=option["correct"],
+            )
+            for option in question_data["options"]
+        ],
+    )
+    exam.questions = [question]
+    db.add_all([user, exam])
+    db.commit()
+    token = create_access_token(data={"sub": str(user.id), "role": user.role})
+
+    yield db, user, exam, question, {"Authorization": f"Bearer {token}"}
+
+    db.query(DailyTaskProgress).filter(
+        DailyTaskProgress.user_id == user.id
+    ).delete(synchronize_session=False)
+    db.query(UserWeaknessTracking).filter(
+        UserWeaknessTracking.user_id == user.id
+    ).delete(synchronize_session=False)
+    db.query(ExamSubmission).filter(
+        ExamSubmission.user_id == user.id
+    ).delete(synchronize_session=False)
+    db.delete(exam)
+    db.delete(user)
+    db.commit()
+    db.close()
 
 
 @pytest.fixture
