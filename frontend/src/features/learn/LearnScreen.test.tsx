@@ -79,4 +79,19 @@ describe('LearnScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: /thử lại|tải lại/i }))
     expect(refetch).toHaveBeenCalled()
   })
+
+  it('changes JLPT level and reloads the curriculum hook for that level', () => {
+    render(<LearnScreen section="jlpt" isLoggedIn />, { wrapper })
+    fireEvent.click(screen.getByRole('button', { name: 'N4' }))
+    expect(mockedUseLesson).toHaveBeenCalledWith('N4', 'vocab', '', true)
+  })
+
+  it('shows a kana loading error and requests a retry', async () => {
+    mockedKana.mockRejectedValue(new Error('kana offline'))
+    render(<LearnScreen section="beginner" />, { wrapper })
+    expect(await screen.findByRole('alert', {}, { timeout: 5000 })).toBeInTheDocument()
+    const callsBeforeRetry = mockedKana.mock.calls.length
+    fireEvent.click(screen.getByRole('button', { name: /thử lại|tải lại/i }))
+    await waitFor(() => expect(mockedKana.mock.calls.length).toBeGreaterThan(callsBeforeRetry))
+  })
 })
