@@ -66,4 +66,17 @@ describe('LearnScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: /ngữ pháp/i }))
     expect(screen.getByRole('group', { name: /loại nội dung/i })).toBeInTheDocument()
   })
+
+  it('shows a recoverable error and retries the JLPT catalog request', async () => {
+    const refetch = vi.fn()
+    mockedUseLesson.mockReturnValue({
+      groups: { data: undefined, isLoading: false, isError: true, isSuccess: false, refetch } as never,
+      items: { data: [], isLoading: false, isError: false, isSuccess: true, refetch: vi.fn() } as never,
+    })
+    render(<LearnScreen section="jlpt" isLoggedIn />, { wrapper })
+
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /thử lại|tải lại/i }))
+    expect(refetch).toHaveBeenCalled()
+  })
 })

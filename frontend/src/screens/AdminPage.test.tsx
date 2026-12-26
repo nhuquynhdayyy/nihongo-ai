@@ -51,4 +51,14 @@ describe('AdminPage', () => {
     expect(screen.getByRole('textbox')).toBeInTheDocument()
     await waitFor(() => expect(get).toHaveBeenCalledWith('/api/admin/passages', expect.anything()))
   })
+
+  it('shows an API error when loading the user tab fails', async () => {
+    get.mockImplementation(async (url) => {
+      if (String(url) === '/api/admin/users') throw new Error('offline')
+      return { data: {} } as never
+    })
+    renderAdmin('/admin/users')
+    expect(await screen.findByText(/không thể tải danh sách người dùng/i)).toBeInTheDocument()
+    expect(screen.getByText(/chưa có người dùng nào/i)).toBeInTheDocument()
+  })
 })
