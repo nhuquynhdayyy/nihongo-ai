@@ -136,7 +136,7 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
           </div>
         </div>
         <div className="nihongo-countdown-card">
-          <span>{data?.exam_label || 'JLPT 12/2026'}</span>
+          <span>{data?.exam_label || 'JLPT 07/2027'}</span>
           <strong>{data?.days_remaining ?? '--'}</strong>
           <small>ngày nữa<br /></small>
         </div>

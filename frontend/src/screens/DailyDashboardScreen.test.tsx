@@ -22,7 +22,7 @@ function renderDashboard(onNavigate = vi.fn()) {
 }
 
 const dashboard = {
-  display_name: 'Nguyên', exam_label: 'JLPT 12/2026', exam_date: '2026-12-06',
+  display_name: 'Nguyên', exam_label: 'JLPT 07/2027', exam_date: '2027-07-04',
   days_remaining: 54, streak_count: 5, mission_total: 3, mission_completed: 1,
   recent_days: [false, false, true, true, true, true, true],
 }

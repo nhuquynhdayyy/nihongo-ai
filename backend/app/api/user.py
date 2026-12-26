@@ -10,7 +10,7 @@ from app.models.database import DailyTaskProgress, ExamSubmission, User, UserAtt
 
 
 router = APIRouter(prefix="/api/user", tags=["user dashboard"])
-JLPT_TARGET_DATE = date(2026, 12, 6)
+JLPT_TARGET_DATE = date(2027, 7, 4)
 LOCAL_TZ = timezone(timedelta(hours=7))
 
 
@@ -137,7 +137,7 @@ def daily_dashboard(db: Session = Depends(get_db), current_user: User = Depends(
     today = _today()
     return DailyDashboardOut(
         display_name=current_user.full_name or current_user.email.split("@")[0],
-        exam_label="JLPT 12/2026",
+        exam_label="JLPT 07/2027",
         exam_date=JLPT_TARGET_DATE.isoformat(),
         days_remaining=max((JLPT_TARGET_DATE - today).days, 0),
         streak_count=_streak(activity_dates, today),

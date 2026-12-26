@@ -13,7 +13,7 @@ from app.services.skill_analysis_service import analyze_skill_scores
 
 
 router = APIRouter(tags=["progress"])
-JLPT_TARGET_DATE = date(2026, 12, 6)
+JLPT_TARGET_DATE = date(2027, 7, 4)
 LOCAL_TZ = timezone(timedelta(hours=7))
 
 
