@@ -9,7 +9,14 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 from app.core.database import SessionLocal
-from app.models.database import Exam, Question, QuestionOption, ReadingPassage
+from app.models.database import (
+    Exam,
+    ExamSubmission,
+    Question,
+    QuestionOption,
+    ReadingPassage,
+    User,
+)
 
 
 FIXTURE_ROOT = Path(__file__).parent / "fixtures"
@@ -46,6 +53,16 @@ def composite_migration_cases():
 
 
 @pytest.fixture
+def admin_api_cases():
+    return load_test_fixture("admin_api")
+
+
+@pytest.fixture
+def reading_custom_service_cases():
+    return load_test_fixture("reading_custom_service")
+
+
+@pytest.fixture
 def temporary_migration_database():
     configured_url = os.environ["DATABASE_URL"]
     base_url = make_url(configured_url)
@@ -76,11 +93,23 @@ def temporary_migration_database():
 @pytest.fixture
 def test_db():
     db = SessionLocal()
-    state = {"session": db, "exam_ids": set(), "passage_ids": set()}
+    state = {
+        "session": db,
+        "exam_ids": set(),
+        "passage_ids": set(),
+        "user_ids": set(),
+    }
     try:
         yield state
     finally:
         db.rollback()
+        if state["user_ids"]:
+            db.query(ExamSubmission).filter(
+                ExamSubmission.user_id.in_(state["user_ids"])
+            ).delete(synchronize_session=False)
+            db.query(User).filter(User.id.in_(state["user_ids"])).delete(
+                synchronize_session=False
+            )
         if state["exam_ids"]:
             db.query(Exam).filter(Exam.id.in_(state["exam_ids"])).delete(
                 synchronize_session=False
@@ -147,5 +176,86 @@ def seed_exam_sources():
 
         db.commit()
         return questions
+
+    return seed
+
+
+@pytest.fixture
+def seed_admin_sources():
+    def seed(test_db_state, case):
+        db = test_db_state["session"]
+        for data in case.get("passages", []):
+            passage = ReadingPassage(
+                id=UUID(data["id"]),
+                title=data["title"],
+                clean_content=data["clean_content"],
+                raw_html=data["raw_html"],
+                source_url=data["source_url"],
+                jlpt_level=data["jlpt_level"],
+            )
+            db.add(passage)
+            test_db_state["passage_ids"].add(passage.id)
+
+        for data in case["exams"]:
+            exam = Exam(
+                id=UUID(data["id"]),
+                title=data["title"],
+                skill_type=data["skill_type"],
+                jlpt_level=data["jlpt_level"],
+                passage_id=UUID(data["passage_id"]) if data["passage_id"] else None,
+                is_generated_by_ai=data["is_generated_by_ai"],
+                is_composite=data["is_composite"],
+            )
+            db.add(exam)
+            test_db_state["exam_ids"].add(exam.id)
+
+        for data in case["questions"]:
+            question = Question(
+                id=UUID(data["id"]),
+                exam_id=UUID(data["exam_id"]),
+                question_text=data["question_text"],
+                question_type=data["question_type"],
+                correct_answer=data["correct_answer"],
+                explanation=data["explanation"],
+                evidence=data["evidence"],
+            )
+            question.options = [
+                QuestionOption(
+                    id=UUID(option["id"]),
+                    option_key=option["key"],
+                    option_text=option["text"],
+                    is_correct=option["correct"],
+                )
+                for option in data["options"]
+            ]
+            db.add(question)
+
+        for data in case["users"]:
+            user = User(
+                id=UUID(data["id"]),
+                email=data["email"],
+                full_name=data["full_name"],
+                role=data["role"],
+                target_level=data["target_level"],
+                hashed_password=data["hashed_password"],
+            )
+            db.add(user)
+            test_db_state["user_ids"].add(user.id)
+
+        for data in case["submissions"]:
+            db.add(
+                ExamSubmission(
+                    id=UUID(data["id"]),
+                    user_id=UUID(data["user_id"]),
+                    exam_id=UUID(data["exam_id"]),
+                    exam_type=data["exam_type"],
+                    total_questions=data["total_questions"],
+                    correct_count=data["correct_count"],
+                    score=data["score"],
+                    duration_seconds=data["duration_seconds"],
+                )
+            )
+
+        db.commit()
 
     return seed

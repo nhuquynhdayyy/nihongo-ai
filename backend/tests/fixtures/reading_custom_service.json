@@ -1,0 +1,165 @@
+{
+  "generate_valid": {
+    "request": {
+      "passage": "図書館の前に新しい店ができました。毎朝、多くの人がそこでコーヒーを買います。",
+      "jlpt_level": "N4"
+    },
+    "ai_response": [
+      {
+        "question_text": "人々は毎朝、何をしますか。",
+        "options": {
+          "a": "図書館で本を読みます。",
+          "b": "新しい店でコーヒーを買います。",
+          "c": "家で料理を作ります。",
+          "d": "店で日本語を勉強します。"
+        },
+        "correct_option": "B",
+        "hint": "毎朝の行動に注目してください。",
+        "passage": "AI passage must be replaced",
+        "jlpt_level": "N1"
+      }
+    ],
+    "expected_prompt_contains": "図書館の前に新しい店ができました。",
+    "expected_question": "人々は毎朝、何をしますか。",
+    "expected_passage": "図書館の前に新しい店ができました。毎朝、多くの人がそこでコーヒーを買います。",
+    "expected_jlpt_level": "N4",
+    "expected_option_count": 4,
+    "expected_option_keys": ["A", "B", "C", "D"],
+    "expected_correct_option": "B"
+  },
+  "generate_invalid": {
+    "request": {
+      "passage": "短いけれど、質問を作れる長さの日本語文章です。",
+      "jlpt_level": "N3"
+    },
+    "ai_response": {"question_text": "質問だけで選択肢がありません。"}
+  },
+  "normalize_cases": [
+    {
+      "input": {
+        "options": {
+          "a": "答え A",
+          "b": "答え B"
+        }
+      },
+      "expected": [
+        {"key": "A", "content": "答え A"},
+        {"key": "B", "content": "答え B"}
+      ]
+    },
+    {
+      "input": {
+        "options": [
+          {"key": "c", "text": "選択肢 C"},
+          "選択肢 B",
+          23,
+          {"content": "選択肢 D"}
+        ]
+      },
+      "expected": [
+        {"key": "C", "content": "選択肢 C"},
+        {"key": "B", "content": "選択肢 B"},
+        {"key": "D", "content": "選択肢 D"}
+      ]
+    }
+  ],
+  "normalize_non_dict": {
+    "input": ["raw non-dict quiz data"],
+    "expected": ["raw non-dict quiz data"]
+  },
+  "ensure_dict_cases": [
+    {"input": [{"answer": "first"}, {"answer": "second"}], "expected": {"answer": "first"}},
+    {"input": {"answer": "direct"}, "expected": {"answer": "direct"}},
+    {"input": "unexpected", "expected": {}}
+  ],
+  "evaluation_correct": {
+    "request": {
+      "passage": "昨日、私は友達と公園へ行きました。",
+      "question_text": "どこへ行きましたか。",
+      "options": [
+        {"key": "A", "content": "学校"},
+        {"key": "B", "content": "公園"},
+        {"key": "C", "content": "病院"},
+        {"key": "D", "content": "店"}
+      ],
+      "correct_option": "B",
+      "user_choice": " b "
+    },
+    "ai_response": [
+      {
+        "evidence_quote": "昨日、私は友達と公園へ行きました。",
+        "evidence_vi": "Hôm qua, tôi đã đi công viên với bạn.",
+        "explanation": "Đoạn văn nêu rõ địa điểm là công viên."
+      }
+    ],
+    "expected_is_correct": true,
+    "expected_choice": " b ",
+    "expected_correct_option": "B",
+    "expected_evidence_quote": "昨日、私は友達と公園へ行きました。"
+  },
+  "evaluation_wrong": {
+    "request": {
+      "passage": "昨日、私は友達と公園へ行きました。",
+      "question_text": "どこへ行きましたか。",
+      "options": [
+        {"key": "A", "content": "学校"},
+        {"key": "B", "content": "公園"},
+        {"key": "C", "content": "病院"},
+        {"key": "D", "content": "店"}
+      ],
+      "correct_option": "B",
+      "user_choice": "A"
+    },
+    "ai_response": {
+      "evidence_quote": "昨日、私は友達と公園へ行きました。",
+      "evidence_vi": "Hôm qua, tôi đã đi công viên với bạn.",
+      "explanation": "Đoạn văn nêu rõ địa điểm là công viên."
+    },
+    "expected_is_correct": false,
+    "expected_choice": "A",
+    "expected_correct_option": "B",
+    "expected_evidence_quote": "昨日、私は友達と公園へ行きました。"
+  },
+  "image_upload": {
+    "filename": "reading-fixture.png",
+    "mime_type": "image/png",
+    "bytes_base64": "RklYVFVSRS1JTUFHRS1CSVRFUw==",
+    "ai_response": [{"passage": " 画像から抽出した文章です。 "}],
+    "expected_passage": "画像から抽出した文章です。",
+    "expected_data_url_prefix": "data:image/png;base64,"
+  },
+  "image_result_shapes": [
+    {
+      "ai_response": {"passage": "  DICT_IMAGE_RESULT  "},
+      "expected_passage": "DICT_IMAGE_RESULT"
+    },
+    {
+      "ai_response": "  RAW_IMAGE_RESULT  ",
+      "expected_passage": "RAW_IMAGE_RESULT"
+    }
+  ],
+  "pdf_upload": {
+    "filename": "reading-fixture.pdf",
+    "content_type": "application/pdf",
+    "text": "PDF_FIXTURE_PASSAGE",
+    "expected_passage": "PDF_FIXTURE_PASSAGE"
+  },
+  "docx_upload": {
+    "filename": "reading-fixture.docx",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "paragraphs": ["DOCX_FIXTURE_FIRST", "DOCX_FIXTURE_SECOND"],
+    "expected_passage": "DOCX_FIXTURE_FIRST\nDOCX_FIXTURE_SECOND"
+  },
+  "unsupported_upload": {
+    "filename": "reading-fixture.txt",
+    "content_type": "text/plain",
+    "bytes_base64": "RklYVFVSRS1URVhULUZJTEU=",
+    "expected_error": "Định dạng file không được hỗ trợ. Vui lòng tải file Ảnh (.png, .jpg), PDF (.pdf), hoặc Word (.docx)."
+  },
+  "empty_pdf_upload": {
+    "filename": "empty-reading-fixture.pdf",
+    "content_type": "application/pdf",
+    "text": "",
+    "expected_error": "Không tìm thấy văn bản trong PDF. Nếu đây là file PDF scan (dạng ảnh), vui lòng xuất trang thành file ảnh để nhận diện."
+  }
+}
