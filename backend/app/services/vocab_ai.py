@@ -187,6 +187,10 @@ async def generate_vocab_questions(db: Session, request: VocabGenerateRequest) -
                 cleaned_wrong.append(fb)
 
         cleaned_wrong = cleaned_wrong[:3]
+        while len(cleaned_wrong) < 3:
+            fallback = f"{correct_answer}{len(cleaned_wrong) + 1}"
+            if fallback != correct_answer and fallback not in cleaned_wrong:
+                cleaned_wrong.append(fallback)
         all_options = [correct_answer, *cleaned_wrong]
         random.shuffle(all_options)
         options_map = dict(zip(OPTION_KEYS, all_options))

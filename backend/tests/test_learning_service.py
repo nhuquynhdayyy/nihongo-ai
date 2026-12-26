@@ -34,6 +34,17 @@ def test_leitner_moves_forward_on_success_and_back_on_failure():
     assert failure["next_review_at"] == now
 
 
+def test_leitner_clamps_boxes_and_uses_configured_intervals():
+    now = datetime(2026, 10, 28, 12, 0, 0)
+    promoted = leitner_review(99, True, now)
+    reset = leitner_review(-5, False, now)
+
+    assert promoted["leitner_box"] == 5
+    assert promoted["next_review_at"] == datetime(2026, 11, 27, 12, 0, 0)
+    assert reset["leitner_box"] == 0
+    assert reset["next_review_at"] == now
+
+
 def test_lesson_unlock_requires_eighty_percent_of_previous_lesson():
     assert not lesson_is_unlocked(7, 10)
     assert lesson_is_unlocked(8, 10)

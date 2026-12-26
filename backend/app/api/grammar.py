@@ -2,7 +2,7 @@ from typing import Literal, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session, joinedload
 from sqlalchemy.sql.expression import func
 
@@ -17,6 +17,13 @@ router = APIRouter(prefix="/api/grammar", tags=["grammar"])
 class GrammarQuestionRequest(BaseModel):
     level: str = Field(default="N3", description="Cấp độ JLPT: N1, N2, N3, N4, N5")
     count: int = Field(default=5, gt=0, le=50)
+
+    @field_validator("level")
+    @classmethod
+    def validate_catalog_level(cls, value: str) -> str:
+        if value not in {"N3", "N4", "N5"}:
+            raise ValueError("Grammar catalog supports N3, N4 and N5")
+        return value
     question_type: Optional[str] = Field(default="ALL", description="Dạng bài ngữ pháp")
 
 

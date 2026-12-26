@@ -30,6 +30,6 @@ def test_generate_exam_num_questions_out_of_range():
     response = client.post("/api/exams/generate", json={
         "jlpt_level": "N3",
         "skill_type": "VOCAB",
-        "num_questions": 100,        # vượt giới hạn le=20
+        "num_questions": 101,        # vượt giới hạn le=100
     })
     assert response.status_code == 422

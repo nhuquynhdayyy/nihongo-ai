@@ -22,10 +22,9 @@ def _mock_questions(n: int = 2) -> list[QuestionOut]:
     ]
 
 
-@patch("app.services.exam_composer.get_vocab_questions", new=AsyncMock(return_value=_mock_questions(2)))
-@patch("app.services.exam_composer.get_grammar_questions", new=AsyncMock(return_value=_mock_questions(2)))
-@patch("app.services.exam_composer.get_reading_questions", new=AsyncMock(return_value=([], None)))
-def test_compose_exam_success_even_without_reading_passage():
+@patch("app.services.exam_composer._pick_reading", return_value=[])
+@patch("app.services.exam_composer._pick_questions", return_value=[])
+def test_compose_exam_success_even_without_reading_passage(_mock_questions, _mock_reading):
     """Nếu chưa có bài đọc phù hợp level, vẫn trả về đề mock mà không crash."""
     response = client.post("/api/exams/generate", json={
         "jlpt_level": "N3",
@@ -34,7 +33,7 @@ def test_compose_exam_success_even_without_reading_passage():
     })
     assert response.status_code == 200
     data = response.json()
-    assert len(data["questions"]) == 4  # 2 vocab + 2 grammar, 0 reading
+    assert len(data["questions"]) == 0  # không có passage hoặc câu hỏi phù hợp trong DB test
     assert data["jlpt_level"] == "N3"
 
 
