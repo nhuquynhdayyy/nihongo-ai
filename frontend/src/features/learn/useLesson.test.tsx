@@ -36,4 +36,13 @@ describe('useLesson', () => {
     expect(groups).not.toHaveBeenCalled()
     expect(items).not.toHaveBeenCalled()
   })
+
+  it('exposes separate group and item errors without issuing items for a missing group', async () => {
+    groups.mockRejectedValue(new Error('catalog offline'))
+    const { result } = renderHook(() => useLesson('N2', 'grammar', ''), { wrapper })
+    await waitFor(() => expect(result.current.groups.isError).toBe(true), { timeout: 5000 })
+    expect(result.current.groups.error).toEqual(expect.objectContaining({ message: 'catalog offline' }))
+    expect(result.current.items.fetchStatus).toBe('idle')
+    expect(items).not.toHaveBeenCalled()
+  })
 })

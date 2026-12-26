@@ -27,4 +27,14 @@ describe('learningApi', () => {
     await expect(saveMnemonic('N5', 'l1', 'w1', 'memory tip')).resolves.toEqual({ correct: true })
     expect(post).toHaveBeenCalledTimes(3)
   })
+
+  it('propagates API failures and preserves request payloads for session and mnemonic actions', async () => {
+    post.mockRejectedValueOnce(new Error('offline'))
+    await expect(startLearningSession('N4', 'lesson-x', 'stable-key')).rejects.toThrow('offline')
+    post.mockResolvedValue({ data: { saved: true } } as never)
+    await expect(saveMnemonic('N3', 'lesson-y', 'word-z', 'hint')).resolves.toEqual({ saved: true })
+    expect(post).toHaveBeenLastCalledWith('/api/learning/mnemonics', {
+      level: 'N3', lesson_id: 'lesson-y', word_id: 'word-z', mnemonic: 'hint',
+    })
+  })
 })
