@@ -17,6 +17,24 @@ from app.core.ai_exceptions import AIConnectionError, AIInvalidResponseError
 
 logger = logging.getLogger("nihongo_ai.ai_client")
 
+# Các lỗi mạng/timeout, dùng được cho cả httpx cũ (0.13) và mới
+NETWORK_ERRORS = tuple(
+    cls
+    for cls in (
+        getattr(httpx, name, None)
+        for name in (
+            "TransportError",
+            "NetworkError",
+            "ProtocolError",
+            "ConnectTimeout",
+            "ReadTimeout",
+            "WriteTimeout",
+            "PoolTimeout",
+        )
+    )
+    if cls
+)
+
 # Alias tương thích ngược
 OllamaConnectionError = AIConnectionError
 OllamaInvalidResponseError = AIInvalidResponseError
@@ -144,7 +162,7 @@ class AIUnifiedClient:
                         f"Gemini returned HTTP {getattr(error_response, 'status_code', 'error')}: "
                         f"{response_detail or type(err).__name__}"
                     ) from err
-                if not type(err).__module__.startswith("httpx"):
+                if not isinstance(err, NETWORK_ERRORS):
                     raise
                 last_error = err
                 logger.warning(
@@ -239,7 +257,7 @@ class AIUnifiedClient:
                         f"Gemini returned HTTP {getattr(error_response, 'status_code', 'error')}: "
                         f"{response_detail or type(err).__name__}"
                     ) from err
-                if not type(err).__module__.startswith("httpx"):
+                if not isinstance(err, NETWORK_ERRORS):
                     raise
                 last_error = err
                 logger.warning(
@@ -296,7 +314,7 @@ class AIUnifiedClient:
                     content_str = data.get("message", {}).get("content", "")
                     cleaned_content = _clean_json_string(content_str)
                     return json.loads(cleaned_content)
-            except httpx.HTTPError as err:
+            except (httpx.HTTPError, *NETWORK_ERRORS) as err:
                 response = getattr(err, "response", None)
                 if response is not None:
                     raise AIConnectionError(
