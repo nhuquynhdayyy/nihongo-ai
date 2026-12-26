@@ -1,0 +1,39 @@
+{
+  "composite_only_sample": {
+    "source_exams": [
+      {
+        "id": "c711dd42-318f-45c6-b5d5-5b69d435c71a",
+        "title": "Đề thi thử ghép N4",
+        "skill_type": "GRAMMAR",
+        "jlpt_level": "N4",
+        "passage_id": null,
+        "is_generated_by_ai": false,
+        "is_composite": true
+      }
+    ],
+    "source_questions": [
+      {
+        "id": "06c59fc2-8e6f-4a43-bb28-173aed0d1890",
+        "exam_id": "c711dd42-318f-45c6-b5d5-5b69d435c71a",
+        "question_text": "Composite-only grammar question",
+        "question_type": "GRAMMAR_SELECTION",
+        "correct_answer": "A",
+        "explanation": "COMPOSITE_GRAMMAR_MARKER should not become the target point",
+        "evidence": null,
+        "options": []
+      }
+    ],
+    "request": {
+      "direction": "vi_to_ja",
+      "jlpt_level": "N4"
+    },
+    "ai_response": {
+      "original_sentence": "Tôi đã đến trường.",
+      "target_grammar_point": "AI returned target",
+      "hint": "Gợi ý từ fixture"
+    },
+    "expected_prompt_contains": "Cấu trúc thông dụng",
+    "excluded_composite_marker": "COMPOSITE_GRAMMAR_MARKER",
+    "expected_response_target": "AI returned target"
+  }
+}

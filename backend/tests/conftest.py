@@ -1,8 +1,12 @@
 import json
+import os
 from pathlib import Path
+from uuid import uuid4
 from uuid import UUID
 
 import pytest
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 
 from app.core.database import SessionLocal
 from app.models.database import Exam, Question, QuestionOption, ReadingPassage
@@ -29,6 +33,44 @@ def exam_composer_cases():
 @pytest.fixture
 def composite_api_cases():
     return load_test_fixture("composite_api_filter")
+
+
+@pytest.fixture
+def translation_service_cases():
+    return load_test_fixture("translation_service")
+
+
+@pytest.fixture
+def composite_migration_cases():
+    return load_test_fixture("composite_migration")
+
+
+@pytest.fixture
+def temporary_migration_database():
+    configured_url = os.environ["DATABASE_URL"]
+    base_url = make_url(configured_url)
+    if not base_url.database or not base_url.database.endswith("_test"):
+        raise RuntimeError("DATABASE_URL must point to a *_test database")
+
+    database_name = f"{base_url.database}_migration_{uuid4().hex[:10]}"
+    admin_engine = create_engine(base_url.set(database="postgres"))
+    created = False
+    try:
+        with admin_engine.connect().execution_options(
+            isolation_level="AUTOCOMMIT"
+        ) as connection:
+            connection.exec_driver_sql(f'CREATE DATABASE "{database_name}"')
+        created = True
+        yield base_url.set(database=database_name)
+    finally:
+        if created:
+            with admin_engine.connect().execution_options(
+                isolation_level="AUTOCOMMIT"
+            ) as connection:
+                connection.exec_driver_sql(
+                    f' DROP DATABASE "{database_name}" WITH (FORCE)'
+                )
+        admin_engine.dispose()
 
 
 @pytest.fixture
