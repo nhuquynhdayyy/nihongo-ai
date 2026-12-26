@@ -90,6 +90,7 @@ async def generate_translation_challenge(
         .filter(
             Exam.skill_type == "GRAMMAR",
             Exam.jlpt_level == request.jlpt_level,
+            Exam.is_composite.is_(False),
             Question.question_type == "GRAMMAR_SELECTION",
         )
         .order_by(func.random())

@@ -21,6 +21,7 @@ def _pick_questions(db, level, skill_type, n, exclude_ids=(), no_passage=False):
         .filter(
             Exam.jlpt_level == level.upper(),
             Exam.skill_type == skill_type.upper(),
+            Exam.is_composite.is_(False),
         )
     )
     if no_passage:
@@ -45,6 +46,7 @@ def _pick_reading(db: Session, level: str, n: int):
             Exam.jlpt_level == level.upper(),
             Exam.skill_type == "READING",
             Exam.passage_id.isnot(None),
+            Exam.is_composite.is_(False),
         )
         .order_by(func.random())
         .first()
@@ -99,6 +101,7 @@ async def compose_exam(
         jlpt_level=level,
         skill_type=request.skill_type,
         is_generated_by_ai=False,
+        is_composite=True,
     )
     db.add(composite_exam)
     db.flush()

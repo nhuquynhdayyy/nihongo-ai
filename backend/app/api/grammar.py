@@ -54,6 +54,7 @@ async def generate_questions(request: GrammarQuestionRequest, db: Session = Depe
         .filter(
             Exam.skill_type == "GRAMMAR",
             Exam.jlpt_level == req_level,
+            Exam.is_composite.is_(False),
         )
     )
 

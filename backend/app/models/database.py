@@ -81,6 +81,7 @@ class Exam(Base):
     jlpt_level = Column(String(10), nullable=False, index=True)
     passage_id = Column(UUID(as_uuid=True), ForeignKey("reading_passages.id"), nullable=True)
     is_generated_by_ai = Column(Boolean, default=True)
+    is_composite = Column(Boolean, nullable=False, default=False, server_default="false")
     created_at = Column(DateTime, default=datetime.utcnow)
 
     passage = relationship("ReadingPassage", back_populates="exams")
