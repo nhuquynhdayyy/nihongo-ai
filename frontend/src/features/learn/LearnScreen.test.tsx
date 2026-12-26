@@ -11,7 +11,10 @@ vi.mock('./curriculumApi', () => ({
   fetchCurriculumGroups: vi.fn(),
   fetchKana: vi.fn(),
 }))
-vi.mock('./learningApi', () => ({ fetchLearningProgress: vi.fn().mockResolvedValue([]) }))
+vi.mock('./learningApi', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./learningApi')>(),
+  fetchLearningProgress: vi.fn().mockResolvedValue([]),
+}))
 vi.mock('./useLesson', () => ({ useLesson: vi.fn() }))
 vi.mock('./KanaLearningPath', () => ({ KanaLearningPath: ({ alphabetType }: { alphabetType: string }) => <div data-testid="kana-path">Kana path: {alphabetType}</div> }))
 vi.mock('../../shared/progressStore', () => ({
@@ -84,6 +87,18 @@ describe('LearnScreen', () => {
     render(<LearnScreen section="jlpt" isLoggedIn />, { wrapper })
     fireEvent.click(screen.getByRole('button', { name: 'N4' }))
     expect(mockedUseLesson).toHaveBeenCalledWith('N4', 'vocab', '', true)
+  })
+
+  it('shows the guest sign-in boundary and returns to the lesson list', () => {
+    mockedUseLesson.mockReturnValue({
+      groups: { data: [group], isLoading: false, isError: false, isSuccess: true, refetch: vi.fn() } as never,
+      items: { data: [item], isLoading: false, isError: false, isSuccess: true, refetch: vi.fn() } as never,
+    })
+    render(<LearnScreen section="jlpt" />, { wrapper })
+    fireEvent.click(screen.getByRole('button', { name: 'Học' }))
+    expect(screen.getByRole('heading', { name: /đăng nhập để lưu tiến độ/i })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /về danh sách/i }))
+    expect(screen.getByRole('group', { name: /lọc từ vựng/i })).toBeInTheDocument()
   })
 
   it('shows a kana loading error and requests a retry', async () => {
