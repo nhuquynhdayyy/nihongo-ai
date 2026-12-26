@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from googletrans import Translator as GoogleTranslatorClient
 from deep_translator import MyMemoryTranslator
 from app.core.ai import ai_client
+from app.core.ai_exceptions import AIConnectionError, AIInvalidResponseError
 
 router = APIRouter(prefix="/api/instant-translate", tags=["Instant Translate"])
 
@@ -14,6 +15,12 @@ class InstantTranslateRequest(BaseModel):
 
 
 google_translator = GoogleTranslatorClient()
+TRANSLATION_SCHEMA = {
+    "type": "object",
+    "properties": {"translation": {"type": "string"}},
+    "required": ["translation"],
+    "additionalProperties": False,
+}
 
 
 @router.post("")
@@ -59,10 +66,22 @@ async def instant_translate(req: InstantTranslateRequest):
     try:
         prompt = (
             f"Dịch chính xác câu sau từ {src} sang {tgt}. "
-            f"Chỉ trả về bản dịch thuần túy, không kèm giải thích hay ngoặc kép:\n{text_to_translate}"
+            "Return a JSON object with a single string field named translation. "
+            f"Only include the translation, without explanations:\n{text_to_translate}"
         )
         messages = [{"role": "user", "content": prompt}]
-        translated_ai = await ai_client.chat_raw(messages=messages, temperature=0.1)
+        result = await ai_client.chat_json(
+            messages=messages,
+            temperature=0.1,
+            ollama_schema=TRANSLATION_SCHEMA,
+            num_predict=512,
+        )
+        translated_ai = (
+            result.get("translation") if isinstance(result, dict) else None
+        )
+        if not isinstance(translated_ai, str) or not translated_ai.strip():
+            raise AIInvalidResponseError("AI trả về bản dịch rỗng.")
+        translated_ai = translated_ai.strip()
         return {
             "original_text": text_to_translate,
             "translated_text": translated_ai.strip(),
@@ -70,5 +89,10 @@ async def instant_translate(req: InstantTranslateRequest):
             "target_lang": req.target_lang,
             "engine": "gemini_fallback",
         }
+    except (AIConnectionError, AIInvalidResponseError) as e:
+        raise HTTPException(
+            status_code=503,
+            detail="Dịch nhanh hiện không khả dụng. Vui lòng thử lại.",
+        ) from e
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Lỗi dịch máy: {str(e)}")
+        raise HTTPException(status_code=500, detail="Lỗi dịch máy.") from e
