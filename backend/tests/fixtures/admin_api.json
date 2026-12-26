@@ -131,6 +131,51 @@
     "page": 1,
     "page_size": 1
   },
+  "route_access": {
+    "stats": {"method": "GET", "path": "/api/admin/stats"},
+    "passages": {
+      "method": "GET",
+      "path": "/api/admin/passages",
+      "params": {"keyword": "ADMIN_FIXTURE"}
+    },
+    "passage_detail": {
+      "method": "GET",
+      "path": "/api/admin/passages/{passage_id}",
+      "path_values": {"passage_id": "passage_id"}
+    },
+    "passage_delete": {
+      "method": "DELETE",
+      "path": "/api/admin/passages/{passage_id}",
+      "path_values": {"passage_id": "passage_id"}
+    },
+    "import_questions": {
+      "method": "POST",
+      "path": "/api/admin/import-questions",
+      "body_key": "import_valid"
+    },
+    "users": {"method": "GET", "path": "/api/admin/users"},
+    "user_detail": {
+      "method": "GET",
+      "path": "/api/admin/users/{user_id}",
+      "path_values": {"user_id": "user_id"}
+    },
+    "user_role": {
+      "method": "PATCH",
+      "path": "/api/admin/users/{user_id}/role",
+      "path_values": {"user_id": "user_id"},
+      "params": {"role": "admin"}
+    },
+    "questions": {
+      "method": "GET",
+      "path": "/api/admin/questions",
+      "params": {"skill": "VOCAB", "level": "N5"}
+    },
+    "question_delete": {
+      "method": "DELETE",
+      "path": "/api/admin/questions/{question_id}",
+      "path_values": {"question_id": "question_id"}
+    }
+  },
   "import_valid": [
     {
       "jlpt_level": "N5",
@@ -182,6 +227,8 @@
     "invalid_page": 0,
     "invalid_page_status": 422,
     "question_list_count": 1,
-    "missing_id": "3ec1fba8-7726-48b2-a97d-732c647205b7"
+    "missing_id": "3ec1fba8-7726-48b2-a97d-732c647205b7",
+    "route_anonymous_status": 401,
+    "route_user_status": 403
   }
 }

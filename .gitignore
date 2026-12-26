@@ -28,3 +28,11 @@ frontend/build/
 *.bin
 backend/app/ml/ranker_model/*.safetensors
 backend/app/ml/ranker_model/*.bin
+
+*.zip
+.tmp/
+.coverage
+coverage.json
+git-log.txt
+frontend/coverage/
+test-output*/
