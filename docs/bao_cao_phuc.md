@@ -126,7 +126,7 @@ Phạm vi: đọc mã nguồn/cấu hình và chạy test tại repo `C:\nihongo
 
 ## Cập nhật nhánh test/improve-coverage
 
-- Nhánh: `test/improve-coverage`; commit: `eac1bcd5be5eb757af8a3bb62fae1f36da1ccc8b`.
+- Nhánh: `test/improve-coverage`; commit: `b6c87edcf159327234dfeae558826aa0bd3a173a`.
 
 ### Phương án grammar đã chọn
 
