@@ -17,6 +17,24 @@ from app.core.ai_exceptions import AIConnectionError, AIInvalidResponseError
 
 logger = logging.getLogger("nihongo_ai.ai_client")
 
+# Các lỗi mạng/timeout, dùng được cho cả httpx cũ (0.13) và mới
+NETWORK_ERRORS = tuple(
+    cls
+    for cls in (
+        getattr(httpx, name, None)
+        for name in (
+            "TransportError",
+            "NetworkError",
+            "ProtocolError",
+            "ConnectTimeout",
+            "ReadTimeout",
+            "WriteTimeout",
+            "PoolTimeout",
+        )
+    )
+    if cls
+)
+
 # Alias tương thích ngược
 OllamaConnectionError = AIConnectionError
 OllamaInvalidResponseError = AIInvalidResponseError
@@ -35,9 +53,23 @@ def _prepare_gemini_json_schema(schema: dict) -> dict:
     """Inline Pydantic refs and keep only keywords supported by Gemini JSON schema."""
     definitions = schema.get("$defs", {})
     allowed = {
-        "type", "properties", "required", "items", "minItems", "maxItems", "enum",
-        "anyOf", "oneOf", "title", "description", "additionalProperties", "format",
-        "minimum", "maximum", "prefixItems", "propertyOrdering",
+        "type",
+        "properties",
+        "required",
+        "items",
+        "minItems",
+        "maxItems",
+        "enum",
+        "anyOf",
+        "oneOf",
+        "title",
+        "description",
+        "additionalProperties",
+        "format",
+        "minimum",
+        "maximum",
+        "prefixItems",
+        "propertyOrdering",
     }
 
     def clean(value):
@@ -130,7 +162,7 @@ class AIUnifiedClient:
                         f"Gemini returned HTTP {getattr(error_response, 'status_code', 'error')}: "
                         f"{response_detail or type(err).__name__}"
                     ) from err
-                if not type(err).__module__.startswith("httpx"):
+                if not isinstance(err, NETWORK_ERRORS):
                     raise
                 last_error = err
                 logger.warning(
@@ -146,8 +178,6 @@ class AIUnifiedClient:
                     f"Không kết nối được Gemini tại {self.gemini_base_url} "
                     f"({type(err).__name__}); kiểm tra DNS, Internet hoặc proxy."
                 ) from err
-        if last_error is not None:
-            raise AIConnectionError(f"Không kết nối được Gemini: {type(last_error).__name__}") from last_error
 
         content_raw = data.get("choices", [{}])[0].get("message", {}).get("content", "")
         cleaned_content = _clean_json_string(content_raw)
@@ -168,7 +198,9 @@ class AIUnifiedClient:
     ) -> dict:
         """Call Gemini's native generateContent API with constrained JSON output."""
         system_text = "\n".join(
-            message["content"] for message in messages if message.get("role") == "system"
+            message["content"]
+            for message in messages
+            if message.get("role") == "system"
         )
         contents = [
             {
@@ -191,7 +223,9 @@ class AIUnifiedClient:
             payload["systemInstruction"] = {"parts": [{"text": system_text}]}
 
         timeout = httpx.Timeout(float(settings.GEMINI_TIMEOUT_SECONDS))
-        url = f"{self.gemini_native_base_url}/models/{self.gemini_model}:generateContent"
+        url = (
+            f"{self.gemini_native_base_url}/models/{self.gemini_model}:generateContent"
+        )
         last_error: Exception | None = None
         for attempt in range(1, settings.MAX_CONNECTION_RETRIES + 2):
             try:
@@ -205,7 +239,9 @@ class AIUnifiedClient:
                 data = response.json()
                 text = "".join(
                     part.get("text", "")
-                    for part in data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                    for part in data.get("candidates", [{}])[0]
+                    .get("content", {})
+                    .get("parts", [])
                 )
                 try:
                     return json.loads(_clean_json_string(text))
@@ -221,7 +257,7 @@ class AIUnifiedClient:
                         f"Gemini returned HTTP {getattr(error_response, 'status_code', 'error')}: "
                         f"{response_detail or type(err).__name__}"
                     ) from err
-                if not type(err).__module__.startswith("httpx"):
+                if not isinstance(err, NETWORK_ERRORS):
                     raise
                 last_error = err
                 logger.warning(
@@ -238,7 +274,9 @@ class AIUnifiedClient:
                     f"({type(err).__name__}); kiểm tra DNS, Internet hoặc proxy."
                 ) from err
 
-        raise AIConnectionError(f"Không kết nối được Gemini: {type(last_error).__name__}")
+        raise AIConnectionError(
+            f"Không kết nối được Gemini: {type(last_error).__name__}"
+        )
 
     async def _call_ollama(
         self,
@@ -276,10 +314,12 @@ class AIUnifiedClient:
                     content_str = data.get("message", {}).get("content", "")
                     cleaned_content = _clean_json_string(content_str)
                     return json.loads(cleaned_content)
-            except httpx.HTTPError as err:
+            except (httpx.HTTPError, *NETWORK_ERRORS) as err:
                 response = getattr(err, "response", None)
                 if response is not None:
-                    raise AIConnectionError(f"Ollama returned HTTP {response.status_code}; check the local service.") from err
+                    raise AIConnectionError(
+                        f"Ollama returned HTTP {response.status_code}; check the local service."
+                    ) from err
                 last_error = err
                 logger.warning(
                     "Ollama retry %d/%d thất bại (%s)",
@@ -316,7 +356,9 @@ class AIUnifiedClient:
         # Các luồng cần dùng Gemini trực tiếp (không phụ thuộc Ollama).
         if gemini_only:
             if not self.gemini_key:
-                raise AIConnectionError("Thiếu GEMINI_API_KEY; không thể tạo nội dung bằng Gemini.")
+                raise AIConnectionError(
+                    "Thiếu GEMINI_API_KEY; không thể tạo nội dung bằng Gemini."
+                )
             return await self._call_gemini_with_schema(
                 messages=messages,
                 temperature=temperature,
