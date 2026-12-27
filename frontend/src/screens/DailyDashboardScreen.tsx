@@ -136,7 +136,7 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
           </div>
         </div>
         <div className="nihongo-countdown-card">
-          <span>{data?.exam_label || 'JLPT 12/2026'}</span>
+          <span>{data?.exam_label || 'JLPT'}</span>
           <strong>{data?.days_remaining ?? '--'}</strong>
           <small>ngày nữa<br /></small>
         </div>
@@ -173,7 +173,7 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
           <h3 className="text-2xl font-black">Năng lực theo kỹ năng</h3>
           {skillAnalysis.isLoading && <div className="mt-5 h-44 animate-pulse rounded bg-rose-100" aria-label="Đang phân tích kỹ năng" />}
           {skillAnalysis.isError && <div className="mt-5 border-2 border-bauhaus-red bg-white p-3 text-sm" role="alert">Không tải được phân tích. <button type="button" className="font-bold underline" onClick={() => void skillAnalysis.refetch()}>Thử lại</button></div>}
-          {!skillAnalysis.isLoading && !skillAnalysis.isError && skillAnalysis.data && (
+          {!skillAnalysis.isLoading && !skillAnalysis.isError && skillAnalysis.data && !Array.isArray(skillAnalysis.data) && (
             <>
               <div className="mt-5 space-y-3" aria-label="Biểu đồ kỹ năng">
                 {skillAnalysis.data.skills.map((skill) => (

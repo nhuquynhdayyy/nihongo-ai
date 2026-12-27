@@ -2,13 +2,32 @@ import re
 import uuid
 from unittest.mock import AsyncMock, patch
 
+import pytest
+
 from fastapi.testclient import TestClient
 
 from app.main import app
 from app.core.database import SessionLocal
-from app.models.database import ReadingPassage, QuestionOption
+from app.models.database import Exam, Question, QuestionOption, ReadingPassage
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def isolate_vocab_generated_questions():
+    db = SessionLocal()
+    try:
+        exam_ids = [row[0] for row in db.query(Exam.id).filter(Exam.skill_type == "VOCAB").all()]
+        question_ids = [row[0] for row in db.query(Question.id).filter(Question.exam_id.in_(exam_ids)).all()]
+        if question_ids:
+            db.query(QuestionOption).filter(QuestionOption.question_id.in_(question_ids)).delete(
+                synchronize_session=False
+            )
+            db.query(Question).filter(Question.id.in_(question_ids)).delete(synchronize_session=False)
+        db.commit()
+    finally:
+        db.close()
+    yield
 
 FAKE_WORDS = [
     {
@@ -40,7 +59,8 @@ FAKE_OLLAMA_VOCAB_RESPONSE = {
 def _clean_tags(text: str) -> str:
     """Loại bỏ thẻ ,  và các mã phân cách định dạng Unicode."""
     cleaned = re.sub(r"", "", text)
-    return re.sub(r"[\ue000-\ue8ff]", "", cleaned)
+    cleaned = re.sub(r"[\ue000-\ue8ff]", "", cleaned)
+    return cleaned.replace("\u3010", "").replace("\u3011", "")
 
 
 def _seed_passage():

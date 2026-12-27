@@ -10,6 +10,8 @@ export interface JapaneseAudioInput {
 
 function japaneseVoiceAvailable() {
   return typeof window !== 'undefined' && 'speechSynthesis' in window &&
+    Boolean(window.speechSynthesis) &&
+    typeof window.speechSynthesis.getVoices === 'function' &&
     window.speechSynthesis.getVoices().some((voice) => voice.lang.toLowerCase().startsWith('ja'))
 }
 
@@ -19,7 +21,7 @@ export function useJapaneseAudio({ id, text, kind, audioUrl }: JapaneseAudioInpu
   const canPlay = Boolean(audioUrl) || hasSpeech
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) return
     const refresh = () => setHasSpeech(japaneseVoiceAvailable())
     window.speechSynthesis.addEventListener('voiceschanged', refresh)
     refresh()
@@ -37,7 +39,7 @@ export function useJapaneseAudio({ id, text, kind, audioUrl }: JapaneseAudioInpu
         return
       } catch { setIsPlaying(false) /* Fall back to a Japanese system voice. */ }
     }
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) return
     const voice = window.speechSynthesis.getVoices().find((candidate) => candidate.lang.toLowerCase().startsWith('ja'))
     if (!voice || !text) return
     window.speechSynthesis.cancel()

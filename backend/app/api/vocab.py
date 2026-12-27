@@ -42,6 +42,7 @@ async def generate(request: VocabGenerateRequest, db: Session = Depends(get_db))
         .filter(
             Exam.skill_type == "VOCAB",
             Exam.jlpt_level == req_level.upper(),
+            Exam.is_composite.is_(False),
         )
     )
 

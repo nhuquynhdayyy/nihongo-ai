@@ -2010,7 +2010,7 @@ body {
 .progress-reference-hero {
   position: relative;
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr) 10rem;
+  grid-template-columns: 11rem minmax(0, 1fr) 14rem;
   align-items: center;
   gap: 1.4rem;
   min-height: 15rem;

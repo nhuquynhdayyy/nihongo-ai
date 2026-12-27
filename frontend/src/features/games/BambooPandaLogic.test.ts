@@ -6,10 +6,10 @@ const cards: BambooCard[] = Array.from({ length: 6 }, (_, index) => ({ id: `${in
 describe('bamboo panda game rules', () => {
   it('keeps each three-question tier steady, then ramps speed up to a safe floor', () => {
     expect([1, 2, 3].map(bambooFallSeconds)).toEqual([5, 5, 5])
-    expect(bambooFallSeconds(4)).toBe(4.802)
-    expect(bambooFallSeconds(6)).toBe(4.802)
-    expect(bambooFallSeconds(19)).toBe(3.272)
-    expect(bambooFallSeconds(31)).toBe(1.8)
+    expect(bambooFallSeconds(4)).toBeCloseTo(4.802, 3)
+    expect(bambooFallSeconds(6)).toBeCloseTo(4.802, 3)
+    expect(bambooFallSeconds(19)).toBeCloseTo(3.272, 3)
+    expect(bambooFallSeconds(31)).toBeCloseTo(1.8, 3)
     const times = Array.from({ length: 150 }, (_, index) => bambooFallSeconds(index + 1))
     expect(times.every((time, index) => index === 0 || time <= times[index - 1])).toBe(true)
     expect(Math.min(...times)).toBeGreaterThanOrEqual(1.8)

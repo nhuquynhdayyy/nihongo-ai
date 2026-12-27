@@ -14,7 +14,11 @@ try:
 except ImportError:
     from app.api.auth import require_admin
 
-router = APIRouter(prefix="/api/admin", tags=["admin"])
+router = APIRouter(
+    prefix="/api/admin",
+    tags=["admin"],
+    dependencies=[Depends(require_admin)],
+)
 
 
 # ==========================================

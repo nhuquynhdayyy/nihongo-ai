@@ -1,0 +1,45 @@
+{
+  "mixed_exam": {
+    "user": {
+      "id": "b04680ca-f6a8-4dc8-893b-4674cbbfaab7",
+      "email": "mixed-submission@example.invalid",
+      "hashed_password": "fixture-only-hash",
+      "role": "user"
+    },
+    "exam": {
+      "id": "e3d746f6-3c27-43fd-9b7b-dd70419b030d",
+      "title": "Fixture mixed N3 exam",
+      "skill_type": "MIXED",
+      "jlpt_level": "N3",
+      "is_generated_by_ai": false,
+      "is_composite": true
+    },
+    "question": {
+      "id": "ca713d8f-ebc4-4d30-84cb-d5060994fa7d",
+      "question_text": "Fixture mixed grammar question",
+      "question_type": "GRAMMAR_SELECTION",
+      "explanation": "A is the correct option.",
+      "evidence": "Fixture evidence.",
+      "options": [
+        {"id": "03e19f7b-d494-45a6-9d15-508aefec9101", "key": "A", "text": "Correct answer", "correct": true},
+        {"id": "fcd55947-aec8-4108-8cf2-cd7c419d6602", "key": "B", "text": "Wrong answer B", "correct": false},
+        {"id": "fc47c681-5d4a-41c6-b022-05631e9b4a5a", "key": "C", "text": "Wrong answer C", "correct": false},
+        {"id": "e71e6fa4-3b8e-4ab2-a649-7c0b55321389", "key": "D", "text": "Wrong answer D", "correct": false}
+      ]
+    },
+    "request": {
+      "exam_type": "mixed",
+      "answers": [
+        {"selected_option": "A"}
+      ]
+    },
+    "expected": {
+      "status_code": 200,
+      "exam_type": "mixed",
+      "total_questions": 1,
+      "correct_count": 1,
+      "score": 100.0,
+      "saved_submission_count": 1
+    }
+  }
+}

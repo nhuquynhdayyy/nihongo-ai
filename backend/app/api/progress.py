@@ -9,11 +9,11 @@ from app.api.auth import get_current_user
 from app.api.user import _completed_task_dates
 from app.core.database import get_db
 from app.models.database import ExamSubmission, User, UserAttempt, UserGameScore, UserNotebook, UserWeaknessTracking
+from app.services.jlpt_calendar import next_jlpt_exam_date
 from app.services.skill_analysis_service import analyze_skill_scores
 
 
 router = APIRouter(tags=["progress"])
-JLPT_TARGET_DATE = date(2026, 12, 6)
 LOCAL_TZ = timezone(timedelta(hours=7))
 
 
@@ -149,7 +149,7 @@ def roadmap(current_user: User = Depends(get_current_user)):
     today = _today()
     start = current_user.study_plan_started_at or (current_user.created_at or datetime.now()).date()
     target_level = current_user.target_level or "N3"
-    target_exam_date = current_user.target_exam_date or JLPT_TARGET_DATE
+    target_exam_date = next_jlpt_exam_date(today, current_user.target_exam_date)
     remaining_days = (target_exam_date - today).days
     elapsed_days = max((today - start).days, 0)
     current_week = elapsed_days // 7 + 1

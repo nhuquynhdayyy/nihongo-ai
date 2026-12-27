@@ -1,0 +1,104 @@
+{
+  "source_case": {
+    "source_exams": [
+      {
+        "id": "07031e76-3980-468d-9ff7-f73999c1bd1c",
+        "title": "Original vocabulary API source N3",
+        "skill_type": "VOCAB",
+        "jlpt_level": "N3",
+        "passage_id": null,
+        "is_generated_by_ai": false,
+        "is_composite": false
+      },
+      {
+        "id": "841e14e4-e0b2-4be8-af6c-6be41e1eb5ef",
+        "title": "Đề thi thử VOCAB - N3",
+        "skill_type": "VOCAB",
+        "jlpt_level": "N3",
+        "passage_id": null,
+        "is_generated_by_ai": false,
+        "is_composite": true
+      },
+      {
+        "id": "8b8cc8cf-aa89-4d41-80c2-799b2d2f4a2b",
+        "title": "Original grammar API source N3",
+        "skill_type": "GRAMMAR",
+        "jlpt_level": "N3",
+        "passage_id": null,
+        "is_generated_by_ai": false,
+        "is_composite": false
+      },
+      {
+        "id": "dc8f8f6f-8c17-46ec-8926-063d3556c5e7",
+        "title": "Đề thi thử GRAMMAR - N3",
+        "skill_type": "GRAMMAR",
+        "jlpt_level": "N3",
+        "passage_id": null,
+        "is_generated_by_ai": false,
+        "is_composite": true
+      }
+    ],
+    "source_questions": [
+      {
+        "id": "3a1d4724-5e5a-4822-9ed1-df18b4907322",
+        "exam_id": "07031e76-3980-468d-9ff7-f73999c1bd1c",
+        "question_text": "Original vocabulary question",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": "Original vocabulary explanation",
+        "evidence": null,
+        "options": [
+          {"id": "ef306ee1-1c8d-4a4d-8fc8-2d2a27dba885", "key": "A", "text": "original-vocab-correct", "correct": true},
+          {"id": "242897b9-c941-4cf5-b935-53f68f794232", "key": "B", "text": "original-vocab-distractor", "correct": false}
+        ]
+      },
+      {
+        "id": "79b04f2b-e0ce-4cfd-a4b0-5efee742e996",
+        "exam_id": "841e14e4-e0b2-4be8-af6c-6be41e1eb5ef",
+        "question_text": "Cloned vocabulary question",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": "Cloned vocabulary explanation",
+        "evidence": null,
+        "options": [
+          {"id": "991b7c0b-a31d-4683-8e34-a7c3669f15d5", "key": "A", "text": "clone-vocab-correct", "correct": true},
+          {"id": "4e279f68-189b-45ab-85aa-eccdc110abfd", "key": "B", "text": "clone-vocab-distractor", "correct": false}
+        ]
+      },
+      {
+        "id": "de0e6935-3587-4c6f-af9e-bcb5c4e40b2c",
+        "exam_id": "8b8cc8cf-aa89-4d41-80c2-799b2d2f4a2b",
+        "question_text": "Original grammar question",
+        "question_type": "GRAMMAR_SELECTION",
+        "correct_answer": null,
+        "explanation": "Original grammar explanation",
+        "evidence": null,
+        "options": [
+          {"id": "561053cc-a8ed-4e25-bcac-a6069b954f43", "key": "A", "text": "original-grammar-correct", "correct": true},
+          {"id": "09cbba61-7a70-4f0b-9f39-79cf5912d1a8", "key": "B", "text": "original-grammar-distractor", "correct": false}
+        ]
+      },
+      {
+        "id": "1702663c-3a21-41d6-b31a-5be731fec1ed",
+        "exam_id": "dc8f8f6f-8c17-46ec-8926-063d3556c5e7",
+        "question_text": "Cloned grammar question",
+        "question_type": "GRAMMAR_SELECTION",
+        "correct_answer": null,
+        "explanation": "Cloned grammar explanation",
+        "evidence": null,
+        "options": [
+          {"id": "91a344b8-65d1-4dfd-b496-e3a6e3c30fa5", "key": "A", "text": "clone-grammar-correct", "correct": true},
+          {"id": "366b8747-0d17-4adf-90ec-49fb70c86588", "key": "B", "text": "clone-grammar-distractor", "correct": false}
+        ]
+      }
+    ]
+  },
+  "vocab": {
+    "request": {"level": "N3", "count": 50, "question_type": "VOCAB_READING"},
+    "expected_question_ids": ["3a1d4724-5e5a-4822-9ed1-df18b4907322"]
+  },
+  "grammar": {
+    "request": {"level": "N3", "count": 50, "question_type": "GRAMMAR_SELECTION"},
+    "expected_question_ids": ["de0e6935-3587-4c6f-af9e-bcb5c4e40b2c"]
+  }
+}

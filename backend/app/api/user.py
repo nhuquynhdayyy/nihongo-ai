@@ -7,10 +7,10 @@ from sqlalchemy.orm import Session
 from app.api.auth import get_current_user
 from app.core.database import get_db
 from app.models.database import DailyTaskProgress, ExamSubmission, User, UserAttempt, UserWeaknessTracking
+from app.services.jlpt_calendar import next_jlpt_exam_date
 
 
 router = APIRouter(prefix="/api/user", tags=["user dashboard"])
-JLPT_TARGET_DATE = date(2026, 12, 6)
 LOCAL_TZ = timezone(timedelta(hours=7))
 
 
@@ -135,11 +135,12 @@ def daily_dashboard(db: Session = Depends(get_db), current_user: User = Depends(
     tasks = _tasks(db, current_user.id)
     activity_dates = _activity_dates(db, current_user.id)
     today = _today()
+    exam_date = next_jlpt_exam_date(today, current_user.target_exam_date)
     return DailyDashboardOut(
         display_name=current_user.full_name or current_user.email.split("@")[0],
-        exam_label="JLPT 12/2026",
-        exam_date=JLPT_TARGET_DATE.isoformat(),
-        days_remaining=max((JLPT_TARGET_DATE - today).days, 0),
+        exam_label=f"JLPT {exam_date.month:02}/{exam_date.year}",
+        exam_date=exam_date.isoformat(),
+        days_remaining=max((exam_date - today).days, 0),
         streak_count=_streak(activity_dates, today),
         mission_total=len(tasks),
         mission_completed=sum(task.is_done for task in tasks),

@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 from typing import Literal, Optional
 
 
@@ -36,6 +36,13 @@ class VocabGenerateRequest(BaseModel):
     
     # Cho phép nhận chuỗi tự do cho tất cả 6 dạng câu hỏi Vocab
     question_type: Optional[str] = Field(default="VOCAB_READING", description="Dạng câu hỏi từ vựng")
+
+    @field_validator("question_type")
+    @classmethod
+    def validate_question_type(cls, value: str) -> str:
+        if value not in {"VOCAB_READING", "KANJI_IDENTIFY"}:
+            raise ValueError("Unsupported vocabulary question type")
+        return value
 
     model_config = ConfigDict(populate_by_name=True)
 

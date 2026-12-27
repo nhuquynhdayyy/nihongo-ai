@@ -1,0 +1,21 @@
+{
+  "previous_revision": "a7c4e9f2b1d6",
+  "exams": [
+    {
+      "id": "9a2edc49-30a0-4408-9547-6633863a1081",
+      "title": "Đề thi thử ghép N4 cũ",
+      "skill_type": "MIXED",
+      "jlpt_level": "N4",
+      "is_generated_by_ai": false,
+      "expected_is_composite": true
+    },
+    {
+      "id": "ce69fdd4-3650-4d61-adad-99f45783729c",
+      "title": "N4 Grammar Source Exam",
+      "skill_type": "GRAMMAR",
+      "jlpt_level": "N4",
+      "is_generated_by_ai": false,
+      "expected_is_composite": false
+    }
+  ]
+}
