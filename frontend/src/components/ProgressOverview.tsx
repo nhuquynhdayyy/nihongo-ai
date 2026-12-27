@@ -16,6 +16,7 @@ interface ProgressBadge {
   target: number
   unit: string
 }
+interface CountdownData { exam_label: string; exam_date: string; days_remaining: number }
 
 const skillColors: Record<string, string> = {
   green: 'bg-emerald-500', yellow: 'bg-bauhaus-yellow', pink: 'bg-pink-400', blue: 'bg-bauhaus-blue', gray: 'bg-gray-300',
@@ -61,6 +62,7 @@ function BadgeArt({ id, name, kanji }: { id: string; name: string; kanji: string
 }
 
 export default function ProgressOverview() {
+  const countdown = useQuery({ queryKey: ['daily-dashboard'], queryFn: async () => (await apiClient.get<CountdownData>('/api/user/daily-dashboard')).data, retry: false, refetchInterval: 60 * 60 * 1000 })
   const skills = useQuery({ queryKey: ['progress-skills'], queryFn: async () => (await apiClient.get<Skill[]>('/api/progress/skill-breakdown')).data, retry: false })
   const roadmap = useQuery({ queryKey: ['progress-roadmap'], queryFn: async () => (await apiClient.get<RoadmapItem[]>('/api/progress/roadmap')).data, retry: false })
   const activity = useQuery({ queryKey: ['progress-activity'], queryFn: async () => (await apiClient.get<ActivityDay[]>('/api/user/activity-matrix', { params: { weeks: 15 } })).data, retry: false })
@@ -93,9 +95,12 @@ export default function ProgressOverview() {
           <p className="progress-kicker">Tiến độ học tập</p>
           <h2>Đang ở đâu so với ngày thi?</h2>
           <p>Còn nhiều mảng để chinh phục. Làm thêm một bài để radar đầy hơn nhé!</p>
-          <div className="progress-reference-pills"><span>Còn 47 ngày</span><span>Tuần 1 / 10</span></div>
         </div>
-        <div className="progress-reference-kanji" aria-hidden="true">学</div>
+        <div className="nihongo-countdown-card" aria-label="Đếm ngược đến kỳ thi JLPT gần nhất">
+          <span>{countdown.data?.exam_label || 'JLPT'}</span>
+          <strong>{countdown.data?.days_remaining ?? '--'}</strong>
+          <small>ngày nữa<br /></small>
+        </div>
       </section>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
