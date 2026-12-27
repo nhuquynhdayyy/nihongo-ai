@@ -1,0 +1,297 @@
+{
+  "mini_exam": {
+    "request": {
+      "jlpt_level": "N4",
+      "skill_type": "MIXED",
+      "num_questions": 2,
+      "preset": "mini"
+    },
+    "source_exams": [
+      {
+        "id": "99c019a2-72d3-4462-94b0-8990573c8c0a",
+        "title": "Unit source vocabulary N4",
+        "skill_type": "VOCAB",
+        "jlpt_level": "N4",
+        "passage_id": null,
+        "is_generated_by_ai": false
+      },
+      {
+        "id": "6e3be4b8-e50f-42f6-b89c-2aa3baf46cdc",
+        "title": "Unit source grammar N4",
+        "skill_type": "GRAMMAR",
+        "jlpt_level": "N4",
+        "passage_id": null,
+        "is_generated_by_ai": false
+      }
+    ],
+    "source_questions": [
+      {
+        "id": "6c640ed0-a921-4eed-b697-fab6a727bd6b",
+        "exam_id": "99c019a2-72d3-4462-94b0-8990573c8c0a",
+        "question_text": "駅はどこですか。",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": "「駅」は場所を表す名詞です。",
+        "evidence": null,
+        "options": [
+          {"id": "caee7eb0-f8ba-4c4c-8cfc-373b31828e01", "key": "A", "text": "えき", "correct": true},
+          {"id": "cd7cd277-b2ee-4f58-86b2-3040c68f2212", "key": "B", "text": "いき", "correct": false}
+        ]
+      },
+      {
+        "id": "4f19a578-eb33-4a5a-a34b-2371cb61bfd3",
+        "exam_id": "6e3be4b8-e50f-42f6-b89c-2aa3baf46cdc",
+        "question_text": "毎朝六時に起き___。",
+        "question_type": "GRAMMAR_CHOICE",
+        "correct_answer": null,
+        "explanation": "習慣を述べる文です。",
+        "evidence": null,
+        "options": [
+          {"id": "1c75af72-329e-4fa2-a934-4c093d66c0ee", "key": "A", "text": "ます", "correct": true},
+          {"id": "a32e51d4-47ac-42da-88ae-6c8dcc679f1b", "key": "B", "text": "でした", "correct": false}
+        ]
+      }
+    ],
+    "expected_level": "N4",
+    "expected_question_count": 2,
+    "expected_skill_type": "MIXED",
+    "expected_passage": null
+  },
+  "reading_clone": {
+    "passages": [
+      {
+        "id": "19fbfa50-197d-4e62-a419-bf54e35d1ed4",
+        "title": "日曜日の公園",
+        "clean_content": "日曜日に友達と公園へ行きました。",
+        "raw_html": null,
+        "source_url": null,
+        "jlpt_level": "N4"
+      }
+    ],
+    "source_exams": [
+      {
+        "id": "c8fc1014-f74b-46df-9c6d-a4ab8c52f7d9",
+        "title": "Reading source N4",
+        "skill_type": "READING",
+        "jlpt_level": "N4",
+        "passage_id": "19fbfa50-197d-4e62-a419-bf54e35d1ed4",
+        "is_generated_by_ai": false
+      }
+    ],
+    "source_question": {
+      "id": "097ccbc8-5b74-4d5c-a366-24b779042575",
+      "exam_id": "c8fc1014-f74b-46df-9c6d-a4ab8c52f7d9",
+      "question_text": "どこへ行きましたか。",
+      "question_type": "READING_COMP",
+      "correct_answer": null,
+      "explanation": null,
+      "evidence": null,
+      "options": [
+        {"id": "d02e688f-d61f-4b9b-b44e-1bbba258e913", "key": "A", "text": "公園", "correct": true},
+        {"id": "c0f6a93e-fcf7-4902-84d6-e9f0495008a2", "key": "B", "text": "学校", "correct": false}
+      ]
+    },
+    "target_exam_id": "a740bb04-bbca-4d91-9e85-531c2bf41481",
+    "expected_prefix": "【Bài đọc / Đoạn văn】:\n日曜日に友達と公園へ行きました。\n\n【Câu hỏi】:\n",
+    "expected_option_keys": ["A", "B"],
+    "expected_correct_option_keys": ["A"]
+  },
+  "exclude_selected_question": {
+    "request": {"jlpt_level": "N2", "skill_type": "VOCAB", "num_questions": 1},
+    "source_exams": [
+      {
+        "id": "9b4df74b-4b1c-4fb0-8650-10bce3f7c801",
+        "title": "Single vocabulary source N2",
+        "skill_type": "VOCAB",
+        "jlpt_level": "N2",
+        "passage_id": null,
+        "is_generated_by_ai": false
+      }
+    ],
+    "source_questions": [
+      {
+        "id": "3caa2f07-9f39-4f36-8b8b-dcb758fae7a7",
+        "exam_id": "9b4df74b-4b1c-4fb0-8650-10bce3f7c801",
+        "question_text": "道を聞きます。",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": null,
+        "evidence": null,
+        "options": [
+          {"id": "227fd042-fb9f-4eaa-9fe1-e6ed13b43dd2", "key": "A", "text": "みち", "correct": true},
+          {"id": "1cf6e48b-7bd2-40e3-9afc-5455fa8eddec", "key": "B", "text": "むち", "correct": false}
+        ]
+      }
+    ],
+    "expected_initial_selected_ids": ["3caa2f07-9f39-4f36-8b8b-dcb758fae7a7"],
+    "expected_excluded_selected_ids": []
+  },
+  "repeated_composition": {
+    "request": {"jlpt_level": "N1", "skill_type": "VOCAB", "num_questions": 2},
+    "run_count": 3,
+    "passages": [
+      {
+        "id": "e6de8c5b-b7ba-40bf-9a34-48c6767f90c6",
+        "title": "Unit passage N1",
+        "clean_content": "試験の前に、学生は図書館で勉強します。",
+        "raw_html": null,
+        "source_url": null,
+        "jlpt_level": "N1"
+      }
+    ],
+    "source_exams": [
+      {
+        "id": "50d990dc-a661-43f3-915f-f84592658260",
+        "title": "Single vocabulary source with passage N1",
+        "skill_type": "VOCAB",
+        "jlpt_level": "N1",
+        "passage_id": "e6de8c5b-b7ba-40bf-9a34-48c6767f90c6",
+        "is_generated_by_ai": false
+      }
+    ],
+    "source_questions": [
+      {
+        "id": "3ca1a4f6-9701-4eae-9c27-811d0defc625",
+        "exam_id": "50d990dc-a661-43f3-915f-f84592658260",
+        "question_text": "学生はどこで勉強しますか。",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": null,
+        "evidence": null,
+        "options": [
+          {"id": "66b3e4e6-c39c-46f3-af9d-6e4f5206bc1b", "key": "A", "text": "図書館", "correct": true},
+          {"id": "4c8c7343-617d-47ad-9705-f3fd124dbe73", "key": "B", "text": "病院", "correct": false}
+        ]
+      }
+    ],
+    "expected_question_counts": [1, 1, 1],
+    "expected_unique_question_text_counts": [1, 1, 1],
+    "expected_passage_occurrences": [1, 1, 1]
+  },
+  "api_generate_exam_success": {
+    "request": {"jlpt_level": "N3", "skill_type": "VOCAB", "num_questions": 3},
+    "expected_status": 200,
+    "source_exams": [
+      {
+        "id": "e7274d1b-6825-438a-ac44-114ae25e43d3",
+        "title": "API vocabulary source N3",
+        "skill_type": "VOCAB",
+        "jlpt_level": "N3",
+        "passage_id": null,
+        "is_generated_by_ai": false
+      }
+    ],
+    "source_questions": [
+      {
+        "id": "01a2086c-b7d2-411d-a767-7c9ea3b634f8",
+        "exam_id": "e7274d1b-6825-438a-ac44-114ae25e43d3",
+        "question_text": "水を飲みます。",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": "水は飲み物です。",
+        "evidence": null,
+        "options": [
+          {"id": "b6b8f8af-aa62-40b6-8572-3e55bdbec750", "key": "A", "text": "みず", "correct": true},
+          {"id": "cf596ff5-b65d-4938-a713-7d68b9dce9dc", "key": "B", "text": "みせ", "correct": false},
+          {"id": "eb899b3a-2adb-4887-9c4f-1ec5ae3378ea", "key": "C", "text": "みみ", "correct": false},
+          {"id": "98543d52-3b99-4fc5-8b45-f41284435a30", "key": "D", "text": "みち", "correct": false}
+        ]
+      },
+      {
+        "id": "ca275064-1d30-45d9-9a76-0a9431f78fb4",
+        "exam_id": "e7274d1b-6825-438a-ac44-114ae25e43d3",
+        "question_text": "毎日、本を読みます。",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": "本を読む習慣を表します。",
+        "evidence": null,
+        "options": [
+          {"id": "74de7c89-6b93-43c1-9e3a-28bb4676ebbe", "key": "A", "text": "ほん", "correct": true},
+          {"id": "292cbf0e-213c-42a7-a5a2-1c6acee1b16a", "key": "B", "text": "はん", "correct": false},
+          {"id": "a53e0be5-66f0-490a-ab82-1863c90ed697", "key": "C", "text": "へん", "correct": false},
+          {"id": "c37c194d-1755-4bc6-b188-96e174f7f48e", "key": "D", "text": "ほね", "correct": false}
+        ]
+      },
+      {
+        "id": "85b6f161-af45-490e-8c85-a3133b1ac85c",
+        "exam_id": "e7274d1b-6825-438a-ac44-114ae25e43d3",
+        "question_text": "駅で友達を待ちます。",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": "駅は電車に乗る場所です。",
+        "evidence": null,
+        "options": [
+          {"id": "bf6a4b6b-26c7-43e7-9c7c-d20483ccdcfb", "key": "A", "text": "えき", "correct": true},
+          {"id": "59805aa1-0d8c-48f6-895c-698891794bf1", "key": "B", "text": "いき", "correct": false},
+          {"id": "eec21d2f-a00d-49d9-b01a-7753ddd2ef06", "key": "C", "text": "うき", "correct": false},
+          {"id": "f87592ec-2613-45a3-9107-1fbd8ca2451d", "key": "D", "text": "おき", "correct": false}
+        ]
+      }
+    ],
+    "expected_level": "N3",
+    "expected_question_count": 3,
+    "expected_option_count": 4
+  },
+  "api_no_reading_passage": {
+    "request": {"jlpt_level": "N4", "skill_type": "MIXED", "num_questions": 2},
+    "expected_status": 200,
+    "source_exams": [
+      {
+        "id": "01459788-2b10-4d7e-8a4a-32b6a58efba4",
+        "title": "API vocabulary source N4",
+        "skill_type": "VOCAB",
+        "jlpt_level": "N4",
+        "passage_id": null,
+        "is_generated_by_ai": false
+      },
+      {
+        "id": "c9627fb7-3f60-4b35-b211-4b8521e4c91a",
+        "title": "API grammar source N4",
+        "skill_type": "GRAMMAR",
+        "jlpt_level": "N4",
+        "passage_id": null,
+        "is_generated_by_ai": false
+      }
+    ],
+    "source_questions": [
+      {
+        "id": "b7b4a774-7bba-4cbb-8db2-df030c09d254",
+        "exam_id": "01459788-2b10-4d7e-8a4a-32b6a58efba4",
+        "question_text": "花を買いました。",
+        "question_type": "VOCAB_READING",
+        "correct_answer": null,
+        "explanation": null,
+        "evidence": null,
+        "options": [
+          {"id": "a9898d1b-e19a-43cb-b366-3e031b6e6474", "key": "A", "text": "はな", "correct": true},
+          {"id": "2b9b2b58-7088-4457-b17e-f7d3e47518dd", "key": "B", "text": "はね", "correct": false}
+        ]
+      },
+      {
+        "id": "468474c0-c228-4ec1-bf7c-d6a9c857f577",
+        "exam_id": "c9627fb7-3f60-4b35-b211-4b8521e4c91a",
+        "question_text": "ここで待って___。",
+        "question_type": "GRAMMAR_CHOICE",
+        "correct_answer": null,
+        "explanation": null,
+        "evidence": null,
+        "options": [
+          {"id": "2bd12576-fec8-44df-b8ad-df76484f6b0e", "key": "A", "text": "ください", "correct": true},
+          {"id": "7904f2f3-59d7-4a6e-a6bd-90dc42f54c7d", "key": "B", "text": "でした", "correct": false}
+        ]
+      }
+    ],
+    "expected_level": "N4",
+    "expected_question_count": 2,
+    "expected_question_types": ["VOCAB_READING", "GRAMMAR_CHOICE"],
+    "expected_passage": null
+  },
+  "invalid_level": {
+    "request": {"jlpt_level": "N9", "skill_type": "VOCAB", "num_questions": 3},
+    "expected_status": 422
+  },
+  "num_questions_over_limit": {
+    "request": {"jlpt_level": "N3", "skill_type": "VOCAB", "num_questions": 101},
+    "expected_status": 422
+  }
+}

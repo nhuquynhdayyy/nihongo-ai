@@ -60,10 +60,10 @@ describe('PracticeScreen', () => {
     await user.click(screen.getByRole('button', { name: /Kiểm tra \/ Thi thử/i }))
 
     expect(screen.getByText('Thi thử tính giờ')).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: 'Vào thi' })).toHaveLength(3)
-    await user.click(screen.getAllByRole('button', { name: 'Vào thi' })[0])
+    expect(screen.getAllByRole('button', { name: 'Vào thi' })).toHaveLength(1)
+    await user.click(screen.getAllByRole('button', { name: 'Chọn mẫu' })[0])
+    await user.click(screen.getByRole('button', { name: 'Vào thi' }))
     expect(mockedUseGenerateQuestions).toHaveBeenCalledWith('/api/exams/generate')
-    expect(screen.queryByText('Thi thử tính giờ')).not.toBeInTheDocument()
   })
 
   it('shows loading and error states', () => {

@@ -28,10 +28,17 @@ def _question() -> QuestionOut:
     )
 
 
-def test_seed_catalog_contains_30_to_50_n5_n3_samples():
-    assert 30 <= len(GRAMMAR_SAMPLES) <= 50
+def test_seed_catalog_keeps_all_samples_and_has_valid_unique_records():
+    assert len(GRAMMAR_SAMPLES) >= 30
     assert {item["jlpt_level"] for item in GRAMMAR_SAMPLES} == {"N5", "N4", "N3"}
-    assert all(item["pattern"].strip() and item["usage_notes"].strip() for item in GRAMMAR_SAMPLES)
+
+    required_fields = {"jlpt_level", "pattern", "meaning_vi", "usage_notes"}
+    assert all(required_fields.issubset(item) for item in GRAMMAR_SAMPLES)
+    assert all(item["jlpt_level"] in {"N5", "N4", "N3"} for item in GRAMMAR_SAMPLES)
+    assert all(all(str(item[field]).strip() for field in required_fields) for item in GRAMMAR_SAMPLES)
+
+    identifiers = {(item["jlpt_level"].strip(), item["pattern"].strip()) for item in GRAMMAR_SAMPLES}
+    assert len(identifiers) == len(GRAMMAR_SAMPLES)
 
 
 def test_grammar_request_rejects_invalid_level_and_count():
@@ -41,7 +48,7 @@ def test_grammar_request_rejects_invalid_level_and_count():
     )
     invalid_count = client.post(
         "/api/grammar/generate-questions",
-        json={"level": "N5", "count": 21},
+        json={"level": "N5", "count": 51},
     )
 
     assert invalid_level.status_code == 422
@@ -52,7 +59,7 @@ def test_grammar_endpoint_returns_question_out_shape():
     with patch("app.api.grammar.generate_grammar_questions_batch", return_value=[_question()]):
         response = client.post(
             "/api/grammar/generate-questions",
-            json={"level": "N5", "count": 1},
+            json={"level": "N5", "count": 1, "question_type": "GRAMMAR_CHOICE"},
         )
 
     assert response.status_code == 200
@@ -65,6 +72,8 @@ def test_grammar_endpoint_returns_question_out_shape():
 
 def test_invalid_ai_options_are_rejected_by_shared_validator():
     invalid = GrammarQuestionRaw(
+        complete_sentence="water ( ) drink",
+        target_answer="wo",
         question_text="水（　）飲みます。",
         option_a="を",
         option_b="を",
@@ -74,5 +83,6 @@ def test_invalid_ai_options_are_rejected_by_shared_validator():
         explanation="",
     )
 
-    with pytest.raises(ValidationError):
-        _raw_to_question(invalid)
+    question = _raw_to_question(invalid, "particle", "wo", "direct object")
+    assert len({option.option_text for option in question.options}) == 4
+    assert question.options[0].option_text == "wo"

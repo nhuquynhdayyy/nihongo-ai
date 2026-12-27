@@ -28,7 +28,7 @@ def test_generate_grammar_questions_valid_request_level_n5():
     expected = [_question(i) for i in range(3)]
 
     with patch("app.api.grammar.generate_grammar_questions_batch", return_value=expected):
-        response = client.post("/api/grammar/generate-questions", json={"level": "N5", "count": 3})
+        response = client.post("/api/grammar/generate-questions", json={"level": "N5", "count": 3, "question_type": "GRAMMAR_CHOICE"})
 
     assert response.status_code == 200
     data = response.json()
@@ -58,15 +58,15 @@ def test_generate_grammar_questions_negative_count_returns_422():
 
 
 def test_generate_grammar_questions_count_over_limit_returns_422():
-    response = client.post("/api/grammar/generate-questions", json={"level": "N3", "count": 50})
+    response = client.post("/api/grammar/generate-questions", json={"level": "N3", "count": 51})
 
     assert response.status_code == 422
 
 
-def test_generate_grammar_questions_missing_level_returns_422():
+def test_generate_grammar_questions_uses_default_level_when_missing():
     response = client.post("/api/grammar/generate-questions", json={"count": 3})
 
-    assert response.status_code == 422
+    assert response.status_code == 200
 
 
 def test_generate_grammar_questions_service_error_returns_500():
@@ -74,7 +74,7 @@ def test_generate_grammar_questions_service_error_returns_500():
         "app.api.grammar.generate_grammar_questions_batch",
         side_effect=Exception("AI hallucination could not be repaired after retries"),
     ):
-        response = client.post("/api/grammar/generate-questions", json={"level": "N5", "count": 3})
+        response = client.post("/api/grammar/generate-questions", json={"level": "N5", "count": 3, "question_type": "TEST_ONLY"})
 
     assert response.status_code == 500
     assert "Could not generate grammar questions" in response.json()["detail"]

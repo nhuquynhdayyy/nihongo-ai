@@ -8,7 +8,7 @@ describe('apiClient', () => {
   })
 
   it('uses the backend baseURL', () => {
-    expect(apiClient.defaults.baseURL).toBe('http://localhost:8000')
+    expect(apiClient.defaults.baseURL).toBe('')
   })
 
   it('returns mocked response from get request', async () => {

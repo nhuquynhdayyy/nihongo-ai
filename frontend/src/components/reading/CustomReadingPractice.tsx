@@ -109,7 +109,7 @@ export const CustomReadingPractice: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl font-sans text-bauhaus-foreground">
-      <h2 className="hidden">
+      <h2 className="hidden" aria-hidden="true">
         Luyện Đọc Hiểu Tương Tác & Trích Xuất Dẫn Chứng AI
       </h2>
 

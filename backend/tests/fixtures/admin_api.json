@@ -1,0 +1,234 @@
+{
+  "passages": [
+    {
+      "id": "d18c5a2b-c3c8-4e57-94a4-df9ebd84ad1a",
+      "title": "ADMIN_FIXTURE Reading passage",
+      "clean_content": "ADMIN_FIXTURE_PASSAGE_BODY",
+      "raw_html": "<p>ADMIN_FIXTURE_PASSAGE_HTML</p>",
+      "source_url": "https://fixture.invalid/admin-reading-source",
+      "jlpt_level": "N4"
+    }
+  ],
+  "exams": [
+    {
+      "id": "965a6fc4-bb53-4261-8b4f-f81be0e0f704",
+      "title": "ADMIN_FIXTURE Reading N4",
+      "skill_type": "READING",
+      "jlpt_level": "N4",
+      "passage_id": "d18c5a2b-c3c8-4e57-94a4-df9ebd84ad1a",
+      "is_generated_by_ai": false,
+      "is_composite": false
+    },
+    {
+      "id": "18e7c91e-5984-4e9c-a49b-06a5b930d2d1",
+      "title": "ADMIN_FIXTURE Vocabulary N5",
+      "skill_type": "VOCAB",
+      "jlpt_level": "N5",
+      "passage_id": null,
+      "is_generated_by_ai": false,
+      "is_composite": false
+    },
+    {
+      "id": "319c4185-61aa-481d-9aa0-021f741d4f24",
+      "title": "ADMIN_FIXTURE Grammar N4",
+      "skill_type": "GRAMMAR",
+      "jlpt_level": "N4",
+      "passage_id": null,
+      "is_generated_by_ai": false,
+      "is_composite": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "93445d63-6080-41ba-a694-173fb7242084",
+      "exam_id": "965a6fc4-bb53-4261-8b4f-f81be0e0f704",
+      "question_text": "ADMIN_FIXTURE reading question",
+      "question_type": "READING_COMP",
+      "correct_answer": null,
+      "explanation": "Reading explanation fixture",
+      "evidence": "Evidence fixture",
+      "options": [
+        {"id": "10ab96cb-a1c7-4b84-b087-0a71ca50bdc2", "key": "A", "text": "Reading answer A", "correct": true},
+        {"id": "10ab96cb-a1c7-4b84-b087-0a71ca50bdc3", "key": "B", "text": "Reading answer B", "correct": false},
+        {"id": "10ab96cb-a1c7-4b84-b087-0a71ca50bdc4", "key": "C", "text": "Reading answer C", "correct": false},
+        {"id": "10ab96cb-a1c7-4b84-b087-0a71ca50bdc5", "key": "D", "text": "Reading answer D", "correct": false}
+      ]
+    },
+    {
+      "id": "480fc31d-93df-413c-957f-0be9cb6d2231",
+      "exam_id": "18e7c91e-5984-4e9c-a49b-06a5b930d2d1",
+      "question_text": "ADMIN_FIXTURE_VOCAB question",
+      "question_type": "VOCAB_READING",
+      "correct_answer": null,
+      "explanation": "Vocabulary explanation fixture",
+      "evidence": null,
+      "options": [
+        {"id": "20ab96cb-a1c7-4b84-b087-0a71ca50bdc2", "key": "A", "text": "Vocab answer A", "correct": false},
+        {"id": "20ab96cb-a1c7-4b84-b087-0a71ca50bdc3", "key": "B", "text": "Vocab answer B", "correct": true},
+        {"id": "20ab96cb-a1c7-4b84-b087-0a71ca50bdc4", "key": "C", "text": "Vocab answer C", "correct": false},
+        {"id": "20ab96cb-a1c7-4b84-b087-0a71ca50bdc5", "key": "D", "text": "Vocab answer D", "correct": false}
+      ]
+    },
+    {
+      "id": "5740db27-ddf7-4bb0-a130-f4d3155a3d37",
+      "exam_id": "319c4185-61aa-481d-9aa0-021f741d4f24",
+      "question_text": "ADMIN_FIXTURE grammar question",
+      "question_type": "GRAMMAR_SELECTION",
+      "correct_answer": null,
+      "explanation": "Grammar explanation fixture",
+      "evidence": null,
+      "options": []
+    }
+  ],
+  "users": [
+    {
+      "id": "6d842ab4-3ef4-4743-8905-d67ea020fab3",
+      "email": "admin-fixture@example.invalid",
+      "full_name": "Admin Fixture",
+      "role": "admin",
+      "target_level": "N3",
+      "hashed_password": "fixture-only-hash"
+    },
+    {
+      "id": "e629418c-418f-4bad-b655-98cd390cf9a4",
+      "email": "user-fixture@example.invalid",
+      "full_name": "User Fixture",
+      "role": "user",
+      "target_level": "N4",
+      "hashed_password": "fixture-only-hash"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "0b52310f-afd8-4cfd-a8ee-f54a4884afbb",
+      "user_id": "e629418c-418f-4bad-b655-98cd390cf9a4",
+      "exam_id": "18e7c91e-5984-4e9c-a49b-06a5b930d2d1",
+      "exam_type": "vocab",
+      "total_questions": 1,
+      "correct_count": 1,
+      "score": "100.00",
+      "duration_seconds": 45
+    }
+  ],
+  "stats_delta": {
+    "total_passages": 1,
+    "total_questions": 3,
+    "questions_by_type": {"READING_COMP": 1, "VOCAB_READING": 1, "GRAMMAR_SELECTION": 1},
+    "passages_by_level": {"N4": 1}
+  },
+  "passage_list_query": {
+    "level": "N4",
+    "q_type": "READING_COMP",
+    "keyword": "ADMIN_FIXTURE",
+    "page": 1,
+    "page_size": 10
+  },
+  "question_list_query": {
+    "skill": "VOCAB",
+    "level": "N5",
+    "q_type": "VOCAB_READING",
+    "keyword": "ADMIN_FIXTURE_VOCAB",
+    "page": 1,
+    "page_size": 1
+  },
+  "route_access": {
+    "stats": {"method": "GET", "path": "/api/admin/stats"},
+    "passages": {
+      "method": "GET",
+      "path": "/api/admin/passages",
+      "params": {"keyword": "ADMIN_FIXTURE"}
+    },
+    "passage_detail": {
+      "method": "GET",
+      "path": "/api/admin/passages/{passage_id}",
+      "path_values": {"passage_id": "passage_id"}
+    },
+    "passage_delete": {
+      "method": "DELETE",
+      "path": "/api/admin/passages/{passage_id}",
+      "path_values": {"passage_id": "passage_id"}
+    },
+    "import_questions": {
+      "method": "POST",
+      "path": "/api/admin/import-questions",
+      "body_key": "import_valid"
+    },
+    "users": {"method": "GET", "path": "/api/admin/users"},
+    "user_detail": {
+      "method": "GET",
+      "path": "/api/admin/users/{user_id}",
+      "path_values": {"user_id": "user_id"}
+    },
+    "user_role": {
+      "method": "PATCH",
+      "path": "/api/admin/users/{user_id}/role",
+      "path_values": {"user_id": "user_id"},
+      "params": {"role": "admin"}
+    },
+    "questions": {
+      "method": "GET",
+      "path": "/api/admin/questions",
+      "params": {"skill": "VOCAB", "level": "N5"}
+    },
+    "question_delete": {
+      "method": "DELETE",
+      "path": "/api/admin/questions/{question_id}",
+      "path_values": {"question_id": "question_id"}
+    }
+  },
+  "import_valid": [
+    {
+      "jlpt_level": "N5",
+      "skill": "VOCAB",
+      "question_type": "VOCAB_READING",
+      "passage_id": "https://fixture.invalid/admin-imported-passage",
+      "passage_text": "ADMIN_FIXTURE imported reading passage\nAdditional line",
+      "question_text": "ADMIN_FIXTURE imported question",
+      "options": [
+        {"option_key": "A", "option_text": "Imported option A", "is_correct": true},
+        {"option_key": "B", "option_text": "Imported option B", "is_correct": false},
+        {"option_key": "C", "option_text": "Imported option C", "is_correct": false},
+        {"option_key": "D", "option_text": "Imported option D", "is_correct": false}
+      ],
+      "explanation": "Imported explanation fixture"
+    }
+  ],
+  "import_invalid_correct_count": [
+    {
+      "jlpt_level": "N5",
+      "skill": "VOCAB",
+      "question_type": "VOCAB_READING",
+      "passage_id": null,
+      "passage_text": null,
+      "question_text": "ADMIN_FIXTURE invalid imported question",
+      "options": [
+        {"option_key": "A", "option_text": "Imported option A", "is_correct": false},
+        {"option_key": "B", "option_text": "Imported option B", "is_correct": false},
+        {"option_key": "C", "option_text": "Imported option C", "is_correct": false},
+        {"option_key": "D", "option_text": "Imported option D", "is_correct": false}
+      ],
+      "explanation": "Invalid imported explanation fixture"
+    }
+  ],
+  "expected": {
+    "unauthenticated_status": 401,
+    "non_admin_status": 403,
+    "not_found_status": 404,
+    "invalid_role_status": 422,
+    "created_status": 201,
+    "question_delete_status": 200,
+    "role_after_update": "admin",
+    "submission_count": 1,
+    "passage_question_count": 1,
+    "import_count": 1,
+    "empty_import_status": 400,
+    "invalid_import_status": 400,
+    "invalid_role": "owner",
+    "invalid_page": 0,
+    "invalid_page_status": 422,
+    "question_list_count": 1,
+    "missing_id": "3ec1fba8-7726-48b2-a97d-732c647205b7",
+    "route_anonymous_status": 401,
+    "route_user_status": 403
+  }
+}

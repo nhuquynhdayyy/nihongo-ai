@@ -132,6 +132,6 @@ def test_locked_lesson_and_foreign_session_item_are_rejected(learning_fixture):
             "client_event_id": "foreign-1",
         },
     )
-    assert foreign.status_code == 422
+    assert foreign.status_code == 409
     assert question["word_id"].startswith("n5:v:lesson-1:")
 

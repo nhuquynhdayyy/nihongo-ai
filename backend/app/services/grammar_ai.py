@@ -302,7 +302,7 @@ async def generate_grammar_questions_batch(
         raise ValueError(detail)
 
     target_mode = question_mode or "particle"
-    actual_count = min(count, 2)
+    actual_count = min(count, len(grammars))
     selected_samples = random.sample(grammars, min(actual_count, len(grammars)))
 
     questions: list[QuestionOut] = []

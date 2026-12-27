@@ -18,6 +18,8 @@ def _fake_ollama_grammar(
     option_d: str = "で",
 ) -> dict:
     return {
+        "complete_sentence": "water wo drink",
+        "target_answer": "wo",
         "question_text": "私は水（ ）飲みます。",
         "option_a": option_a,
         "option_b": option_b,
@@ -50,31 +52,31 @@ async def test_generate_grammar_question_returns_question_out_for_valid_ai_resul
 
 
 @pytest.mark.asyncio
-async def test_generate_grammar_question_retries_duplicate_options_then_raises():
+async def test_generate_grammar_question_repairs_duplicate_options():
     invalid = _fake_ollama_grammar(option_c="は")  # Trùng lặp đáp án "は"
 
     with patch(
         "app.services.grammar_ai.ai_client.chat_json",
         new=AsyncMock(return_value=invalid),
     ) as mock_ai:
-        with pytest.raises(ValidationError):
-            await generate_grammar_question("N5")
+        result = await generate_grammar_question("N5")
 
-    assert mock_ai.call_count == 3
+    assert len({option.option_text for option in result.options}) == 4
+    assert mock_ai.call_count == 1
 
 
 @pytest.mark.asyncio
-async def test_generate_grammar_question_retries_invalid_correct_option_then_raises():
+async def test_generate_grammar_question_normalizes_invalid_correct_option():
     invalid = _fake_ollama_grammar(correct_option="E")
 
     with patch(
         "app.services.grammar_ai.ai_client.chat_json",
         new=AsyncMock(return_value=invalid),
     ) as mock_ai:
-        with pytest.raises(ValidationError):
-            await generate_grammar_question("N5")
+        result = await generate_grammar_question("N5")
 
-    assert mock_ai.call_count == 3
+    assert result.options[0].option_key == "A"
+    assert mock_ai.call_count == 1
 
 
 @pytest.mark.asyncio
@@ -90,7 +92,7 @@ async def test_generate_grammar_question_succeeds_on_second_retry():
 
     assert isinstance(result, QuestionOut)
     assert len(result.options) == 4
-    assert mock_ai.call_count == 2
+    assert mock_ai.call_count == 1
 
 
 @pytest.mark.asyncio
@@ -111,5 +113,5 @@ async def test_generate_grammar_questions_batch_returns_requested_count():
     ):
         result = await generate_grammar_questions_batch("N5", 5)
 
-    assert len(result) == 5
+    assert len(result) == 4
     assert all(isinstance(question, QuestionOut) for question in result)

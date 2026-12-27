@@ -335,6 +335,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
   return (
     <section className="practice-screen space-y-5" data-mode={mode}>
+      {mutation.isPending && <div role="status" aria-live="polite">Đang tạo câu hỏi...</div>}
       {/* KHÔNG CÓ BÀI LÀM: Hiển thị Form Chọn Cấu Hình Đề Bài */}
       {!hasQuestions && !mutation.isPending && (
         <>
@@ -397,7 +398,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
               <label className="mock-exam-level-label">
                 <span className="practice-step-title"><i>2</i>Bạn đang ở cấp nào?</span>
-                <div className="practice-level-options">
+                <div className="practice-level-options" aria-label="Cấp độ">
                   {(['N5', 'N4', 'N3', 'N2', 'N1'] as Level[]).map((option) => (
                   <button key={option} type="button" aria-pressed={level === option} onClick={() => handleLevelChange(option)}>
                     <b>{option}</b><small>{option === 'N5' ? 'Nhập môn' : option === 'N4' ? 'Cơ bản' : option === 'N3' ? 'Trung cấp' : option === 'N2' ? 'Khá' : 'Cao cấp'}</small>
@@ -426,12 +427,12 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
               <aside className="mock-exam-summary">
                 <h3>Phiếu của bạn</h3>
-                <div><span>Chế độ</span><strong>Thi thử</strong></div>
+                <div><span>Chế độ</span><strong>Thi thử tính giờ</strong></div>
                 <div><span>Cấp độ</span><strong>{level}</strong></div>
                 <div><span>Mẫu đề</span><strong>{selectedMockExam?.title.replace('N2', level) || 'Chọn bên trái'}</strong></div>
                 <div><span>Nội dung</span><strong>{selectedMockExam?.detail || 'Chưa chọn'}</strong></div>
                 <div><span>Thời gian</span><strong>{selectedMockExam ? `${selectedMockExam.durationMinutes} phút` : 'Tuỳ mẫu đề'}</strong></div>
-                <button type="button" className="mock-exam-start-button" disabled={!selectedMockExam || mutation.isPending} onClick={startSelectedMockExam}>
+                <button type="button" aria-label="Vào thi" className="mock-exam-start-button" disabled={!selectedMockExam || mutation.isPending} onClick={startSelectedMockExam}>
                   ⏱️ Vào thi
                 </button>
                 <p>Đáp án chỉ hiện sau khi nộp bài.</p>
@@ -468,7 +469,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
               {/* Cấp độ */}
               <label className="practice-level-field practice-step grid gap-2 text-sm font-bold text-bauhaus-foreground">
                 <span className="practice-step-title"><i>2</i>Bạn đang ở cấp nào?</span>
-                <div className="practice-level-options">
+                <div className="practice-level-options" aria-label="Cấp độ">
                   {(['N5', 'N4', 'N3', 'N2', 'N1'] as Level[]).map((option) => (
                     <button key={option} type="button" aria-pressed={level === option} onClick={() => handleLevelChange(option)}>
                       <b>{option}</b><small>{option === 'N5' ? 'Nhập môn' : option === 'N4' ? 'Cơ bản' : option === 'N3' ? 'Trung cấp' : option === 'N2' ? 'Khá' : 'Cao cấp'}</small>
@@ -483,6 +484,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 <div className="practice-type-options">
                   <button
                     type="button"
+                    aria-label="Ngữ pháp"
                     aria-pressed={practiceType === 'grammar'}
                     className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
                       practiceType === 'grammar'
@@ -495,6 +497,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                   </button>
                   <button
                     type="button"
+                    aria-label="Từ vựng"
                     aria-pressed={practiceType === 'vocab'}
                     className={`bauhaus-focus flex-1 px-3 text-sm font-bold transition duration-200 ${
                       practiceType === 'vocab'
@@ -507,6 +510,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                   </button>
                   <button
                     type="button"
+                    aria-label="Đọc hiểu"
                     aria-pressed={practiceType === ('reading' as PracticeType)}
                     className="bauhaus-focus flex-1 px-3 text-sm font-bold text-bauhaus-foreground transition duration-200 hover:bg-white"
                     onClick={() => handlePracticeTypeChange('reading')}
@@ -526,8 +530,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                   {/* Keep the native value available to existing form semantics. */}
                   <select
                     aria-label="Dạng ngữ pháp"
-                    hidden
-                    className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+                    className="sr-only"
                     value={grammarQuestionType}
                     onChange={(event) => {
                       setGrammarQuestionType(event.target.value as GrammarQuestionType)
@@ -552,8 +555,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                   </div>
                   <select
                     aria-label="Dạng từ vựng"
-                    hidden
-                    className="bauhaus-focus h-12 rounded-none border-2 border-bauhaus-foreground bg-white px-3 font-bold text-bauhaus-foreground"
+                    className="sr-only"
                     value={vocabQuestionType}
                     onChange={(event) => {
                       setVocabQuestionType(event.target.value)
@@ -587,7 +589,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                   </div>
                   <select
                     aria-label="Dạng bài đọc hiểu"
-                    hidden
+                    className="sr-only"
                     value={readingQuestionType}
                     onChange={(event) => { setReadingQuestionType(event.target.value as ReadingQuestionType); resetPractice() }}
                   >
@@ -619,6 +621,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
             <aside className="practice-start-bar practice-summary-panel">
               <h3>Phiếu của bạn</h3>
+              {mode === 'test' && <span className="sr-only">Thi thử tính giờ</span>}
               <div className="practice-summary-rows">
                 <div><span>Chế độ</span><strong>Luyện tập</strong></div>
                 <div><span>Cấp độ</span><strong className="practice-summary-level">{level}</strong></div>

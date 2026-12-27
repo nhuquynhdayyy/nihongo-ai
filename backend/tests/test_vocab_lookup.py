@@ -1,4 +1,4 @@
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient
 
@@ -63,7 +63,7 @@ def test_lookup_unknown_query_returns_404():
 
 
 # ── 4. POST /ai-enrich → mock generate_structured_ai, 200, đúng cấu trúc ─
-@patch("app.services.vocab_service.generate_structured_ai", return_value=FAKE_ENRICH_RESULT)
+@patch("app.services.vocab_service.ai_client.chat_json", new_callable=AsyncMock, return_value=FAKE_ENRICH_RESULT)
 def test_ai_enrich_returns_200_with_correct_structure(mock_ai):
     response = client.post("/api/vocab/ai-enrich", json={
         "word": "食べる",
@@ -71,7 +71,7 @@ def test_ai_enrich_returns_200_with_correct_structure(mock_ai):
     })
 
     assert response.status_code == 200
-    mock_ai.assert_called_once()
+    mock_ai.assert_awaited_once()
 
     data = response.json()
     assert "synonyms" in data

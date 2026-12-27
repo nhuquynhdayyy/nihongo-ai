@@ -13,27 +13,27 @@ const question = (index: number) => ({
 })
 
 export const handlers = [
-  http.post('http://localhost:8000/api/grammar/generate-questions', () =>
+  http.post('*/api/grammar/generate-questions', () =>
     HttpResponse.json([question(1), question(2), question(3)]),
   ),
-  http.post('http://localhost:8000/api/grammar/check-answer', () =>
+  http.post('*/api/grammar/check-answer', () =>
     HttpResponse.json({
       is_correct: false,
       correct_option: 'B',
       explanation: 'Đáp án B phù hợp với ngữ cảnh câu.',
     }),
   ),
-  http.post('http://localhost:8000/api/vocab/generate-questions', () =>
+  http.post('*/api/vocab/generate-questions', () =>
     HttpResponse.json([question(1)]),
   ),
-  http.post('http://localhost:8000/api/vocab/check-answer', () =>
+  http.post('*/api/vocab/check-answer', () =>
     HttpResponse.json({
       is_correct: true,
       correct_option: 'A',
       explanation: 'Đáp án A là cách đọc đúng.',
     }),
   ),
-  http.post('http://localhost:8000/api/exams/generate', () =>
+  http.post('*/api/exams/generate', () =>
     HttpResponse.json({
       id: 'mock-exam',
       title: 'Mock reading exam',
@@ -43,7 +43,7 @@ export const handlers = [
       questions: [question(1)],
     }),
   ),
-  http.post('http://localhost:8000/api/exams/submit', () =>
+  http.post('*/api/exams/submit', () =>
     HttpResponse.json({
       total: 1,
       correct: 1,
@@ -51,7 +51,7 @@ export const handlers = [
       results: [{ question_id: 'mock-1', is_correct: true, correct_option: 'A', explanation: 'Đáp án A đúng theo bài đọc.', evidence: 'Câu dẫn chứng trong bài đọc.' }],
     }),
   ),
-  http.post('http://localhost:8000/api/translation/challenge', () =>
+  http.post('*/api/translation/challenge', () =>
     HttpResponse.json({
       original_sentence: '今日は勉強します。',
       target_grammar_point: 'N3',
@@ -60,7 +60,7 @@ export const handlers = [
       direction: 'vi_to_ja',
     }),
   ),
-  http.post('http://localhost:8000/api/translation/grade', () =>
+  http.post('*/api/translation/grade', () =>
     HttpResponse.json({
       grammar_score: 4,
       vocab_score: 4.5,

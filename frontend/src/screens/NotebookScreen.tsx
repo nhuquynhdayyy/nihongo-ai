@@ -243,10 +243,6 @@ export default function NotebookScreen() {
     }
   }
 
-  if (!token) {
-    return <section className="notebook-empty"><h2>Vui lòng đăng nhập</h2><p>Bạn cần đăng nhập để xem và quản lý Sổ tay từ vựng cá nhân.</p></section>
-  }
-
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
   const currentFlash = reviewItems[flashIndex]
   const currentQuiz = reviewItems[quizIndex]
@@ -262,6 +258,10 @@ export default function NotebookScreen() {
     ]),
     [matchCards],
   )
+
+  if (!token) {
+    return <section className="notebook-empty"><h2>Vui lòng đăng nhập</h2><p>Bạn cần đăng nhập để xem và quản lý Sổ tay từ vựng cá nhân.</p></section>
+  }
 
   return (
     <section className={`notebook-page ${hideMeaning ? 'meaning-hidden' : ''}`}>
