@@ -95,7 +95,10 @@ class ExamSubmission(Base):
 
     __tablename__ = "exam_submissions"
     __table_args__ = (
-        CheckConstraint("exam_type IN ('vocab', 'grammar', 'reading')", name="ck_exam_submissions_exam_type"),
+        CheckConstraint(
+            "exam_type IN ('vocab', 'grammar', 'reading', 'mixed')",
+            name="ck_exam_submissions_exam_type",
+        ),
         CheckConstraint("total_questions >= 0", name="ck_exam_submissions_total_questions_non_negative"),
         CheckConstraint("correct_count >= 0 AND correct_count <= total_questions", name="ck_exam_submissions_correct_count_valid"),
         CheckConstraint("score >= 0 AND score <= 100", name="ck_exam_submissions_score_range"),

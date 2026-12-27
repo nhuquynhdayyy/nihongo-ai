@@ -125,7 +125,7 @@ function AppContent() {
       activeTab === 'progress' ||
       activeTab === 'reset-password' ||
       (activeTab === 'admin' && currentUser?.role === 'admin') ||
-      ((activeTab === 'profile' || activeTab === 'settings' || activeTab === 'account') && Boolean(currentUser))
+      ((activeTab === 'progress' || activeTab === 'profile' || activeTab === 'settings' || activeTab === 'account') && Boolean(currentUser))
 
     if (!isAvailable) {
       navigate('/practice', { replace: true })
@@ -197,7 +197,7 @@ function AppContent() {
     localStorage.removeItem('access_token')
     localStorage.removeItem('user_profile')
     setCurrentUser(null)
-    if (activeTab === 'admin' || activeTab === 'profile' || activeTab === 'settings' || activeTab === 'account') {
+    if (activeTab === 'admin' || activeTab === 'progress' || activeTab === 'profile' || activeTab === 'settings' || activeTab === 'account') {
       navigate('/practice')
       setActiveTab('practice')
     }
