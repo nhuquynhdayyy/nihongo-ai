@@ -62,7 +62,16 @@ async def instant_translate(req: InstantTranslateRequest):
             f"Chỉ trả về bản dịch thuần túy, không kèm giải thích hay ngoặc kép:\n{text_to_translate}"
         )
         messages = [{"role": "user", "content": prompt}]
-        translated_ai = await ai_client.chat_raw(messages=messages, temperature=0.1)
+        result = await ai_client.chat_json(
+            messages=messages,
+            temperature=0.1,
+            ollama_schema={
+                "type": "object",
+                "properties": {"translation": {"type": "string"}},
+                "required": ["translation"],
+            },
+        )
+        translated_ai = result["translation"]
         return {
             "original_text": text_to_translate,
             "translated_text": translated_ai.strip(),
