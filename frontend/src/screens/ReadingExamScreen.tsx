@@ -118,7 +118,7 @@ export default function ReadingExamScreen({ data, embedded = false, onBack, init
     setSubmitError('')
     const payload = activeData.questions.map((item) => ({
       question_id: item.id,
-      selected_option: answers[item.id] || ('A' as const),
+      selected_option: answers[item.id] ?? null,
     }))
 
     try {
