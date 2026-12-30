@@ -1,8 +1,17 @@
+import asyncio
+import inspect
+import logging
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from googletrans import Translator as GoogleTranslatorClient
 from deep_translator import MyMemoryTranslator
 from app.core.ai import ai_client
+
+logger = logging.getLogger(__name__)
+
+# MyMemory dùng mã ngôn ngữ khác Google
+MYMEMORY_CODES = {"ja": "ja-JP", "vi": "vi-VN"}
 
 router = APIRouter(prefix="/api/instant-translate", tags=["Instant Translate"])
 
@@ -28,6 +37,9 @@ async def instant_translate(req: InstantTranslateRequest):
     # Lớp 1: Thử dịch qua Google Translator Engine (Googletrans)
     try:
         res = google_translator.translate(text_to_translate, src=src, dest=tgt)
+        # googletrans bản mới trả về coroutine (phải await), bản cũ trả kết quả ngay
+        if inspect.isawaitable(res):
+            res = await asyncio.wait_for(res, timeout=8)
         if res and res.text:
             return {
                 "original_text": text_to_translate,
@@ -37,13 +49,15 @@ async def instant_translate(req: InstantTranslateRequest):
                 "engine": "google",
             }
     except Exception:
-        pass  # Nếu Google chặn rate limit, chuyển sang Lớp 2
+        logger.warning("Google dịch lỗi, chuyển sang MyMemory", exc_info=True)
 
     # Lớp 2: Thử dịch qua MyMemory Engine (Free & Không giới hạn request ngắn)
     try:
-        translated = MyMemoryTranslator(source=src, target=tgt).translate(
-            text_to_translate
+        translator = MyMemoryTranslator(
+            source=MYMEMORY_CODES[src], target=MYMEMORY_CODES[tgt]
         )
+        # Thư viện này chạy đồng bộ, đưa sang luồng riêng để không chặn server
+        translated = await asyncio.to_thread(translator.translate, text_to_translate)
         if translated:
             return {
                 "original_text": text_to_translate,
@@ -53,7 +67,7 @@ async def instant_translate(req: InstantTranslateRequest):
                 "engine": "mymemory",
             }
     except Exception:
-        pass  # Nếu Lớp 2 lỗi, chuyển sang Lớp 3 (Gemini AI)
+        logger.warning("MyMemory lỗi, chuyển sang AI", exc_info=True)
 
     # Lớp 3: Fallback về Gemini Flash AI
     try:
