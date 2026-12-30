@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 
 interface InstantTranslateResponse {
   original_text: string;
@@ -14,6 +14,60 @@ export const InstantTranslator: React.FC = () => {
   const [targetLang, setTargetLang] = useState<"ja" | "vi">("vi");
   const [loading, setLoading] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
+
+  const [isListening, setIsListening] = useState<boolean>(false);
+  const [micError, setMicError] = useState<string>("");
+  const recognitionRef = useRef<any>(null);
+
+  // Tắt mic và bỏ luôn kết quả đến muộn
+  const stopMic = useCallback(() => {
+    const recognition = recognitionRef.current;
+    if (recognition) {
+      recognition.onresult = recognition.onend = recognition.onerror = null;
+      recognition.abort();
+      recognitionRef.current = null;
+    }
+    setIsListening(false);
+  }, []);
+
+  useEffect(() => stopMic, [stopMic]); // rời trang thì tắt mic
+
+  // Nhận giọng nói bằng Web Speech API của trình duyệt, theo ngôn ngữ của ô nguồn
+  const handleMicClick = () => {
+    if (isListening) {
+      stopMic();
+      return;
+    }
+    const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!Recognition) {
+      setMicError("Trình duyệt không hỗ trợ giọng nói. Vui lòng dùng Chrome hoặc Edge.");
+      return;
+    }
+    const recognition = new Recognition();
+    recognition.lang = sourceLang === "ja" ? "ja-JP" : "vi-VN";
+    recognition.continuous = true;
+    recognition.interimResults = true; // chữ hiện ngay khi đang nói
+
+    const before = sourceText ? sourceText.trimEnd() + " " : "";
+    recognition.onresult = (event: any) => {
+      const spoken = Array.from(event.results as ArrayLike<any>, (r) => r[0].transcript).join("");
+      setSourceText(before + spoken);
+    };
+    recognition.onend = () => setIsListening(false);
+    recognition.onerror = (event: any) => {
+      setIsListening(false);
+      setMicError(
+        event.error === "not-allowed"
+          ? "Bạn chưa cho phép trang dùng micro."
+          : "Không nhận diện được giọng nói, hãy thử lại."
+      );
+    };
+
+    setMicError("");
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsListening(true);
+  };
 
   // Hàm gọi API dịch tức thời
   const handleTranslate = useCallback(async (text: string, src: string, tgt: string) => {
@@ -59,6 +113,7 @@ export const InstantTranslator: React.FC = () => {
 
   // Đổi chiều ngôn ngữ (Nhật -> Việt sang Việt -> Nhật)
   const handleSwapLanguage = () => {
+    stopMic();
     const newSrc = targetLang;
     const newTgt = sourceLang;
     setSourceLang(newSrc);
@@ -127,11 +182,17 @@ export const InstantTranslator: React.FC = () => {
                   : "Nhập văn bản tiếng Việt cần dịch..."
               }
               value={sourceText}
-              onChange={(e) => setSourceText(e.target.value)}
+              onChange={(e) => {
+                stopMic(); // gõ tay thì tắt mic để chữ không bị ghi đè
+                setSourceText(e.target.value);
+              }}
             />
             {sourceText && (
               <button
-                onClick={() => setSourceText("")}
+                onClick={() => {
+                  stopMic();
+                  setSourceText("");
+                }}
                 className="absolute top-0 right-0 font-bold text-gray-400 hover:text-red-500 text-sm px-2 py-1"
                 title="Xóa nhanh"
               >
@@ -143,8 +204,20 @@ export const InstantTranslator: React.FC = () => {
           <div className="flex items-center justify-between pt-2 border-t border-gray-100 text-xs font-bold text-gray-400">
             <span>{sourceText.length} ký tự</span>
             {loading && <span className="text-bauhaus-blue animate-pulse">⚡ Đang dịch...</span>}
+            <button
+              type="button"
+              onClick={handleMicClick}
+              aria-pressed={isListening}
+              className={`border-2 border-bauhaus-foreground px-3 py-2 text-sm font-black text-bauhaus-foreground shadow-hard ${
+                isListening ? "bg-bauhaus-red animate-pulse" : "bg-bauhaus-yellow"
+              }`}
+            >
+              {isListening ? "⏹ Dừng" : sourceLang === "ja" ? "🎤 Nói tiếng Nhật" : "🎤 Nói tiếng Việt"}
+            </button>
           </div>
         </div>
+
+        {micError && <p role="alert" className="text-sm font-bold text-red-600 md:col-span-2 md:order-last">{micError}</p>}
 
         {/* CỘT PHẢI: Kết Quả Dịch */}
         <div className="border-4 border-bauhaus-foreground bg-gray-50 shadow-hard p-4 flex flex-col justify-between min-h-[260px] relative">
