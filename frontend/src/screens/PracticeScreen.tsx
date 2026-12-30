@@ -370,6 +370,8 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
           {/* Control Panel Cấu hình bài làm */}
           {mode === 'test' ? (
             <div className="mock-exam-picker">
+              <div className="practice-mode-step">
+              <div className="practice-step-title"><i>1</i>Bạn muốn luyện hay thi thử?</div>
               <div className="practice-mode-tabs practice-inline-mode-tabs">
                 <button
                   type="button"
@@ -387,6 +389,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 >
                   <i>試</i><span><b>Thi thử</b><small>Tính giờ đếm ngược, đáp án hiện khi nộp bài</small></span>
                 </button>
+              </div>
               </div>
               <div className="mock-exam-picker-header">
                 <div>

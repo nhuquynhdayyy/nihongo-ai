@@ -1589,6 +1589,7 @@ body {
 .mock-exam-picker > .mock-exam-note { grid-column: 1 / -1; }
 .mock-exam-picker > .mock-exam-picker-header { order: 1; }
 .mock-exam-picker > .practice-inline-mode-tabs { order: 2; }
+.mock-exam-picker > .practice-mode-step { order: 2; }
 .mock-exam-picker > .mock-exam-level-label { order: 3; }
 .mock-exam-picker > .mock-exam-step-title { order: 4; }
 .mock-exam-picker > .mock-exam-grid { order: 5; }
