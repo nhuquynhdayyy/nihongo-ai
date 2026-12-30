@@ -332,9 +332,6 @@ function AppContent() {
             <span className="app-status-badge app-status-level border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
               {currentUser?.target_level ? `Mục tiêu ${currentUser.target_level}` : 'Chưa đặt mục tiêu'}
             </span>
-            <span className="app-status-badge app-status-theme border-2 border-bauhaus-foreground bg-white px-3 py-1 text-sm font-black shadow-hard">
-              ◐
-            </span>
             <div className="app-account-actions flex flex-wrap items-center gap-2">
               {currentUser ? (
                 <div ref={userMenuRef} className="relative">
