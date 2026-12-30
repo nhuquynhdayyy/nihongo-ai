@@ -595,7 +595,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
                     setCurrentPage(1)
                   }}
                   className={`border border-bauhaus-foreground px-3 py-1 text-xs font-bold transition ${
-                    filterLevel === lvl ? 'bg-bauhaus-foreground text-white' : 'bg-white hover:bg-gray-100'
+                    filterLevel === lvl ? 'bg-bauhaus-matcha text-bauhaus-foreground' : 'bg-white hover:bg-gray-100'
                   }`}
                 >
                   {lvl}
@@ -743,7 +743,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
                     setVocabPage(1)
                   }}
                   className={`border border-bauhaus-foreground px-2.5 py-1 text-xs font-bold transition ${
-                    vocabFilterLevel === lvl ? 'bg-bauhaus-foreground text-white' : 'bg-white hover:bg-gray-100'
+                    vocabFilterLevel === lvl ? 'bg-bauhaus-matcha text-bauhaus-foreground' : 'bg-white hover:bg-gray-100'
                   }`}
                 >
                   {lvl}
@@ -882,7 +882,7 @@ export default function AdminPage({ adminName, onLogout, onSwitchToStudent }: Ad
                     setGrammarPage(1)
                   }}
                   className={`border border-bauhaus-foreground px-2.5 py-1 text-xs font-bold transition ${
-                    grammarFilterLevel === lvl ? 'bg-bauhaus-foreground text-white' : 'bg-white hover:bg-gray-100'
+                    grammarFilterLevel === lvl ? 'bg-bauhaus-matcha text-bauhaus-foreground' : 'bg-white hover:bg-gray-100'
                   }`}
                 >
                   {lvl}
