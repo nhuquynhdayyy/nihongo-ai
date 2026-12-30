@@ -939,7 +939,7 @@ export default function LearnScreen({
                     >
                       <span className="learn-group-title">{group.title}</span>
                       <span className="learn-group-count">{group.count}</span>
-                      <small>{complete ? `Hoàn thành${savedStatus.passedBoss ? ` ${'★'.repeat(stars || 1)}` : ''} · ${kind === 'vocab' ? 'Đã thuộc' : 'Đã học'} ${groupLearnedCount}/${group.count}` : locked ? '🔒 Khóa' : kind === 'vocab' ? `Đã thuộc ${groupLearnedCount}/${group.count}` : `Đã học ${groupLearnedCount}/${group.count}`}</small>
+                      <small>{complete ? `Hoàn thành${savedStatus.passedBoss ? ` ${'★'.repeat(stars || 1)}` : ''} · ${kind === 'vocab' ? 'Đã thuộc' : 'Đã học'} ${groupLearnedCount}/${group.count}` : locked ? (isLoggedIn ? '🔒 Cần 80% bài trước' : '🔒 Đăng nhập để mở') : kind === 'vocab' ? `Đã thuộc ${groupLearnedCount}/${group.count}` : `Đã học ${groupLearnedCount}/${group.count}`}</small>
                     </button>
                   )
                 })}

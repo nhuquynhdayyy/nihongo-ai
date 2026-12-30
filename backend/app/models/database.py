@@ -135,7 +135,7 @@ class Question(Base):
     exam = relationship("Exam", back_populates="questions")
     options = relationship("QuestionOption", back_populates="question", cascade="all, delete-orphan")
     attempt_details = relationship("AttemptDetail", back_populates="question")
-
+    options = relationship("QuestionOption", back_populates="question", cascade="all, delete-orphan", order_by="QuestionOption.option_key")
 
 class QuestionOption(Base):
     __tablename__ = "question_options"
