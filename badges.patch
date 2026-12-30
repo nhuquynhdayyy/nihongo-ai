@@ -1,0 +1,168 @@
+diff --git a/backend/alembic/versions/a1b2c3d4e5f7_add_user_badges.py b/backend/alembic/versions/a1b2c3d4e5f7_add_user_badges.py
+new file mode 100644
+index 0000000..6daed08
+--- /dev/null
++++ b/backend/alembic/versions/a1b2c3d4e5f7_add_user_badges.py
+@@ -0,0 +1,29 @@
++"""Store unlocked badges permanently.
++
++Revision ID: a1b2c3d4e5f7
++Revises: c7d8e9f0a1b2
++"""
++from typing import Sequence, Union
++
++from alembic import op
++import sqlalchemy as sa
++from sqlalchemy.dialects import postgresql
++
++
++revision: str = "a1b2c3d4e5f7"
++down_revision: Union[str, None] = "c7d8e9f0a1b2"
++branch_labels: Union[str, Sequence[str], None] = None
++depends_on: Union[str, Sequence[str], None] = None
++
++
++def upgrade() -> None:
++    op.create_table(
++        "user_badges",
++        sa.Column("user_id", postgresql.UUID(as_uuid=True), sa.ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),
++        sa.Column("badge_id", sa.String(length=50), primary_key=True),
++        sa.Column("unlocked_at", sa.DateTime(), nullable=False),
++    )
++
++
++def downgrade() -> None:
++    op.drop_table("user_badges")
+diff --git a/backend/app/api/progress.py b/backend/app/api/progress.py
+index 957389b..79387c5 100644
+--- a/backend/app/api/progress.py
++++ b/backend/app/api/progress.py
+@@ -3,12 +3,13 @@ from datetime import date, datetime, time, timedelta, timezone
+ from fastapi import APIRouter, Depends, HTTPException, Query
+ from pydantic import BaseModel
+ from sqlalchemy import Date as SQLDate, case, cast, exists, func, text
++from sqlalchemy.exc import IntegrityError
+ from sqlalchemy.orm import Session
+ 
+ from app.api.auth import get_current_user
+ from app.api.user import _completed_task_dates
+ from app.core.database import get_db
+-from app.models.database import ExamSubmission, User, UserAttempt, UserGameScore, UserNotebook, UserWeaknessTracking
++from app.models.database import ExamSubmission, User, UserAttempt, UserBadge, UserGameScore, UserNotebook, UserWeaknessTracking
+ from app.services.jlpt_calendar import next_jlpt_exam_date
+ from app.services.skill_analysis_service import analyze_skill_scores
+ 
+@@ -177,6 +178,18 @@ def roadmap(current_user: User = Depends(get_current_user)):
+     ]
+ 
+ 
++def _longest_streak(activity_dates: set[date]) -> int:
++    best = 0
++    for day in activity_dates:
++        if day - timedelta(days=1) in activity_dates:
++            continue
++        length = 1
++        while day + timedelta(days=length) in activity_dates:
++            length += 1
++        best = max(best, length)
++    return best
++
++
+ @router.get("/api/user/activity-matrix", response_model=list[ActivityDay])
+ def activity_matrix(
+     weeks: int = Query(default=15, ge=1, le=52),
+@@ -242,7 +255,13 @@ def activity_matrix(
+ @router.get("/api/user/badges", response_model=list[BadgeOut])
+ def badges(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+     submissions = db.query(ExamSubmission).filter(ExamSubmission.user_id == current_user.id).all()
+-    streak = _streak(_activity_dates(db, current_user.id))
++    activity_dates = _completed_task_dates(db, current_user.id, days=None)
++    current_streak = _streak(activity_dates)
++    best_streak = _longest_streak(activity_dates)
++    unlocked_ids = {
++        row.badge_id
++        for row in db.query(UserBadge).filter(UserBadge.user_id == current_user.id).all()
++    }
+     notebook_count = db.query(UserNotebook).filter(UserNotebook.user_id == current_user.id).count()
+     best_reaction_score = int(
+         db.query(func.max(UserGameScore.best_score))
+@@ -261,7 +280,8 @@ def badges(db: Session = Depends(get_db), current_user: User = Depends(get_curre
+         target: int,
+         unit: str,
+     ) -> BadgeOut:
+-        current = max(0, min(current, target))
++        earned = badge_id in unlocked_ids
++        current = target if earned else max(0, min(current, target))
+         return BadgeOut(
+             id=badge_id,
+             name=name,
+@@ -273,18 +293,28 @@ def badges(db: Session = Depends(get_db), current_user: User = Depends(get_curre
+             unit=unit,
+         )
+ 
+-    return [
+-        badge("streak_5", "Chuỗi 5 ngày", "火", "Học 5 ngày liên tiếp", streak, 5, "ngày"),
++    result = [
++        badge("streak_5", "Chuỗi 5 ngày", "火", "Học 5 ngày liên tiếp", 5 if best_streak >= 5 else current_streak, 5, "ngày"),
+         badge("saved_100", "100 từ đã lưu", "百", "Lưu 100 từ vào sổ", notebook_count, 100, "từ"),
+         badge("first_test", "Thi thử đầu tiên", "試", "Hoàn thành 1 bài thi thử", int(bool(submissions)), 1, "bài"),
+-        badge("streak_7", "Chuỗi 7 ngày", "週", "Học 7 ngày liên tiếp", streak, 7, "ngày"),
++        badge("streak_7", "Chuỗi 7 ngày", "週", "Học 7 ngày liên tiếp", 7 if best_streak >= 7 else current_streak, 7, "ngày"),
+         badge("perfect_score", "Điểm tuyệt đối", "満", "Đạt điểm tuyệt đối", int(perfect_score), 100, "điểm"),
+         badge("seed_first", "Hạt giống đầu tiên", "種", "Lưu 10 từ vào sổ", notebook_count, 10, "từ"),
+-        badge("fuji_peak", "Đỉnh Phú Sĩ", "山", "Học 30 ngày liên tiếp", streak, 30, "ngày"),
++        badge("fuji_peak", "Đỉnh Phú Sĩ", "山", "Học 30 ngày liên tiếp", 30 if best_streak >= 30 else current_streak, 30, "ngày"),
+         badge("torii_gate", "Cổng torii", "鳥", "Lưu 500 từ vào sổ", notebook_count, 500, "từ"),
+         badge("quick_reaction", "Phản xạ nhanh", "速", "Đạt 100 điểm ở game phản xạ", best_reaction_score, 100, "điểm"),
+     ]
+ 
++    newly_unlocked = [item.id for item in result if item.unlocked and item.id not in unlocked_ids]
++    if newly_unlocked:
++        for badge_id in newly_unlocked:
++            db.add(UserBadge(user_id=current_user.id, badge_id=badge_id))
++        try:
++            db.commit()
++        except IntegrityError:  # hai yêu cầu cùng lúc đã lưu huy hiệu này
++            db.rollback()
++    return result
++
+ 
+ @router.post("/api/user/game-scores/{game_id}", response_model=GameScoreOut)
+ def save_game_score(
+diff --git a/backend/app/api/user.py b/backend/app/api/user.py
+index a71f577..c332fe2 100644
+--- a/backend/app/api/user.py
++++ b/backend/app/api/user.py
+@@ -84,9 +84,9 @@ TASK_META = {
+ }
+ 
+ 
+-def _completed_task_dates(db: Session, user_id) -> set[date]:
++def _completed_task_dates(db: Session, user_id, days: int | None = 400) -> set[date]:
+     today = _today()
+-    first_day = today - timedelta(days=400)
++    first_day = today - timedelta(days=days) if days is not None else date.min
+     rows = (
+         db.query(DailyTaskProgress)
+         .filter(
+diff --git a/backend/app/models/database.py b/backend/app/models/database.py
+index 1e46b0a..e5dc3de 100644
+--- a/backend/app/models/database.py
++++ b/backend/app/models/database.py
+@@ -245,6 +245,16 @@ class UserGameScore(Base):
+     user = relationship("User")
+ 
+ 
++class UserBadge(Base):
++    """Huy hiệu đã mở khóa: giữ vĩnh viễn."""
++
++    __tablename__ = "user_badges"
++
++    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
++    badge_id = Column(String(50), primary_key=True)
++    unlocked_at = Column(DateTime, default=datetime.utcnow, nullable=False)
++
++
+ class UserVocabProgress(Base):
+     """Durable spaced-repetition state for one curriculum item and one user."""
+ 

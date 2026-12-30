@@ -84,9 +84,9 @@ TASK_META = {
 }
 
 
-def _completed_task_dates(db: Session, user_id) -> set[date]:
+def _completed_task_dates(db: Session, user_id, days: int | None = 400) -> set[date]:
     today = _today()
-    first_day = today - timedelta(days=400)
+    first_day = today - timedelta(days=days) if days is not None else date.min
     rows = (
         db.query(DailyTaskProgress)
         .filter(

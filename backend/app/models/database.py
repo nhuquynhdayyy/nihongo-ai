@@ -245,6 +245,16 @@ class UserGameScore(Base):
     user = relationship("User")
 
 
+class UserBadge(Base):
+    """Huy hiệu đã mở khóa: giữ vĩnh viễn."""
+
+    __tablename__ = "user_badges"
+
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    badge_id = Column(String(50), primary_key=True)
+    unlocked_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
 class UserVocabProgress(Base):
     """Durable spaced-repetition state for one curriculum item and one user."""
 
