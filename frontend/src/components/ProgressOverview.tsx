@@ -4,7 +4,6 @@ import type { CSSProperties } from 'react'
 import { apiClient } from '../lib/apiClient'
 
 interface Skill { id: string; label: string; value: number | null; color: string }
-interface RoadmapItem { id: string; title: string; description: string; status: 'completed' | 'current' | 'upcoming' | 'expired'; week_start: number; week_end: number }
 interface ActivityDay { date: string; count: number; level: number }
 interface ProgressBadge {
   id: string
@@ -63,8 +62,7 @@ function BadgeArt({ id, name, kanji }: { id: string; name: string; kanji: string
 
 export default function ProgressOverview() {
   const countdown = useQuery({ queryKey: ['daily-dashboard'], queryFn: async () => (await apiClient.get<CountdownData>('/api/user/daily-dashboard')).data, retry: false, refetchInterval: 60 * 60 * 1000 })
-  const skills = useQuery({ queryKey: ['progress-skills'], queryFn: async () => (await apiClient.get<Skill[]>('/api/progress/skill-breakdown')).data, retry: false })
-  const roadmap = useQuery({ queryKey: ['progress-roadmap'], queryFn: async () => (await apiClient.get<RoadmapItem[]>('/api/progress/roadmap')).data, retry: false })
+  const skills = useQuery({ queryKey: ['progress-skills'], queryFn: async () => (await apiClient.get<Skill[]>('/api/progress/skill-breakdown')).data.filter((skill) => skill.id !== 'listening'), retry: false })
   const activity = useQuery({ queryKey: ['progress-activity'], queryFn: async () => (await apiClient.get<ActivityDay[]>('/api/user/activity-matrix', { params: { weeks: 15 } })).data, retry: false })
   const badges = useQuery({ queryKey: ['progress-badges'], queryFn: async () => (await apiClient.get<ProgressBadge[]>('/api/user/badges')).data, retry: false })
   const visibleBadges = badges.data ?? []
@@ -77,13 +75,9 @@ export default function ProgressOverview() {
     const radius = 72 * Math.max(0, Math.min(value, 100)) / 100
     return `${100 + Math.cos(angle) * radius},${100 + Math.sin(angle) * radius}`
   }
-  const radarPoints = [
-    radarPoint(-Math.PI / 2, skillValue('vocab')),
-    radarPoint(-Math.PI / 2 + (Math.PI * 2) / 5, skillValue('kanji')),
-    radarPoint(-Math.PI / 2 + (Math.PI * 4) / 5, skillValue('grammar')),
-    radarPoint(-Math.PI / 2 + (Math.PI * 6) / 5, skillValue('reading')),
-    radarPoint(-Math.PI / 2 + (Math.PI * 8) / 5, skillValue('listening')),
-  ].join(' ')
+  const radarPoints = ['vocab', 'kanji', 'grammar', 'reading']
+    .map((id, index) => radarPoint(-Math.PI / 2 + (Math.PI / 2) * index, skillValue(id)))
+    .join(' ')
 
   return (
     <section className="space-y-5">
@@ -103,15 +97,17 @@ export default function ProgressOverview() {
         </div>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
-        <section className="nihongo-dashboard-card progress-panel">
+      <section className="nihongo-dashboard-card progress-panel">
           <h3 className="progress-title">Năng lực theo mảng</h3>
           <div className="progress-radar" aria-label="Biểu đồ năng lực">
             <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
-              {[24, 48, 72].map((radius) => <polygon key={radius} points={`100,${100 - radius} ${100 + radius * .95},${100 - radius * .31} ${100 + radius * .59},${100 + radius * .81} ${100 - radius * .59},${100 + radius * .81} ${100 - radius * .95},${100 - radius * .31}`} />)}
+              {[24, 48, 72].map((radius) => <polygon key={radius} points={`100,${100 - radius} ${100 + radius},100 100,${100 + radius} ${100 - radius},100`} />)}
               <polygon className="progress-radar-value" points={radarPoints} />
             </svg>
-            <span className="radar-label radar-label-top">Từ vựng</span><span className="radar-label radar-label-right">Hán tự</span><span className="radar-label radar-label-bottom-right">Ngữ pháp</span><span className="radar-label radar-label-bottom-left">Đọc hiểu</span><span className="radar-label radar-label-left">Nghe</span>
+            <span className="radar-label radar-label-top">Từ vựng</span>
+            <span className="radar-label" style={{ top: '50%', left: '96%' }}>Hán tự</span>
+            <span className="radar-label" style={{ top: '93%', left: '50%' }}>Ngữ pháp</span>
+            <span className="radar-label" style={{ top: '50%', left: '1%' }}>Đọc hiểu</span>
           </div>
           {skills.isLoading && <div className="mt-5 space-y-4" aria-label="Đang tải kỹ năng">{[1, 2, 3, 4].map((item) => <div key={item} className="h-8 animate-pulse bg-slate-200" />)}</div>}
           {skills.isError && <div className="mt-5"><ErrorMessage label="Không tải được năng lực." onRetry={() => void skills.refetch()} /></div>}
@@ -121,15 +117,6 @@ export default function ProgressOverview() {
           </div>}
           <p className="mt-5 text-xs font-medium text-gray-500">Số liệu được tính từ kết quả thật của các bài luyện và thi thử.</p>
         </section>
-
-        <section className="nihongo-dashboard-card progress-panel">
-          <h3 className="progress-title">Lộ trình đến ngày thi</h3>
-          {roadmap.isLoading && <div className="mt-5 h-56 animate-pulse bg-slate-200" aria-label="Đang tải lộ trình" />}
-          {roadmap.isError && <div className="mt-5"><ErrorMessage label="Không tải được lộ trình." onRetry={() => void roadmap.refetch()} /></div>}
-          {!roadmap.isLoading && !roadmap.isError && roadmap.data?.length === 0 && <p className="mt-5 text-sm text-slate-600">Chưa có lộ trình học.</p>}
-          {!roadmap.isLoading && !roadmap.isError && roadmap.data && roadmap.data.length > 0 && <div className="progress-roadmap mt-5">{roadmap.data.map((item) => <div key={item.id} className={`progress-roadmap-card ${item.status}`}><span className="progress-timeline-marker">{item.status === 'completed' ? '✓' : item.status === 'expired' ? '!' : item.week_start}</span><div><p className="font-black">{item.title}</p><p className="text-sm text-gray-500">{item.description}</p>{item.status === 'current' && <div className="progress-roadmap-bar"><span style={{ width: `${Math.min(100, Math.max(4, readiness))}%` }} /></div>}</div></div>)}</div>}
-        </section>
-      </div>
 
       <section className="nihongo-dashboard-card progress-panel">
         <div className="progress-section-heading"><h3 className="progress-title">Hoạt động 15 tuần gần nhất</h3><strong>{activity.data?.filter((day) => day.count > 0).length ?? 0} ngày có học</strong></div>
