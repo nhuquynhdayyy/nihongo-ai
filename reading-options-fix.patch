@@ -1,0 +1,25 @@
+diff --git a/backend/app/services/reading_custom_service.py b/backend/app/services/reading_custom_service.py
+index 6422347..c69ad5c 100644
+--- a/backend/app/services/reading_custom_service.py
++++ b/backend/app/services/reading_custom_service.py
+@@ -253,6 +253,9 @@ async def analyze_text(text: str) -> AnalyzeResponse:
+         ollama_schema=AnalyzeResponse.model_json_schema(),
+         num_predict=8000,
+     )
++    data = _ensure_dict(data) if isinstance(data, list) else data
++    for p in data.get("passages", []):
++        p["questions"] = [_normalize_quiz_data(q) for q in p.get("questions") or []]
+     return AnalyzeResponse.model_validate(data)
+ 
+ 
+@@ -277,6 +280,10 @@ question_text và 4 options (key A-D) bằng tiếng Nhật, correct_option."""
+         ollama_schema=QuestionSet.model_json_schema(),
+         num_predict=4000,
+     )
++    data = _ensure_dict(data) if isinstance(data, list) else data
++    for q in data.get("questions", []):
++        _normalize_quiz_data(q)
++        q["correct_option"] = str(q.get("correct_option", "")).strip().upper()[:1]
+     result = QuestionSet.model_validate(data)
+     if item.questions:
+         if len(result.questions) != len(item.questions):

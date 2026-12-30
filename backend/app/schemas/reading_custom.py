@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import List, Optional
+from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 
 
@@ -40,3 +40,37 @@ class CustomReadingEvaluateResponse(BaseModel):
     evidence_quote: str = Field(..., description="Trích dẫn chính xác nguyên văn câu trong bài gốc chứa dẫn chứng")
     evidence_vi: str = Field(..., description="Dịch nghĩa câu dẫn chứng sang tiếng Việt")
     explanation: str = Field(..., description="Phân tích vì sao đáp án đúng và phân tích bẫy các câu sai")
+
+
+# --- 3. Phân tích tài liệu và sinh bộ câu hỏi ---
+class FoundQuestion(BaseModel):
+    question_text: str
+    options: List[ReadingOption] = Field(..., min_length=4, max_length=4)
+    correct_option: Optional[Literal["A", "B", "C", "D"]] = None  # chỉ có khi tài liệu ghi đáp án
+
+
+class AnalyzedPassage(BaseModel):
+    title: str
+    passage: str
+    jlpt_level: Literal["N5", "N4", "N3", "N2", "N1"]
+    questions: List[FoundQuestion] = Field(default_factory=list)
+
+
+class AnalyzeRequest(BaseModel):
+    text: str = Field(..., min_length=20, max_length=12000)
+
+
+class AnalyzeResponse(BaseModel):
+    passages: List[AnalyzedPassage] = Field(..., min_length=1)
+
+
+class SetQuestion(BaseModel):
+    question_type: str
+    question_text: str
+    options: List[ReadingOption] = Field(..., min_length=4, max_length=4)
+    correct_option: Literal["A", "B", "C", "D"]
+    answer_source: Literal["file", "ai"] = "ai"
+
+
+class QuestionSet(BaseModel):
+    questions: List[SetQuestion] = Field(..., min_length=1)

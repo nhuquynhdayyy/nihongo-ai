@@ -381,7 +381,7 @@ function AppContent() {
         {activeTab === 'notebook' && <NotebookScreen />}
         {activeTab === 'practice' && <PracticeScreen />}
         {/* Đọc hiểu cá nhân: dán/tải bài đọc và tạo câu hỏi riêng. */}
-        {activeTab === 'reading' && <CustomReadingPractice />}
+        {activeTab === 'reading' && <CustomReadingPractice targetLevel={currentUser?.target_level} />}
         {activeTab === 'translation' && <TranslationPracticeScreen />}
         {activeTab === 'instant-translate' && <InstantTranslator />}
         {activeTab === 'reset-password' && <ResetPasswordScreen />}

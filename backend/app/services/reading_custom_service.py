@@ -1,13 +1,19 @@
 from __future__ import annotations
 from typing import Any, List
 import json
+import logging
 from app.core.ai import ai_client
 from app.schemas.reading_custom import (
     CustomReadingGenerateRequest,
     CustomReadingQuizResponse,
     CustomReadingEvaluateRequest,
     CustomReadingEvaluateResponse,
+    AnalyzeResponse,
+    AnalyzedPassage,
+    QuestionSet,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def _build_generate_prompt(req: CustomReadingGenerateRequest) -> list[dict[str, str]]:
@@ -83,6 +89,9 @@ def _normalize_quiz_data(data: dict[str, Any]) -> dict[str, Any]:
     """Tự động xử lý nếu Gemini trả về options dạng Dict thay vì List."""
     if not isinstance(data, dict):
         return data
+
+    if "question_text" not in data and "question" in data:
+        data["question_text"] = data.pop("question")
 
     raw_options = data.get("options")
     if isinstance(raw_options, dict):
@@ -235,3 +244,72 @@ async def extract_passage_from_file(file: UploadFile) -> str:
         return extract_text_from_docx(content)
 
     raise ValueError("Định dạng file không được hỗ trợ. Vui lòng tải file Ảnh (.png, .jpg), PDF (.pdf), hoặc Word (.docx).")
+
+
+async def _ask_structured(**kwargs: Any) -> Any:
+    """Ưu tiên Gemini với schema bắt buộc; lỗi thì dùng luồng chung (có Ollama dự phòng)."""
+    if ai_client.provider == "gemini" and ai_client.gemini_key:
+        try:
+            return await ai_client.chat_json(**kwargs, gemini_only=True)
+        except Exception:
+            logger.warning("Gemini structured output lỗi, thử luồng dự phòng", exc_info=True)
+    return await ai_client.chat_json(**kwargs)
+
+
+async def analyze_text(text: str) -> AnalyzeResponse:
+    system = """Bạn phân tích tài liệu đọc hiểu tiếng Nhật. Chỉ trả về JSON {"passages": [...]}.
+- Tách từng bài đọc riêng. "passage" chép NGUYÊN VĂN, không gồm câu hỏi và lựa chọn.
+- "title": tên ngắn bằng tiếng Việt. "jlpt_level": ước tính N5-N1 theo từ vựng và ngữ pháp.
+- "questions": chỉ những câu hỏi CÓ SẴN trong tài liệu, đúng 4 lựa chọn key A-D. Không tự đặt thêm.
+- "correct_option": chỉ điền khi tài liệu ghi rõ đáp án, nếu không để null.
+- Nếu không có bài đọc tiếng Nhật, trả về "passages": []."""
+    data = await _ask_structured(
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": text}],
+        temperature=0.1,
+        ollama_schema=AnalyzeResponse.model_json_schema(),
+        num_predict=8000,
+    )
+    data = _ensure_dict(data) if isinstance(data, list) else data
+    for p in data.get("passages", []):
+        p["questions"] = [_normalize_quiz_data(q) for q in p.get("questions") or []]
+    return AnalyzeResponse.model_validate(data)
+
+
+def question_count(passage: str) -> int:
+    n = len(passage)
+    return 1 if n < 300 else 2 if n < 600 else 3 if n < 1000 else 4
+
+
+async def generate_set(item: AnalyzedPassage) -> QuestionSet:
+    if item.questions:
+        task = "Giải các câu hỏi có sẵn sau. Giữ nguyên câu hỏi và lựa chọn:\n" + json.dumps(
+            [q.model_dump() for q in item.questions], ensure_ascii=False)
+    else:
+        task = f"Tạo {question_count(item.passage)} câu hỏi khác nhau, trình độ {item.jlpt_level}."
+    system = """Bạn ra đề đọc hiểu JLPT. Chỉ trả về JSON {"questions": [...]}.
+Mỗi câu gồm question_type (tiếng Việt: Ý chính, Chi tiết, Lý do, Chỉ thị từ hoặc Suy luận),
+question_text và 4 options (key A-D) bằng tiếng Nhật, correct_option."""
+    data = await _ask_structured(
+        messages=[{"role": "system", "content": system},
+                  {"role": "user", "content": f"Bài đọc:\n{item.passage}\n\n{task}"}],
+        temperature=0.3,
+        ollama_schema=QuestionSet.model_json_schema(),
+        num_predict=4000,
+    )
+    data = _ensure_dict(data) if isinstance(data, list) else data
+    for q in data.get("questions", []):
+        _normalize_quiz_data(q)
+        q["correct_option"] = str(q.get("correct_option", "")).strip().upper()[:1]
+    result = QuestionSet.model_validate(data)
+    if item.questions:
+        if len(result.questions) != len(item.questions):
+            raise ValueError("AI trả về thiếu câu hỏi, vui lòng thử lại.")
+        # Luôn dùng câu gốc trong tài liệu; đáp án ghi sẵn được ưu tiên hơn AI
+        for q, src in zip(result.questions, item.questions):
+            q.question_text, q.options = src.question_text, src.options
+            q.answer_source = "file" if src.correct_option else "ai"
+            q.correct_option = src.correct_option or q.correct_option
+    else:
+        for q in result.questions:
+            q.answer_source = "ai"
+    return result

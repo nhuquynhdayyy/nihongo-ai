@@ -1,301 +1,163 @@
 import React, { useState } from "react";
 import {
-  generateCustomQuiz,
+  analyzeReading,
+  generateQuestionSet,
   evaluateCustomQuiz,
   extractPassageFromFile,
-  CustomReadingQuizResponse,
+  AnalyzedPassage,
+  SetQuestion,
   CustomReadingEvaluateResponse,
 } from "../../services/readingApi";
 
-export const CustomReadingPractice: React.FC = () => {
-  const [passageInput, setPassageInput] = useState<string>("" );
-  const [jlptLevel, setJlptLevel] = useState<string>("N2");
-  const [loading, setLoading] = useState<boolean>(false);
-  const [evaluating, setEvaluating] = useState<boolean>(false);
-  const [uploading, setUploading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
+const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+const BOX = "border-4 border-bauhaus-foreground bg-white p-5 shadow-hard";
+const BTN = "border-4 border-bauhaus-foreground px-4 py-3 text-left font-black shadow-hard disabled:cursor-default disabled:opacity-60";
 
-  const [quiz, setQuiz] = useState<CustomReadingQuizResponse | null>(null);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [result, setResult] = useState<CustomReadingEvaluateResponse | null>(null);
+export const CustomReadingPractice: React.FC<{ targetLevel?: string }> = ({ targetLevel }) => {
+  const [text, setText] = useState("");
+  const [passages, setPassages] = useState<AnalyzedPassage[]>([]);
+  const [picked, setPicked] = useState(0);
+  const [questions, setQuestions] = useState<SetQuestion[]>([]);
+  const [choices, setChoices] = useState<Record<number, string>>({});
+  const [results, setResults] = useState<CustomReadingEvaluateResponse[]>([]);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
 
-  // Xử lý tải và trích xuất file (Ảnh / PDF / Word)
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const current = passages[picked];
+  const harder = current && targetLevel && LEVELS.indexOf(current.jlpt_level) > LEVELS.indexOf(targetLevel);
+
+  const run = async (label: string, task: () => Promise<void>) => {
+    setBusy(label);
+    setError("");
+    try {
+      await task();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Đã xảy ra lỗi.");
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const upload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    setError(null);
-
-    try {
-      const extractedText = await extractPassageFromFile(file);
-      setPassageInput(extractedText);
-    } catch (err: any) {
-      setError(err.message || "Không thể đọc văn bản từ tệp này.");
-    } finally {
-      setUploading(false);
-      e.target.value = ""; // Reset input để có thể chọn lại cùng một file nếu cần
-    }
+    e.target.value = "";
+    if (file) run("Đang trích xuất chữ...", async () => setText(await extractPassageFromFile(file)));
   };
 
-  // 1. Xử lý tạo câu hỏi trắc nghiệm
-  const handleGenerate = async () => {
-    if (!passageInput.trim()) {
-      setError("Vui lòng dán một đoạn văn bản tiếng Nhật hoặc tải tệp lên trước.");
-      return;
-    }
-    setError(null);
-    setLoading(true);
-    setQuiz(null);
-    setSelectedOption(null);
-    setResult(null);
+  const analyze = () => run("Đang phân tích bài đọc...", async () => {
+    const { passages: found } = await analyzeReading(text);
+    setPassages(found);
+    setPicked(0);
+  });
 
-    try {
-      const data = await generateCustomQuiz(passageInput, jlptLevel);
-      setQuiz(data);
-    } catch (err: any) {
-      setError(err.message || "Đã xảy ra lỗi khi tạo câu hỏi.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const generate = () => run("Đang chuẩn bị câu hỏi...", async () => {
+    setQuestions((await generateQuestionSet(current)).questions);
+  });
 
-  // 2. Xử lý nộp bài & nhận dẫn chứng
-  const handleSubmitAnswer = async () => {
-    if (!quiz || !selectedOption) return;
-    setError(null);
-    setEvaluating(true);
+  const submit = () => run("Đang chấm và tìm dẫn chứng...", async () => {
+    setResults(await Promise.all(questions.map((q, i) => evaluateCustomQuiz({
+      passage: current.passage,
+      question_text: q.question_text,
+      options: q.options,
+      correct_option: q.correct_option,
+      user_choice: choices[i],
+    }))));
+  });
 
-    try {
-      const evalData = await evaluateCustomQuiz({
-        passage: quiz.passage,
-        question_text: quiz.question_text,
-        options: quiz.options,
-        correct_option: quiz.correct_option,
-        user_choice: selectedOption,
-      });
-      setResult(evalData);
-    } catch (err: any) {
-      setError(err.message || "Đã xảy ra lỗi trong quá trình chấm bài.");
-    } finally {
-      setEvaluating(false);
-    }
-  };
-
-  // 3. Hàm tự động highlight câu dẫn chứng trong đoạn văn gốc
-  const renderPassageWithHighlight = (passage: string, quote?: string) => {
-    if (!quote || !passage.includes(quote)) {
-      return <span>{passage}</span>;
-    }
-    const parts = passage.split(quote);
-    return (
-      <span>
-        {parts.map((part, index) => (
-          <React.Fragment key={index}>
-            {part}
-            {index < parts.length - 1 && (
-              <mark
-                className="mx-0.5 border-b-4 border-bauhaus-foreground bg-bauhaus-yellow px-1.5 py-0.5 font-black text-bauhaus-foreground"
-                title="Dẫn chứng AI trích xuất"
-              >
-                {quote}
-              </mark>
-            )}
-          </React.Fragment>
-        ))}
-      </span>
-    );
+  const reset = () => {
+    setPassages([]);
+    setQuestions([]);
+    setChoices({});
+    setResults([]);
+    setError("");
   };
 
   return (
-    <div className="mx-auto max-w-7xl font-sans text-bauhaus-foreground">
-      <h2 className="hidden" aria-hidden="true">
-        Luyện Đọc Hiểu Tương Tác & Trích Xuất Dẫn Chứng AI
-      </h2>
-
-      <div className="mb-4 flex items-center gap-3 text-xl font-black">
-        <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-bauhaus-foreground bg-bauhaus-yellow text-base">1</span>
-        <span>Bạn có bài đọc nào?</span>
-      </div>
-
-      {/* Khung dán bài đọc & Tải file */}
-      {!quiz && (
-        <>
-      <div className="mb-6 grid gap-5 rounded-[22px] border-4 border-bauhaus-foreground bg-white p-4 shadow-hard lg:grid-cols-[minmax(0,1fr)_380px] lg:p-5">
-        <div className="rounded-[20px] border-4 border-dashed border-bauhaus-foreground p-4">
-        <div className="mb-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <label className="font-black uppercase">
-            Dán đoạn văn tiếng Nhật hoặc tải tệp tài liệu:
+    <div className="mx-auto max-w-7xl space-y-5 font-sans text-bauhaus-foreground">
+      {passages.length === 0 && (
+        <div className={BOX}>
+          <h2 className="mb-3 text-xl font-black">Đọc hiểu: bạn có bài đọc nào?</h2>
+          <label className={`${BTN} mb-3 inline-block cursor-pointer bg-bauhaus-yellow`}>
+            📁 Tải ảnh / PDF / Word
+            <input type="file" className="hidden" accept="image/*,.pdf,.docx" disabled={!!busy} onChange={upload} />
           </label>
-          <div>
-            <label
-              className={`inline-block rounded-2xl border-4 border-dashed border-bauhaus-foreground px-4 py-2 text-sm font-black transition ${uploading ? "cursor-not-allowed bg-gray-200" : "cursor-pointer bg-bauhaus-yellow hover:-translate-y-0.5 active:translate-y-0"}`}
-            >
-              {uploading ? "⏳ Đang trích xuất chữ..." : "📁 Tải ảnh / PDF / Word"}
-              <input
-                type="file"
-                accept="image/*,.pdf,.docx"
-                className="hidden"
-                disabled={uploading}
-                onChange={handleFileUpload}
-              />
-            </label>
-          </div>
-        </div>
-
-        <textarea
-          rows={6}
-          className="w-full resize-y border-4 border-bauhaus-foreground p-3 text-[15px] leading-relaxed focus:ring-2 focus:ring-bauhaus-blue"
-          placeholder="Dán đoạn tin tức, email, bài đọc sách báo tiếng Nhật vào đây hoặc bấm 'Tải ảnh / PDF / Word'..."
-          value={passageInput}
-          onChange={(e) => setPassageInput(e.target.value)}
-        />
-        <div className="mt-1 text-right text-sm font-bold text-gray-500">{passageInput.length} ký tự</div>
-
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <label className="font-black">Cấp độ mục tiêu:</label>
-          <select
-            value={jlptLevel}
-            onChange={(e) => setJlptLevel(e.target.value)}
-            className="border-4 border-bauhaus-foreground bg-white px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-bauhaus-blue"
-          >
-            <option value="N1">JLPT N1</option>
-            <option value="N2">JLPT N2</option>
-            <option value="N3">JLPT N3</option>
-          </select>
-
-          <button
-            onClick={handleGenerate}
-            disabled={loading || uploading}
-            className="hidden"
-          >
-            {loading ? "AI đang tạo câu hỏi..." : "Tạo câu hỏi trắc nghiệm"}
+          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={10}
+            placeholder="Dán bài đọc tiếng Nhật vào đây..." className="w-full border-4 border-bauhaus-foreground p-4" />
+          <button onClick={analyze} disabled={!!busy || text.trim().length < 20} className={`${BTN} mt-3 bg-bauhaus-blue`}>
+            Phân tích bài đọc
           </button>
-        </div>
-        </div>
-
-        <aside className="border-4 border-bauhaus-foreground bg-[#f4f1e9] p-5 shadow-hard">
-          <h3 className="mb-4 text-xl font-black">Phiếu đọc hiểu</h3>
-          <div className="border-t-2 border-dashed border-gray-400">
-            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Độ dài</span><strong>{passageInput.length} ký tự</strong></div>
-            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Đọc khoảng</span><strong>~{Math.max(1, Math.ceil(passageInput.length / 180))} phút</strong></div>
-            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Cấp độ</span><strong>JLPT {jlptLevel}</strong></div>
-            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Kiểu câu hỏi</span><strong>Ý chính</strong></div>
-            <div className="flex justify-between border-b-2 border-dashed border-gray-300 py-3 font-bold"><span>Số câu</span><strong>1 câu</strong></div>
-          </div>
-          <button onClick={handleGenerate} disabled={loading || uploading || !passageInput.trim()} className="mt-5 w-full border-4 border-bauhaus-foreground bg-bauhaus-blue px-4 py-4 text-base font-black text-bauhaus-foreground shadow-hard disabled:cursor-not-allowed disabled:opacity-50">
-            {loading ? "AI đang tạo câu hỏi..." : "Tạo câu hỏi trắc nghiệm"}
-          </button>
-          <p className="mt-3 text-sm text-gray-600">Cần có bài đọc (dán chữ hoặc tải tệp) thì nút mới bật.</p>
-        </aside>
-      </div>
-        </>
-      )}
-
-      {/* Hiển thị lỗi nếu có */}
-      {error && (
-        <div className="mb-5 border-4 border-bauhaus-foreground bg-bauhaus-red p-3 font-bold text-white shadow-hard">
-          {error}
         </div>
       )}
 
-      {/* Khu vực làm bài trắc nghiệm (hiển thị khi đã có quiz) */}
-      {quiz && (
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          
-          {/* CỘT TRÁI: ĐOẠN VĂN GỐC & HIGHLIGHT */}
-          <div className="border-4 border-bauhaus-foreground bg-white p-5 shadow-hard">
-            <h3 className="mb-4 text-lg font-black uppercase">Bài đọc tiếng Nhật</h3>
-            <div className="whitespace-pre-wrap text-base leading-loose">
-              {renderPassageWithHighlight(quiz.passage, result?.evidence_quote)}
-            </div>
+      {current && questions.length === 0 && (
+        <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+          <div className="flex flex-col gap-3">
+            <h3 className="font-black">Tìm thấy {passages.length} bài đọc, chọn một bài:</h3>
+            {passages.map((p, i) => (
+              <button key={i} onClick={() => setPicked(i)} disabled={!!busy} className={`${BTN} ${i === picked ? "bg-bauhaus-yellow" : "bg-white"}`}>
+                {p.title}
+                <span className="block text-sm font-bold">
+                  Ước tính {p.jlpt_level} · {p.passage.length} ký tự · {p.questions.length ? `${p.questions.length} câu có sẵn` : "AI sẽ tạo câu hỏi"}
+                </span>
+              </button>
+            ))}
+            <button onClick={reset} disabled={!!busy} className={`${BTN} bg-white`}>Đổi tài liệu</button>
+          </div>
+          <div className={BOX}>
+            {harder && <p className="mb-3 font-bold">Bài này khó hơn mục tiêu {targetLevel} của bạn.</p>}
+            <p className="mb-2 text-sm">Sửa lại nếu chữ trích xuất bị sai:</p>
+            <textarea value={current.passage} rows={12} disabled={!!busy}
+              onChange={(e) => setPassages(passages.map((p, i) => (i === picked ? { ...p, passage: e.target.value } : p)))}
+              className="w-full border-2 border-bauhaus-foreground p-3" />
+            <button onClick={generate} disabled={!!busy} className={`${BTN} mt-3 bg-bauhaus-blue`}>Làm bài</button>
+          </div>
+        </div>
+      )}
 
-            {quiz.hint && !result && (
-              <div className="mt-5 border-4 border-bauhaus-foreground bg-bauhaus-yellow p-3 text-sm font-medium">
-                <strong>Gợi ý từ AI:</strong> {quiz.hint}
+      {questions.length > 0 && (
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className={`${BOX} whitespace-pre-wrap leading-loose`}>{current.passage}</div>
+          <div className="space-y-5">
+            {questions.map((q, i) => (
+              <div key={i} className={BOX}>
+                <p className="text-sm font-bold">Câu {i + 1} · {q.question_type}{q.answer_source === "ai" && " · Đáp án do AI xác định"}</p>
+                <p className="my-3 font-black">{q.question_text}</p>
+                <div className="flex flex-col gap-2">
+                  {q.options.map((o) => {
+                    const done = results[i];
+                    const color = done
+                      ? o.key === done.correct_option ? "bg-bauhaus-matcha" : o.key === choices[i] ? "bg-bauhaus-red" : "bg-white"
+                      : o.key === choices[i] ? "bg-bauhaus-yellow" : "bg-white";
+                    return (
+                      <button key={o.key} disabled={!!done || !!busy} onClick={() => setChoices({ ...choices, [i]: o.key })} className={`${BTN} ${color}`}>
+                        {o.key}. {o.content}
+                      </button>
+                    );
+                  })}
+                </div>
+                {results[i] && (
+                  <div className="mt-3 space-y-2 text-sm">
+                    <p className="font-black">{results[i].is_correct ? "✓ Chính xác" : `✗ Đáp án đúng: ${results[i].correct_option}`}</p>
+                    <p className="bg-bauhaus-yellow p-2 font-bold">{results[i].evidence_quote}</p>
+                    <p className="italic">{results[i].evidence_vi}</p>
+                    <p className="whitespace-pre-line">{results[i].explanation}</p>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-
-          {/* CỘT PHẢI: CÂU HỎI, CÁC LỰA CHỌN VÀ GIẢI THÍCH */}
-          <div className="border-4 border-bauhaus-foreground bg-white p-5 shadow-hard">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="border-2 border-bauhaus-foreground bg-bauhaus-blue px-2 py-1 text-sm font-black text-white">
-                Đề bài cấp độ {quiz.jlpt_level}
-              </span>
-            </div>
-
-            <p className="mb-4 text-base font-black">
-              {quiz.question_text}
-            </p>
-
-            {/* Danh sách 4 lựa chọn */}
-            <div className="flex flex-col gap-3">
-              {quiz.options.map((opt) => {
-                let optionClass = "border-bauhaus-foreground bg-white text-bauhaus-foreground hover:bg-bauhaus-yellow";
-
-                // Đã click chọn trước khi nộp
-                if (selectedOption === opt.key) {
-                  optionClass = "border-bauhaus-foreground bg-bauhaus-blue text-white";
-                }
-
-                // Trạng thái sau khi có kết quả
-                if (result) {
-                  if (opt.key === result.correct_option) {
-                    optionClass = "border-bauhaus-foreground bg-bauhaus-yellow text-bauhaus-foreground";
-                  } else if (selectedOption === opt.key && !result.is_correct) {
-                    optionClass = "border-bauhaus-foreground bg-bauhaus-red text-white";
-                  }
-                }
-
-                return (
-                  <button
-                    key={opt.key}
-                    disabled={!!result}
-                    onClick={() => setSelectedOption(opt.key)}
-                    className={`border-4 px-4 py-3 text-left text-[15px] font-black leading-normal shadow-hard transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-default disabled:shadow-none ${optionClass}`}
-                  >
-                    <strong>{opt.key}.</strong> {opt.content}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Nút nộp bài */}
-            {!result ? (
-              <button
-                onClick={handleSubmitAnswer}
-                disabled={!selectedOption || evaluating}
-                className="mt-5 w-full border-4 border-bauhaus-foreground bg-bauhaus-red p-3 text-[15px] font-black text-white shadow-hard transition hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:shadow-none"
-              >
-                {evaluating ? "AI đang chấm và tìm dẫn chứng..." : "Nộp bài kiểm tra"}
+            ))}
+            {results.length === 0 ? (
+              <button onClick={submit} disabled={!!busy || Object.keys(choices).length < questions.length} className={`${BTN} w-full bg-bauhaus-blue`}>
+                Nộp bài
               </button>
             ) : (
-              /* Khối kết quả phân tích & Dẫn chứng */
-              <div className="mt-5 border-4 border-bauhaus-foreground bg-white p-4 shadow-hard">
-                <h4 className={`mb-3 text-base font-black ${result.is_correct ? "text-green-700" : "text-red-700"}`}>
-                  {result.is_correct ? "✓ Chính xác! Bạn đã chọn đúng đáp án." : `✗ Chưa chính xác. Đáp án đúng là ${result.correct_option}.`}
-                </h4>
-
-                <div className="mb-3 text-sm">
-                  <strong>Dẫn chứng trong bài:</strong>
-                  <div className="mt-2 border-4 border-bauhaus-foreground bg-bauhaus-yellow p-3 font-bold text-bauhaus-foreground">
-                    "{result.evidence_quote}"
-                  </div>
-                  <div className="mt-2 italic text-gray-600">
-                    Dịch nghĩa: {result.evidence_vi}
-                  </div>
-                </div>
-
-                <div className="text-sm leading-relaxed">
-                  <strong>Phân tích chi tiết:</strong>
-                  <p className="mt-2 whitespace-pre-line">{result.explanation}</p>
-                </div>
-              </div>
+              <button onClick={reset} className={`${BTN} w-full bg-white`}>Làm bài khác</button>
             )}
           </div>
         </div>
       )}
+
+      {busy && <p className="font-black">{busy}</p>}
+      {error && <div className="border-4 border-bauhaus-foreground bg-bauhaus-red p-3 font-bold">{error}</div>}
     </div>
   );
 };

@@ -1,6 +1,10 @@
 from __future__ import annotations
 from fastapi import APIRouter, HTTPException, status
 from app.schemas.reading_custom import (
+    AnalyzeRequest,
+    AnalyzeResponse,
+    AnalyzedPassage,
+    QuestionSet,
     CustomReadingGenerateRequest,
     CustomReadingQuizResponse,
     CustomReadingEvaluateRequest,
@@ -9,6 +13,8 @@ from app.schemas.reading_custom import (
 from app.services.reading_custom_service import (
     generate_custom_quiz,
     evaluate_custom_quiz,
+    analyze_text,
+    generate_set,
 )
 
 router = APIRouter(prefix="/reading/custom", tags=["Custom Reading"])
@@ -51,3 +57,19 @@ async def api_extract_file(file: UploadFile = File(...)):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Lỗi trích xuất file: {str(e)}",
         )
+
+
+@router.post("/analyze", response_model=AnalyzeResponse)
+async def api_analyze(request: AnalyzeRequest):
+    try:
+        return await analyze_text(request.text)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Không phân tích được bài đọc: {e}")
+
+
+@router.post("/generate-set", response_model=QuestionSet)
+async def api_generate_set(request: AnalyzedPassage):
+    try:
+        return await generate_set(request)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Không tạo được câu hỏi: {e}")

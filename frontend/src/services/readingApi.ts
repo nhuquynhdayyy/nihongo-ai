@@ -78,3 +78,35 @@ export async function extractPassageFromFile(file: File): Promise<string> {
   const data = await response.json();
   return data.passage;
 }
+
+export interface FoundQuestion {
+  question_text: string;
+  options: { key: string; content: string }[];
+  correct_option: string | null;
+}
+export interface AnalyzedPassage {
+  title: string;
+  passage: string;
+  jlpt_level: string;
+  questions: FoundQuestion[];
+}
+export interface SetQuestion extends FoundQuestion {
+  question_type: string;
+  correct_option: string;
+  answer_source: "file" | "ai";
+}
+
+async function postCustom<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(`/api/reading/custom/${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(typeof err.detail === "string" ? err.detail : "Yêu cầu không thành công (bài cần dài 20 đến 12.000 ký tự).");
+  }
+  return response.json();
+}
+export const analyzeReading = (text: string) => postCustom<{ passages: AnalyzedPassage[] }>("analyze", { text });
+export const generateQuestionSet = (item: AnalyzedPassage) => postCustom<{ questions: SetQuestion[] }>("generate-set", item);
