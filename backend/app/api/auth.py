@@ -54,7 +54,9 @@ class TokenOut(BaseModel):
 
 
 class ProfileUpdateIn(BaseModel):
-    target_level: str = Field(..., pattern="^N[1-5]$")
+    # Gửi trường nào thì chỉ cập nhật trường đó
+    target_level: Optional[str] = Field(default=None, pattern="^N[1-5]$")
+    full_name: Optional[str] = Field(default=None, max_length=255)
 
 
 class PasswordChangeIn(BaseModel):
@@ -350,7 +352,13 @@ def update_profile(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    current_user.target_level = request.target_level
+    if request.full_name is not None:
+        full_name = request.full_name.strip()
+        if not full_name:
+            raise HTTPException(status_code=400, detail="Họ và tên không được để trống.")
+        current_user.full_name = full_name
+    if request.target_level is not None:
+        current_user.target_level = request.target_level
     db.commit()
     db.refresh(current_user)
     return current_user
