@@ -58,7 +58,6 @@ origins = [
     "http://localhost:5173",
     "http://nihongo-ai.eastasia.cloudapp.azure.com",
     "https://nihongo-ai.eastasia.cloudapp.azure.com",
-    "*",
 ]
 
 app.add_middleware(
