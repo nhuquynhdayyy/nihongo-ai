@@ -45,7 +45,6 @@ def _weakness_type(question_type: str | None, exam_type: str) -> str:
 
 
 def _short_label(text: str | None) -> str:
-    # Chỉ giữ phần câu hỏi, bỏ đoạn văn, cắt cho an toàn
     return (text or "").split("【Câu hỏi】:")[-1].strip()[:250]
 
 
@@ -64,7 +63,6 @@ def submit_practice(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Persist a completed ad-hoc grammar or vocabulary practice session."""
     if request.correct_count > request.total_questions:
         raise HTTPException(
             status_code=422, detail="correct_count không được lớn hơn total_questions."
@@ -137,7 +135,6 @@ def submit_exam(
     if exam is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy đề thi.")
 
-    # 👈 Chuẩn hóa về chữ thường xuyên suốt
     exam_type = request.exam_type.lower()
     if exam.skill_type.lower() != exam_type:
         raise HTTPException(
@@ -242,7 +239,6 @@ def submit_exam(
             }
         )
 
-        # 👈 Phân loại điểm yếu chuẩn từng câu trong đề MIXED
         weakness_type = _weakness_type(question.question_type, exam_type)
         record_item_result(
             db=db,
@@ -256,7 +252,6 @@ def submit_exam(
     total_questions = len(results)
     score = round(correct_count / total_questions * 100, 2) if total_questions else 0.0
 
-    # 👈 Lưu chữ thường exam_type ('mixed')
     submission = ExamSubmission(
         user_id=current_user.id,
         exam_id=exam.id,

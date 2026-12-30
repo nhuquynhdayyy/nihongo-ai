@@ -1,8 +1,3 @@
-"""
-ai.py — Hỗ trợ Gemini API (OpenAI-compatible) với Fallback tự động về Ollama Local.
-Giữ nguyên giao diện ai_client.chat_json để toàn bộ router khác không cần sửa code.
-"""
-
 from __future__ import annotations
 import asyncio
 import json
@@ -41,7 +36,6 @@ OllamaInvalidResponseError = AIInvalidResponseError
 
 
 def _clean_json_string(raw_str: str) -> str:
-    """Loại bỏ bọc markdown ```json ... ``` nếu AI trả về kèm định dạng text."""
     trimmed = raw_str.strip()
     match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", trimmed)
     if match:
@@ -50,7 +44,6 @@ def _clean_json_string(raw_str: str) -> str:
 
 
 def _prepare_gemini_json_schema(schema: dict) -> dict:
-    """Inline Pydantic refs and keep only keywords supported by Gemini JSON schema."""
     definitions = schema.get("$defs", {})
     allowed = {
         "type",
@@ -121,7 +114,6 @@ class AIUnifiedClient:
             "Content-Type": "application/json",
         }
 
-        # Nếu có schema, thêm system instruction hướng dẫn trả về đúng JSON structure
         prepared_messages = list(messages)
         if ollama_schema:
             schema_instruction = (
@@ -196,7 +188,6 @@ class AIUnifiedClient:
         num_predict: int,
         schema: dict,
     ) -> dict:
-        """Call Gemini's native generateContent API with constrained JSON output."""
         system_text = "\n".join(
             message["content"]
             for message in messages
@@ -205,7 +196,6 @@ class AIUnifiedClient:
         contents = [
             {
                 "role": "model" if message.get("role") == "assistant" else "user",
-                # content dạng list = parts gốc của Gemini (vd: đính kèm PDF)
                 "parts": message["content"]
                 if isinstance(message.get("content"), list)
                 else [{"text": message.get("content", "")}],
@@ -288,7 +278,7 @@ class AIUnifiedClient:
         ollama_schema: dict,
         num_predict: int,
     ) -> dict:
-        """Gọi Ollama local truyền thống."""
+        """Gọi Ollama local"""
         payload = {
             "model": self.ollama_model,
             "messages": messages,
@@ -353,9 +343,6 @@ class AIUnifiedClient:
         response_model: type[BaseModel] | None = None,
         gemini_only: bool = False,
     ) -> dict:
-        """
-        Giao diện chung duy nhất được gọi từ các API router.
-        """
         # Các luồng cần dùng Gemini trực tiếp (không phụ thuộc Ollama).
         if gemini_only:
             if not self.gemini_key:
@@ -398,6 +385,5 @@ class AIUnifiedClient:
         )
 
 
-# Giữ nguyên tên class và instance để không gãy import ở các file khác
 OllamaClient = AIUnifiedClient
 ai_client = AIUnifiedClient()

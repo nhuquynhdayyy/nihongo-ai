@@ -46,7 +46,7 @@ Hãy sinh câu hỏi trắc nghiệm và 4 phương án A, B, C, D theo đúng c
 
 def _build_evaluate_prompt(req: CustomReadingEvaluateRequest) -> list[dict[str, str]]:
     options_text = "\n".join([f"{opt.key}. {opt.content}" for opt in req.options])
-    
+
     system_prompt = """Bạn là giám khảo chấm thi đọc hiểu tiếng Nhật JLPT.
 Nhiệm vụ của bạn là đối soát bài làm của học viên, TRÍCH XUẤT NGUYÊN VĂN CÂU DẪN CHỨNG trong bài và đưa ra lời giải thích sắc bén bằng tiếng Việt.
 
@@ -77,7 +77,6 @@ Hãy trích xuất dẫn chứng và phân tích giải thích."""
 
 
 def _ensure_dict(data: Any) -> dict[str, Any]:
-    """Nếu Gemini trả về list [ {...} ], tự động lấy phần tử dict đầu tiên."""
     if isinstance(data, list) and len(data) > 0 and isinstance(data[0], dict):
         return data[0]
     if isinstance(data, dict):
@@ -86,7 +85,6 @@ def _ensure_dict(data: Any) -> dict[str, Any]:
 
 
 def _normalize_quiz_data(data: dict[str, Any]) -> dict[str, Any]:
-    """Tự động xử lý nếu Gemini trả về options dạng Dict thay vì List."""
     if not isinstance(data, dict):
         return data
 
@@ -105,7 +103,9 @@ def _normalize_quiz_data(data: dict[str, Any]) -> dict[str, Any]:
             if isinstance(item, dict):
                 key = item.get("key") or chr(65 + idx)
                 content = item.get("content") or item.get("text") or ""
-                normalized_list.append({"key": str(key).upper(), "content": str(content)})
+                normalized_list.append(
+                    {"key": str(key).upper(), "content": str(content)}
+                )
             elif isinstance(item, str):
                 normalized_list.append({"key": chr(65 + idx), "content": item})
         data["options"] = normalized_list
@@ -113,7 +113,9 @@ def _normalize_quiz_data(data: dict[str, Any]) -> dict[str, Any]:
     return data
 
 
-async def generate_custom_quiz(req: CustomReadingGenerateRequest) -> CustomReadingQuizResponse:
+async def generate_custom_quiz(
+    req: CustomReadingGenerateRequest,
+) -> CustomReadingQuizResponse:
     messages = _build_generate_prompt(req)
     schema = CustomReadingQuizResponse.model_json_schema()
 
@@ -129,7 +131,7 @@ async def generate_custom_quiz(req: CustomReadingGenerateRequest) -> CustomReadi
 
     # 2. Chuẩn hóa options
     normalized_data = _normalize_quiz_data(valid_dict)
-    
+
     # 3. Gán lại thông tin đầu vào
     normalized_data["passage"] = req.passage
     normalized_data["jlpt_level"] = req.jlpt_level
@@ -137,7 +139,9 @@ async def generate_custom_quiz(req: CustomReadingGenerateRequest) -> CustomReadi
     return CustomReadingQuizResponse.model_validate(normalized_data)
 
 
-async def evaluate_custom_quiz(req: CustomReadingEvaluateRequest) -> CustomReadingEvaluateResponse:
+async def evaluate_custom_quiz(
+    req: CustomReadingEvaluateRequest,
+) -> CustomReadingEvaluateResponse:
     messages = _build_evaluate_prompt(req)
     schema = CustomReadingEvaluateResponse.model_json_schema()
 
@@ -150,12 +154,13 @@ async def evaluate_custom_quiz(req: CustomReadingEvaluateRequest) -> CustomReadi
 
     valid_dict = _ensure_dict(raw_data)
 
-    is_correct = (req.user_choice.strip().upper() == req.correct_option.strip().upper())
+    is_correct = req.user_choice.strip().upper() == req.correct_option.strip().upper()
     valid_dict["is_correct"] = is_correct
     valid_dict["user_choice"] = req.user_choice
     valid_dict["correct_option"] = req.correct_option
 
     return CustomReadingEvaluateResponse.model_validate(valid_dict)
+
 
 import io
 import base64
@@ -166,13 +171,17 @@ from docx import Document
 
 from pydantic import BaseModel, Field
 
+
 class ExtractedPassageSchema(BaseModel):
-    passage: str = Field(..., description="Toàn bộ đoạn văn bản tiếng Nhật trích xuất được từ ảnh")
+    passage: str = Field(
+        ..., description="Toàn bộ đoạn văn bản tiếng Nhật trích xuất được từ ảnh"
+    )
+
 
 async def extract_text_from_image(file_bytes: bytes, mime_type: str) -> str:
     """Sử dụng Gemini Vision để nhận diện chữ tiếng Nhật từ ảnh."""
     base64_img = base64.b64encode(file_bytes).decode("utf-8")
-    
+
     messages = [
         {
             "role": "user",
@@ -193,7 +202,6 @@ async def extract_text_from_image(file_bytes: bytes, mime_type: str) -> str:
         }
     ]
 
-    # Truyền đầy đủ ollama_schema theo yêu cầu của chat_json
     result = await ai_client.chat_json(
         messages=messages,
         temperature=0.1,
@@ -221,7 +229,9 @@ def extract_text_from_pdf(file_bytes: bytes) -> str:
 async def extract_text_from_scanned_pdf(file_bytes: bytes) -> str:
     """PDF không có lớp chữ (scan, Print to PDF): để Gemini đọc trực tiếp."""
     if not ai_client.gemini_key:
-        raise ValueError("PDF này chỉ có hình. Cần cấu hình GEMINI_API_KEY để nhận diện.")
+        raise ValueError(
+            "PDF này chỉ có hình. Cần cấu hình GEMINI_API_KEY để nhận diện."
+        )
     prompt = (
         "Chép nguyên văn các bài đọc tiếng Nhật trong PDF, kèm câu hỏi, lựa chọn và đáp án nếu có. "
         "Bỏ menu, nút bấm, quảng cáo, bình luận, đầu/cuối trang và phần xem trước bài khác. "
@@ -229,11 +239,20 @@ async def extract_text_from_scanned_pdf(file_bytes: bytes) -> str:
         "Trả về JSON có trường 'passage'."
     )
     result = await ai_client.chat_json(
-        messages=[{"role": "user", "content": [
-            {"text": prompt},
-            {"inline_data": {"mime_type": "application/pdf",
-                             "data": base64.b64encode(file_bytes).decode()}},
-        ]}],
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {"text": prompt},
+                    {
+                        "inline_data": {
+                            "mime_type": "application/pdf",
+                            "data": base64.b64encode(file_bytes).decode(),
+                        }
+                    },
+                ],
+            }
+        ],
         temperature=0.1,
         ollama_schema=ExtractedPassageSchema.model_json_schema(),
         num_predict=12000,
@@ -254,7 +273,9 @@ async def extract_passage_from_file(file: UploadFile) -> str:
     filename = (file.filename or "").lower()
     content_type = file.content_type or ""
 
-    if content_type.startswith("image/") or any(filename.endswith(ext) for ext in [".png", ".jpg", ".jpeg", ".webp"]):
+    if content_type.startswith("image/") or any(
+        filename.endswith(ext) for ext in [".png", ".jpg", ".jpeg", ".webp"]
+    ):
         mime = content_type if content_type.startswith("image/") else "image/jpeg"
         return await extract_text_from_image(content, mime)
 
@@ -267,7 +288,9 @@ async def extract_passage_from_file(file: UploadFile) -> str:
     if filename.endswith(".docx") or "officedocument.wordprocessingml" in content_type:
         return extract_text_from_docx(content)
 
-    raise ValueError("Định dạng file không được hỗ trợ. Vui lòng tải file Ảnh (.png, .jpg), PDF (.pdf), hoặc Word (.docx).")
+    raise ValueError(
+        "Định dạng file không được hỗ trợ. Vui lòng tải file Ảnh (.png, .jpg), PDF (.pdf), hoặc Word (.docx)."
+    )
 
 
 async def _ask_structured(**kwargs: Any) -> Any:
@@ -276,7 +299,9 @@ async def _ask_structured(**kwargs: Any) -> Any:
         try:
             return await ai_client.chat_json(**kwargs, gemini_only=True)
         except Exception:
-            logger.warning("Gemini structured output lỗi, thử luồng dự phòng", exc_info=True)
+            logger.warning(
+                "Gemini structured output lỗi, thử luồng dự phòng", exc_info=True
+            )
     return await ai_client.chat_json(**kwargs)
 
 
@@ -288,7 +313,10 @@ async def analyze_text(text: str) -> AnalyzeResponse:
 - "correct_option": chỉ điền khi tài liệu ghi rõ đáp án, nếu không để null.
 - Nếu không có bài đọc tiếng Nhật, trả về "passages": []."""
     data = await _ask_structured(
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": text}],
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": text},
+        ],
         temperature=0.1,
         ollama_schema=AnalyzeResponse.model_json_schema(),
         num_predict=8000,
@@ -306,16 +334,20 @@ def question_count(passage: str) -> int:
 
 async def generate_set(item: AnalyzedPassage) -> QuestionSet:
     if item.questions:
-        task = "Giải các câu hỏi có sẵn sau. Giữ nguyên câu hỏi và lựa chọn:\n" + json.dumps(
-            [q.model_dump() for q in item.questions], ensure_ascii=False)
+        task = (
+            "Giải các câu hỏi có sẵn sau. Giữ nguyên câu hỏi và lựa chọn:\n"
+            + json.dumps([q.model_dump() for q in item.questions], ensure_ascii=False)
+        )
     else:
         task = f"Tạo {question_count(item.passage)} câu hỏi khác nhau, trình độ {item.jlpt_level}."
     system = """Bạn ra đề đọc hiểu JLPT. Chỉ trả về JSON {"questions": [...]}.
 Mỗi câu gồm question_type (tiếng Việt: Ý chính, Chi tiết, Lý do, Chỉ thị từ hoặc Suy luận),
 question_text và 4 options (key A-D) bằng tiếng Nhật, correct_option."""
     data = await _ask_structured(
-        messages=[{"role": "system", "content": system},
-                  {"role": "user", "content": f"Bài đọc:\n{item.passage}\n\n{task}"}],
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": f"Bài đọc:\n{item.passage}\n\n{task}"},
+        ],
         temperature=0.3,
         ollama_schema=QuestionSet.model_json_schema(),
         num_predict=4000,
@@ -328,7 +360,6 @@ question_text và 4 options (key A-D) bằng tiếng Nhật, correct_option."""
     if item.questions:
         if len(result.questions) != len(item.questions):
             raise ValueError("AI trả về thiếu câu hỏi, vui lòng thử lại.")
-        # Luôn dùng câu gốc trong tài liệu; đáp án ghi sẵn được ưu tiên hơn AI
         for q, src in zip(result.questions, item.questions):
             q.question_text, q.options = src.question_text, src.options
             q.answer_source = "file" if src.correct_option else "ai"

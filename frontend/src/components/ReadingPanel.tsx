@@ -17,7 +17,6 @@ function cleanEvidenceString(evidence?: string): string[] {
   if (!evidence) return []
   const raw = evidence.replace(/\s*\[(?:cite\vert{}citation):?\s*[^\]]+\]\s*$/i, '').trim()
   if (!raw) return []
-  // Hỗ trợ cả 2 chuẩn phân tách câu dẫn chứng: " ／ " hoặc xuống dòng
   return raw
     .split(/\s*／\s*|\n+/)
     .map((s) => s.replace(/^[【「]/, '').replace(/[】」]$/, '').trim())

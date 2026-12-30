@@ -68,7 +68,6 @@ class DirectEvidenceResponse(BaseModel):
 
 @router.post("/practice-exam")
 def get_practice_exam(request: ReadingPracticeRequest, db: Session = Depends(get_db)):
-    """Lấy ngẫu nhiên 1 bài đọc hiểu kèm câu hỏi từ database theo Level và Dạng bài"""
     req_level = request.level.upper()
     req_type = request.question_type or "ALL"
 
@@ -90,7 +89,6 @@ def get_practice_exam(request: ReadingPracticeRequest, db: Session = Depends(get
             Question.question_type == req_type
         )
 
-    # Lấy ngẫu nhiên 1 bài đọc phù hợp
     exam = query.order_by(func.random()).first()
 
     if not exam or not exam.passage:
@@ -99,26 +97,31 @@ def get_practice_exam(request: ReadingPracticeRequest, db: Session = Depends(get
             detail=f"Chưa có bài đọc nào cho cấp độ {req_level} với dạng bài đã chọn trong database.",
         )
 
-    # Chuyển đổi dữ liệu chuẩn giao diện frontend
     questions_data = []
     for q in sorted(exam.questions, key=lambda x: str(x.id)):
-        correct_opt = next((opt.option_key for opt in q.options if opt.is_correct), None)
-        questions_data.append({
-            "id": str(q.id),
-            "question_text": q.question_text,
-            "question_type": q.question_type,
-            "explanation": q.explanation,
-            "evidence": resolve_question_evidence(q.question_text, q.evidence, exam.passage.clean_content),
-            "correct_option": correct_opt,
-            "options": [
-                {
-                    "id": str(opt.id),
-                    "option_key": opt.option_key,
-                    "option_text": opt.option_text,
-                }
-                for opt in sorted(q.options, key=lambda x: x.option_key)
-            ],
-        })
+        correct_opt = next(
+            (opt.option_key for opt in q.options if opt.is_correct), None
+        )
+        questions_data.append(
+            {
+                "id": str(q.id),
+                "question_text": q.question_text,
+                "question_type": q.question_type,
+                "explanation": q.explanation,
+                "evidence": resolve_question_evidence(
+                    q.question_text, q.evidence, exam.passage.clean_content
+                ),
+                "correct_option": correct_opt,
+                "options": [
+                    {
+                        "id": str(opt.id),
+                        "option_key": opt.option_key,
+                        "option_text": opt.option_text,
+                    }
+                    for opt in sorted(q.options, key=lambda x: x.option_key)
+                ],
+            }
+        )
 
     return {
         "exam_id": str(exam.id),
@@ -150,30 +153,48 @@ async def generate(request: ReadingGenerateRequest, db: Session = Depends(get_db
 def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
     question_ids = [answer.question_id for answer in request.answers]
     if len(set(question_ids)) != len(question_ids):
-        raise HTTPException(status_code=400, detail="Mỗi câu hỏi chỉ được nộp một đáp án.")
+        raise HTTPException(
+            status_code=400, detail="Mỗi câu hỏi chỉ được nộp một đáp án."
+        )
 
     questions = (
         db.query(Question)
-        .options(joinedload(Question.options), joinedload(Question.exam).joinedload(Exam.passage))
+        .options(
+            joinedload(Question.options),
+            joinedload(Question.exam).joinedload(Exam.passage),
+        )
         .filter(Question.id.in_(question_ids))
         .all()
     )
 
     questions_by_id = {question.id: question for question in questions}
-    missing_ids = [question_id for question_id in question_ids if question_id not in questions_by_id]
+    missing_ids = [
+        question_id
+        for question_id in question_ids
+        if question_id not in questions_by_id
+    ]
     if missing_ids:
-        raise HTTPException(status_code=404, detail="Không tìm thấy câu hỏi trong bài đọc.")
+        raise HTTPException(
+            status_code=404, detail="Không tìm thấy câu hỏi trong bài đọc."
+        )
 
     results = []
     for answer in request.answers:
         question = questions_by_id[answer.question_id]
-        
-        # Lấy option_key (A, B, C, D) và nội dung chữ của đáp án đúng
-        correct_key = next((option.option_key for option in question.options if option.is_correct), None)
-        correct_text = next((option.option_text for option in question.options if option.is_correct), "")
+
+        correct_key = next(
+            (option.option_key for option in question.options if option.is_correct),
+            None,
+        )
+        correct_text = next(
+            (option.option_text for option in question.options if option.is_correct), ""
+        )
 
         if correct_key is None:
-            raise HTTPException(status_code=500, detail=f"Câu hỏi {question.id} chưa có đáp án đúng trong DB.")
+            raise HTTPException(
+                status_code=500,
+                detail=f"Câu hỏi {question.id} chưa có đáp án đúng trong DB.",
+            )
 
         passage_content = (
             question.exam.passage.clean_content
@@ -181,7 +202,7 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
             else ""
         )
 
-        # Trích xuất dẫn chứng bằng mô hình BERT vừa train
+        # Trích xuất dẫn chứng bằng BERT
         evidence_spans_data = []
         if passage_content:
             try:
@@ -203,7 +224,6 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
             except Exception:
                 evidence_spans_data = []
 
-        # Ghép dẫn chứng text trả về
         evidence_str = resolve_question_evidence(
             question.question_text,
             question.evidence,
@@ -234,9 +254,10 @@ def submit(request: ReadingSubmitIn, db: Session = Depends(get_db)):
 
 @router.post("/extract-evidence", response_model=DirectEvidenceResponse)
 def extract_evidence_direct(payload: DirectEvidenceRequest):
-    """Endpoint trực tiếp cho phép truyền đoạn văn, câu hỏi và đáp án để BERT trích xuất dẫn chứng tức thì."""
     if not payload.passage_text or not payload.question_text:
-        raise HTTPException(status_code=400, detail="passage_text và question_text không được để trống.")
+        raise HTTPException(
+            status_code=400, detail="passage_text và question_text không được để trống."
+        )
 
     result = ranker_instance.rank_evidence(
         context=payload.passage_text,
