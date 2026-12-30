@@ -205,7 +205,10 @@ class AIUnifiedClient:
         contents = [
             {
                 "role": "model" if message.get("role") == "assistant" else "user",
-                "parts": [{"text": message.get("content", "")}],
+                # content dạng list = parts gốc của Gemini (vd: đính kèm PDF)
+                "parts": message["content"]
+                if isinstance(message.get("content"), list)
+                else [{"text": message.get("content", "")}],
             }
             for message in messages
             if message.get("role") in {"user", "assistant"}
