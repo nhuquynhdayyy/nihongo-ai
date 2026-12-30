@@ -119,9 +119,9 @@ export default function ReadingResultScreen({ exam, result, onNewExam }: Reading
                     const isSelected = option.option_key === item.selected_option
                     const isWrongSelected = isSelected && !isCorrect
                     const optionClass = isCorrect
-                      ? 'border-bauhaus-blue bg-bauhaus-blue text-white'
+                      ? 'border-bauhaus-foreground bg-bauhaus-matcha text-bauhaus-foreground'
                       : isWrongSelected
-                        ? 'border-bauhaus-red bg-bauhaus-red text-white'
+                        ? 'border-bauhaus-foreground bg-bauhaus-red text-bauhaus-foreground'
                         : 'border-bauhaus-foreground bg-white text-bauhaus-foreground'
 
                     return (

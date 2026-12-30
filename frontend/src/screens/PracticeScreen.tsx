@@ -76,6 +76,17 @@ const READING_TYPES = [
   { value: 'READING_INFO', label: 'Tìm kiếm thông tin' },
 ]
 
+// Dạng bài không có trong đề JLPT của từng cấp (dạng không liệt kê ở đây thì cấp nào cũng có)
+const TYPE_LEVELS: Record<string, string[]> = {
+  KANJI_IDENTIFY: ['N5', 'N4', 'N3', 'N2'],
+  WORD_FORMATION: ['N2'],
+  VOCAB_USAGE: ['N4', 'N3', 'N2', 'N1'],
+  READING_LONG: ['N3', 'N2', 'N1'],
+  READING_COMPARISON: ['N2', 'N1'],
+}
+
+const isTypeInLevel = (type: string, level: string) => TYPE_LEVELS[type]?.includes(level) ?? true
+
 interface PracticeScreenProps {
   initialPracticeType?: PracticeType
 }
@@ -173,6 +184,9 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
 
   const handleLevelChange = (nextLevel: Level) => {
     setLevel(nextLevel)
+    // Dạng đang chọn không có ở cấp mới thì quay về "Ngẫu nhiên"
+    if (!isTypeInLevel(vocabQuestionType, nextLevel)) setVocabQuestionType('ALL')
+    if (!isTypeInLevel(readingQuestionType, nextLevel)) setReadingQuestionType('ALL')
     if (mode === 'test') setSelectedMockExam(null)
     resetPractice()
   }
@@ -554,7 +568,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 <label className="practice-step practice-question-type-step grid gap-2 text-sm font-bold text-bauhaus-foreground">
                   <span className="practice-step-title"><i>4</i>Muốn gặp dạng bài nào?</span>
                   <div className="practice-type-chips">
-                    {VOCAB_TYPES.map((item) => <button key={item.value} type="button" aria-pressed={vocabQuestionType === item.value} onClick={() => { setVocabQuestionType(item.value); resetPractice() }}>{item.value === 'ALL' ? 'Ngẫu nhiên' : item.label.replace(/\s*\(.*$/, '')}</button>)}
+                    {VOCAB_TYPES.filter((t) => isTypeInLevel(t.value, level)).map((item) => <button key={item.value} type="button" aria-pressed={vocabQuestionType === item.value} onClick={() => { setVocabQuestionType(item.value); resetPractice() }}>{item.value === 'ALL' ? 'Ngẫu nhiên' : item.label.replace(/\s*\(.*$/, '')}</button>)}
                   </div>
                   <select
                     aria-label="Dạng từ vựng"
@@ -565,7 +579,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                       resetPractice()
                     }}
                   >
-                    {VOCAB_TYPES.map((t) => (
+                    {VOCAB_TYPES.filter((t) => isTypeInLevel(t.value, level)).map((t) => (
                       <option key={t.value} value={t.value}>
                         {t.label}
                       </option>
@@ -579,7 +593,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                 <label className="practice-step practice-question-type-step grid gap-2 text-sm font-bold text-bauhaus-foreground">
                   <span className="practice-step-title"><i>4</i>Muốn gặp dạng bài nào?</span>
                   <div className="practice-type-chips">
-                    {READING_TYPES.map((item) => (
+                    {READING_TYPES.filter((t) => isTypeInLevel(t.value, level)).map((item) => (
                       <button
                         key={item.value}
                         type="button"
@@ -596,7 +610,7 @@ export default function PracticeScreen({ initialPracticeType = 'grammar' }: Prac
                     value={readingQuestionType}
                     onChange={(event) => { setReadingQuestionType(event.target.value as ReadingQuestionType); resetPractice() }}
                   >
-                    {READING_TYPES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                    {READING_TYPES.filter((t) => isTypeInLevel(t.value, level)).map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                   </select>
                 </label>
               )}

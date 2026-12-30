@@ -318,6 +318,10 @@ export default function ReadingExamScreen({ data, embedded = false, onBack, init
         exam={activeData}
         result={result}
         onNewExam={() => {
+          if (embedded && onBack) {
+            onBack()
+            return
+          }
           setResult(null)
           setActiveData(undefined)
           resetExam()

@@ -27,7 +27,7 @@
       {"option_key": "C", "option_text": "そう思いましょうか。", "is_correct": false},
       {"option_key": "D", "option_text": "そう思っていませんよ。", "is_correct": false}
     ],
-    "explanation": "'そう思うでしょう' (Chắc bạn cũng nghĩ như vậy đúng không) dùng để đồng tình với phán đoán tự nhiên của đối phương trước khi đưa ra thông tin bất ngờ[cite: 8]."
+    "explanation": "'そう思うでしょう' (Chắc bạn cũng nghĩ như vậy đúng không) dùng để đồng tình với phán đoán tự nhiên của đối phương trước khi đưa ra thông tin bất ngờ."
   },
   {
     "jlpt_level": "N4",
@@ -42,7 +42,7 @@
       {"option_key": "C", "option_text": "すしとてんぷら", "is_correct": false},
       {"option_key": "D", "option_text": "ラ－メンとてんぷら", "is_correct": false}
     ],
-    "explanation": "Theo bài báo mà A đọc: món ăn trưa phổ biến nhất là Cà ri (カレー), và vị trí thứ 2 là Mì ramen (ラーメン)[cite: 8]."
+    "explanation": "Theo bài báo mà A đọc: món ăn trưa phổ biến nhất là Cà ri (カレー), và vị trí thứ 2 là Mì ramen (ラーメン)."
   },
   {
     "jlpt_level": "N4",
@@ -57,7 +57,7 @@
       {"option_key": "C", "option_text": "Bさんは日本へ行ったことがありますが、Aさんはありません。", "is_correct": false},
       {"option_key": "D", "option_text": "Aさんは日本へ行ったことがありますが、Bさんはありません。", "is_correct": true}
     ],
-    "explanation": "A nói '日本にいたときよく食べました' (Khi ở Nhật tôi đã ăn rất nhiều), còn B nói 'わたしも日本へ行っておすしをたくさん食べたいです' (Tôi cũng muốn đến Nhật ăn sushi)[cite: 8]."
+    "explanation": "A nói '日本にいたときよく食べました' (Khi ở Nhật tôi đã ăn rất nhiều), còn B nói 'わたしも日本へ行っておすしをたくさん食べたいです' (Tôi cũng muốn đến Nhật ăn sushi)."
   },
   {
     "jlpt_level": "N4",
@@ -72,7 +72,7 @@
       {"option_key": "C", "option_text": "友だちに日本のまんがをもらったから", "is_correct": false},
       {"option_key": "D", "option_text": "日本のまんががぜんぜんわからなかったから", "is_correct": false}
     ],
-    "explanation": "John bắt đầu học tiếng Nhật vì muốn đọc được truyện tranh bằng tiếng Nhật (日本語で読めるようになりたいと思って、自分で勉強を始めました)[cite: 8]."
+    "explanation": "John bắt đầu học tiếng Nhật vì muốn đọc được truyện tranh bằng tiếng Nhật (日本語で読めるようになりたいと思って、自分で勉強を始めました)."
   },
   {
     "jlpt_level": "N4",
@@ -87,7 +87,7 @@
       {"option_key": "C", "option_text": "いろいろなまんががあるので、いいものだけえらんで読んだらいい。", "is_correct": true},
       {"option_key": "D", "option_text": "まんがばかり読むと人をいじめるようになるので、読まないほうがいい。", "is_correct": false}
     ],
-    "explanation": "John quan niệm truyện tranh có cả cái hay và cái dở, nên chọn những bộ truyện tốt để đọc (まんがもえらんで読めばいいと思います)[cite: 8]."
+    "explanation": "John quan niệm truyện tranh có cả cái hay và cái dở, nên chọn những bộ truyện tốt để đọc (まんがもえらんで読めばいいと思います)."
   },
   {
     "jlpt_level": "N4",
@@ -102,7 +102,7 @@
       {"option_key": "C", "option_text": "毎日れんしゅうすれば、サッカ－やバスケットボ－ルがじょうずになりますよ。", "is_correct": false},
       {"option_key": "D", "option_text": "英語を使って好きなことをすれば、勉強が楽しくなりますよ。", "is_correct": true}
     ],
-    "explanation": "Đoạn văn hướng tới lời khuyên học tiếng Anh: kết hợp sở thích cá nhân bằng tiếng Anh sẽ giúp việc học trở nên thú vị hơn[cite: 8]."
+    "explanation": "Đoạn văn hướng tới lời khuyên học tiếng Anh: kết hợp sở thích cá nhân bằng tiếng Anh sẽ giúp việc học trở nên thú vị hơn."
   },
   {
     "jlpt_level": "N4",
@@ -117,7 +117,7 @@
       {"option_key": "C", "option_text": "おなかがいたいんですから", "is_correct": false},
       {"option_key": "D", "option_text": "おなかがいたくなりますか", "is_correct": false}
     ],
-    "explanation": "Dùng đuôi '~んです' để trình bày triệu chứng bệnh khi nói chuyện với bác sĩ: 'おなかがいたいんです' (Tôi bị đau bụng ạ)[cite: 8]."
+    "explanation": "Dùng đuôi '~んです' để trình bày triệu chứng bệnh khi nói chuyện với bác sĩ: 'おなかがいたいんです' (Tôi bị đau bụng ạ)."
   },
   {
     "jlpt_level": "N4",
@@ -132,7 +132,7 @@
       {"option_key": "C", "option_text": "ええ、そうします", "is_correct": false},
       {"option_key": "D", "option_text": "さあ、わかりません", "is_correct": true}
     ],
-    "explanation": "Bác sĩ hỏi cá có bị cũ không, bệnh nhân không chắc chắn nên trả lời: 'さあ、わかりません' (Chà, tôi cũng không rõ nữa)[cite: 8]."
+    "explanation": "Bác sĩ hỏi cá có bị cũ không, bệnh nhân không chắc chắn nên trả lời: 'さあ、わかりません' (Chà, tôi cũng không rõ nữa)."
   },
   {
     "jlpt_level": "N4",
@@ -147,7 +147,7 @@
       {"option_key": "C", "option_text": "それからいいですか", "is_correct": false},
       {"option_key": "D", "option_text": "それならいいですか", "is_correct": false}
     ],
-    "explanation": "Sau khi nằm lên giường khám và vén áo bụng lên, bệnh nhân hỏi: 'これでいいですか' (Thế này đã được chưa ạ?)[cite: 8]."
+    "explanation": "Sau khi nằm lên giường khám và vén áo bụng lên, bệnh nhân hỏi: 'これでいいですか' (Thế này đã được chưa ạ?)."
   },
   {
     "jlpt_level": "N4",
@@ -162,7 +162,7 @@
       {"option_key": "C", "option_text": "古い魚を食べたこと", "is_correct": false},
       {"option_key": "D", "option_text": "ばんごはんを食べなかったこと", "is_correct": false}
     ],
-    "explanation": "Nguyên nhân đau bụng là do ăn quá nhiều (ăn tận 5 bát cơm): '食べすぎたこと'[cite: 8]."
+    "explanation": "Nguyên nhân đau bụng là do ăn quá nhiều (ăn tận 5 bát cơm): '食べすぎたこと'."
   },
   {
     "jlpt_level": "N4",
@@ -177,7 +177,7 @@
       {"option_key": "C", "option_text": "五つ", "is_correct": true},
       {"option_key": "D", "option_text": "六つ", "is_correct": false}
     ],
-    "explanation": "Đại hội trường: 1 phòng (tầng 5); Trung hội trường: 1 phòng (tầng 6); Tiểu hội trường: mỗi tầng từ 2 đến 4 có 1 phòng (3 phòng). Tổng cộng: 1 + 1 + 3 = 5 phòng (五つ)[cite: 8]."
+    "explanation": "Đại hội trường: 1 phòng (tầng 5); Trung hội trường: 1 phòng (tầng 6); Tiểu hội trường: mỗi tầng từ 2 đến 4 có 1 phòng (3 phòng). Tổng cộng: 1 + 1 + 3 = 5 phòng (五つ)."
   },
   {
     "jlpt_level": "N4",
@@ -192,7 +192,7 @@
       {"option_key": "C", "option_text": "大かいぎ室と小かいぎ室", "is_correct": false},
       {"option_key": "D", "option_text": "ぜんぶのかいぎ室", "is_correct": false}
     ],
-    "explanation": "Đại hội trường phải đặt trước 1 tuần nên 3 ngày trước không đặt được; Trung hội trường đặt được đến trước 1 ngày; Tiểu hội trường đặt được ngay trong ngày sử dụng[cite: 8]."
+    "explanation": "Đại hội trường phải đặt trước 1 tuần nên 3 ngày trước không đặt được; Trung hội trường đặt được đến trước 1 ngày; Tiểu hội trường đặt được ngay trong ngày sử dụng."
   },
   {
     "jlpt_level": "N4",
@@ -207,7 +207,7 @@
       {"option_key": "C", "option_text": "２月１日にじむしょへ行って、よやくの紙に書いて出します。", "is_correct": true},
       {"option_key": "D", "option_text": "４月１日にじむしょへ行って、よやくの紙に書いて出します。", "is_correct": false}
     ],
-    "explanation": "80 người bắt buộc dùng phòng lớn (chứa 100 người)[cite: 8]. Phòng lớn phải nộp phiếu đăng ký tại văn phòng từ 3 tháng trước đến trước 1 tuần[cite: 8]. Ngày 2/1 là thời điểm hợp lệ[cite: 8]."
+    "explanation": "80 người bắt buộc dùng phòng lớn (chứa 100 người). Phòng lớn phải nộp phiếu đăng ký tại văn phòng từ 3 tháng trước đến trước 1 tuần. Ngày 2/1 là thời điểm hợp lệ."
   },
   {
     "jlpt_level": "N4",
@@ -222,7 +222,7 @@
       {"option_key": "C", "option_text": "お金がないから、時計が買えないんです", "is_correct": false},
       {"option_key": "D", "option_text": "店に行ったのに、いい時計がなかったんです", "is_correct": false}
     ],
-    "explanation": "Câu sau Satou hỏi 'Đồng hồ thế nào?' chứng tỏ Suzuki đã mua đồng hồ nhưng vẫn không dậy nổi: '時計を買ったのに、起きられないんです'[cite: 8]."
+    "explanation": "Câu sau Satou hỏi 'Đồng hồ thế nào?' chứng tỏ Suzuki đã mua đồng hồ nhưng vẫn không dậy nổi: '時計を買ったのに、起きられないんです'."
   },
   {
     "jlpt_level": "N4",
@@ -237,7 +237,7 @@
       {"option_key": "C", "option_text": "なかなか起きられない", "is_correct": false},
       {"option_key": "D", "option_text": "もっと時間を早くしてください", "is_correct": false}
     ],
-    "explanation": "Bốn cái đồng hồ cùng kêu to ở cạnh giường khiến em gái bị làm phiền vì quá ồn ào (音がうるさくてこまる)[cite: 8]."
+    "explanation": "Bốn cái đồng hồ cùng kêu to ở cạnh giường khiến em gái bị làm phiền vì quá ồn ào (音がうるさくてこまる)."
   },
   {
     "jlpt_level": "N4",
@@ -252,7 +252,7 @@
       {"option_key": "C", "option_text": "一つずつちがう時間に音が出る", "is_correct": false},
       {"option_key": "D", "option_text": "起きたい時間の少し前に音が出る", "is_correct": true}
     ],
-    "explanation": "Satou lấy ví dụ nếu muốn dậy lúc 6h thì đặt chuông lúc 5h50 (hẹn trước giờ muốn dậy một chút)[cite: 8]."
+    "explanation": "Satou lấy ví dụ nếu muốn dậy lúc 6h thì đặt chuông lúc 5h50 (hẹn trước giờ muốn dậy một chút)."
   },
   {
     "jlpt_level": "N4",
@@ -267,7 +267,7 @@
       {"option_key": "C", "option_text": "今はほとんどのアパ－トでペットといっしょに住めない。", "is_correct": false},
       {"option_key": "D", "option_text": "今はどんなアパ－トでもペットといっしょに住める。", "is_correct": false}
     ],
-    "explanation": "Từ năm ngoái số chung cư cho nuôi thú cưng đã chiếm trên một nửa và tiếp tục tăng, nghĩa là hiện nay số chung cư cho nuôi thú cưng nhiều hơn[cite: 8]."
+    "explanation": "Từ năm ngoái số chung cư cho nuôi thú cưng đã chiếm trên một nửa và tiếp tục tăng, nghĩa là hiện nay số chung cư cho nuôi thú cưng nhiều hơn."
   },
   {
     "jlpt_level": "N4",
@@ -282,7 +282,7 @@
       {"option_key": "C", "option_text": "10年前から犬2ひきといっしょに住んでいます。", "is_correct": false},
       {"option_key": "D", "option_text": "この町にひっこしてから前より元気になりました。", "is_correct": true}
     ],
-    "explanation": "Vợ ông Hanada trước khi chuyển đến thì đau chân chỉ ở trong nhà, giờ đã đi dạo hằng ngày và khỏe mạnh hơn trước (体がじょうぶになりました)[cite: 8]."
+    "explanation": "Vợ ông Hanada trước khi chuyển đến thì đau chân chỉ ở trong nhà, giờ đã đi dạo hằng ngày và khỏe mạnh hơn trước (体がじょうぶになりました)."
   },
   {
     "jlpt_level": "N4",
@@ -297,7 +297,7 @@
       {"option_key": "C", "option_text": "ペットと住めるアパ－トがさいきんふえてきたから", "is_correct": false},
       {"option_key": "D", "option_text": "ペットは食べ物やトイレの世話があるから", "is_correct": false}
     ],
-    "explanation": "Sau khi nghe chuyện sống cùng thú cưng giúp vợ chồng ông Hanada vui vẻ mỗi ngày, tác giả cảm thấy sống cùng thú cưng có vẻ rất vui[cite: 8]."
+    "explanation": "Sau khi nghe chuyện sống cùng thú cưng giúp vợ chồng ông Hanada vui vẻ mỗi ngày, tác giả cảm thấy sống cùng thú cưng có vẻ rất vui."
   },
   {
     "jlpt_level": "N4",
@@ -312,7 +312,7 @@
       {"option_key": "C", "option_text": "駅から近い", "is_correct": false},
       {"option_key": "D", "option_text": "1か月7万円だ", "is_correct": false}
     ],
-    "explanation": "Bên cạnh không có tòa nhà lớn và 'cửa sổ to' (まどが大きい) nên phòng rất sáng sủa[cite: 8]."
+    "explanation": "Bên cạnh không có tòa nhà lớn và 'cửa sổ to' (まどが大きい) nên phòng rất sáng sủa."
   },
   {
     "jlpt_level": "N4",
@@ -327,7 +327,7 @@
       {"option_key": "C", "option_text": "そうですよ、安いですよ", "is_correct": false},
       {"option_key": "D", "option_text": "そうですか、安いですか", "is_correct": false}
     ],
-    "explanation": "Nhân viên tiếp nhận phản hồi chê đắt từ khách: 'そうですか、高いですか' (Vậy ạ, giá đó đắt quá ạ)[cite: 8]."
+    "explanation": "Nhân viên tiếp nhận phản hồi chê đắt từ khách: 'そうですか、高いですか' (Vậy ạ, giá đó đắt quá ạ)."
   },
   {
     "jlpt_level": "N4",
@@ -342,7 +342,7 @@
       {"option_key": "C", "option_text": "近いほうがこまりません", "is_correct": false},
       {"option_key": "D", "option_text": "近くてこまります", "is_correct": false}
     ],
-    "explanation": "Vì có xe đạp nên xa ga một chút cũng không thành vấn đề: '駅から遠くてもこまりません'[cite: 8]."
+    "explanation": "Vì có xe đạp nên xa ga một chút cũng không thành vấn đề: '駅から遠くてもこまりません'."
   },
   {
     "jlpt_level": "N4",
@@ -357,7 +357,7 @@
       {"option_key": "C", "option_text": "明るくて安いアパート", "is_correct": true},
       {"option_key": "D", "option_text": "広くて安いアパート", "is_correct": false}
     ],
-    "explanation": "Căn hộ sắp đi xem có giá rẻ (3 vạn yên) và cửa sổ to thoáng mát, sáng sủa: '明るくて安いアパート'[cite: 8]."
+    "explanation": "Căn hộ sắp đi xem có giá rẻ (3 vạn yên) và cửa sổ to thoáng mát, sáng sủa: '明るくて安いアパート'."
   },
   {
     "jlpt_level": "N4",
@@ -372,7 +372,7 @@
       {"option_key": "C", "option_text": "風が強い日", "is_correct": false},
       {"option_key": "D", "option_text": "風が弱い日", "is_correct": false}
     ],
-    "explanation": "Câu mở đầu nêu rõ: '日本では、雨がふる日は天気が悪い日と言う' (Ở Nhật Bản, ngày trời mưa được coi là ngày thời tiết xấu)[cite: 8]."
+    "explanation": "Câu mở đầu nêu rõ: '日本では、雨がふる日は天気が悪い日と言う' (Ở Nhật Bản, ngày trời mưa được coi là ngày thời tiết xấu)."
   },
   {
     "jlpt_level": "N4",
@@ -387,7 +387,7 @@
       {"option_key": "C", "option_text": "くつやかばんがきれいになるから", "is_correct": false},
       {"option_key": "D", "option_text": "いつものけしきがきれいに見えるから", "is_correct": true}
     ],
-    "explanation": "Tác giả thích ngày mưa vì cây cối xanh tươi, mưa rửa sạch bụi bẩn không khí làm cảnh vật đẹp hơn ngày nắng[cite: 8]."
+    "explanation": "Tác giả thích ngày mưa vì cây cối xanh tươi, mưa rửa sạch bụi bẩn không khí làm cảnh vật đẹp hơn ngày nắng."
   },
   {
     "jlpt_level": "N4",
@@ -402,7 +402,7 @@
       {"option_key": "C", "option_text": "天気がいいか悪いかは風の強さではきめられない", "is_correct": false},
       {"option_key": "D", "option_text": "天気がいいか悪いかは雨だけではきめられない", "is_correct": true}
     ],
-    "explanation": "Kết luận chủ đề: Không thể chỉ dựa vào mỗi việc trời mưa hay không để quy kết thời tiết tốt hay xấu[cite: 8]."
+    "explanation": "Kết luận chủ đề: Không thể chỉ dựa vào mỗi việc trời mưa hay không để quy kết thời tiết tốt hay xấu."
   },
   {
     "jlpt_level": "N4",
@@ -417,7 +417,7 @@
       {"option_key": "C", "option_text": "きめていないんです", "is_correct": true},
       {"option_key": "D", "option_text": "きめないと思うんです", "is_correct": false}
     ],
-    "explanation": "Chưa đưa ra quyết định ở thời điểm hiện tại: 'まだきめていないんです'[cite: 8]."
+    "explanation": "Chưa đưa ra quyết định ở thời điểm hiện tại: 'まだきめていないんです'."
   },
   {
     "jlpt_level": "N4",
@@ -432,7 +432,7 @@
       {"option_key": "C", "option_text": "どんなことをしましたか", "is_correct": true},
       {"option_key": "D", "option_text": "何をすると思いますか", "is_correct": false}
     ],
-    "explanation": "Hỏi về nội dung các hoạt động trong quá khứ ở lớp học năm ngoái: '去年のテニス教室ではどんなことをしましたか'[cite: 8]."
+    "explanation": "Hỏi về nội dung các hoạt động trong quá khứ ở lớp học năm ngoái: '去年のテニス教室ではどんなことをしましたか'."
   },
   {
     "jlpt_level": "N4",
@@ -447,7 +447,7 @@
       {"option_key": "C", "option_text": "おくれるように", "is_correct": false},
       {"option_key": "D", "option_text": "おくれると", "is_correct": true}
     ],
-    "explanation": "Cấu trúc điều kiện '~と': Nếu đến muộn giờ bắt đầu thì sẽ gặp khó khăn vì không hiểu cách luyện tập ('始まる時間におくれると…')[cite: 8]."
+    "explanation": "Cấu trúc điều kiện '~と': Nếu đến muộn giờ bắt đầu thì sẽ gặp khó khăn vì không hiểu cách luyện tập ('始まる時間におくれると…')."
   },
   {
     "jlpt_level": "N4",
@@ -462,7 +462,7 @@
       {"option_key": "C", "option_text": "それはたいへんですね", "is_correct": false},
       {"option_key": "D", "option_text": "あれがたいへんですね", "is_correct": false}
     ],
-    "explanation": "Nghe tin Kim tan làm lúc 5h kịp giờ học, Smith hưởng ứng: 'それはいいですね' (Thế thì tốt quá)[cite: 8]."
+    "explanation": "Nghe tin Kim tan làm lúc 5h kịp giờ học, Smith hưởng ứng: 'それはいいですね' (Thế thì tốt quá)."
   },
   {
     "jlpt_level": "N4",
@@ -477,7 +477,7 @@
       {"option_key": "C", "option_text": "走る前にみんなで飲んだり食べたりする。", "is_correct": false},
       {"option_key": "D", "option_text": "ねないで野菜料理をたくさん作る。", "is_correct": false}
     ],
-    "explanation": "Nam giới dội nước lên người, mặc áo trắng rồi dốc sức chạy lên đền nhanh nhất có thể để trở thành người mạnh nhất[cite: 8]."
+    "explanation": "Nam giới dội nước lên người, mặc áo trắng rồi dốc sức chạy lên đền nhanh nhất có thể để trở thành người mạnh nhất."
   },
   {
     "jlpt_level": "N4",
@@ -492,7 +492,7 @@
       {"option_key": "C", "option_text": "町じゅうの子どもが歌やおどりをれんしゅうする。", "is_correct": false},
       {"option_key": "D", "option_text": "えらばれた子どもが歌ったりおどったりする。", "is_correct": true}
     ],
-    "explanation": "Những đứa trẻ được tuyển chọn từ 2 tháng trước biểu diễn hát múa trước mọi người: 'えらばれた子どもが歌ったりおどったりする'[cite: 8]."
+    "explanation": "Những đứa trẻ được tuyển chọn từ 2 tháng trước biểu diễn hát múa trước mọi người: 'えらばれた子どもが歌ったりおどったりする'."
   },
   {
     "jlpt_level": "N4",
@@ -507,7 +507,7 @@
       {"option_key": "C", "option_text": "子どもの歌やおどりを上手にするためのおまつり。", "is_correct": false},
       {"option_key": "D", "option_text": "みんなで特別な野菜料理を食べるためのおまつり。", "is_correct": false}
     ],
-    "explanation": "Ý nghĩa lễ hội là ăn mừng vụ mùa lúa gạo và rau củ bội thu: 'こめや野菜がたくさんできたことをよろこぶもの'[cite: 8]."
+    "explanation": "Ý nghĩa lễ hội là ăn mừng vụ mùa lúa gạo và rau củ bội thu: 'こめや野菜がたくさんできたことをよろこぶもの'."
   },
   {
     "jlpt_level": "N4",
@@ -522,7 +522,7 @@
       {"option_key": "C", "option_text": "作ってあげます", "is_correct": false},
       {"option_key": "D", "option_text": "作るつもりです", "is_correct": false}
     ],
-    "explanation": "Lee đề nghị nấu món ăn nước mình, Tanaka hào hứng muốn ăn thử: '食べてみたいです'[cite: 8]."
+    "explanation": "Lee đề nghị nấu món ăn nước mình, Tanaka hào hứng muốn ăn thử: '食べてみたいです'."
   },
   {
     "jlpt_level": "N4",
@@ -537,7 +537,7 @@
       {"option_key": "C", "option_text": "入ってみます", "is_correct": false},
       {"option_key": "D", "option_text": "入っています", "is_correct": true}
     ],
-    "explanation": "Trạng thái tự nhiên có sẵn bên trong tủ lạnh: 'れいぞうこにやさいと肉が入っていますから'[cite: 8]."
+    "explanation": "Trạng thái tự nhiên có sẵn bên trong tủ lạnh: 'れいぞうこにやさいと肉が入っていますから'."
   },
   {
     "jlpt_level": "N4",
@@ -552,7 +552,7 @@
       {"option_key": "C", "option_text": "料理を作ります。", "is_correct": true},
       {"option_key": "D", "option_text": "そうじをします。", "is_correct": false}
     ],
-    "explanation": "Tanaka nhờ Lee nấu món ăn nước Lee: '料理を作ります'[cite: 8]."
+    "explanation": "Tanaka nhờ Lee nấu món ăn nước Lee: '料理を作ります'."
   },
   {
     "jlpt_level": "N4",
@@ -567,7 +567,7 @@
       {"option_key": "C", "option_text": "しずかな音楽が好きです。", "is_correct": true},
       {"option_key": "D", "option_text": "音楽は何でも好きです。", "is_correct": false}
     ],
-    "explanation": "Tanaka nhận xét: '小林さんはしずかな音楽が好きだと思います' (Tôi nghĩ Kobayashi thích nhạc êm dịu)[cite: 8]."
+    "explanation": "Tanaka nhận xét: '小林さんはしずかな音楽が好きだと思います' (Tôi nghĩ Kobayashi thích nhạc êm dịu)."
   },
   {
     "jlpt_level": "N4",
@@ -582,7 +582,7 @@
       {"option_key": "C", "option_text": "にんぎょうを作っていました。", "is_correct": false},
       {"option_key": "D", "option_text": "高校に通っていました。", "is_correct": false}
     ],
-    "explanation": "Câu thứ hai hỏi: '今も前と同じ会社で仕事をしていますか' (Bây giờ bạn vẫn làm việc ở cùng công ty trước đây chứ?) cho thấy trước khi sang Nhật Anne từng làm việc tại công ty đó[cite: 8]."
+    "explanation": "Câu thứ hai hỏi: '今も前と同じ会社で仕事をしていますか' (Bây giờ bạn vẫn làm việc ở cùng công ty trước đây chứ?) cho thấy trước khi sang Nhật Anne từng làm việc tại công ty đó."
   },
   {
     "jlpt_level": "N4",
@@ -597,7 +597,7 @@
       {"option_key": "C", "option_text": "まりこさんと友だちの写真", "is_correct": true},
       {"option_key": "D", "option_text": "まりこさんの高校の写真", "is_correct": false}
     ],
-    "explanation": "Mariko đi công viên với bạn cấp 3 và gửi ảnh chụp cùng người bạn đó: 'そのときに友だちととった写真をいっしょに送ります'[cite: 8]."
+    "explanation": "Mariko đi công viên với bạn cấp 3 và gửi ảnh chụp cùng người bạn đó: 'そのときに友だちととった写真をいっしょに送ります'."
   },
   {
     "jlpt_level": "N4",
@@ -612,7 +612,7 @@
       {"option_key": "C", "option_text": "使わなくてもいい", "is_correct": true},
       {"option_key": "D", "option_text": "使わなくてはいけない", "is_correct": false}
     ],
-    "explanation": "Sinh viên muốn tìm việc không cần phải dùng nhiều tiếng Nhật: '日本語をあまり使わなくてもいい仕事'[cite: 8]."
+    "explanation": "Sinh viên muốn tìm việc không cần phải dùng nhiều tiếng Nhật: '日本語をあまり使わなくてもいい仕事'."
   },
   {
     "jlpt_level": "N4",
@@ -627,7 +627,7 @@
       {"option_key": "C", "option_text": "していただけませんか", "is_correct": true},
       {"option_key": "D", "option_text": "していただきませんか", "is_correct": false}
     ],
-    "explanation": "Đưa ra đề nghị lịch sự với chủ quán: '〜にしていただけませんか' (Có thể cho em làm vào thứ 3, thứ 5, thứ 7 được không ạ?)[cite: 8]."
+    "explanation": "Đưa ra đề nghị lịch sự với chủ quán: '〜にしていただけませんか' (Có thể cho em làm vào thứ 3, thứ 5, thứ 7 được không ạ?)."
   },
   {
     "jlpt_level": "N4",
@@ -642,7 +642,7 @@
       {"option_key": "C", "option_text": "していただけませんか", "is_correct": false},
       {"option_key": "D", "option_text": "していただきませんか", "is_correct": false}
     ],
-    "explanation": "Lựa chọn theo bảng đáp án đề thi gốc[cite: 8]."
+    "explanation": "Lựa chọn theo bảng đáp án đề thi gốc."
   },
   {
     "jlpt_level": "N4",
@@ -657,7 +657,7 @@
       {"option_key": "C", "option_text": "火曜日と木曜日の夜と、日曜日の昼間にアルバイトをします。", "is_correct": false},
       {"option_key": "D", "option_text": "火曜日と木曜日の夜と、土曜日の昼間にアルバイトをします。", "is_correct": false}
     ],
-    "explanation": "Chủ quán chốt lịch: '木曜日と土曜日の夜と日曜日の昼間' (Tối thứ Năm, tối thứ Bảy và ban ngày Chủ Nhật)[cite: 8]."
+    "explanation": "Chủ quán chốt lịch: '木曜日と土曜日の夜と日曜日の昼間' (Tối thứ Năm, tối thứ Bảy và ban ngày Chủ Nhật)."
   },
   {
     "jlpt_level": "N4",
@@ -672,7 +672,7 @@
       {"option_key": "C", "option_text": "友だちのいなかで日本の料理を作りました。", "is_correct": false},
       {"option_key": "D", "option_text": "友だちのいなかへ電車に乗ってあそびに行きました。", "is_correct": true}
     ],
-    "explanation": "Mở đầu đoạn văn: '夏休みに日本人の友だちといっしょに友だちのいなかへ行きました。行くときは電車で行ったので...'[cite: 8]."
+    "explanation": "Mở đầu đoạn văn: '夏休みに日本人の友だちといっしょに友だちのいなかへ行きました。行くときは電車で行ったので...'."
   },
   {
     "jlpt_level": "N4",
@@ -687,7 +687,7 @@
       {"option_key": "C", "option_text": "ふねに乗りましたが、おちてしまいました。", "is_correct": false},
       {"option_key": "D", "option_text": "魚をつったり、ふねに乗ったりしました。", "is_correct": false}
     ],
-    "explanation": "Có đi thuyền nhưng không có ai bơi lội nên nhân vật không bơi: 'ふねに乗りましたが、およぎませんでした'[cite: 8]."
+    "explanation": "Có đi thuyền nhưng không có ai bơi lội nên nhân vật không bơi: 'ふねに乗りましたが、およぎませんでした'."
   },
   {
     "jlpt_level": "N4",
@@ -702,7 +702,7 @@
       {"option_key": "C", "option_text": "白くてまるいおちゃわんを買いました。", "is_correct": false},
       {"option_key": "D", "option_text": "白くてまるいおさらを3まい買いました。", "is_correct": true}
     ],
-    "explanation": "Trong tiệm đồ gốm đã mua 3 chiếc đĩa tròn màu trắng: '白くてまるいおさらを3まい買いました'[cite: 8]."
+    "explanation": "Trong tiệm đồ gốm đã mua 3 chiếc đĩa tròn màu trắng: '白くてまるいおさらを3まい買いました'."
   },
   {
     "jlpt_level": "N4",
@@ -717,7 +717,7 @@
       {"option_key": "C", "option_text": "アリさんに本を２冊貸します。", "is_correct": false},
       {"option_key": "D", "option_text": "アリさんに本を３冊貸します。", "is_correct": true}
     ],
-    "explanation": "Ishikawa mang cho mượn trước 2 cuốn, tuần sau mang tiếp 3 cuốn còn lại cho mượn: '来週、ほかの３冊を持ってきます'[cite: 8]."
+    "explanation": "Ishikawa mang cho mượn trước 2 cuốn, tuần sau mang tiếp 3 cuốn còn lại cho mượn: '来週、ほかの３冊を持ってきます'."
   },
   {
     "jlpt_level": "N4",
@@ -732,7 +732,7 @@
       {"option_key": "C", "option_text": "テレビやゲームが楽しめるホテル", "is_correct": false},
       {"option_key": "D", "option_text": "いろいろなものがあって、便利なホテル", "is_correct": false}
     ],
-    "explanation": "Khách sạn cũ nhưng bên trong rất sạch sẽ: 'ホテルは小さくて古かったですが、中はとてもきれいでした'[cite: 8]."
+    "explanation": "Khách sạn cũ nhưng bên trong rất sạch sẽ: 'ホテルは小さくて古かったですが、中はとてもきれいでした'."
   },
   {
     "jlpt_level": "N4",
@@ -747,7 +747,7 @@
       {"option_key": "C", "option_text": "駅から２時間近くバスに乗って、バス停から３０分以上歩きました。", "is_correct": false},
       {"option_key": "D", "option_text": "駅から２時間以上バスに乗って、バス停から３０分近く歩きました。", "is_correct": true}
     ],
-    "explanation": "Từ ga đi xe buýt hơn 2 tiếng (２時間以上), rồi từ trạm xe buýt đi bộ gần 30 phút (３０分近く)[cite: 8]."
+    "explanation": "Từ ga đi xe buýt hơn 2 tiếng (２時間以上), rồi từ trạm xe buýt đi bộ gần 30 phút (３０分近く)."
   },
   {
     "jlpt_level": "N4",
@@ -762,7 +762,7 @@
       {"option_key": "C", "option_text": "部屋でテレビを見てから、星を見に外へ出ました。", "is_correct": false},
       {"option_key": "D", "option_text": "部屋で少し休んでから、散歩に行きました。", "is_correct": true}
     ],
-    "explanation": "Sau khi cất hành lý và nghỉ ngơi một chút ở trong phòng, trời vẫn còn sáng nên cả nhà đã ra ngoài đi dạo[cite: 8]."
+    "explanation": "Sau khi cất hành lý và nghỉ ngơi một chút ở trong phòng, trời vẫn còn sáng nên cả nhà đã ra ngoài đi dạo."
   },
   {
     "jlpt_level": "N4",
@@ -777,7 +777,7 @@
       {"option_key": "C", "option_text": "散歩をしたり、テレビを見たりする生活", "is_correct": false},
       {"option_key": "D", "option_text": "おいしいものを食べて、何もしない生活", "is_correct": false}
     ],
-    "explanation": "'Cuộc sống như thế này' là những ngày không tivi điện thoại, hòa mình với thiên nhiên núi rừng và ngủ trưa thư thả[cite: 8]."
+    "explanation": "'Cuộc sống như thế này' là những ngày không tivi điện thoại, hòa mình với thiên nhiên núi rừng và ngủ trưa thư thả."
   },
   {
     "jlpt_level": "N4",
@@ -792,7 +792,7 @@
       {"option_key": "C", "option_text": "２００円", "is_correct": true},
       {"option_key": "D", "option_text": "３００円", "is_correct": false}
     ],
-    "explanation": "Mục ghi chú (注意) có nêu: '自転車を借りる人は２００円かかります' (Người thuê xe đạp tốn 200 yên)[cite: 8]."
+    "explanation": "Mục ghi chú (注意) có nêu: '自転車を借りる人は２００円かかります' (Người thuê xe đạp tốn 200 yên)."
   },
   {
     "jlpt_level": "N4",
@@ -807,7 +807,7 @@
       {"option_key": "C", "option_text": "１３：００までに受付に行きます。", "is_correct": false},
       {"option_key": "D", "option_text": "１３：００までに体育館に行きます。", "is_correct": false}
     ],
-    "explanation": "Lớp học luật và cách chơi bóng rổ diễn ra vào buổi sáng, người tham gia cần có mặt tại nhà thể chất trước 10:00[cite: 8]."
+    "explanation": "Lớp học luật và cách chơi bóng rổ diễn ra vào buổi sáng, người tham gia cần có mặt tại nhà thể chất trước 10:00."
   },
   {
     "jlpt_level": "N4",
@@ -822,7 +822,7 @@
       {"option_key": "C", "option_text": "経済の発展で生活がゆたかになって、物を大切にしないから。", "is_correct": true},
       {"option_key": "D", "option_text": "店では売っている商品を不必要な紙で何度も包んでいるから。", "is_correct": false}
     ],
-    "explanation": "Đoạn đầu nêu rõ: Cùng với phát triển kinh tế nhanh chóng, mọi người không còn quý trọng đồ vật mà cứ vứt bỏ đi thay vì dùng cẩn thận[cite: 8]."
+    "explanation": "Đoạn đầu nêu rõ: Cùng với phát triển kinh tế nhanh chóng, mọi người không còn quý trọng đồ vật mà cứ vứt bỏ đi thay vì dùng cẩn thận."
   },
   {
     "jlpt_level": "N4",
@@ -837,7 +837,7 @@
       {"option_key": "C", "option_text": "使ったものをもう一度利用すること。", "is_correct": true},
       {"option_key": "D", "option_text": "使った物をゴミ捨て場に捨てないこと。", "is_correct": false}
     ],
-    "explanation": "Từ câu trước đề cập báo giấy tái chế thành vở và giấy vệ sinh, 'như thế này' nghĩa là tái sử dụng những thứ đã qua sử dụng[cite: 8]."
+    "explanation": "Từ câu trước đề cập báo giấy tái chế thành vở và giấy vệ sinh, 'như thế này' nghĩa là tái sử dụng những thứ đã qua sử dụng."
   },
   {
     "jlpt_level": "N4",
@@ -852,6 +852,6 @@
       {"option_key": "C", "option_text": "品物にはできるだけ紙や袋などを使わないようにしてほしい。", "is_correct": false},
       {"option_key": "D", "option_text": "外国から石油を輸入する一方、ゴミを外国へ輸出すればいい。", "is_correct": false}
     ],
-    "explanation": "Tác giả muốn người dân suy nghĩ lại về cách vứt rác và tái chế đồ để quý trọng tài nguyên nhập khẩu quý giá[cite: 8]."
+    "explanation": "Tác giả muốn người dân suy nghĩ lại về cách vứt rác và tái chế đồ để quý trọng tài nguyên nhập khẩu quý giá."
   }
 ]

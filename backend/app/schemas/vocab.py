@@ -40,7 +40,10 @@ class VocabGenerateRequest(BaseModel):
     @field_validator("question_type")
     @classmethod
     def validate_question_type(cls, value: str) -> str:
-        if value not in {"VOCAB_READING", "KANJI_IDENTIFY"}:
+        if value not in {
+            "ALL", "VOCAB_READING", "KANJI_IDENTIFY", "WORD_FORMATION",
+            "VOCAB_CONTEXT", "SYNONYM_REPLACE", "VOCAB_USAGE",
+        }:
             raise ValueError("Unsupported vocabulary question type")
         return value
 

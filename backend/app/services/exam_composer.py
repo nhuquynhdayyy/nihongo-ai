@@ -22,6 +22,7 @@ def _pick_questions(db, level, skill_type, n, exclude_ids=(), no_passage=False):
             Exam.jlpt_level == level.upper(),
             Exam.skill_type == skill_type.upper(),
             Exam.is_composite.is_(False),
+            Exam.is_generated_by_ai.isnot(True),
         )
     )
     if no_passage:

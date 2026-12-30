@@ -12,7 +12,7 @@
       {"option_key": "C", "option_text": "参加しなくても会費を払わなければならない。", "is_correct": false},
       {"option_key": "D", "option_text": "参加する人が12月20日までに会費を払わなければならない。", "is_correct": false}
     ],
-    "explanation": "Dòng ghi chú cuối thông báo: '参加を希望される方は12月20日までに弊社担当者にご連絡くださいますよう...' (Những ai muốn tham gia vui lòng liên hệ với người phụ trách Yamada trước ngày 20/12)[cite: 9]."
+    "explanation": "Dòng ghi chú cuối thông báo: '参加を希望される方は12月20日までに弊社担当者にご連絡くださいますよう...' (Những ai muốn tham gia vui lòng liên hệ với người phụ trách Yamada trước ngày 20/12)."
   },
   {
     "jlpt_level": "N3",
@@ -27,7 +27,7 @@
       {"option_key": "C", "option_text": "このような返事で会話が一瞬で終わってしまうからだ。", "is_correct": true},
       {"option_key": "D", "option_text": "短すぎて、相手のことが嫌いだと思われるからだ。", "is_correct": false}
     ],
-    "explanation": "Tác giả giải thích nếu chỉ trả lời vỏn vẹn 'Có' hoặc 'Không' thì cuộc trò chuyện sẽ lập tức chấm dứt ngay tại đó ('...返してしまうと、終わりだ')[cite: 9]."
+    "explanation": "Tác giả giải thích nếu chỉ trả lời vỏn vẹn 'Có' hoặc 'Không' thì cuộc trò chuyện sẽ lập tức chấm dứt ngay tại đó ('...返してしまうと、終わりだ')."
   },
   {
     "jlpt_level": "N3",
@@ -42,7 +42,7 @@
       {"option_key": "C", "option_text": "作品の原稿を２部コピーして送る。", "is_correct": false},
       {"option_key": "D", "option_text": "電話で問い合わせた後で作品を送る。", "is_correct": false}
     ],
-    "explanation": "Quy định nêu rõ: '...書いた別紙を添えてください' (Vui lòng đính kèm một tờ giấy riêng ghi rõ họ tên, liên lạc... cùng với tác phẩm)[cite: 9]."
+    "explanation": "Quy định nêu rõ: '...書いた別紙を添えてください' (Vui lòng đính kèm một tờ giấy riêng ghi rõ họ tên, liên lạc... cùng với tác phẩm)."
   },
   {
     "jlpt_level": "N3",
@@ -57,7 +57,7 @@
       {"option_key": "C", "option_text": "丸友商事で、二回の説明会を開きたい。", "is_correct": false},
       {"option_key": "D", "option_text": "丸友商事で、製品の説明をしたい。", "is_correct": true}
     ],
-    "explanation": "Kawasaki bên Midori Denki ngỏ ý muốn trực tiếp đến văn phòng quý công ty (Marutomo Shoji) để thuyết minh về sản phẩm: '貴社に伺わせていただきたい'[cite: 9]."
+    "explanation": "Kawasaki bên Midori Denki ngỏ ý muốn trực tiếp đến văn phòng quý công ty (Marutomo Shoji) để thuyết minh về sản phẩm: '貴社に伺わせていただきたい'."
   },
   {
     "jlpt_level": "N3",
@@ -72,7 +72,7 @@
       {"option_key": "C", "option_text": "頭がいいから", "is_correct": false},
       {"option_key": "D", "option_text": "楽しいから", "is_correct": true}
     ],
-    "explanation": "Xuyên suốt bài viết nhấn mạnh học giỏi hay làm việc tốt là vì cảm thấy hứng thú, vui vẻ ('楽しいから')[cite: 9]."
+    "explanation": "Xuyên suốt bài viết nhấn mạnh học giỏi hay làm việc tốt là vì cảm thấy hứng thú, vui vẻ ('楽しいから')."
   },
   {
     "jlpt_level": "N3",
@@ -87,7 +87,7 @@
       {"option_key": "C", "option_text": "正月の日本料理に使うもの", "is_correct": true},
       {"option_key": "D", "option_text": "ダウンタウンのスーパーにあるもの", "is_correct": false}
     ],
-    "explanation": "'Thứ như thế' ở đây chỉ nguyên liệu để nấu món ăn Nhật dịp Tết mà tác giả đang tìm mua[cite: 9]."
+    "explanation": "'Thứ như thế' ở đây chỉ nguyên liệu để nấu món ăn Nhật dịp Tết mà tác giả đang tìm mua."
   },
   {
     "jlpt_level": "N3",
@@ -102,7 +102,7 @@
       {"option_key": "C", "option_text": "アメリカで日本料理の人気がますます高くなる理由", "is_correct": false},
       {"option_key": "D", "option_text": "アメリカでも日本料理の材料が簡単に買える理由", "is_correct": true}
     ],
-    "explanation": "Tác giả ngạc nhiên thắc mắc vì sao sau 15 năm mà ngay tại Mỹ cũng có thể dễ dàng mua được nguyên liệu món Nhật một cách thuận tiện như vậy[cite: 9]."
+    "explanation": "Tác giả ngạc nhiên thắc mắc vì sao sau 15 năm mà ngay tại Mỹ cũng có thể dễ dàng mua được nguyên liệu món Nhật một cách thuận tiện như vậy."
   },
   {
     "jlpt_level": "N3",
@@ -117,7 +117,7 @@
       {"option_key": "C", "option_text": "アメリカでは日本料理の店に行かなくても日本料理は食べられるようになった。", "is_correct": true},
       {"option_key": "D", "option_text": "最近都市の中心部に住む日本人が増えるにつれ、日本料理の人気は高くなった。", "is_correct": false}
     ],
-    "explanation": "Trước đây bắt buộc phải ra quán mới ăn được đồ Nhật, nay có thể tự mua nguyên liệu tại siêu thị để nấu ăn mà không cần ra quán[cite: 9]."
+    "explanation": "Trước đây bắt buộc phải ra quán mới ăn được đồ Nhật, nay có thể tự mua nguyên liệu tại siêu thị để nấu ăn mà không cần ra quán."
   },
   {
     "jlpt_level": "N3",
@@ -132,7 +132,7 @@
       {"option_key": "C", "option_text": "「難しい」という言葉は「できない」よりすこしいい。", "is_correct": false},
       {"option_key": "D", "option_text": "暗い言葉を全部排除すれば、何をしても成功できる。", "is_correct": true}
     ],
-    "explanation": "Tác giả chỉ nói loại bỏ từ ngữ tiêu cực sẽ giúp bản thân tươi sáng và giữ lại cơ hội, chứ không khẳng định hễ loại bỏ là làm gì cũng thành công[cite: 9]."
+    "explanation": "Tác giả chỉ nói loại bỏ từ ngữ tiêu cực sẽ giúp bản thân tươi sáng và giữ lại cơ hội, chứ không khẳng định hễ loại bỏ là làm gì cũng thành công."
   },
   {
     "jlpt_level": "N3",
@@ -147,7 +147,7 @@
       {"option_key": "C", "option_text": "東京市内の中学校に通っている１５歳の娘と一緒に観覧する母親", "is_correct": false},
       {"option_key": "D", "option_text": "東京市内の小学校で働いている20歳の娘と一緒に観覧する父親", "is_correct": true}
     ],
-    "explanation": "Chính sách ưu đãi 'Đi cùng trẻ em' chỉ áp dụng khi đi cùng người từ học sinh cấp 3 trở xuống hoặc dưới 18 tuổi. Con gái 20 tuổi không thỏa mãn điều kiện này[cite: 9]."
+    "explanation": "Chính sách ưu đãi 'Đi cùng trẻ em' chỉ áp dụng khi đi cùng người từ học sinh cấp 3 trở xuống hoặc dưới 18 tuổi. Con gái 20 tuổi không thỏa mãn điều kiện này."
   },
   {
     "jlpt_level": "N3",
@@ -162,7 +162,7 @@
       {"option_key": "C", "option_text": "トマトと天ぷら", "is_correct": false},
       {"option_key": "D", "option_text": "きゅうりとトマト", "is_correct": true}
     ],
-    "explanation": "Trong đoạn 2 có đề cập rõ: 'きゅうりとトマトはお互いの栄養を弱くしてしまう' (Dưa chuột và cà chua làm triệt tiêu chất dinh dưỡng của nhau)[cite: 9]."
+    "explanation": "Trong đoạn 2 có đề cập rõ: 'きゅうりとトマトはお互いの栄養を弱くしてしまう' (Dưa chuột và cà chua làm triệt tiêu chất dinh dưỡng của nhau)."
   },
   {
     "jlpt_level": "N3",
@@ -177,7 +177,7 @@
       {"option_key": "C", "option_text": "薬の飲み合わせが悪いと、別の病気になってしまう可能性があるから。", "is_correct": true},
       {"option_key": "D", "option_text": "薬の飲み合わせの悪いものは医者しか分からないから。", "is_correct": false}
     ],
-    "explanation": "Uống thuốc tương khắc nhau có thể gây tác dụng phụ khó lường, thậm chí phát sinh thêm bệnh khác ('別の病気になってしまった人もいる')[cite: 9]."
+    "explanation": "Uống thuốc tương khắc nhau có thể gây tác dụng phụ khó lường, thậm chí phát sinh thêm bệnh khác ('別の病気になってしまった人もいる')."
   },
   {
     "jlpt_level": "N3",
@@ -192,7 +192,7 @@
       {"option_key": "C", "option_text": "薬の飲み合わせの悪いものを書いたものは医者からもらわなければならない。", "is_correct": false},
       {"option_key": "D", "option_text": "最近は、ネットには薬の飲み合わせについての専門のサイトも出てきた。", "is_correct": false}
     ],
-    "explanation": "Thông điệp cốt lõi là sự tương tác xấu giữa các loại thuốc có thể dẫn đến tác dụng phụ không lường trước được[cite: 9]."
+    "explanation": "Thông điệp cốt lõi là sự tương tác xấu giữa các loại thuốc có thể dẫn đến tác dụng phụ không lường trước được."
   },
   {
     "jlpt_level": "N3",
@@ -207,7 +207,7 @@
       {"option_key": "C", "option_text": "怒った顔", "is_correct": false},
       {"option_key": "D", "option_text": "迷った顔", "is_correct": false}
     ],
-    "explanation": "Đồng nghĩa với cụm từ '難しい顔' (vẻ mặt đăm chiêu, khó chịu, căng thẳng khi học) ở câu liền trước[cite: 9]."
+    "explanation": "Đồng nghĩa với cụm từ '難しい顔' (vẻ mặt đăm chiêu, khó chịu, căng thẳng khi học) ở câu liền trước."
   },
   {
     "jlpt_level": "N3",
@@ -222,7 +222,7 @@
       {"option_key": "C", "option_text": "成績のいい西岡君がいつも楽しそうに勉強していたこと", "is_correct": true},
       {"option_key": "D", "option_text": "成績のいい西岡君が険しい表情をして勉強していたこと", "is_correct": false}
     ],
-    "explanation": "Tác giả cảm thấy lạ lùng vì Nishioka học cực giỏi nhưng lúc nào cũng mang vẻ mặt vui tươi khi học thay vì vẻ mặt căng thẳng[cite: 9]."
+    "explanation": "Tác giả cảm thấy lạ lùng vì Nishioka học cực giỏi nhưng lúc nào cũng mang vẻ mặt vui tươi khi học thay vì vẻ mặt căng thẳng."
   },
   {
     "jlpt_level": "N3",
@@ -237,7 +237,7 @@
       {"option_key": "C", "option_text": "和傘より材料が高級だし、作り方も簡単だし", "is_correct": false},
       {"option_key": "D", "option_text": "和傘よりデザインがいいし、美しく見えるし", "is_correct": false}
     ],
-    "explanation": "Đoạn 2 nêu lý do ô Tây lan rộng: '作るのも簡単で値段も安い洋傘がいっきに全国に広まりました' (Dễ làm và giá rẻ)[cite: 9]."
+    "explanation": "Đoạn 2 nêu lý do ô Tây lan rộng: '作るのも簡単で値段も安い洋傘がいっきに全国に広まりました' (Dễ làm và giá rẻ)."
   },
   {
     "jlpt_level": "N3",
@@ -252,7 +252,7 @@
       {"option_key": "C", "option_text": "和傘作りの必要な技術はあまり高くないから", "is_correct": false},
       {"option_key": "D", "option_text": "和傘作りの伝統を守り続けたいと思うから", "is_correct": true}
     ],
-    "explanation": "Nghe người khách nước ngoài khen chiếc ô thể hiện rõ cốt cách người Nhật, nghệ nhân nhận thấy cần phải tiếp tục gìn giữ nghề truyền thống[cite: 9]."
+    "explanation": "Nghe người khách nước ngoài khen chiếc ô thể hiện rõ cốt cách người Nhật, nghệ nhân nhận thấy cần phải tiếp tục gìn giữ nghề truyền thống."
   },
   {
     "jlpt_level": "N3",
@@ -267,7 +267,7 @@
       {"option_key": "C", "option_text": "職人の加藤さんが和傘作りを続けるのは幸い。", "is_correct": false},
       {"option_key": "D", "option_text": "職人の加藤さんは和傘作りの伝統を守るのに自信がある。", "is_correct": false}
     ],
-    "explanation": "Hiện mỗi tỉnh chỉ còn 1-2 người, việc kế thừa và bảo tồn nghề truyền thống này là vô cùng quan trọng nhưng rất gian nan[cite: 9]."
+    "explanation": "Hiện mỗi tỉnh chỉ còn 1-2 người, việc kế thừa và bảo tồn nghề truyền thống này là vô cùng quan trọng nhưng rất gian nan."
   },
   {
     "jlpt_level": "N3",
@@ -282,7 +282,7 @@
       {"option_key": "C", "option_text": "わりばしと紙袋を持っている人", "is_correct": false},
       {"option_key": "D", "option_text": "フンで道を汚すことを悪いと考えている人", "is_correct": true}
     ],
-    "explanation": "Câu trong bài: 'フンで道路を汚すことを悪いと考えている人は日本のほうが多いのではないかと思います'[cite: 9]."
+    "explanation": "Câu trong bài: 'フンで道路を汚すことを悪いと考えている人は日本のほうが多いのではないかと思います'."
   },
   {
     "jlpt_level": "N3",
@@ -297,7 +297,7 @@
       {"option_key": "C", "option_text": "掃除をする人が町の美しさを守る必要はない", "is_correct": false},
       {"option_key": "D", "option_text": "フンをかたづけるのはお金がかかると考える必要はない", "is_correct": false}
     ],
-    "explanation": "Quan niệm thông thường ở đó là: Người dắt chó đi dạo không cần dọn phân vì việc đó đã có nhân viên vệ sinh làm[cite: 9]."
+    "explanation": "Quan niệm thông thường ở đó là: Người dắt chó đi dạo không cần dọn phân vì việc đó đã có nhân viên vệ sinh làm."
   },
   {
     "jlpt_level": "N3",
@@ -312,7 +312,7 @@
       {"option_key": "C", "option_text": "多くが二つの目があると答えること", "is_correct": false},
       {"option_key": "D", "option_text": "失敗を避けて、成功につなげること", "is_correct": false}
     ],
-    "explanation": "'Nó' ở đây chỉ việc con người vốn dĩ có 2 mắt: '人間は二つの目があること'[cite: 9]."
+    "explanation": "'Nó' ở đây chỉ việc con người vốn dĩ có 2 mắt: '人間は二つの目があること'."
   },
   {
     "jlpt_level": "N3",
@@ -327,7 +327,7 @@
       {"option_key": "C", "option_text": "解答", "is_correct": false},
       {"option_key": "D", "option_text": "索引", "is_correct": false}
     ],
-    "explanation": "Áp dụng 'mắt chim' nhìn bao quát cuốn sách thì việc đầu tiên là nhìn vào mục lục (目次)[cite: 9]."
+    "explanation": "Áp dụng 'mắt chim' nhìn bao quát cuốn sách thì việc đầu tiên là nhìn vào mục lục (目次)."
   },
   {
     "jlpt_level": "N3",
@@ -342,7 +342,7 @@
       {"option_key": "C", "option_text": "全体の把握、部分の把握、流れの把握", "is_correct": true},
       {"option_key": "D", "option_text": "流れの把握、全体の把握、部分の把握", "is_correct": false}
     ],
-    "explanation": "Mắt chim: nhìn tổng thể (全体の把握); Mắt sâu bọ: nhìn chi tiết vi mô (部分の把握); Mắt cá: nắm bắt dòng chảy/xu hướng (流れの把握)[cite: 9]."
+    "explanation": "Mắt chim: nhìn tổng thể (全体の把握); Mắt sâu bọ: nhìn chi tiết vi mô (部分の把握); Mắt cá: nắm bắt dòng chảy/xu hướng (流れの把握)."
   },
   {
     "jlpt_level": "N3",
@@ -357,7 +357,7 @@
       {"option_key": "C", "option_text": "勉強や仕事がうまく行くように、三つの目を持ったほうがいい。", "is_correct": true},
       {"option_key": "D", "option_text": "人間の目は動物の目とのあいだに、三つの共通点がある。", "is_correct": false}
     ],
-    "explanation": "Ý chính kết luận ở cuối bài: Để học tập và làm việc hiệu quả, nên trang bị cả 3 góc nhìn (3 con mắt)[cite: 9]."
+    "explanation": "Ý chính kết luận ở cuối bài: Để học tập và làm việc hiệu quả, nên trang bị cả 3 góc nhìn (3 con mắt)."
   },
   {
     "jlpt_level": "N3",
@@ -372,7 +372,7 @@
       {"option_key": "C", "option_text": "騙された経験を大きな損失だと考えて受け入れた。", "is_correct": false},
       {"option_key": "D", "option_text": "騙されることはお金を取られることだと考えて受け入れた。", "is_correct": false}
     ],
-    "explanation": "'Tiếp nhận theo cách đó' nghĩa là xem việc bị lừa dối/thua thiệt như một bài học đắt giá và số tiền mất là học phí trường đời[cite: 9]."
+    "explanation": "'Tiếp nhận theo cách đó' nghĩa là xem việc bị lừa dối/thua thiệt như một bài học đắt giá và số tiền mất là học phí trường đời."
   },
   {
     "jlpt_level": "N3",
@@ -387,7 +387,7 @@
       {"option_key": "C", "option_text": "月２回以上10時～15時頃までの活動に参加しなければならない", "is_correct": false},
       {"option_key": "D", "option_text": "活動費用(ボランティア保険含む)を年間1300円払わなければならない", "is_correct": false}
     ],
-    "explanation": "Hoạt động và tập huấn chỉ bắt đầu từ tháng 8 trở đi ('活動・研修は8月以降に随時開始の予定'), nên không bắt buộc phải tham gia từ tháng 7[cite: 9]."
+    "explanation": "Hoạt động và tập huấn chỉ bắt đầu từ tháng 8 trở đi ('活動・研修は8月以降に随時開始の予定'), nên không bắt buộc phải tham gia từ tháng 7."
   },
   {
     "jlpt_level": "N3",
@@ -402,7 +402,7 @@
       {"option_key": "C", "option_text": "申し込む時は、申し込み用紙に記入して郵送で送らなければならない", "is_correct": true},
       {"option_key": "D", "option_text": "申し込む時は、活動費用とともに申し込み用紙を送らなければならない", "is_correct": false}
     ],
-    "explanation": "Cách thức đăng ký: Điền phiếu và gửi qua đường bưu điện ('申込用紙にご記入の上...郵送で申し込みください')[cite: 9]."
+    "explanation": "Cách thức đăng ký: Điền phiếu và gửi qua đường bưu điện ('申込用紙にご記入の上...郵送で申し込みください')."
   },
   {
     "jlpt_level": "N3",
@@ -417,7 +417,7 @@
       {"option_key": "C", "option_text": "直接に鈴木さんとクラス会への参加を知らせて、学生証と1000円を渡す。", "is_correct": false},
       {"option_key": "D", "option_text": "直接に鈴木さんとクラス会への参加を知らせて、学生証を渡す。", "is_correct": false}
     ],
-    "explanation": "Cần gửi mail báo tham gia trước tối 23/5, sau đó nộp thẻ sinh viên cho trưởng nhóm Tanaka trước 13:00 ngày 24/5; lệ phí 1000 yên nộp vào ngày diễn ra[cite: 9]."
+    "explanation": "Cần gửi mail báo tham gia trước tối 23/5, sau đó nộp thẻ sinh viên cho trưởng nhóm Tanaka trước 13:00 ngày 24/5; lệ phí 1000 yên nộp vào ngày diễn ra."
   },
   {
     "jlpt_level": "N3",
@@ -432,7 +432,7 @@
       {"option_key": "C", "option_text": "大切な部分を大きい声で話したほうがいい。", "is_correct": false},
       {"option_key": "D", "option_text": "「本当は」という言葉の後は会話の大切な部分だ。", "is_correct": true}
     ],
-    "explanation": "Khi đối phương nói '本当は...' (Thực ra là...) thì những lời sau đó chính là suy nghĩ thật lòng và là trọng tâm quan trọng nhất của cuộc trò chuyện[cite: 9]."
+    "explanation": "Khi đối phương nói '本当は...' (Thực ra là...) thì những lời sau đó chính là suy nghĩ thật lòng và là trọng tâm quan trọng nhất của cuộc trò chuyện."
   },
   {
     "jlpt_level": "N3",
@@ -447,7 +447,7 @@
       {"option_key": "C", "option_text": "腕を骨折したから", "is_correct": true},
       {"option_key": "D", "option_text": "けがが治らないから", "is_correct": false}
     ],
-    "explanation": "Nguyên nhân khiến mẹ suy sụp mất tinh thần là vì bị ngã gãy tay nửa năm trước: '母は半年前に転んで腕を骨折し、それ以来すっかり元気をなくしてしまっていた'[cite: 9]."
+    "explanation": "Nguyên nhân khiến mẹ suy sụp mất tinh thần là vì bị ngã gãy tay nửa năm trước: '母は半年前に転んで腕を骨折し、それ以来すっかり元気をなくしてしまっていた'."
   },
   {
     "jlpt_level": "N3",
@@ -462,7 +462,7 @@
       {"option_key": "C", "option_text": "たった一ヶ月で効果が出るようなトレーニングを考えてもらったから", "is_correct": false},
       {"option_key": "D", "option_text": "元気な人と仲間になったり、若い人たちと同じ運動をしたりしたから", "is_correct": false}
     ],
-    "explanation": "Được tập luyện cùng không gian với người trẻ đầy năng lượng và cùng cố gắng với bạn bè đồng trang lứa đã giúp bà tìm lại niềm vui[cite: 9]."
+    "explanation": "Được tập luyện cùng không gian với người trẻ đầy năng lượng và cùng cố gắng với bạn bè đồng trang lứa đã giúp bà tìm lại niềm vui."
   },
   {
     "jlpt_level": "N3",
@@ -477,7 +477,7 @@
       {"option_key": "C", "option_text": "けがを早く治す方法を考えてくれる。", "is_correct": false},
       {"option_key": "D", "option_text": "生きる力を引き出してくれる。", "is_correct": true}
     ],
-    "explanation": "Giá trị đặc biệt lớn hơn cả việc tập thể dục đơn thuần là khơi dậy nghị lực và sức sống cho con người: '母の生きる力を引き出してくれた'[cite: 9]."
+    "explanation": "Giá trị đặc biệt lớn hơn cả việc tập thể dục đơn thuần là khơi dậy nghị lực và sức sống cho con người: '母の生きる力を引き出してくれた'."
   },
   {
     "jlpt_level": "N3",
@@ -492,7 +492,7 @@
       {"option_key": "C", "option_text": "自殺者がいること。", "is_correct": false},
       {"option_key": "D", "option_text": "他人のことを考えること。", "is_correct": true}
     ],
-    "explanation": "Theo đáp án gốc từ tài liệu đề thi: Người viết trăn trở sâu sắc và mong mỏi về một xã hội biết thấu hiểu, quan tâm đến người khác[cite: 9]."
+    "explanation": "Theo đáp án gốc từ tài liệu đề thi: Người viết trăn trở sâu sắc và mong mỏi về một xã hội biết thấu hiểu, quan tâm đến người khác."
   },
   {
     "jlpt_level": "N3",
@@ -507,7 +507,7 @@
       {"option_key": "C", "option_text": "スピーチが長ければ長いほど、準備に長い時間がかかる。", "is_correct": false},
       {"option_key": "D", "option_text": "スピーチの準備時間が長ければ長いほど、人を感動させられる。", "is_correct": false}
     ],
-    "explanation": "Bài phát biểu càng ngắn gọn thì việc cô đọng ý tứ càng khó và tốn nhiều thời gian chuẩn bị hơn bài nói dài miên man[cite: 9]."
+    "explanation": "Bài phát biểu càng ngắn gọn thì việc cô đọng ý tứ càng khó và tốn nhiều thời gian chuẩn bị hơn bài nói dài miên man."
   },
   {
     "jlpt_level": "N3",
@@ -522,7 +522,7 @@
       {"option_key": "C", "option_text": "ジョギングを苦しいと思っている人", "is_correct": false},
       {"option_key": "D", "option_text": "ジョギングを楽しむことのできる人", "is_correct": false}
     ],
-    "explanation": "Câu trước nêu rõ: '２日か３日でやめてしまう人がいます。そういう人は...' (Những người bỏ cuộc chỉ sau 2-3 ngày)[cite: 9]."
+    "explanation": "Câu trước nêu rõ: '２日か３日でやめてしまう人がいます。そういう人は...' (Những người bỏ cuộc chỉ sau 2-3 ngày)."
   },
   {
     "jlpt_level": "N3",
@@ -537,7 +537,7 @@
       {"option_key": "C", "option_text": "今までより少し高い目標", "is_correct": true},
       {"option_key": "D", "option_text": "今までよりかなり高い目標", "is_correct": false}
     ],
-    "explanation": "Để tạo cảm giác hứng khởi và không bị kiệt sức, cần nâng dần từng nấc mục tiêu cao hơn trước một chút ('目標を少しずつ高くていく')[cite: 9]."
+    "explanation": "Để tạo cảm giác hứng khởi và không bị kiệt sức, cần nâng dần từng nấc mục tiêu cao hơn trước một chút ('目標を少しずつ高くていく')."
   },
   {
     "jlpt_level": "N3",
@@ -552,7 +552,7 @@
       {"option_key": "C", "option_text": "まず時間を気にせず１キロを走り、次第に距離を延ばし、３キロを走れるようにする。", "is_correct": false},
       {"option_key": "D", "option_text": "まず歩くような速さで２キロを走り、次第に速度を上げ、少しずつ距離を延ばす。", "is_correct": true}
     ],
-    "explanation": "Khởi đầu bằng tốc độ chậm gần như đi bộ trong 2km, sau đó tăng dần tốc độ rồi dần dần nâng cự ly chạy[cite: 9]."
+    "explanation": "Khởi đầu bằng tốc độ chậm gần như đi bộ trong 2km, sau đó tăng dần tốc độ rồi dần dần nâng cự ly chạy."
   },
   {
     "jlpt_level": "N3",
@@ -567,7 +567,7 @@
       {"option_key": "C", "option_text": "走ることの大切さ", "is_correct": false},
       {"option_key": "D", "option_text": "走ることの難しさ", "is_correct": false}
     ],
-    "explanation": "Chủ đề bao trùm toàn bài là phương pháp tận hưởng niềm vui chạy bộ thông qua việc lập kế hoạch phù hợp ('ジョギングの楽しみ方')[cite: 9]."
+    "explanation": "Chủ đề bao trùm toàn bài là phương pháp tận hưởng niềm vui chạy bộ thông qua việc lập kế hoạch phù hợp ('ジョギングの楽しみ方')."
   },
   {
     "jlpt_level": "N3",
@@ -582,7 +582,7 @@
       {"option_key": "C", "option_text": "携帯電話の番号を教えたい。", "is_correct": false},
       {"option_key": "D", "option_text": "タイム・ネットワークに入社したい。", "is_correct": true}
     ],
-    "explanation": "Mục đích viết thư là ứng tuyển xin việc vào công ty Time Network: '...応募させていただきます...面接の機会をいただければ'[cite: 9]."
+    "explanation": "Mục đích viết thư là ứng tuyển xin việc vào công ty Time Network: '...応募させていただきます...面接の機会をいただければ'."
   },
   {
     "jlpt_level": "N3",
@@ -597,7 +597,7 @@
       {"option_key": "C", "option_text": "新幹線が時間ぴったりに走っていること", "is_correct": true},
       {"option_key": "D", "option_text": "新幹線が速い速度で長い距離を走っていること", "is_correct": false}
     ],
-    "explanation": "Khâm phục vì tàu Shinkansen chạy tốc độ cao trên quãng đường dài mà vẫn đến ga chuẩn xác từng giây theo thời gian biểu[cite: 9]."
+    "explanation": "Khâm phục vì tàu Shinkansen chạy tốc độ cao trên quãng đường dài mà vẫn đến ga chuẩn xác từng giây theo thời gian biểu."
   },
   {
     "jlpt_level": "N3",
@@ -612,7 +612,7 @@
       {"option_key": "C", "option_text": "到着、出発時間、駅を通り過ぎる時間を知り合いが決めていたこと", "is_correct": false},
       {"option_key": "D", "option_text": "到着、出発時間、駅を通り過ぎる時間をコンピューターが計算していたこと", "is_correct": false}
     ],
-    "explanation": "Ngạc nhiên vì ngay cả thời gian đi lướt qua các ga không dừng cũng được quy định chi tiết tới từng nấc 15 giây[cite: 9]."
+    "explanation": "Ngạc nhiên vì ngay cả thời gian đi lướt qua các ga không dừng cũng được quy định chi tiết tới từng nấc 15 giây."
   },
   {
     "jlpt_level": "N3",
@@ -627,7 +627,7 @@
       {"option_key": "C", "option_text": "コンピューターが計算して決めた速度を守って、時刻表の通りに運転する訓練", "is_correct": false},
       {"option_key": "D", "option_text": "正しい位置に止められるように、ホームに入るまでの速度を計算して運転する訓練", "is_correct": false}
     ],
-    "explanation": "Lái tàu phải trải qua huấn luyện khắt khe để tính toán nhẩm trong đầu tốc độ chuẩn xác dựa trên cự ly và thời gian còn lại[cite: 9]."
+    "explanation": "Lái tàu phải trải qua huấn luyện khắt khe để tính toán nhẩm trong đầu tốc độ chuẩn xác dựa trên cự ly và thời gian còn lại."
   },
   {
     "jlpt_level": "N3",
@@ -642,7 +642,7 @@
       {"option_key": "C", "option_text": "厳しい訓練を受けた運転士が速度計算をしているから、新幹線は時刻表の通りに走れるのだ。", "is_correct": true},
       {"option_key": "D", "option_text": "ほかの電車よりも微妙な速度の変化を楽しむことができるのが、日本の新幹線なのである。", "is_correct": false}
     ],
-    "explanation": "Chính nhờ những người lái tàu được đào tạo nghiêm ngặt tự mình tính toán tốc độ mà tàu Shinkansen mới giữ được sự chính xác tuyệt đối theo giờ chạy[cite: 9]."
+    "explanation": "Chính nhờ những người lái tàu được đào tạo nghiêm ngặt tự mình tính toán tốc độ mà tàu Shinkansen mới giữ được sự chính xác tuyệt đối theo giờ chạy."
   },
   {
     "jlpt_level": "N3",
@@ -657,7 +657,7 @@
       {"option_key": "C", "option_text": "蟹賞味会へのお誘い", "is_correct": true},
       {"option_key": "D", "option_text": "原稿を郵送する知らせ", "is_correct": false}
     ],
-    "explanation": "Sau phần hỏi thăm và cảm ơn chuyện cũ, nội dung chính (mở đầu bằng さて) là gửi lời mời đến tham dự Hội thưởng thức cua ('蟹賞味会へのお誘い')[cite: 9]."
+    "explanation": "Sau phần hỏi thăm và cảm ơn chuyện cũ, nội dung chính (mở đầu bằng さて) là gửi lời mời đến tham dự Hội thưởng thức cua ('蟹賞味会へのお誘い')."
   },
   {
     "jlpt_level": "N3",
@@ -672,7 +672,7 @@
       {"option_key": "C", "option_text": "苦かったが、においがあまりしなかったから", "is_correct": false},
       {"option_key": "D", "option_text": "ほとんど苦くなくて、においが全くなかったから", "is_correct": false}
     ],
-    "explanation": "Trẻ em khen ngon vì loại ớt chuông mới này hầu như không đắng và mùi hăng cũng không nồng: 'ほとんど苦くなくて、においもあまりしません'[cite: 9]."
+    "explanation": "Trẻ em khen ngon vì loại ớt chuông mới này hầu như không đắng và mùi hăng cũng không nồng: 'ほとんど苦くなくて、においもあまりしません'."
   },
   {
     "jlpt_level": "N3",
@@ -687,7 +687,7 @@
       {"option_key": "C", "option_text": "外国産の辛いとうがらしの中から、偶然辛くないものが見つかったこと。", "is_correct": true},
       {"option_key": "D", "option_text": "外国産の辛いピーマンの中から、偶然辛くないものが見つかったこと。", "is_correct": false}
     ],
-    "explanation": "Khởi nguồn bắt đầu từ việc tình cờ phát hiện ra một cá thể ớt cay nước ngoài không bị cay: '偶然辛くないものが見つかったのです'[cite: 9]."
+    "explanation": "Khởi nguồn bắt đầu từ việc tình cờ phát hiện ra một cá thể ớt cay nước ngoài không bị cay: '偶然辛くないものが見つかったのです'."
   },
   {
     "jlpt_level": "N3",
@@ -702,7 +702,7 @@
       {"option_key": "C", "option_text": "新しいタイプのとうがらし", "is_correct": false},
       {"option_key": "D", "option_text": "新しい野菜を作る研究の難しさ", "is_correct": false}
     ],
-    "explanation": "Chủ đề chính của bài là sự ra đời của giống ớt chuông mới giúp cả trẻ em cũng có thể ăn thích thú: '子供も好きになれるピーマンの誕生'[cite: 9]."
+    "explanation": "Chủ đề chính của bài là sự ra đời của giống ớt chuông mới giúp cả trẻ em cũng có thể ăn thích thú: '子供も好きになれるピーマンの誕生'."
   },
   {
     "jlpt_level": "N3",
@@ -717,7 +717,7 @@
       {"option_key": "C", "option_text": "新しい印刷機のカタログを送る。", "is_correct": true},
       {"option_key": "D", "option_text": "新しい印刷機への感想を聞く。", "is_correct": false}
     ],
-    "explanation": "Tiêu đề và nội dung thư thông báo việc gửi tài liệu catalogue giới thiệu máy in qua chuyển phát nhanh EMS[cite: 9]."
+    "explanation": "Tiêu đề và nội dung thư thông báo việc gửi tài liệu catalogue giới thiệu máy in qua chuyển phát nhanh EMS."
   },
   {
     "jlpt_level": "N3",
@@ -732,6 +732,6 @@
       {"option_key": "C", "option_text": "優勝者は、日本の有名なすし屋で働くことができる。", "is_correct": false},
       {"option_key": "D", "option_text": "参加できるのは、日本に行ったことがない人だけである。", "is_correct": false}
     ],
-    "explanation": "Cuộc thi chấm cả tốc độ làm lẫn tính thẩm mỹ tổng thể khi bày ra đĩa ('すしを作るはやさと、皿に並べたすしの全体的な美しさを競争した') nên chỉ làm nhanh thôi là chưa đủ để vô địch[cite: 9]."
+    "explanation": "Cuộc thi chấm cả tốc độ làm lẫn tính thẩm mỹ tổng thể khi bày ra đĩa ('すしを作るはやさと、皿に並べたすしの全体的な美しさを競争した') nên chỉ làm nhanh thôi là chưa đủ để vô địch."
   }
 ]

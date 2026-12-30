@@ -9,7 +9,11 @@ from sqlalchemy.sql.expression import func
 from app.core.database import get_db
 from app.models.database import Exam, Question, QuestionOption
 from app.schemas.question import QuestionOptionOut, QuestionOut
-from app.schemas.vocab import VocabEnrichRequest, VocabEnrichSchema, VocabGenerateRequest
+from app.schemas.vocab import (
+    VocabEnrichRequest,
+    VocabEnrichSchema,
+    VocabGenerateRequest,
+)
 from app.services.vocab_ai import generate_vocab_questions
 from app.services.vocab_service import annotate_furigana, enrich_word, lookup_word
 
@@ -43,11 +47,20 @@ async def generate(request: VocabGenerateRequest, db: Session = Depends(get_db))
             Exam.skill_type == "VOCAB",
             Exam.jlpt_level == req_level.upper(),
             Exam.is_composite.is_(False),
+            Exam.is_generated_by_ai.isnot(True),
         )
     )
 
     if req_type and req_type != "ALL":
         query = query.filter(Question.question_type == req_type)
+
+    # Bỏ các câu gắn dạng không có trong đề của cấp này (vd. N5 không có WORD_FORMATION)
+    if req_level.upper() != "N2":
+        query = query.filter(Question.question_type != "WORD_FORMATION")
+    if req_level.upper() == "N5":
+        query = query.filter(Question.question_type != "VOCAB_USAGE")
+    if req_level.upper() == "N1":
+        query = query.filter(Question.question_type != "KANJI_IDENTIFY")
 
     db_questions = query.order_by(func.random()).limit(req_count).all()
 
@@ -74,6 +87,12 @@ async def generate(request: VocabGenerateRequest, db: Session = Depends(get_db))
         return result
 
     # 2. Nếu Database chưa có câu hỏi nào thỏa mãn, fallback sang AI tự sinh
+    # AI hiện chỉ sinh đúng 2 dạng này, dạng khác sẽ bị gắn nhãn sai
+    if req_type not in {"VOCAB_READING", "KANJI_IDENTIFY"} or (
+        req_type == "KANJI_IDENTIFY" and req_level.upper() == "N1"
+    ):
+        raise HTTPException(status_code=404, detail="Chưa có câu hỏi cho dạng bài này.")
+
     try:
         return await generate_vocab_questions(db, request)
     except ValueError as e:
@@ -105,7 +124,7 @@ async def ai_enrich(request: VocabEnrichRequest):
 @router.post("/check-answer", response_model=VocabAnswerResponse)
 def check_answer(request: VocabAnswerRequest, db: Session = Depends(get_db)):
     question = db.query(Question).filter(Question.id == request.question_id).first()
-    
+
     # Cho phép kiểm tra đáp án cho toàn bộ 6 dạng bài Vocab
     valid_vocab_types = {
         "VOCAB_READING",
@@ -118,10 +137,16 @@ def check_answer(request: VocabAnswerRequest, db: Session = Depends(get_db)):
     if question is None or question.question_type not in valid_vocab_types:
         raise HTTPException(status_code=404, detail="Vocabulary question was not found")
 
-    options = db.query(QuestionOption).filter(QuestionOption.question_id == question.id).all()
-    correct_option = next((option.option_key for option in options if option.is_correct), None)
+    options = (
+        db.query(QuestionOption).filter(QuestionOption.question_id == question.id).all()
+    )
+    correct_option = next(
+        (option.option_key for option in options if option.is_correct), None
+    )
     if correct_option not in {"A", "B", "C", "D"}:
-        raise HTTPException(status_code=500, detail="Vocabulary question has no valid correct answer")
+        raise HTTPException(
+            status_code=500, detail="Vocabulary question has no valid correct answer"
+        )
 
     return VocabAnswerResponse(
         is_correct=request.selected_option == correct_option,
