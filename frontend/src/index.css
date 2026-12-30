@@ -1363,6 +1363,10 @@ body {
 #root .bg-bauhaus-muted { background-color: var(--sample-soft) !important; }
 #root .bg-emerald-50, #root .bg-emerald-100, #root .bg-emerald-400, #root .bg-emerald-500, #root .bg-emerald-600 { background-color: var(--sample-matcha) !important; }
 #root .text-white { color: var(--sample-ink) !important; }
+#root .bg-bauhaus-foreground.text-white,
+#root .bg-bauhaus-foreground.text-white th,
+#root .bg-black.text-white,
+#root .bg-slate-900.text-white { color: #fff !important; }
 #root .text-gray-400, #root .text-gray-500, #root .text-gray-600, #root .text-slate-400, #root .text-slate-500, #root .text-slate-600, #root .text-slate-700 { color: var(--sample-muted) !important; }
 #root .text-gray-700, #root .text-gray-800, #root .text-gray-900, #root .text-slate-800, #root .text-slate-900 { color: var(--sample-ink) !important; }
 #root .text-bauhaus-red, #root .text-red-500, #root .text-red-600, #root .text-rose-700 { color: var(--sample-ink) !important; }
