@@ -14,12 +14,17 @@ from app.core.ai import ai_client
 from app.core.config import settings
 from app.schemas.vocab import VocabEnrichRequest, VocabEnrichSchema, VocabMiniQuizSchema  # noqa: F401
 from app.services.nlp_tokenizer import (
-    CONTENT_POS, KANJI_PATTERN,
-    _lemma_of, _pos1_of, get_tagger,
+    CONTENT_POS,
+    KANJI_PATTERN,
+    _lemma_of,
+    _pos1_of,
+    get_tagger,
 )
 
 HANVIET_MAP_PATH = Path(__file__).resolve().parents[1] / "data" / "hanviet_map.json"
-HANVIET_OVERRIDES_PATH = Path(__file__).resolve().parents[1] / "data" / "hanviet_overrides.json"
+HANVIET_OVERRIDES_PATH = (
+    Path(__file__).resolve().parents[1] / "data" / "hanviet_overrides.json"
+)
 DICTIONARY_PATH = Path(__file__).resolve().parents[1] / "data" / "dictionary_full.json"
 KANJIDIC_PATH = Path(__file__).resolve().parents[1] / "data" / "kanjidic.json"
 LATIN_PATTERN = re.compile(r"[A-Za-z]")
@@ -54,8 +59,7 @@ HIRAGANA_PATTERN = re.compile(r"[\u3040-\u309F]")
 def _katakana_to_hiragana(text: str) -> str:
     """Chuyển Katakana sang Hiragana (U+30A1–U+30F6 → U+3041–U+3096)."""
     return "".join(
-        chr(ord(ch) - 0x60) if 0x30A1 <= ord(ch) <= 0x30F6 else ch
-        for ch in text
+        chr(ord(ch) - 0x60) if 0x30A1 <= ord(ch) <= 0x30F6 else ch for ch in text
     )
 
 
@@ -188,7 +192,9 @@ def _load_dictionary() -> list[dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
-def _build_lookup_index() -> tuple[dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]]]:
+def _build_lookup_index() -> tuple[
+    dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]]
+]:
     by_dictionary_form: dict[str, list[dict[str, Any]]] = {}
     by_reading: dict[str, list[dict[str, Any]]] = {}
 
@@ -271,36 +277,53 @@ def lookup_word(q: str) -> list[dict]:
     return [_format_result(entry) for entry in matches]
 
 
-def lookup_words(q: str, limit: int = 20, offset: int = 0) -> tuple[list[dict], dict[str, Any]]:
-    """Lazy in-memory dictionary search; source JSON remains untouched."""
-    started = time.perf_counter()
-    entries = _load_dictionary()
-    query = q.strip().casefold()
-    folded_query = "".join(ch for ch in unicodedata.normalize("NFD", query) if unicodedata.category(ch) != "Mn")
-    if not query:
-        return [], {"loaded": bool(entries), "count": len(entries)}
-    normalized = _normalize_query(q)
-    exact: list[dict[str, Any]] = []
-    partial: list[dict[str, Any]] = []
-    for entry in entries:
+def _fold(text: str) -> str:
+    return "".join(
+        ch
+        for ch in unicodedata.normalize("NFD", text)
+        if unicodedata.category(ch) != "Mn"
+    )
+
+
+@lru_cache(maxsize=1)
+def _build_search_index() -> list[tuple[str, str, str, str, dict[str, Any]]]:
+    """Chuẩn hóa dữ liệu một lần, các lần tra sau chỉ việc so chuỗi."""
+    index = []
+    for entry in _load_dictionary():
         word = str(entry.get("dictionary_form") or "")
         reading = str(entry.get("reading") or "")
         meaning = str(entry.get("meaning_vi") or "")
-        fields = (word, reading, meaning)
-        if any(value and value in normalized for value in (word, reading)):
+        text = "\0".join((word, reading, meaning)).casefold()
+        index.append((word, reading, text, _fold(text), entry))
+    return index
+
+
+def lookup_words(
+    q: str, limit: int = 20, offset: int = 0
+) -> tuple[list[dict], dict[str, Any]]:
+    """Lazy in-memory dictionary search; source JSON remains untouched."""
+    started = time.perf_counter()
+    index = _build_search_index()
+    query = q.strip().casefold()
+    if not query:
+        return [], {"loaded": bool(index), "count": len(index)}
+    folded_query = _fold(query)
+    normalized = set(_normalize_query(q))
+    exact: list[dict[str, Any]] = []
+    partial: list[dict[str, Any]] = []
+    for word, reading, text, folded, entry in index:
+        if (word and word in normalized) or (reading and reading in normalized):
             exact.append(entry)
-        elif any(
-            query in value.casefold()
-            or folded_query in "".join(ch for ch in unicodedata.normalize("NFD", value.casefold()) if unicodedata.category(ch) != "Mn")
-            for value in fields if value
-        ):
+        elif query in text or folded_query in folded:
             partial.append(entry)
     found = exact + partial
-    selected = found[offset:offset + limit]
+    selected = found[offset : offset + limit]
     formatted = [_format_result(entry) for entry in selected]
     elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
     return formatted, {
-        "loaded": True, "count": len(entries), "elapsed_ms": elapsed_ms,
+        "loaded": True,
+        "count": len(index),
+        "elapsed_ms": elapsed_ms,
         "first_lookup_over_3s": elapsed_ms > 3000,
     }
 
@@ -391,17 +414,23 @@ def _normalize_enrich_data_for_schema(data: dict[str, Any]) -> dict[str, Any]:
         result: list[dict[str, str]] = []
         for item in items:
             if isinstance(item, dict):
-                result.append({
-                    "word": str(item.get("word") or item.get("vocab") or ""),
-                    "reading": str(item.get("reading") or item.get("kana") or ""),
-                    "meaning": str(item.get("meaning") or item.get("meaning_vi") or ""),
-                })
+                result.append(
+                    {
+                        "word": str(item.get("word") or item.get("vocab") or ""),
+                        "reading": str(item.get("reading") or item.get("kana") or ""),
+                        "meaning": str(
+                            item.get("meaning") or item.get("meaning_vi") or ""
+                        ),
+                    }
+                )
             elif isinstance(item, str):
-                result.append({
-                    "word": item,
-                    "reading": "",
-                    "meaning": "",
-                })
+                result.append(
+                    {
+                        "word": item,
+                        "reading": "",
+                        "meaning": "",
+                    }
+                )
         return result
 
     # 1. Chuẩn hóa synonyms & antonyms

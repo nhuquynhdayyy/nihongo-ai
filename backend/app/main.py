@@ -43,6 +43,9 @@ def load_curriculum_cache():
     from app.services.curriculum import load_curriculum
 
     load_curriculum()
+    from app.services.vocab_service import lookup_words
+
+    lookup_words("本")
 
 
 # Cấu hình CORS cho Frontend Vite (5173) và Nginx (80)

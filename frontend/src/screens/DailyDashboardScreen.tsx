@@ -176,7 +176,7 @@ export default function DailyDashboardScreen({ onNavigate }: { onNavigate: (path
           {!skillAnalysis.isLoading && !skillAnalysis.isError && skillAnalysis.data && !Array.isArray(skillAnalysis.data) && (
             <>
               <div className="mt-5 space-y-3" aria-label="Biểu đồ kỹ năng">
-                {skillAnalysis.data.skills.map((skill) => (
+                {skillAnalysis.data.skills.filter((skill) => skill.id !== 'listening').map((skill) => (
                   <div key={skill.id} className="space-y-1">
                     <div className="flex items-center justify-between text-sm font-bold"><span>{skill.label}</span><strong>{skill.id === 'listening' ? 'Sắp có' : skill.value === null ? 'Chưa làm bài' : `${skill.value}%`}</strong></div>
                     <div className="h-5 border-2 border-bauhaus-foreground bg-white"><span className={`block h-full ${skill.id === 'vocab' ? 'bg-emerald-500' : skill.id === 'grammar' ? 'bg-pink-400' : skill.id === 'reading' ? 'bg-bauhaus-blue' : skill.id === 'kanji' ? 'bg-bauhaus-yellow' : 'bg-gray-300'}`} style={{ width: `${skill.value ?? 0}%` }} /></div>

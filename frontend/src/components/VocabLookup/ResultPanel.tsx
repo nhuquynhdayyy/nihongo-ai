@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 
 import { apiClient } from '../../lib/apiClient'
@@ -246,13 +246,17 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
     },
   })
 
+  const seenExamples = useRef<string[]>([])
+
   const senseiMutation = useMutation({
     mutationFn: async (item: VocabLookupResult) => {
       const { data } = await apiClient.post<SenseiExample>('/api/ai/ask-sensei', {
         word: item.word,
         furigana: item.furigana || '',
         meaning: item.meaning_vi || item.meaning || '',
+        exclude: [item.example_sentence, ...seenExamples.current.slice(-5)].filter(Boolean),
       })
+      seenExamples.current.push(data.jp)
       return data
     },
   })
@@ -260,6 +264,7 @@ export default function ResultPanel({ vocab }: ResultPanelProps) {
   useEffect(() => {
     aiEnrichMutation.reset()
     senseiMutation.reset()
+    seenExamples.current = []
     setIsAddedToNotebook(false)
     setNotebookToast(null)
 
