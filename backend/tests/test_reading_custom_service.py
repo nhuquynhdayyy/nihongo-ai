@@ -23,7 +23,9 @@ def _pdf_bytes(text):
         b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
         b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-        b"<< /Length " + str(len(content)).encode("ascii") + b" >>\nstream\n"
+        b"<< /Length "
+        + str(len(content)).encode("ascii")
+        + b" >>\nstream\n"
         + content
         + b"\nendstream",
     ]
@@ -68,14 +70,16 @@ def test_normalize_quiz_data_converts_dict_and_mixed_option_lists(
     cases = reading_custom_service_cases["normalize_cases"]
 
     for case in cases:
-        assert reading_custom_service._normalize_quiz_data(case["input"])[
-            "options"
-        ] == case["expected"]
+        assert (
+            reading_custom_service._normalize_quiz_data(case["input"])["options"]
+            == case["expected"]
+        )
 
     non_dict = reading_custom_service_cases["normalize_non_dict"]
-    assert reading_custom_service._normalize_quiz_data(non_dict["input"]) == non_dict[
-        "expected"
-    ]
+    assert (
+        reading_custom_service._normalize_quiz_data(non_dict["input"])
+        == non_dict["expected"]
+    )
 
 
 async def test_generate_custom_quiz_unwraps_and_normalizes_ai_result(
@@ -131,6 +135,7 @@ async def test_evaluate_custom_quiz_scores_choice_and_preserves_ai_evidence(
         return case["ai_response"]
 
     monkeypatch.setattr(reading_custom_service.ai_client, "chat_json", fake_chat_json)
+    monkeypatch.setattr(reading_custom_service, "_bert_evidence", lambda req: None)
     response = await reading_custom_service.evaluate_custom_quiz(
         CustomReadingEvaluateRequest(**case["request"])
     )
@@ -141,6 +146,48 @@ async def test_evaluate_custom_quiz_scores_choice_and_preserves_ai_evidence(
     assert response.user_choice == case["expected_choice"]
     assert response.correct_option == case["expected_correct_option"]
     assert response.evidence_quote == case["expected_evidence_quote"]
+
+
+async def test_evaluate_custom_quiz_uses_bert_evidence(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    passage = "今日は雨でした。だから、家で本を読みました。夜は早く寝ました。"
+    quote = "だから、家で本を読みました。"
+    start = passage.index(quote)
+    seen = {}
+
+    def fake_rank(**kwargs):
+        seen.update(kwargs)
+        return {"evidence_spans": [{"start": start, "end": start + len(quote)}]}
+
+    async def fake_chat_json(**kwargs):
+        seen["prompt"] = kwargs["messages"][1]["content"]
+        return {"evidence_quote": "AI tự viết", "evidence_vi": "x", "explanation": "y"}
+
+    monkeypatch.setitem(
+        sys.modules,
+        "app.ml.rank_evidence",
+        SimpleNamespace(ranker_instance=SimpleNamespace(rank_evidence=fake_rank)),
+    )
+    monkeypatch.setattr(reading_custom_service.ai_client, "chat_json", fake_chat_json)
+    response = await reading_custom_service.evaluate_custom_quiz(
+        CustomReadingEvaluateRequest(
+            passage=passage,
+            question_text="何をしましたか。",
+            options=[
+                {"key": "A", "content": "本を読んだ"},
+                {"key": "B", "content": "出かけた"},
+            ],
+            correct_option="A",
+            user_choice="B",
+        )
+    )
+
+    assert seen["correct_answer"] == "本を読んだ"
+    assert quote in seen["prompt"]
+    assert response.evidence_quote == quote
+    assert response.evidence_source == "bert"
 
 
 async def test_extract_passage_from_image_upload_uses_vision_result(
@@ -185,15 +232,18 @@ async def test_extract_text_from_image_accepts_dict_and_raw_ai_results(
     assert passage == case["expected_passage"]
 
 
-async def test_extract_passage_from_pdf_upload_returns_text(reading_custom_service_cases):
+async def test_extract_passage_from_pdf_upload_returns_text(
+    reading_custom_service_cases,
+):
     case = reading_custom_service_cases["pdf_upload"]
     upload = _upload_file(
         case["filename"], case["content_type"], _pdf_bytes(case["text"])
     )
 
-    assert await reading_custom_service.extract_passage_from_file(upload) == case[
-        "expected_passage"
-    ]
+    assert (
+        await reading_custom_service.extract_passage_from_file(upload)
+        == case["expected_passage"]
+    )
 
 
 async def test_extract_passage_from_docx_upload_joins_nonempty_paragraphs(
@@ -206,13 +256,12 @@ async def test_extract_passage_from_docx_upload_joins_nonempty_paragraphs(
     document.add_paragraph("")
     content = BytesIO()
     document.save(content)
-    upload = _upload_file(
-        case["filename"], case["content_type"], content.getvalue()
-    )
+    upload = _upload_file(case["filename"], case["content_type"], content.getvalue())
 
-    assert await reading_custom_service.extract_passage_from_file(upload) == case[
-        "expected_passage"
-    ]
+    assert (
+        await reading_custom_service.extract_passage_from_file(upload)
+        == case["expected_passage"]
+    )
 
 
 @pytest.mark.parametrize("case_name", ["unsupported_upload", "empty_pdf_upload"])

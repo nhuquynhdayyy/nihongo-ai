@@ -14,6 +14,27 @@ const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 const BOX = "border-4 border-bauhaus-foreground bg-white p-5 shadow-hard";
 const BTN = "border-4 border-bauhaus-foreground px-4 py-3 text-left font-black shadow-hard disabled:cursor-default disabled:opacity-60";
 
+// Tô vàng các câu dẫn chứng ngay trên bài đọc (nhiều câu được BE nối bằng " ／ ")
+const highlight = (passage: string, evidence = "") => {
+  const ranges = evidence
+    .split(" ／ ")
+    .map((q) => q.trim())
+    .filter(Boolean)
+    .map((q) => [passage.indexOf(q), q.length])
+    .filter(([start]) => start >= 0)
+    .sort((a, b) => a[0] - b[0]);
+  const parts: React.ReactNode[] = [];
+  let end = 0;
+  ranges.forEach(([start, length]) => {
+    if (start < end) return;
+    parts.push(passage.slice(end, start));
+    end = start + length;
+    parts.push(<mark key={start} className="bg-bauhaus-yellow">{passage.slice(start, end)}</mark>);
+  });
+  parts.push(passage.slice(end));
+  return parts;
+};
+
 export const CustomReadingPractice: React.FC<{ targetLevel?: string }> = ({ targetLevel }) => {
   const [text, setText] = useState("");
   const [passages, setPassages] = useState<AnalyzedPassage[]>([]);
@@ -21,6 +42,7 @@ export const CustomReadingPractice: React.FC<{ targetLevel?: string }> = ({ targ
   const [questions, setQuestions] = useState<SetQuestion[]>([]);
   const [choices, setChoices] = useState<Record<number, string>>({});
   const [results, setResults] = useState<CustomReadingEvaluateResponse[]>([]);
+  const [focused, setFocused] = useState(0); // câu đang được tô dẫn chứng
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
@@ -56,6 +78,7 @@ export const CustomReadingPractice: React.FC<{ targetLevel?: string }> = ({ targ
   });
 
   const submit = () => run("Đang chấm và tìm dẫn chứng...", async () => {
+    setFocused(0);
     setResults(await Promise.all(questions.map((q, i) => evaluateCustomQuiz({
       passage: current.passage,
       question_text: q.question_text,
@@ -117,13 +140,16 @@ export const CustomReadingPractice: React.FC<{ targetLevel?: string }> = ({ targ
 
       {questions.length > 0 && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className={BOX}>
+          <div className={`${BOX} lg:sticky lg:top-4 lg:max-h-[80vh] lg:self-start lg:overflow-y-auto`}>
             <p className="mb-3 text-sm font-bold">Bôi đen hoặc nhấp đúp vào từ trong bài để tra nghĩa.</p>
-            <ClickToLookup className="whitespace-pre-wrap leading-loose">{current.passage}</ClickToLookup>
+            {results.length > 1 && <p className="mb-3 text-sm">Đang tô dẫn chứng của câu {focused + 1}. Bấm vào câu khác để đổi.</p>}
+            <ClickToLookup className="whitespace-pre-wrap leading-loose">
+              {highlight(current.passage, results[focused]?.evidence_quote)}
+            </ClickToLookup>
           </div>
           <div className="space-y-5">
             {questions.map((q, i) => (
-              <div key={i} className={BOX}>
+              <div key={i} className={BOX} onClick={() => setFocused(i)}>
                 <p className="text-sm font-bold">Câu {i + 1} · {q.question_type}{q.answer_source === "ai" && " · Đáp án do AI xác định"}</p>
                 <p className="my-3 font-black">{q.question_text}</p>
                 <div className="flex flex-col gap-2">

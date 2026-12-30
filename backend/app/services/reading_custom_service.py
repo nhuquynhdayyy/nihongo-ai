@@ -1,5 +1,6 @@
 from __future__ import annotations
 from typing import Any, List
+import asyncio
 import json
 import logging
 from app.core.ai import ai_client
@@ -44,7 +45,9 @@ Hãy sinh câu hỏi trắc nghiệm và 4 phương án A, B, C, D theo đúng c
     ]
 
 
-def _build_evaluate_prompt(req: CustomReadingEvaluateRequest) -> list[dict[str, str]]:
+def _build_evaluate_prompt(
+    req: CustomReadingEvaluateRequest, evidence: str | None = None
+) -> list[dict[str, str]]:
     options_text = "\n".join([f"{opt.key}. {opt.content}" for opt in req.options])
 
     system_prompt = """Bạn là giám khảo chấm thi đọc hiểu tiếng Nhật JLPT.
@@ -70,6 +73,14 @@ Học viên đã chọn: {req.user_choice}
 
 Hãy trích xuất dẫn chứng và phân tích giải thích."""
 
+    if evidence:
+        user_prompt += f"""
+
+Câu dẫn chứng đã được hệ thống chọn sẵn:
+\"\"\"{evidence}\"\"\"
+Không chọn câu khác. "evidence_quote" chép đúng câu này, "evidence_vi" dịch câu này,
+"explanation" giải thích dựa trên câu này. Nếu câu này không đủ để chứng minh đáp án, hãy nói rõ."""
+
     return [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
@@ -77,6 +88,7 @@ Hãy trích xuất dẫn chứng và phân tích giải thích."""
 
 
 def _ensure_dict(data: Any) -> dict[str, Any]:
+    """Nếu Gemini trả về list [ {...} ], tự động lấy phần tử dict đầu tiên."""
     if isinstance(data, list) and len(data) > 0 and isinstance(data[0], dict):
         return data[0]
     if isinstance(data, dict):
@@ -85,6 +97,7 @@ def _ensure_dict(data: Any) -> dict[str, Any]:
 
 
 def _normalize_quiz_data(data: dict[str, Any]) -> dict[str, Any]:
+    """Tự động xử lý nếu Gemini trả về options dạng Dict thay vì List."""
     if not isinstance(data, dict):
         return data
 
@@ -139,10 +152,36 @@ async def generate_custom_quiz(
     return CustomReadingQuizResponse.model_validate(normalized_data)
 
 
+def _bert_evidence(req: CustomReadingEvaluateRequest) -> str | None:
+    """Câu dẫn chứng do mô hình BERT tinh chỉnh chọn; None nếu không dùng được."""
+    correct_key = req.correct_option.strip().upper()
+    answer = next(
+        (o.content for o in req.options if o.key.strip().upper() == correct_key), None
+    )
+    if not answer:
+        return None
+    try:
+        # Import tại đây để thiếu torch hoặc file trọng số không làm sập chức năng
+        from app.ml.rank_evidence import ranker_instance
+
+        spans = ranker_instance.rank_evidence(
+            context=req.passage,
+            question=req.question_text,
+            correct_answer=answer,
+        )["evidence_spans"]
+    except Exception:
+        logger.warning("BERT không chạy được, dùng dẫn chứng của AI", exc_info=True)
+        return None
+    # Cắt từ bài gốc theo vị trí để đúng nguyên văn
+    return " ／ ".join(req.passage[s["start"] : s["end"]] for s in spans) or None
+
+
 async def evaluate_custom_quiz(
     req: CustomReadingEvaluateRequest,
 ) -> CustomReadingEvaluateResponse:
-    messages = _build_evaluate_prompt(req)
+    # BERT tính toán nặng nên chạy ở luồng riêng, không chặn server
+    evidence = await asyncio.to_thread(_bert_evidence, req)
+    messages = _build_evaluate_prompt(req, evidence)
     schema = CustomReadingEvaluateResponse.model_json_schema()
 
     raw_data = await ai_client.chat_json(
@@ -158,6 +197,9 @@ async def evaluate_custom_quiz(
     valid_dict["is_correct"] = is_correct
     valid_dict["user_choice"] = req.user_choice
     valid_dict["correct_option"] = req.correct_option
+    valid_dict["evidence_source"] = "bert" if evidence else "ai"
+    if evidence:
+        valid_dict["evidence_quote"] = evidence
 
     return CustomReadingEvaluateResponse.model_validate(valid_dict)
 
@@ -202,6 +244,7 @@ async def extract_text_from_image(file_bytes: bytes, mime_type: str) -> str:
         }
     ]
 
+    # Truyền đầy đủ ollama_schema theo yêu cầu của chat_json
     result = await ai_client.chat_json(
         messages=messages,
         temperature=0.1,
@@ -360,6 +403,7 @@ question_text và 4 options (key A-D) bằng tiếng Nhật, correct_option."""
     if item.questions:
         if len(result.questions) != len(item.questions):
             raise ValueError("AI trả về thiếu câu hỏi, vui lòng thử lại.")
+        # Luôn dùng câu gốc trong tài liệu; đáp án ghi sẵn được ưu tiên hơn AI
         for q, src in zip(result.questions, item.questions):
             q.question_text, q.options = src.question_text, src.options
             q.answer_source = "file" if src.correct_option else "ai"

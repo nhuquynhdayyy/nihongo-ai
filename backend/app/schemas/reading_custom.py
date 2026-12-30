@@ -3,7 +3,7 @@ from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 
 
-# 1. Sinh câu hỏi
+# --- 1. Sinh câu hỏi ---
 class CustomReadingGenerateRequest(BaseModel):
     passage: str = Field(
         ..., min_length=20, description="Đoạn văn tiếng Nhật do người dùng dán"
@@ -23,11 +23,12 @@ class CustomReadingQuizResponse(BaseModel):
     jlpt_level: str
     question_text: str = Field(..., description="Câu hỏi đọc hiểu bằng tiếng Nhật")
     options: List[ReadingOption] = Field(..., min_items=4, max_items=4)
+    # Lưu ý: backend có thể giấu correct_option hoặc trả về tuỳ bạn, ở đây trả về để FE hoặc service đối soát
     correct_option: str = Field(..., description="Đáp án đúng (A, B, C, hoặc D)")
     hint: Optional[str] = Field(None, description="Gợi ý đọc hiểu bằng tiếng Việt")
 
 
-# 2. Nộp bài & Trích xuất dẫn chứng
+# --- 2. Nộp bài & Trích xuất dẫn chứng ---
 class CustomReadingEvaluateRequest(BaseModel):
     passage: str = Field(...)
     question_text: str = Field(...)
@@ -50,9 +51,10 @@ class CustomReadingEvaluateResponse(BaseModel):
     explanation: str = Field(
         ..., description="Phân tích vì sao đáp án đúng và phân tích bẫy các câu sai"
     )
+    evidence_source: Literal["bert", "ai"] = "ai"
 
 
-# 3. Phân tích tài liệu và sinh bộ câu hỏi
+# --- 3. Phân tích tài liệu và sinh bộ câu hỏi ---
 class FoundQuestion(BaseModel):
     question_text: str
     options: List[ReadingOption] = Field(..., min_length=4, max_length=4)
