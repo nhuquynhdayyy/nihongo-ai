@@ -997,7 +997,6 @@ export default function LearnScreen({
                     <button type="button" aria-pressed={blankOpen} className={`learn-activity-option ${blankOpen ? 'is-active' : ''}`} disabled={!blankAvailable || !blankHasData} onClick={() => { setLearnOpen(false); setBlankOpen(!blankOpen); setFlashcardsOpen(false); setQuizOpen(false); setMemoryOpen(false); setBambooOpen(false) }}>Điền từ</button>
                     <button type="button" aria-pressed={memoryOpen} className={`learn-activity-option ${memoryOpen ? 'is-active' : ''}`} disabled={!memoryAvailable || !memoryHasData} onClick={() => { setLearnOpen(false); setMemoryOpen(!memoryOpen); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setBambooOpen(false) }}>Nối cặp</button>
                     {bambooAvailable && bambooHasData && <button type="button" className={`learn-activity-option ${bambooOpen ? 'is-active' : ''}`} aria-pressed={bambooOpen} onClick={() => { setLearnOpen(false); setBambooOpen((open) => !open); setFlashcardsOpen(false); setQuizOpen(false); setBlankOpen(false); setMemoryOpen(false) }}>Gấu trúc hái tre</button>}
-                    <button type="button" aria-pressed="false" className="learn-activity-option is-coming" disabled>Boss · sắp có</button>
                   </div>
                 )}
                 {kind === 'grammar' && gamesQuery.isPending && <LoadState label="Đang kiểm tra trò chơi ngữ pháp khả dụng..." />}
@@ -1120,7 +1119,7 @@ export default function LearnScreen({
                     })}
                   />
                 )}
-                {!chatLineOpen && !learnOpen && !flashcardsOpen && !quizOpen && !blankOpen && !memoryOpen && !bambooOpen && <LessonShell title={selectedGroup?.title ?? 'Bài học'}><p>Các trạm nội dung sẽ xuất hiện tại đây.</p></LessonShell>}
+                {!chatLineOpen && !learnOpen && !flashcardsOpen && !quizOpen && !blankOpen && !memoryOpen && !bambooOpen && <LessonShell title={selectedGroup?.title ?? 'Bài học'}><p>Chọn một hoạt động ở trên để bắt đầu học.</p></LessonShell>}
                 {learnOpen && kind === 'vocab' && (
                   <MemriseDbSession
                     key={`learn:${level}:${selectedGroup?.id}`}

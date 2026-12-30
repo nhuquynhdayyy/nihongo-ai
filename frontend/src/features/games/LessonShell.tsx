@@ -13,10 +13,6 @@ export function LessonShell({ title, children, result, onRetry }: {
     <section className="lesson-shell" aria-label={title}>
       <div className="lesson-shell-top"><strong>{title}</strong><span aria-label="3 lượt">♥ ♥ ♥</span></div>
       {children}
-      <div className="lesson-shell-stations" aria-label="Các trạm học">
-        {['Học mẫu', 'Luyện tập', 'Trò chơi', 'Boss'].map((station) => <span key={station}>{station} · Sắp có</span>)}
-      </div>
-      <span className="lesson-shell-hint">Các trạm đang được chuẩn bị.</span>
     </section>
   )
 }
