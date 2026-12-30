@@ -36,3 +36,5 @@ coverage.json
 git-log.txt
 frontend/coverage/
 test-output*/
+
+*.patch
